@@ -17,6 +17,17 @@
     ]
   },
   {
+    "version": "2.33.1",
+    "fecha": "2026-11-28",
+    "titulo": "El 3D ya no se bloquea al sobrevolar Ciudad Rodrigo",
+    "usuario": [
+      "El mapa en 3D ya no se queda bloqueado al volar a Ciudad Rodrigo ni a otros pueblos lejos de la capital."
+    ],
+    "tecnico": [
+      "ocultarEdificiosTapados3d (2.33.0) se repetía con cada tesela y hacía 750 queryRenderedFeatures, uno por rodaja de tejado, aunque el mapa estuviera lejos de la capital: 4,5 s cada vez en Playwright, 13,6 s en el vuelo a Ciudad Rodrigo. Ahora no hace nada fuera de la caja de la capital (cajaDe), mira cada trozo de edificio de querySourceFeatures una sola vez (mapa3d.revisados) y busca los tejados dentro de cada edificio, en vez de un edificio bajo cada tejado. El polígono del centro histórico lleva su caja para descartar rápido (cascoEnLaLo). Ahora son 3 ms en todo el vuelo."
+    ]
+  },
+  {
     "version": "2.33.0",
     "fecha": "2026-11-28",
     "titulo": "Plaza Mayor y puentes en 3D",
@@ -128,23 +139,6 @@
       "js/mapa-3d.js: modo capital (abrirMapa3d(boton, 'capital'), botón #z3d), fill-extrusion de los edificios de OpenFreeMap desde el zoom 14, zonas (z.P con desproyectar) y monumentos como GeoJSON; un toque elige monumento, zona o municipio.",
       "herramientas/edificios-monumentos.js (Overpass) genera js/datos/edificios-monumentos.js: planta, patios, partes y altura del edificio de 35 monumentos, ensanchados 0,7 m para tapar el de OpenFreeMap.",
       "comprobar-datos mira los edificios de los monumentos; prueba nueva en pruebas/provincia.js y el MapLibre falso guarda la cámara y los datos de cada fuente."
-    ]
-  },
-  {
-    "version": "2.28.0",
-    "fecha": "2026-11-23",
-    "titulo": "La provincia en 3D",
-    "usuario": [
-      "Nuevo botón «3D» en el mapa de la pestaña Provincia: la provincia con su relieve de verdad, que puedes girar e inclinar con dos dedos.",
-      "Los pueblos donde has estado y los que quieres ver salen coloreados encima de las montañas. Pulsa uno para marcarlo desde ahí.",
-      "Tres vuelos preparados: la Peña de Francia, el cañón de las Arribes y el teso de las catedrales.",
-      "El relieve solo se descarga al abrir el 3D: el mapa de siempre no cambia ni pesa más."
-    ],
-    "tecnico": [
-      "js/mapa-3d.js (después de mapa-real.js): capa .m3d con MapLibre, terrain y hillshade de relieve/ (Terrarium, 512 px, zooms 7 a 10) y los municipios de PROVINCIA como GeoJSON con marcaDeMunicipio (provincia.js); repintarMapa3d desde actualizarProvincia.",
-      "herramientas/relieve.js genera relieve/ y js/datos/relieve.js del MDT25 del IGN (WCS de la IDEE) y, en Portugal, de las Terrain Tiles de AWS. Vuelos en js/datos/vuelos-3d.js.",
-      "ajustarAltura3d corrige la altura del centro cuando llega el relieve después de un vuelo (MapLibre la deja a nivel del mar).",
-      "comprobar-datos mira las teselas y los vuelos; prueba nueva en pruebas/provincia.js con el MapLibre falso, que ahora sabe hacer de mapa 3D."
     ]
   }
 ]

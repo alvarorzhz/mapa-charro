@@ -15,7 +15,9 @@ const mapa3d = {
   recorrido: 0,
   tejados: null, // [lon, lat, base] del centro de cada rodaja de tejado de los monumentos
   ocultos: new Set(), // ids de los edificios de OpenFreeMap escondidos (ocultarEdificiosTapados3d)
-  casco: null, // polígonos [lat, lon] del centro histórico
+  casco: null, // polígonos [lat, lon] del centro histórico (cascoEnLaLo)
+  cajaCapital: null, // [oeste, sur, este, norte] del centro histórico y los tejados de los monumentos
+  revisados: new Set(), // trozos de edificios de OpenFreeMap ya mirados por ocultarEdificiosTapados3d
   repasoPendiente: false // ya hay un repaso de edificios tapados para el próximo fotograma
 };
 const DUREZA_RELIEVE = 1.6; // el relieve se exagera un poco: la meseta es casi llana a esta escala
@@ -586,18 +588,21 @@ async function recorrerMisPueblos3d() {
 }
 
 // Los edificios de OpenFreeMap que ya van dibujados de otra forma se esconden (por su id), y se repasa cada vez
-// que el mapa se queda quieto:
+// que llega una tesela o el mapa se queda quieto:
 //  - los del centro histórico, que van en piedra (capa «casco») casi a la misma altura: las dos capas juntas
 //    parpadeaban al moverse;
 //  - los que asoman por los tejados de los monumentos (cúpulas, chapiteles), más estrechos que su planta,
-//    porque llegan planos hasta arriba: los que, en el centro de una rodaja, suben más que ella.
+//    porque llegan planos hasta arriba: los que tienen dentro el centro de una rodaja y suben más que ella.
+// Se mira cada edificio de las teselas ya bajadas (no lo que se ve: muy inclinado, queryRenderedFeatures no
+// devuelve nada) una sola vez, y nada cuando el mapa está lejos de la capital: al sobrevolar Ciudad Rodrigo,
+// mirar uno a uno los 750 tejados en cada tesela bloqueaba el móvil
 async function ocultarEdificiosTapados3d() {
   const m = mapa3d.mapa;
   if (!m || m.getZoom() < ZOOM_EDIFICIOS) return;
   if (!mapa3d.tejados) {
     const fuente = m.getSource('edificios-monumentos'),
       datos = fuente && fuente.getData ? await fuente.getData() : null;
-    if (!datos || mapa3d.mapa != m) return;
+    if (!datos || mapa3d.mapa != m || mapa3d.tejados) return;
     mapa3d.tejados = datos.features
       .filter(f => f.properties.t)
       .map(f => {
@@ -608,30 +613,97 @@ async function ocultarEdificiosTapados3d() {
           f.properties.b
         ];
       });
+    mapa3d.cajaCapital = cajaDe([
+      ...cascoEnLaLo()
+        .flat()
+        .map(([la, lo]) => [lo, la]),
+      ...mapa3d.tejados
+    ]);
   }
+  const caja = mapa3d.cajaCapital,
+    vista = m.getBounds();
+  if (
+    vista.getWest() > caja[2] ||
+    vista.getEast() < caja[0] ||
+    vista.getSouth() > caja[3] ||
+    vista.getNorth() < caja[1]
+  )
+    return;
   const ocultos = new Set(mapa3d.ocultos);
-  // De las teselas ya bajadas, no de lo que se ve: muy inclinado, queryRenderedFeatures no devuelve nada
-  for (const f of m.querySourceFeatures('osm', { sourceLayer: 'building' }))
-    if (f.id != null && !ocultos.has(f.id) && enCasco3d(f.geometry)) ocultos.add(f.id);
-  for (const [lo, la, b] of mapa3d.tejados)
-    for (const f of m.queryRenderedFeatures(m.project([lo, la]), { layers: ['edificios'] }))
-      if (f.id != null && f.properties.render_height > b + 0.5) ocultos.add(f.id);
+  for (const f of m.querySourceFeatures('osm', { sourceLayer: 'building' })) {
+    if (f.id == null || ocultos.has(f.id)) continue;
+    const poligonos = f.geometry.type == 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
+    // Cada trozo de tesela, una vez (el mismo edificio puede venir partido en varias teselas)
+    const clave = f.id + ':' + poligonos[0][0][0];
+    if (mapa3d.revisados.has(clave)) continue;
+    mapa3d.revisados.add(clave);
+    const c = cajaDe(poligonos.flatMap(([anillo]) => anillo));
+    if (c[0] > caja[2] || c[2] < caja[0] || c[1] > caja[3] || c[3] < caja[1]) continue;
+    const tapado =
+      enCasco3d(f.geometry) ||
+      mapa3d.tejados.some(
+        ([lo, la, b]) =>
+          lo >= c[0] &&
+          lo <= c[2] &&
+          la >= c[1] &&
+          la <= c[3] &&
+          f.properties.render_height > b + 0.5 &&
+          poligonos.some(([anillo]) =>
+            dentroDePoligono(
+              anillo.map(([x, y]) => [y, x]),
+              la,
+              lo
+            )
+          )
+      );
+    if (tapado) ocultos.add(f.id);
+  }
   if (ocultos.size == mapa3d.ocultos.size) return;
   mapa3d.ocultos = ocultos;
   m.setFilter('edificios', ['!', ['in', ['id'], ['literal', [...ocultos]]]]);
 }
 
+// [oeste, sur, este, norte] de una lista de puntos [lon, lat]
+function cajaDe(puntos) {
+  const caja = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [lo, la] of puntos) {
+    if (lo < caja[0]) caja[0] = lo;
+    if (la < caja[1]) caja[1] = la;
+    if (lo > caja[2]) caja[2] = lo;
+    if (la > caja[3]) caja[3] = la;
+  }
+  return caja;
+}
+
+// Los polígonos del centro histórico, en [lat, lon], con su caja [oeste, sur, este, norte] para descartar rápido
+function cascoEnLaLo() {
+  if (!mapa3d.casco)
+    mapa3d.casco = zonas
+      .filter(z => z.g == 0 && z.P)
+      .map(z => {
+        const P = z.P.map(([x, y]) => desproyectar(x, y));
+        P.caja = cajaDe(P.map(([la, lo]) => [lo, la]));
+        return P;
+      });
+  return mapa3d.casco;
+}
+
 // ¿Cae dentro del centro histórico el centro de la planta de un edificio (GeoJSON)?
 function enCasco3d(geometria) {
-  if (!mapa3d.casco)
-    mapa3d.casco = zonas.filter(z => z.g == 0 && z.P).map(z => z.P.map(([x, y]) => desproyectar(x, y)));
   // OpenFreeMap junta varias casas seguidas en un solo edificio (MultiPolygon): basta con que una caiga dentro
   const poligonos = geometria.type == 'MultiPolygon' ? geometria.coordinates : [geometria.coordinates];
   return poligonos.some(([anillo]) => {
     if (!anillo || !anillo.length) return false;
     const lo = anillo.reduce((s, q) => s + q[0], 0) / anillo.length,
       la = anillo.reduce((s, q) => s + q[1], 0) / anillo.length;
-    return mapa3d.casco.some(P => dentroDePoligono(P, la, lo));
+    return cascoEnLaLo().some(
+      P =>
+        lo >= P.caja[0] &&
+        lo <= P.caja[2] &&
+        la >= P.caja[1] &&
+        la <= P.caja[3] &&
+        dentroDePoligono(P, la, lo)
+    );
   });
 }
 
@@ -741,6 +813,7 @@ function cerrarMapa3d() {
   mapa3d.mapa = null;
   mapa3d.tejados = null;
   mapa3d.ocultos = new Set();
+  mapa3d.revisados = new Set();
   if (mapa3d.volverA && mapa3d.volverA.isConnected) mapa3d.volverA.focus({ preventScroll: true });
 }
 
