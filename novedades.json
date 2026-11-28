@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.33.1",
+    "fecha": "2026-11-28",
+    "titulo": "El 3D ya no se bloquea al sobrevolar Ciudad Rodrigo",
+    "usuario": [
+      "El mapa en 3D ya no se queda bloqueado al volar a Ciudad Rodrigo ni a otros pueblos lejos de la capital."
+    ],
+    "tecnico": [
+      "ocultarEdificiosTapados3d (2.33.0) se repetía con cada tesela y hacía 750 queryRenderedFeatures, uno por rodaja de tejado, aunque el mapa estuviera lejos de la capital: 4,5 s cada vez en Playwright, 13,6 s en el vuelo a Ciudad Rodrigo. Ahora no hace nada fuera de la caja de la capital (cajaDe), mira cada trozo de edificio de querySourceFeatures una sola vez (mapa3d.revisados) y busca los tejados dentro de cada edificio, en vez de un edificio bajo cada tejado. El polígono del centro histórico lleva su caja para descartar rápido (cascoEnLaLo). Ahora son 3 ms en todo el vuelo."
+    ]
+  },
+  {
     "version": "2.33.0",
     "fecha": "2026-11-28",
     "titulo": "Plaza Mayor y puentes en 3D",
@@ -128,23 +139,6 @@
       "herramientas/relieve.js genera relieve/ y js/datos/relieve.js del MDT25 del IGN (WCS de la IDEE) y, en Portugal, de las Terrain Tiles de AWS. Vuelos en js/datos/vuelos-3d.js.",
       "ajustarAltura3d corrige la altura del centro cuando llega el relieve después de un vuelo (MapLibre la deja a nivel del mar).",
       "comprobar-datos mira las teselas y los vuelos; prueba nueva en pruebas/provincia.js con el MapLibre falso, que ahora sabe hacer de mapa 3D."
-    ]
-  },
-  {
-    "version": "2.27.0",
-    "fecha": "2026-11-23",
-    "titulo": "Salamanca de noche",
-    "usuario": [
-      "Nueva en Monumentos: «Salamanca de noche», ocho leyendas oscuras de la ciudad (la Cueva de Salamanca, la Casa de las Muertes, las cabezas de María la Brava, la mujer del Pabellón Real…), cada una con su fuente.",
-      "Solo se leen enteras de noche, de la puesta de sol al amanecer. De día ves el principio y a qué hora se abren.",
-      "Con la lista o una leyenda abiertas, el mapa se oscurece y una vela marca dónde pasó cada una.",
-      "Dos logros nuevos, «Noctámbulo» y «Alma en pena», por leerlas de noche. De noche también salen en «¿Qué puedo descubrir hoy?»."
-    ],
-    "tecnico": [
-      "js/datos/noche.js (LEYENDAS_NOCHE) y js/noche.js, después de desaparecida.js: lista #noche (#irnoche en Monumentos), ficha #noche/<id> y capa #velas en el mapa (velo oscuro y una vela por leyenda, como los fantasmas de #desap).",
-      "js/hora-dorada.js: estadoNoche(ahora) dice si es de noche en Salamanca (entre la puesta y la salida del sol de horaDorada) y hasta cuándo, o a qué hora se abre.",
-      "Progreso: las leídas de noche van en j.ln (limpiarProgreso, CLAVES_J y juntarProgresos); logros no1 y noall, categoría «De noche».",
-      "comprobar-datos valida las leyendas de noche (monumento o punto, textos con tipo, fuentes y revisado); pruebas nuevas en pruebas-logica.js y en pruebas/explora.js con el reloj de Playwright."
     ]
   }
 ]

@@ -568,6 +568,19 @@ prueba(
       ),
       'varias casas juntas de OpenFreeMap: basta con que una esté dentro'
     );
+    igual(
+      JSON.stringify(
+        await p.evaluate(() =>
+          cajaDe([
+            [-5.6, 40.9],
+            [-5.7, 41],
+            [-5.65, 40.95]
+          ])
+        )
+      ),
+      JSON.stringify([-5.7, 40.9, -5.6, 41]),
+      'la caja de unos puntos, para descartar rápido lo que está lejos de la capital'
+    );
     igual(capa('alrededor').filter[2], 2, 'las casas de alrededor del centro histórico, aparte');
     cierto(
       await p.evaluate(async a => {
