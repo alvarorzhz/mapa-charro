@@ -313,6 +313,13 @@ export const HITOS_TIEMPO = [
     'Nace en la ciudad Alfonso XI, el único rey de Castilla y León que ha dado Salamanca.',
     FUENTE_WIKI_SALAMANCA
   ],
+  [
+    '1401',
+    1401,
+    'Diego de Anaya funda el Colegio de San Bartolomé, el primer colegio mayor.',
+    null,
+    'd:colegio-san-bartolome'
+  ],
   ['1419', 1419, 'Se funda el convento de las Dueñas.', null, 'm:duenas'],
   [
     '1467',
@@ -327,6 +334,7 @@ export const HITOS_TIEMPO = [
     'La Guerra de los Bandos enfrenta a dos familias de la nobleza hasta la concordia que logra San Juan de Sahagún, hoy patrón de la ciudad.',
     FUENTE_WIKI_SALAMANCA
   ],
+  ['1472', 1472, 'Empieza el derribo del Alcázar, en la esquina suroeste de la muralla.', null, 'd:alcazar'],
   [
     '1492',
     1492,
@@ -360,6 +368,13 @@ export const HITOS_TIEMPO = [
     1543,
     'En el palacio de Solís se casan el futuro Felipe II y María Manuela de Portugal.',
     FUENTE_WIKI_SALAMANCA
+  ],
+  [
+    '1554',
+    1554,
+    'La Universidad funda el Colegio Trilingüe, para enseñar latín, griego y hebreo.',
+    null,
+    'd:colegio-trilingue'
   ],
   [
     '1617',
@@ -441,7 +456,15 @@ export const HITOS_TIEMPO = [
     FUENTE_WIKI_SALAMANCA
   ],
   ['1848', 1848, 'Abre el Museo de Salamanca, en un palacio del siglo XVI.', null, 'm:museo-salamanca'],
+  [
+    '1855',
+    1855,
+    'Se derriba la puerta de Zamora, la entrada principal de la ciudad.',
+    null,
+    'd:puerta-zamora'
+  ],
   ['1856', 1856, 'Se derriba la iglesia de San Adrián.', null, 'd:san-adrian'],
+  ['1867', 1867, 'Cae la puerta de San Bernardo, de 1580.', null, 'd:puerta-san-bernardo'],
   [
     '1868',
     1868,
