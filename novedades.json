@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.34.0",
+    "fecha": "2026-11-28",
+    "titulo": "Salamanca en el tiempo, año a año",
+    "usuario": [
+      "«Salamanca en el tiempo» pasa de 7 a 12 etapas: se añaden la época visigoda y de frontera, el Siglo de Oro, el Barroco, la francesada y los Arapiles, y la Guerra Civil y la posguerra.",
+      "Cada etapa tiene su «Año a año»: 68 momentos con su fecha y su fuente, desde el obispo Eleuterio en el 589 hasta la capitalidad cultural de 2002. Pulsa «Ver dónde» y el mapa te enseña el sitio.",
+      "Al pulsar ▶ la historia avanza año a año, de un momento al siguiente, y si la paras se queda en ese año.",
+      "Cinco barrios más tienen ya su fecha de nacimiento: el Rollo, el Oeste, el Tormes, el Teso de la Feria y El Montalvo. Y cada etapa enlaza con más monumentos de su época.",
+      "Tus logros y tus etapas vistas se conservan: los enlaces de siempre siguen llevando a su etapa."
+    ],
+    "tecnico": [
+      "datos/tiempo.js: ETAPAS en orden con CLAVES_ETAPA, la clave fija de cada una (las siete de antes conservan la 0 a 6; las nuevas, 7 a 11). La clave es lo que guarda j.et, el número del enlace (#tiempo/<clave + 1>) y el id del logro ep<clave>. comprobar-datos mira que haya una por etapa y que las siete de antes sigan en orden.",
+      "HITOS_TIEMPO: [cuándo, año, texto, fuente, lugar 'm:'|'z:'|'d:']; se reparten por RANGOS_ETAPA (hitosDeEtapa). Sin fuente solo si su lugar es una ficha que da el dato. lineaAnioAnio y marcarHito (tiempo.js) pintan la lista y la señal #thito, que late en el mapa; reproducirEtapas recorre los hitos con PAUSA_HITO.",
+      "Reasignados a las etapas nuevas EPOCA_ZONA, levantado y perdido de DESAPARECIDOS, MURALLA (levantada 3, derribada 8) y RELACIONES_ETAPA (15 monumentos más). Fechas nuevas de rollo, carmelitas, tormes, teso y montalvos, de sus fichas; La Platina, Salas Bajas, Marín y Los Alcaldes siguen sin fecha porque no hay fuente."
+    ]
+  },
+  {
     "version": "2.33.0",
     "fecha": "2026-11-28",
     "titulo": "Plaza Mayor y puentes en 3D",
@@ -128,23 +145,6 @@
       "herramientas/relieve.js genera relieve/ y js/datos/relieve.js del MDT25 del IGN (WCS de la IDEE) y, en Portugal, de las Terrain Tiles de AWS. Vuelos en js/datos/vuelos-3d.js.",
       "ajustarAltura3d corrige la altura del centro cuando llega el relieve después de un vuelo (MapLibre la deja a nivel del mar).",
       "comprobar-datos mira las teselas y los vuelos; prueba nueva en pruebas/provincia.js con el MapLibre falso, que ahora sabe hacer de mapa 3D."
-    ]
-  },
-  {
-    "version": "2.27.0",
-    "fecha": "2026-11-23",
-    "titulo": "Salamanca de noche",
-    "usuario": [
-      "Nueva en Monumentos: «Salamanca de noche», ocho leyendas oscuras de la ciudad (la Cueva de Salamanca, la Casa de las Muertes, las cabezas de María la Brava, la mujer del Pabellón Real…), cada una con su fuente.",
-      "Solo se leen enteras de noche, de la puesta de sol al amanecer. De día ves el principio y a qué hora se abren.",
-      "Con la lista o una leyenda abiertas, el mapa se oscurece y una vela marca dónde pasó cada una.",
-      "Dos logros nuevos, «Noctámbulo» y «Alma en pena», por leerlas de noche. De noche también salen en «¿Qué puedo descubrir hoy?»."
-    ],
-    "tecnico": [
-      "js/datos/noche.js (LEYENDAS_NOCHE) y js/noche.js, después de desaparecida.js: lista #noche (#irnoche en Monumentos), ficha #noche/<id> y capa #velas en el mapa (velo oscuro y una vela por leyenda, como los fantasmas de #desap).",
-      "js/hora-dorada.js: estadoNoche(ahora) dice si es de noche en Salamanca (entre la puesta y la salida del sol de horaDorada) y hasta cuándo, o a qué hora se abre.",
-      "Progreso: las leídas de noche van en j.ln (limpiarProgreso, CLAVES_J y juntarProgresos); logros no1 y noall, categoría «De noche».",
-      "comprobar-datos valida las leyendas de noche (monumento o punto, textos con tipo, fuentes y revisado); pruebas nuevas en pruebas-logica.js y en pruebas/explora.js con el reloj de Playwright."
     ]
   }
 ]

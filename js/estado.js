@@ -106,9 +106,7 @@ function limpiarProgreso(o) {
       r: limpiarParadas(j.r),
       rs: limpiarSeguimiento(j.rs),
       fl: Array.isArray(j.fl) ? [...new Set(j.fl.filter(id => idsValidos.has(id)))] : [],
-      et: Array.isArray(j.et)
-        ? [...new Set(j.et.filter(i => Number.isInteger(i) && i >= 0 && i < ETAPAS.length))]
-        : [],
+      et: Array.isArray(j.et) ? [...new Set(j.et.filter(c => CLAVES_ETAPA.includes(c)))] : [],
       n: contador(j.n),
       ms: contador(j.ms),
       cp: contador(j.cp),

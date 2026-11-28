@@ -6,7 +6,7 @@ prueba('Nació en… en la ficha', async (p, url) => {
   await p.goto(url + '#labradores');
   await p.waitForTimeout(300);
   cierto(
-    (await texto(p, '#nac')).startsWith('Nació: 1900–1962, en la etapa «Ensanche y barrios obreros»'),
+    (await texto(p, '#nac')).startsWith('Nació: 1900–1935, en la etapa «Ensanche y barrios obreros»'),
     'con su etapa'
   );
   await p.click('#nac button');

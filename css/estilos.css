@@ -1894,6 +1894,94 @@ body.tiempo .ava {
   border-color: var(--vitor);
   color: var(--sobre-color);
 }
+/* Año a año: una línea vertical con un punto por hito; el marcado (al reproducir o al pulsarlo), en dorado */
+.tanios h4 {
+  margin: 10px 0 6px;
+  font-size: var(--letra-media);
+}
+.thitos {
+  list-style: none;
+  margin: 0 0 8px 8px;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--tiempo-ya);
+  font-size: var(--letra-detalle);
+}
+.thitos li {
+  position: relative;
+  margin: 0 0 6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.thitos li:before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 0.75em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tarjeta);
+  border: 2px solid var(--tiempo-ya);
+}
+.thitos li.on {
+  background: color-mix(in srgb, var(--tiempo-nueva) 28%, transparent);
+}
+.thitos li.on:before {
+  background: var(--tiempo-nueva);
+  border-color: var(--tiempo-nueva);
+}
+.thito-anio {
+  display: block;
+  color: var(--vitor-texto);
+}
+.thitos .thito-ver {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  width: 100%;
+}
+.thitos .thito-ver:focus-visible {
+  outline: 2px solid var(--vitor);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.thitos .thito-ver small {
+  display: block;
+  margin-top: 2px;
+  color: var(--vitor-texto);
+  text-decoration: underline;
+  font-size: var(--letra-nota);
+}
+#thito .thito-punto {
+  fill: var(--tiempo-nueva);
+  stroke: var(--tinta);
+  stroke-width: 1.5px;
+}
+#thito .thito-onda {
+  fill: none;
+  stroke: var(--tiempo-nueva);
+  stroke-width: 3px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latido-hito 1.4s ease-out infinite;
+}
+@keyframes latido-hito {
+  from {
+    scale: 0.4;
+    opacity: 1;
+  }
+  to {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #thito .thito-onda {
+    animation: none;
+    opacity: 0.8;
+  }
+}
 .sh .info .tnacen {
   font-size: var(--letra-media);
   margin: 10px 0;

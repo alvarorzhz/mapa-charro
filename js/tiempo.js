@@ -6,7 +6,11 @@
 // salir vuelven tal cual, porque no se tocan.
 
 let etapaTiempo = -1; // etapa a la vista, o -1 si el modo está apagado
+let hitoTiempo = -1; // hito de la etapa marcado (año a año), o -1
 let temporizadorTiempo = 0;
+// La clave fija de cada etapa (CLAVES_ETAPA) es la que se guarda, va en el enlace y nombra su logro
+const claveEtapa = i => CLAVES_ETAPA[i];
+const etapaDeClave = c => CLAVES_ETAPA.indexOf(c);
 
 // Trama de las zonas sin fecha todavía
 {
@@ -44,9 +48,21 @@ const puertasMuralla = MURALLA.puertas.map(([nombre, la, lo, aproximada]) => {
   return { g, t, x, y };
 });
 
-// Llamada desde recolocarSegunZoom: puertas a tamaño fijo en pantalla
+// Señal del hito marcado (año a año): un círculo que late en el sitio donde pasó
+const senalHito = crearSvg('g', {
+  id: 'thito',
+  'aria-hidden': 'true',
+  style: 'pointer-events:none;display:none'
+});
+mapaSvg.insertBefore(senalHito, $('#me'));
+crearSvg('circle', { r: 22, class: 'thito-onda' }, senalHito);
+crearSvg('circle', { r: 7, class: 'thito-punto' }, senalHito);
+let lugarHito = null; // { x, y } del hito marcado
+
+// Llamada desde recolocarSegunZoom: puertas y señal del hito a tamaño fijo en pantalla
 function colocarTiempo(u) {
   if (etapaTiempo < 0) return;
+  if (lugarHito) senalHito.setAttribute('transform', escalaFija(lugarHito.x, lugarHito.y, u));
   // Los nombres, solo de cerca: alejado, once nombres sobre el casco se amontonan
   const nombres = vistaMapa.w <= 70;
   puertasMuralla.forEach(p => {
@@ -58,7 +74,10 @@ function colocarTiempo(u) {
 // --- Pintar una etapa ----------------------------------------------------------
 function pintarEtapa(i) {
   etapaTiempo = i;
-  apuntarUso('et', i); // logro «Viaje en el tiempo»
+  hitoTiempo = -1;
+  lugarHito = null;
+  senalHito.style.display = 'none';
+  apuntarUso('et', claveEtapa(i)); // logro «Viaje en el tiempo»
   zonaNaceVista = null;
   contornoNace(null);
   document.body.classList.add('tiempo');
@@ -74,14 +93,14 @@ function pintarEtapa(i) {
   colocarTiempo(ultimaEscala || vistaMapa.w / (tamMapa.w || 380));
   if (typeof pintarDesaparecidos == 'function') pintarDesaparecidos(); // desaparecida.js: en pie o fantasmas
   pintarPanelTiempo(i);
-  // Cada etapa tiene su enlace (#tiempo/1 … #tiempo/7); al cambiar de etapa se sustituye, sin llenar el historial
+  // Cada etapa tiene su enlace (#tiempo/<clave + 1>); al cambiar de etapa se sustituye, sin llenar el historial
   if ($('#sh').classList.contains('o') && hashActual().split('/')[0] == 'tiempo') {
     estadoApp.nombreFicha = 'Salamanca en el tiempo: ' + ETAPAS[i][1];
     ponerTitulo();
     escribirHash(hashEtapa(i), false);
   }
 }
-const hashEtapa = i => 'tiempo/' + (i + 1);
+const hashEtapa = i => 'tiempo/' + (claveEtapa(i) + 1);
 
 function pintarPanelTiempo(i) {
   const [anio, nombre, texto, hitos, fuentes] = ETAPAS[i],
@@ -126,6 +145,7 @@ function pintarPanelTiempo(i) {
     crear('p', 'curio', texto),
     ...hitos.map(h => crear('p', 'curio mas', h))
   );
+  if (hitosDeEtapa(i).length) caja.appendChild(lineaAnioAnio(i));
   if (nacen.length) caja.appendChild(listaNacen(nacen));
   caja.appendChild(enEstaEtapa(i));
   if (typeof apartadoDesaparecidosEtapa == 'function') caja.appendChild(apartadoDesaparecidosEtapa(i));
@@ -161,6 +181,62 @@ function pintarPanelTiempo(i) {
     a.rel = 'noopener';
     ap.append(k ? ' · ' : '', a);
   });
+}
+
+// --- Año a año ------------------------------------------------------------------
+// Los hitos de HITOS_TIEMPO caen en su etapa por el año (RANGOS_ETAPA). Con lugar, se pueden pulsar para
+// ver en el mapa dónde pasó; al reproducir las etapas se recorren uno a uno.
+const hitosDeEtapa = i => HITOS_TIEMPO.filter(h => etapaDeAnio(h[1]) == i);
+function puntoDeLugar(lugar) {
+  if (!lugar) return null;
+  const [tipo, id] = lugar.split(':');
+  if (tipo == 'z') {
+    const z = zonas.find(o => o.id == id);
+    return z ? { x: z.x, y: z.y } : null;
+  }
+  const sitio = tipo == 'm' ? buscarMonumento(id) : buscarDesaparecido(id);
+  if (!sitio) return null;
+  const [x, y] = proyectar(sitio.la, sitio.lo);
+  return { x, y };
+}
+function lineaAnioAnio(i) {
+  const lista = crear('ol', 'thitos');
+  hitosDeEtapa(i).forEach(([cuando, , texto, , lugar], k) => {
+    const contenido = [crear('b', 'thito-anio', cuando), crear('span', '', texto)],
+      li = crear('li', k == hitoTiempo ? 'on' : '');
+    if (puntoDeLugar(lugar)) {
+      const b = crear('button', 'thito-ver', ...contenido, crear('small', '', 'Ver dónde'));
+      b.onclick = () => {
+        if (temporizadorTiempo) pararReproduccion();
+        marcarHito(k, true);
+      };
+      li.appendChild(b);
+    } else li.append(...contenido);
+    lista.appendChild(li);
+  });
+  return crear('div', 'tanios', crear('h4', '', 'Año a año'), lista);
+}
+// Marca el hito k de la etapa a la vista: su año arriba, su fila resaltada y la señal en el mapa
+function marcarHito(k, centrar) {
+  const h = hitosDeEtapa(etapaTiempo)[k];
+  if (!h) return;
+  hitoTiempo = k;
+  $('#info .tanio').textContent = h[0];
+  const filas = [...document.querySelectorAll('#info .thitos li')];
+  filas.forEach((li, n) => li.classList.toggle('on', n == k));
+  if (filas[k])
+    filas[k].scrollIntoView({ block: 'nearest', behavior: movimientoReducido() ? 'auto' : 'smooth' });
+  lugarHito = puntoDeLugar(h[4]);
+  senalHito.style.display = lugarHito ? '' : 'none';
+  if (!lugarHito) return;
+  colocarTiempo(ultimaEscala || vistaMapa.w / (tamMapa.w || 380));
+  if (centrar) {
+    const antes = { ...vistaMapa };
+    centrarMapaEn(lugarHito.x, lugarHito.y, Math.min(vistaMapa.w, 90));
+    const destino = { x: vistaMapa.x, y: vistaMapa.y, w: vistaMapa.w };
+    Object.assign(vistaMapa, antes);
+    animarVista(destino, 400);
+  }
 }
 
 // «Aparecen ahora»: un botón por zona. Al pasar por encima se marca su contorno en el mapa; al pulsarlo,
@@ -279,20 +355,31 @@ function enEstaEtapa(i) {
   return caja;
 }
 
+// Reproducir: etapa a etapa y, dentro de cada una, hito a hito (año a año)
+const PAUSA_ETAPA = 2200,
+  PAUSA_HITO = 2000;
 function reproducirEtapas() {
-  if (etapaTiempo >= ETAPAS.length - 1) pintarEtapa(0);
+  if (etapaTiempo >= ETAPAS.length - 1 && hitoTiempo >= hitosDeEtapa(etapaTiempo).length - 1) pintarEtapa(0);
   const avanzar = () => {
+    if (hitoTiempo < hitosDeEtapa(etapaTiempo).length - 1) {
+      marcarHito(hitoTiempo + 1, false);
+      temporizadorTiempo = setTimeout(avanzar, PAUSA_HITO);
+      return;
+    }
     if (etapaTiempo >= ETAPAS.length - 1) return pararReproduccion();
     pintarEtapa(etapaTiempo + 1);
-    temporizadorTiempo = setTimeout(avanzar, 2600);
+    temporizadorTiempo = setTimeout(avanzar, PAUSA_ETAPA);
   };
-  temporizadorTiempo = setTimeout(avanzar, 1600);
+  temporizadorTiempo = setTimeout(avanzar, 1200);
   pintarPanelTiempo(etapaTiempo);
 }
 function pararReproduccion() {
   clearTimeout(temporizadorTiempo);
   temporizadorTiempo = 0;
-  if (etapaTiempo >= 0) pintarPanelTiempo(etapaTiempo);
+  if (etapaTiempo < 0) return;
+  const k = hitoTiempo;
+  pintarPanelTiempo(etapaTiempo);
+  if (k >= 0) marcarHito(k, false); // se queda en el año al que había llegado
 }
 
 // --- «Nació en…» en la ficha de cada zona -----------------------------------------
@@ -350,6 +437,9 @@ function salirTiempo() {
   clearTimeout(temporizadorTiempo);
   temporizadorTiempo = 0;
   etapaTiempo = -1;
+  hitoTiempo = -1;
+  lugarHito = null;
+  senalHito.style.display = 'none';
   zonaNaceVista = null;
   contornoNace(null);
   document.body.classList.remove('tiempo');
