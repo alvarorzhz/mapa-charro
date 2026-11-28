@@ -96,7 +96,7 @@ function candidatos() {
       nombre,
       'Salamanca en el tiempo · ' + anio,
       'etapa',
-      String(i),
+      String(claveEtapa(i)),
       2,
       () => abrirTiempo(i),
       anio + ' historia'
@@ -104,7 +104,7 @@ function candidatos() {
   );
   poner(
     'Salamanca en el tiempo',
-    'Historia de la ciudad en siete etapas',
+    'Historia de la ciudad en ' + ETAPAS.length + ' etapas',
     'etapa',
     '0',
     2,

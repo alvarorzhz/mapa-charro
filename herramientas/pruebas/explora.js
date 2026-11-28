@@ -3,29 +3,33 @@
 const { prueba, igual, cierto, texto, fichaAbierta, llegaA, pulsarPestana } = require('./comun');
 
 prueba('Salamanca en el tiempo: cada etapa enlazada con monumentos, personajes y pueblos', async (p, url) => {
-  await p.goto(url + '#tiempo/5');
+  // La francesada (clave 10, enlace #tiempo/11): Julián Sánchez y Arapiles (1812)
+  await p.goto(url + '#tiempo/11');
   await p.waitForSelector('#sh.o .tetapa-rel');
+  igual(await texto(p, '#nm'), 'La francesada y los Arapiles', 'el enlace va por la clave fija');
   const rel = await texto(p, '.tetapa-rel');
-  cierto(rel.includes('Plaza de Toros') || rel.includes('Glorieta'), 'el monumento de su época');
-  cierto(rel.includes('Julián Sánchez') && rel.includes('Tomás Bretón'), 'personajes de su época');
+  cierto(rel.includes('Julián Sánchez'), 'personajes de su época');
   // Los pueblos salen por los años de sus fichas: Arapiles (1812) está en esta etapa y no en otra
   cierto(rel.includes('Arapiles') && rel.includes('1812'), 'pueblos con un hecho fechado en la etapa');
-  igual(
-    await p.evaluate(() => etapasDePueblo(municipioPorNombre('Arapiles'))),
-    [4],
-    'Arapiles solo en su etapa'
+  cierto(
+    await p.evaluate(() => {
+      const e = etapasDePueblo(municipioPorNombre('Arapiles'));
+      return e[0] == 7 && !e.includes(4);
+    }),
+    'Arapiles va por los años de su ficha: 1812, en la francesada'
   );
   // Ida y vuelta: del personaje a la etapa, y de la etapa al pueblo
   await p.evaluate(() => abrirElementoCultura('tomas-breton'));
-  cierto((await texto(p, '#info')).includes('📜 1812–1899'), 'la ficha cultural lleva a su etapa');
+  cierto((await texto(p, '#info')).includes('📜 1814–1899'), 'la ficha cultural lleva a su etapa');
   await p.evaluate(() =>
     [...document.querySelectorAll('#info button')].find(b => b.textContent.startsWith('📜')).click()
   );
-  igual(await p.evaluate(() => location.hash), '#tiempo/5', 'y la abre');
+  igual(await p.evaluate(() => location.hash), '#tiempo/5', 'y la abre (enlace de antes, misma clave)');
+  cierto((await texto(p, '.tetapa-rel')).includes('Glorieta'), 'con el monumento de su época');
   await p.evaluate(() => abrirPueblo(municipioPorNombre('Arapiles')));
-  cierto((await texto(p, '#rel')).includes('📜 1812–1899'), 'la ficha del pueblo también');
+  cierto((await texto(p, '#rel')).includes('📜 1808–1813'), 'la ficha del pueblo también');
   await p.evaluate(() => abrirMonumento('glorieta'));
-  cierto((await texto(p, '#rel')).includes('📜 1812–1899'), 'y la del monumento');
+  cierto((await texto(p, '#rel')).includes('📜 1814–1899'), 'y la del monumento');
 });
 
 prueba('Ruta «Personajes en bronce»: cada estatua con su personaje', async (p, url) => {
@@ -75,7 +79,8 @@ prueba('Salamanca en el tiempo', async p => {
   igual(await estado('sanvicente'), 'ep-nueva', 'San Vicente nace en la primera etapa');
   igual(await estado('labradores'), 'ep-no', 'Labradores aún no existe');
   cierto(await p.$eval('#mur', e => e.style.display == 'none'), 'sin muralla medieval todavía');
-  await p.click('.tmarcas button:nth-child(3)');
+  await p.click('.tmarcas button:nth-child(4)');
+  igual(await texto(p, '#nm'), 'Repoblación y murallas', 'cuarta etapa');
   igual(await estado('sanvicente'), 'ep-ya', 'después ya existía');
   cierto(
     await p.$eval('#mur', e => e.style.display != 'none' && !e.classList.contains('derribada')),
@@ -87,12 +92,34 @@ prueba('Salamanca en el tiempo', async p => {
   await p.click('.tzona:text-is("Úrsulas-San Marcos")');
   cierto((await texto(p, '.tmotivo')).startsWith('Úrsulas-San Marcos: '), 'dice por qué se sabe');
   cierto(await p.evaluate(() => limiteFoco.getAttribute('d') != ''), 'marca su contorno en el mapa');
+  // Año a año: los hitos de la etapa; uno con lugar marca en el mapa dónde pasó
+  const hitos = await p.$$eval('.thitos li', l => l.map(x => x.textContent));
+  cierto(hitos.length >= 3 && hitos[0].startsWith('1102'), 'la etapa tiene sus hitos con año, en orden');
+  cierto(await p.$eval('#thito', e => e.style.display == 'none'), 'sin señal hasta elegir uno');
+  await p.click('.thito-ver:has-text("San Marcos")');
+  cierto(await p.$eval('#thito', e => e.style.display != 'none'), 'el hito marca su sitio en el mapa');
+  igual(await texto(p, '#info .tanio'), '1178', 'y su año arriba');
+  cierto(await p.$eval('.thitos li.on', e => e.textContent.includes('San Marcos')), 'con su fila resaltada');
+  // Reproducir recorre los hitos uno a uno (el reloj de Playwright adelanta las pausas)
+  await p.clock.install();
+  await p.evaluate(() => pintarEtapa(4));
+  await p.click('.tplay');
+  await p.clock.runFor(1300);
+  igual(await texto(p, '#info .tanio'), '1218', 'reproduciendo, va al primer hito de la etapa');
+  await p.clock.runFor(2100);
+  igual(await texto(p, '#info .tanio'), '1255', 'y luego al siguiente');
+  await p.click('.tplay');
+  igual(await texto(p, '#info .tanio'), '1255', 'al pausar se queda en ese año');
   await p.$eval('.tbarra', e => {
-    e.value = 4;
+    e.value = 8;
     e.dispatchEvent(new Event('input'));
   });
   cierto(await p.$eval('#mur', e => e.classList.contains('derribada')), 'derribada en el siglo XIX');
   igual(await p.evaluate(() => location.hash), '#tiempo/5', 'cada etapa cambia el enlace');
+  // Lo que se guarda es la clave fija: la etapa visigoda (nueva, en el tercer puesto) tiene la 7
+  await p.evaluate(() => pintarEtapa(2));
+  cierto(await p.evaluate(() => estadoApp.progreso.j.et.includes(7)), 'el progreso guarda la clave');
+  igual(await p.evaluate(() => location.hash), '#tiempo/8', 'y el enlace va por ella');
   await p.click('#x');
   cierto(
     await p.evaluate(
@@ -582,10 +609,10 @@ prueba('Salamanca desaparecida: lista, ficha, fantasmas y línea del tiempo', as
   await p.waitForSelector('#sh.o');
   const estado = async () =>
     p.$eval('#desap .desap[aria-label="Iglesia de San Adrián"]', e => e.dataset.estado);
-  igual(await estado(), 'viva', 'San Adrián en pie en el Siglo de Oro');
+  igual(await estado(), 'viva', 'San Adrián en pie en la Universidad medieval');
   cierto((await texto(p, '#info')).includes('Salamanca desaparecida'), 'la etapa dice lo que se pierde');
-  await p.evaluate(() => pintarEtapa(4));
-  igual(await estado(), 'fantasma', 'y fantasma desde 1812');
+  await p.evaluate(() => pintarEtapa(8));
+  igual(await estado(), 'fantasma', 'y fantasma desde que se derriba, en 1856');
   await p.evaluate(() => pintarEtapa(0));
   igual(await estado(), 'no', 'antes de levantarse no se ve');
   // En la ficha de su zona

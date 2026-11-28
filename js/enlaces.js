@@ -1,7 +1,7 @@
 // Enlaces directos: cada ficha, pueblo y pestaña tiene su propia dirección
 //   #tejares                  ficha de un barrio o pueblo del mapa (id de la zona)
 //   #via/a-62                 ficha de una carretera o avenida
-//   #tiempo  #tiempo/3        Salamanca en el tiempo: la primera etapa o una concreta (1 a 7)
+//   #tiempo  #tiempo/3        Salamanca en el tiempo: la primera etapa o una concreta (su clave + 1)
 //   #monumento/catedrales     mini infografía de un monumento
 //   #rutas                    rutas a pie: la lista
 //   #ruta  #ruta/3            ruta monumental: resumen y cada parada
@@ -157,8 +157,8 @@ function aplicarEnlace() {
       } else if (estadoApp.paradaActual >= 0 || rutaElegida != k || !fichaAbierta || !rutaActiva)
         abrirRuta(k);
     } else if (a == 'tiempo') {
-      const n = parseInt(b),
-        i = n >= 1 && n <= ETAPAS.length ? n - 1 : 0;
+      // El número del enlace es la clave fija de la etapa + 1 (los de antes de la 2.34.0 siguen valiendo)
+      const i = Math.max(0, etapaDeClave(parseInt(b) - 1));
       if (etapaTiempo < 0 || !fichaAbierta) abrirTiempo(i);
       else if (etapaTiempo != i) pintarEtapa(i);
     } else if (a == 'monumento' && b) {

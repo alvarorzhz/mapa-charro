@@ -46,7 +46,7 @@ const datos = [
 const codigo =
   sinExport(datos.map(d => leer('js/datos/' + d + '.js')).join('\n;\n')) +
   '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
-  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS })';
+  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS })';
 const D = vm.runInNewContext(codigo, {});
 
 const WEB_PUBLICA = 'https://alvarorzhz.github.io/mapa-charro/';
@@ -1161,6 +1161,36 @@ D.RANGOS_ETAPA.forEach(([a, b], i) =>
     `RANGOS_ETAPA: la etapa ${i + 1} no sigue a la anterior sin huecos`
   )
 );
+// Claves fijas: una por etapa, sin repetir, y las siete de antes (0 a 6) en su orden de siempre
+comprobar(
+  D.CLAVES_ETAPA.length == D.ETAPAS.length &&
+    new Set(D.CLAVES_ETAPA).size == D.ETAPAS.length &&
+    D.CLAVES_ETAPA.every(c => Number.isInteger(c) && c >= 0 && c < D.ETAPAS.length) &&
+    D.CLAVES_ETAPA.filter(c => c < 7).every((c, k) => c == k),
+  'CLAVES_ETAPA: una clave distinta por etapa, de 0 a ' +
+    (D.ETAPAS.length - 1) +
+    ', con las siete primeras en orden'
+);
+// Año a año: en orden, cada uno dentro de alguna etapa, con fuente (o la ficha de su lugar) y lugar que existe
+{
+  const idsDesaparecido = new Set(D.DESAPARECIDOS.map(d => d.id)),
+    lugarExiste = l => {
+      const [tipo, id] = l.split(':');
+      return { m: idsMonumento, z: idsZona, d: idsDesaparecido }[tipo]?.has(id) && id != 'resto';
+    };
+  D.HITOS_TIEMPO.forEach(([cuando, anio, texto, fuente, lugar], k) => {
+    const que = `Hito ${k + 1} (${cuando})`;
+    comprobar(cuando && texto && Number.isInteger(anio), `${que}: le falta cuándo, año o texto`);
+    comprobar(
+      D.RANGOS_ETAPA.some(([a, b]) => anio >= a && anio <= b),
+      `${que}: el año ${anio} no cae en ninguna etapa`
+    );
+    comprobar(k == 0 || anio >= D.HITOS_TIEMPO[k - 1][1], `${que}: no va en orden de año`);
+    if (lugar !== undefined) comprobar(lugarExiste(lugar), `${que}: el lugar «${lugar}» no existe`);
+    if (fuente === null) comprobar(lugar, `${que}: sin fuente tiene que llevar el lugar cuya ficha la da`);
+    else comprobar(esFuente(fuente), `${que}: fuente mal escrita`);
+  });
+}
 D.RELACIONES_ETAPA.forEach((r, i) => {
   r.monumentos.forEach(id =>
     comprobar(idsMonumento.has(id), `RELACIONES_ETAPA ${i + 1}: el monumento «${id}» no existe`)

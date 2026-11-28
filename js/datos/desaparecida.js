@@ -33,8 +33,8 @@ export const DESAPARECIDOS = [
     la: 40.961905,
     lo: -5.673225,
     donde: 'En lo alto del cerro de San Vicente. Sus restos forman parte del Museo del Cerro de San Vicente.',
-    levantado: ['antes de 1143', 2],
-    perdido: ['1812', 4],
+    levantado: ['antes de 1143', 3],
+    perdido: ['1812', 7],
     textos: [
       [
         'hecho',
@@ -66,8 +66,8 @@ export const DESAPARECIDOS = [
     aproximada: true,
     donde:
       'Al otro lado del arroyo de los Milagros, en la actual vaguada de la Palma, junto al cerro de San Vicente. Las fuentes dan la zona, no el sitio exacto.',
-    levantado: ['1702–1709', 3],
-    perdido: ['1812', 4],
+    levantado: ['1702–1709', 6],
+    perdido: ['1812', 7],
     textos: [
       [
         'hecho',
@@ -93,8 +93,8 @@ export const DESAPARECIDOS = [
     lo: -5.66978,
     donde:
       'En la actual plaza de la Merced. Parte de la Facultad de Ciencias está construida sobre su solar.',
-    levantado: ['1412', 3],
-    perdido: ['1812', 4],
+    levantado: ['1412', 4],
+    perdido: ['1812', 7],
     textos: [
       ['hecho', 'Lo fundaron los mercedarios calzados en 1412.'],
       ['hecho', 'Tenía un claustro parecido al de las Dueñas, que derribaron los franceses.'],
@@ -115,8 +115,8 @@ export const DESAPARECIDOS = [
     lo: -5.670059,
     donde:
       'Junto al actual Botánico. Una parte se ve en el Parque Arqueológico del Botánico; el resto estaría bajo la calle Balmes.',
-    levantado: ['1377', 3],
-    perdido: ['guerra de la Independencia', 4],
+    levantado: ['1377', 4],
+    perdido: ['guerra de la Independencia', 7],
     textos: [
       ['hecho', 'En 1377 se cedieron a los agustinos los terrenos para levantarlo.'],
       [
@@ -139,8 +139,8 @@ export const DESAPARECIDOS = [
     la: 40.961702,
     lo: -5.670059,
     donde: 'En el actual Botánico, donde sus restos se ven en el Parque Arqueológico.',
-    levantado: ['siglo XVI', 3],
-    perdido: ['guerra de la Independencia', 4],
+    levantado: ['siglo XVI', 5],
+    perdido: ['guerra de la Independencia', 7],
     textos: [
       ['hecho', 'Era uno de los colegios mayores de la Universidad, levantado en el siglo XVI.'],
       [
@@ -168,8 +168,8 @@ export const DESAPARECIDOS = [
     aproximada: true,
     donde:
       'Junto a la parroquia de San Bartolomé y al Colegio de Cuenca, cerca del actual Botánico. Las fuentes dan la zona, no el sitio exacto.',
-    levantado: ['principios del siglo XVI', 3],
-    perdido: ['1812', 4],
+    levantado: ['principios del siglo XVI', 5],
+    perdido: ['1812', 7],
     textos: [
       [
         'hecho',
@@ -195,8 +195,8 @@ export const DESAPARECIDOS = [
     la: 40.962431,
     lo: -5.663847,
     donde: 'En el centro de la actual plaza de Colón, rodeada de palacios.',
-    levantado: ['ya existía en 1497', 3],
-    perdido: ['1856', 4],
+    levantado: ['ya existía en 1497', 4],
+    perdido: ['1856', 8],
     textos: [
       [
         'hecho',
@@ -232,8 +232,8 @@ export const DESAPARECIDOS = [
     lo: -5.668157,
     donde:
       'Junto al Campo de San Francisco. Sus restos están en el convento de los Capuchinos y bajo la capilla de la Venerable Orden Tercera.',
-    levantado: ['1231', 3],
-    perdido: ['guerra de la Independencia', 4],
+    levantado: ['1231', 4],
+    perdido: ['guerra de la Independencia', 7],
     textos: [
       ['hecho', 'Lo fundaron en 1231 discípulos de san Francisco de Asís.'],
       ['hecho', 'Desapareció durante la guerra de la Independencia.'],

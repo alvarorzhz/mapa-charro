@@ -158,12 +158,12 @@ function calcularLogros() {
       'epoca',
       'Viaje en el tiempo',
       'Recorre todas las etapas de «Salamanca en el tiempo»',
-      ETAPAS.map((_, i) => i),
-      i => datoJ('et', []).includes(i)
+      CLAVES_ETAPA,
+      c => datoJ('et', []).includes(c)
     ),
     ...ETAPAS.flatMap(([anio, nombre], i) =>
       coleccion(
-        'ep' + i,
+        'ep' + CLAVES_ETAPA[i], // la clave fija: el logro no cambia al partir o añadir etapas
         'epoca',
         nombre,
         'Pisa las zonas que nacen en esta época (' + anio + ')',

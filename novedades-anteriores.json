@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.28.0",
+    "fecha": "2026-11-23",
+    "titulo": "La provincia en 3D",
+    "usuario": [
+      "Nuevo botón «3D» en el mapa de la pestaña Provincia: la provincia con su relieve de verdad, que puedes girar e inclinar con dos dedos.",
+      "Los pueblos donde has estado y los que quieres ver salen coloreados encima de las montañas. Pulsa uno para marcarlo desde ahí.",
+      "Tres vuelos preparados: la Peña de Francia, el cañón de las Arribes y el teso de las catedrales.",
+      "El relieve solo se descarga al abrir el 3D: el mapa de siempre no cambia ni pesa más."
+    ],
+    "tecnico": [
+      "js/mapa-3d.js (después de mapa-real.js): capa .m3d con MapLibre, terrain y hillshade de relieve/ (Terrarium, 512 px, zooms 7 a 10) y los municipios de PROVINCIA como GeoJSON con marcaDeMunicipio (provincia.js); repintarMapa3d desde actualizarProvincia.",
+      "herramientas/relieve.js genera relieve/ y js/datos/relieve.js del MDT25 del IGN (WCS de la IDEE) y, en Portugal, de las Terrain Tiles de AWS. Vuelos en js/datos/vuelos-3d.js.",
+      "ajustarAltura3d corrige la altura del centro cuando llega el relieve después de un vuelo (MapLibre la deja a nivel del mar).",
+      "comprobar-datos mira las teselas y los vuelos; prueba nueva en pruebas/provincia.js con el MapLibre falso, que ahora sabe hacer de mapa 3D."
+    ]
+  },
+  {
     "version": "2.27.0",
     "fecha": "2026-11-23",
     "titulo": "Salamanca de noche",
