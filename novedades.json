@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.34.1",
+    "fecha": "2026-11-29",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "Villamayor: la primera casa de los jesuitas en Salamanca, los nombres de sus canteras (San Esteban, la Clerecía, la Catedral) y cuánto ha crecido.",
+      "Cabrerizos: qué cuenta su escudo (cabra, castillo y media luna) y cómo era el pueblo a comienzos del siglo XVII.",
+      "Carbajosa: la noche antes de los Arapiles, con el ejército aliado acampado y Wellington en La Pinilla, y el cantero de Villamayor que labró un arco de su iglesia en 1523. Su dato de población ya llega a 2023.",
+      "Villares de la Reina: el poblado de Panaderos, que daba pan a Salamanca, y dónde estaba la casa de la reina Berenguela."
+    ],
+    "tecnico": [
+      "datos/contenido.js: 9 curiosidades nuevas con su fuente (webs de los ayuntamientos de Villamayor, Cabrerizos, Carbajosa y Villares, y SALAMANCArtv AL DÍA de julio de 2024) en villamayor, cabrerizos, carbajosa y villares.",
+      "Carbajosa: el crecimiento 2000-2011 (271 %) pasa a 2000-2023 (de 1.674 a 7.553 vecinos, 351 %, INE vía SALAMANCArtv)."
+    ]
+  },
+  {
     "version": "2.34.0",
     "fecha": "2026-11-28",
     "titulo": "Salamanca en el tiempo, año a año",
@@ -123,22 +138,6 @@
     "tecnico": [
       "js/mapa-3d.js: propiedad ed en monumentosEnGeojson (tiene edificio en EDIFICIOS_MONUMENTOS); monumentos-punto filtra ed == 0 y va en --oro; rótulos en dos capas, monumentos (top) y monumentos-menores (desde ZOOM_MONUMENTOS_MENORES = 16), en --oro-texto.",
       "pruebas/inicio.js: «Funciona sin conexión» espera a que privacidad.html esté en la caché en vez de 500 ms fijos (fallaba a veces en GitHub Actions y frenó la publicación de la 2.29.0)."
-    ]
-  },
-  {
-    "version": "2.29.0",
-    "fecha": "2026-11-25",
-    "titulo": "La capital en 3D",
-    "usuario": [
-      "Nuevo botón «3D» en el mapa de la capital: se abre justo donde estabas mirando, con los edificios levantados a su altura.",
-      "Los monumentos salen en dorado (la catedral con sus torres, la Clerecía, San Esteban, las Conchas…) y con su nombre. Pulsa uno para abrir su ficha.",
-      "Las zonas donde has estado o quieres ir se colorean en el suelo, y puedes marcarlas desde el 3D.",
-      "El vuelo al teso de las catedrales ahora baja hasta los tejados."
-    ],
-    "tecnico": [
-      "js/mapa-3d.js: modo capital (abrirMapa3d(boton, 'capital'), botón #z3d), fill-extrusion de los edificios de OpenFreeMap desde el zoom 14, zonas (z.P con desproyectar) y monumentos como GeoJSON; un toque elige monumento, zona o municipio.",
-      "herramientas/edificios-monumentos.js (Overpass) genera js/datos/edificios-monumentos.js: planta, patios, partes y altura del edificio de 35 monumentos, ensanchados 0,7 m para tapar el de OpenFreeMap.",
-      "comprobar-datos mira los edificios de los monumentos; prueba nueva en pruebas/provincia.js y el MapLibre falso guarda la cámara y los datos de cada fuente."
     ]
   }
 ]

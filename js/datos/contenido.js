@@ -383,7 +383,13 @@ export const CURIOSIDADES = {
     'El 1 de agosto de 1774, «el Centellazo»: un rayo cayó en la torre de la iglesia y no hubo víctimas.',
     'En el teso de San Miguel hubo un castro prerromano. Hoy tiene unos 7.700 vecinos y desde 2017 incluye Mozodiel de Sanchiñigo.',
     // Fuente: https://es.wikipedia.org/wiki/Villamayor_(Salamanca)
-    'Fue tierra de realengo hasta que Felipe III se la cedió como señorío a Juan Álvarez Maldonado. En 1850, según Madoz, tenía 87 casas, tres fuentes y 389 vecinos.'
+    'Fue tierra de realengo hasta que Felipe III se la cedió como señorío a Juan Álvarez Maldonado. En 1850, según Madoz, tenía 87 casas, tres fuentes y 389 vecinos.',
+    // Fuente: https://www.villamayor.es/villamayor/villamayor.html
+    'Antes de 1548 los jesuitas tuvieron aquí su primera casa de Salamanca, cedida por los Maldonado. Aún quedan restos de sus bodegas en el cruce de las calles Arrabalillo y Empedrada.',
+    // Fuente: https://www.villamayor.es/villamayor/villamayor.html
+    'Las actas notariales ponen nombre a sus canteras: la de «las rozas» dio piedra a San Esteban en 1557 y la de los Jesuitas, a la Clerecía en 1592. En 1600 el cantero Domingo Palacio se comprometió a sacar toda la piedra que hiciera falta para la Catedral.',
+    // Fuente: https://salamancartvaldia.es/noticia/2024-07-20-la-metamorfosis-de-este-municipio-salmantino-antano-pueblo-hoy-ciudad-351178
+    'Entre 2000 y 2023 pasó de 2.901 a 7.541 vecinos, un 160 % más: es el segundo municipio de la provincia que más ha crecido, solo por detrás de Carbajosa.'
   ],
   santamarta: [
     'Su nombre une a su patrona, Santa Marta, y el río. La primera mención escrita que se conserva es de diciembre de 1201.',
@@ -398,21 +404,35 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Cabrerizos
     'El pueblo se levantó en alto, a unos 823 metros, para que no lo alcanzaran las riadas del Tormes. En su término está el despoblado de Ribas, que repobló Ramiro II de León en el siglo X.',
     // Fuente: https://es.wikipedia.org/wiki/Cabrerizos
-    'Su pabellón de deportes lleva el nombre de Vicente del Bosque, y su biblioteca, el de Berta Pallares.'
+    'Su pabellón de deportes lleva el nombre de Vicente del Bosque, y su biblioteca, el de Berta Pallares.',
+    // Fuente: https://ayto-cabrerizos.com/historia-ayuntamiento-cabrerizos/
+    'Su escudo cuenta el nombre: una cabra por los pastores de cabras que se juntaron en torno a la fortaleza de Ripas, un castillo y una media luna por la victoria cristiana de Simancas, en el año 939.',
+    // Fuente: https://ayto-cabrerizos.com/historia-ayuntamiento-cabrerizos/
+    'A comienzos del siglo XVII tenía 45 vecinos y una iglesia de cantería «muy bien labrada», con su torre y cuatro campanas. Ya en 1240 el chantre Pedro dejó al cabildo de la catedral tierras, aceñas, viñas y casas del pueblo.'
   ],
   carbajosa: [
     'Aparece en 1248 como «Carvayosa la Sagrada»: el nombre viene del carbajo, un tipo de roble. La fundó Alfonso IX a comienzos del siglo XIII.',
     'Tuvo su papel en la batalla de los Arapiles, el 22 de julio de 1812.',
-    'Entre 2000 y 2011 su población creció un 271 %, y es uno de los municipios más jóvenes de la provincia. Su patrón es San Roque, el 16 de agosto.',
+    'Es uno de los municipios más jóvenes de la provincia. Su patrón es San Roque, el 16 de agosto.',
+    // Fuente: https://salamancartvaldia.es/noticia/2024-07-20-la-metamorfosis-de-este-municipio-salmantino-antano-pueblo-hoy-ciudad-351178
+    'Es el municipio de la provincia que más ha crecido: entre 2000 y 2023 pasó de 1.674 a 7.553 vecinos, un 351 % más.',
     // Fuente: https://es.wikipedia.org/wiki/Carbajosa_de_la_Sagrada
-    'Su escudo es «parlante»: tres encinas por el carbajo de su nombre y, debajo, un capelo de canónigo. A mediados del siglo XIX, según Madoz, tenía unas 44 casas, una escuela y varias fuentes.'
+    'Su escudo es «parlante»: tres encinas por el carbajo de su nombre y, debajo, un capelo de canónigo. A mediados del siglo XIX, según Madoz, tenía unas 44 casas, una escuela y varias fuentes.',
+    // Fuente: http://carbajosadelasagrada.es/municipio/historia/
+    'La víspera de los Arapiles, el 21 de julio de 1812, el grueso del ejército aliado acampó en Carbajosa y sus alrededores. Wellington pasó esa noche en la cercana alquería de La Pinilla.',
+    // Fuente: https://www.villamayor.es/villamayor/villamayor.html
+    'En 1523 el cantero Machín de Sarasola, de Villamayor, se comprometió a hacer un arco de piedra de Villamayor en su iglesia.'
   ],
   villares: [
     'Su nombre recuerda a la reina Berenguela, esposa de Alfonso IX, que vivió aquí: se llamaba «Villar de la Reyna».',
     'La iglesia de San Silvestre se empezó en 1619 y tiene una cúpula elíptica. Las fiestas son el 31 de diciembre, por San Silvestre.',
     'El estadio Helmántico está en su término municipal.',
     // Fuente: https://es.wikipedia.org/wiki/Villares_de_la_Reina
-    'A San Silvestre la llaman una de las tres «catedrales» de La Armuña, con las iglesias de Palencia de Negrilla y Villaverde de Guareña. Es de piedra de Villamayor, salvo la portada principal, de granito, y guarda siete retablos.'
+    'A San Silvestre la llaman una de las tres «catedrales» de La Armuña, con las iglesias de Palencia de Negrilla y Villaverde de Guareña. Es de piedra de Villamayor, salvo la portada principal, de granito, y guarda siete retablos.',
+    // Fuente: https://villaresdelareina.es/municipio/historia/
+    'Tuvo un poblado, Panaderos, en la zona del Helmántico, donde vivían los panaderos que daban pan a Salamanca. Lo arrasaron en la Guerra de la Independencia y unos cuarenta panaderos se mudaron al pueblo.',
+    // Fuente: https://villaresdelareina.es/municipio/historia/
+    'Aldeaseca de Armuña forma parte del municipio desde el 1 de enero de 1851. La casa-palacio de la reina Berenguela estaba al sur del pueblo, en el paraje de «Los Palacios» o «Las Excoronas».'
   ],
   aldeatejada: [
     'Aparece como «Aldea Teiada» en 1186. Del 10 al 13 de noviembre de 1543, Felipe II y María Manuela de Portugal se alojaron aquí antes de su boda en Salamanca.',
