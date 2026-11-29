@@ -1,13 +1,13 @@
 // Service worker: deja la app guardada en el móvil para que funcione sin conexión.
 // No edites VERSION ni ARCHIVOS a mano: los actualiza `node herramientas/version.js`.
-const VERSION = 312;
+const VERSION = 313;
 const CACHE = 'mapa-charro-v' + VERSION;
 // <archivos>
 const ARCHIVOS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'novedades.json?v=c8213d71ee',
+  'novedades.json?v=d90e36dca6',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'fuentes/alfa-slab-one.woff2',
@@ -15,7 +15,7 @@ const ARCHIVOS = [
   'css/estilos.css?v=7aeaf1939b',
   'js/util.js?v=fba9dacc16',
   'js/medicion.js?v=bd99144da6',
-  'js/datos-globales.js?v=fec819b7ad',
+  'js/datos-globales.js?v=575c8ae40d',
   'js/estado.js?v=82201a04f5',
   'js/guardado.js?v=a0266a135b',
   'js/mapa.js?v=ff092c1482',
@@ -76,12 +76,12 @@ const ARCHIVOS = [
   'js/datos/detalles.js?v=2570fdde20',
   'js/datos/fachadas.js?v=57a82798d6',
   'js/datos/orientacion-fachadas.js?v=1924a819a6',
-  'js/datos/desaparecida.js?v=5975321f6a',
+  'js/datos/desaparecida.js?v=e05c7ec357',
   'js/datos/noche.js?v=e8282e3f65',
   'js/datos/contenido.js?v=1b13fceb0d',
   'js/datos/geometria.js?v=049169f6eb',
   'js/datos/alfoz.js?v=e86a83f1e9',
-  'js/datos/tiempo.js?v=d3d36d0f70',
+  'js/datos/tiempo.js?v=6b9c452c20',
   'js/datos/carreteras.js?v=909cad59ab',
   'js/datos/parques.js?v=e6e84b7308',
   'js/datos/carreteras-provincia.js?v=887eb19856',
