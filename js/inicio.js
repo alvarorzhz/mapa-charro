@@ -143,6 +143,8 @@ const pintarColorBarra = () => {
 }
 // Las animaciones de los días especiales (fiestas.js), que se pueden apagar
 $('#ver').append(' · ', botonFiestas());
+// El toque de tamboril al marcar «He estado» (tamboril.js), apagado si no se pone
+$('#ver').append(' · ', botonTamboril());
 // Privacidad (qué se guarda con la cuenta de Google); dentro de Claude no hay esa cuenta
 if (!EN_MARCO) {
   const enlace = crear('a', '', 'Privacidad');

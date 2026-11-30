@@ -351,8 +351,9 @@ prueba('Logros: los que salen de los datos, el siguiente y su barra', async p =>
   cierto(!ids.includes('pc'), 'sin el logro repetido «Comarca completa»');
   igual(new Set(ids).size, ids.length, 'sin ids repetidos');
   cierto(
-    (await texto(p, '#sig')).startsWith('📍Siguiente logro: Primer vítor'),
-    'siguiente logro a la vista'
+    (await texto(p, '#sig')).startsWith('Siguiente logro: Primer vítor') &&
+      !!(await p.$('#sig .medalla svg.picto')),
+    'siguiente logro a la vista, con su medalla'
   );
   // Solo se enseña si está al alcance; los conseguidos van al lado de lo explorado
   igual(
@@ -364,7 +365,7 @@ prueba('Logros: los que salen de los datos, el siguiente y su barra', async p =>
     [true, true, false],
     'el siguiente logro, solo al alcance'
   );
-  cierto(/^🏅0\/\d+ logros$/.test(await texto(p, '#lgr')), 'logros conseguidos en el marcador');
+  cierto(/^0\/\d+ logros$/.test(await texto(p, '#lgr')), 'logros conseguidos en el marcador');
   // Marcar una zona dice cuánto falta para el logro de su grupo
   await p.fill('#q', 'vidal');
   await p.press('#q', 'Enter');
