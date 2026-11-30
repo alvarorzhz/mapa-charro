@@ -1,5 +1,8 @@
 // Pestañas, marcador general, lista, panel de capas y teclado
 
+// Zonas pisadas la última vez que se pintó el marcador: si suben, la cifra y la barra se animan
+let pisadasPintadas = null;
+
 // Repinta todo lo que depende del progreso: barra y contador, rana, logros y la pestaña abierta
 function actualizar() {
   const marcas = Object.values(estadoApp.progreso.z),
@@ -8,13 +11,20 @@ function actualizar() {
     total = todasLasZonas.length;
   $('#pg').style.width = (pisadas / total) * 100 + '%';
   // Lo explorado, en una línea corta: «por visitar» y la rana solo cuando los hay
-  $('#cn').textContent =
-    pisadas +
+  const cifra = crear('span', 'cifra', String(pisadas));
+  $('#cn').replaceChildren(
+    cifra,
     ' de ' +
-    total +
-    ' zonas pisadas' +
-    (porVisitar ? ' · ' + porVisitar + ' por visitar' : '') +
-    (estadoApp.progreso.f ? ' · 🐸' : '');
+      total +
+      ' zonas pisadas' +
+      (porVisitar ? ' · ' + porVisitar + ' por visitar' : '') +
+      (estadoApp.progreso.f ? ' · 🐸' : '')
+  );
+  if (pisadasPintadas != null && pisadas > pisadasPintadas) {
+    animarUnaVez(cifra, 'sube');
+    animarUnaVez($('#pg').parentNode, 'brillo');
+  }
+  pisadasPintadas = pisadas;
   $('#cn').title = estadoApp.progreso.f ? 'Rana encontrada' : '';
   $('#fr').style.opacity = estadoApp.progreso.f ? 1 : 0.45;
   try {

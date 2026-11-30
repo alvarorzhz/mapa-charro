@@ -159,6 +159,32 @@ function crear(etiqueta, clase, ...hijos) {
   return e;
 }
 
+// Microanimación de una vez (subir una cifra, un latido): pone la clase y la quita al acabar, para poder
+// repetirla. Con «menos movimiento» el CSS apaga las animaciones y no se ve nada
+function animarUnaVez(elemento, clase) {
+  if (!elemento) return;
+  elemento.classList.remove(clase);
+  void elemento.offsetWidth; // reinicia la animación si ya estaba puesta
+  elemento.classList.add(clase);
+  elemento.addEventListener('animationend', () => elemento.classList.remove(clase), { once: true });
+}
+
+// Miniatura de una foto ([ruta, pie] o nada) para las filas de las listas. «sello» (un nodo, opcional)
+// va en una esquina; sin foto queda solo el sello, en grande
+function miniaturaFoto(foto, sello) {
+  const caja = crear('span', 'miniatura' + (foto ? '' : ' sin-foto'), sello);
+  caja.setAttribute('aria-hidden', 'true');
+  if (foto) {
+    const img = crear('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = foto[0];
+    caja.prepend(img);
+  }
+  return caja;
+}
+
 // Carga un script de otra web (cdnjs, gstatic) solo si es exactamente el esperado: «integridad» es su huella
 // (SRI, sha384); si el archivo cambia, el navegador no lo ejecuta y la promesa falla
 const cargarScriptExterno = (src, integridad) =>

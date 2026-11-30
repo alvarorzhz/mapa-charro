@@ -190,11 +190,21 @@ const FILTROS_RUTAS = [
   ['pie', 'A pie'],
   ['coche', 'Por la provincia']
 ];
-const tarjetaRuta = (id, icono, nombre, detalle, resumen, abrir) => {
+// La foto de una ruta: la de su primera parada que tenga (monumento de la capital o parada de la provincia);
+// si ninguna tiene, la del barrio de su primera parada (murales, tapas…)
+function fotoDeRuta(r) {
+  for (const p of r.paradas) {
+    const foto = typeof p == 'string' ? fotoDeMonumento(buscarMonumento(p)) : p.foto;
+    if (foto) return foto;
+  }
+  const primera = r.paradas[0];
+  return (primera && typeof primera != 'string' && FOTOS[zonaDePunto(primera.la, primera.lo)]) || null;
+}
+const tarjetaRuta = (id, icono, nombre, detalle, resumen, abrir, foto) => {
   const b = crear(
     'button',
     'tarjeta-ruta',
-    crear('span', 'icono', icono),
+    miniaturaFoto(foto, crear('span', 'icono', icono)),
     crear(
       'span',
       'texto',
@@ -248,7 +258,8 @@ function abrirRutas() {
             (perfilDe(r) ? ' · ' + dificultadRuta(m, perfilDe(r)).toLowerCase() : '') +
             (perfilDe(r) && perfilDe(r).escaleras.length ? ' · con escaleras' : ''),
           r.resumen,
-          () => abrirRuta(k)
+          () => abrirRuta(k),
+          fotoDeRuta(r)
         )
       );
     });
@@ -273,7 +284,8 @@ function abrirRutas() {
             ' km' +
             (esCircularProvincia(r) ? ' · circular' : ''),
           r.resumen,
-          () => abrirRutaProvincia(k)
+          () => abrirRutaProvincia(k),
+          fotoDeRuta(r)
         )
       )
     );

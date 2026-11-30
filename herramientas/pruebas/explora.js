@@ -147,6 +147,11 @@ prueba('Rutas a pie', async p => {
     await p.evaluate(() => RUTAS.length + RUTAS_PROVINCIA.length),
     'las de a pie y las de la provincia'
   );
+  igual(
+    await p.$$eval('.tarjeta-ruta .miniatura img', a => a.length),
+    await p.evaluate(() => RUTAS.length + RUTAS_PROVINCIA.length),
+    'cada ruta con la foto de una parada o de su barrio'
+  );
   // La monumental: sus paradas son monumentos
   await p.click('.tarjeta-ruta >> nth=0');
   igual(await p.evaluate(() => location.hash), '#ruta', 'abre la ruta monumental');
@@ -718,6 +723,17 @@ prueba('Monumentos y Dónde comer, en listas', async (p, url) => {
   igual(await texto(p, '#nm'), 'Monumentos', 'abre la lista de monumentos');
   const monumentos = '#info .fila-explora:not(.fila-destacada)';
   igual(await p.$$eval(monumentos, a => a.length), await p.evaluate(() => MONUMENTOS.length), 'están todos');
+  // Cada fila con su miniatura: la foto del monumento con su pictograma en la esquina (o solo el pictograma)
+  igual(
+    await p.$$eval(monumentos + ' .miniatura .mon-ico', a => a.length),
+    await p.evaluate(() => MONUMENTOS.length),
+    'cada monumento con su pictograma'
+  );
+  igual(
+    await p.$$eval(monumentos + ' .miniatura img', a => a.length),
+    await p.evaluate(() => MONUMENTOS.filter(fotoDeMonumento).length),
+    'y su foto si la tiene'
+  );
   cierto((await texto(p, '#irdet')).includes('Detalles escondidos'), 'y arriba, los detalles escondidos');
   await p.evaluate(() => {
     estadoApp.progreso.j.mo = ['catedrales'];
@@ -735,6 +751,10 @@ prueba('Monumentos y Dónde comer, en listas', async (p, url) => {
       Object.values(PUEBLOS).reduce((s, f) => s + (f.comer || []).length, 0)
   );
   igual(await p.$$eval('#info .fila-explora', a => a.length), total, 'todos los sitios con fuente');
+  cierto(
+    (await p.$$eval('#info .fila-explora .miniatura img', a => a.length)) > total / 2,
+    'casi todos con la foto de su zona o su pueblo'
+  );
   await p.click('#info .fl button:nth-child(3)'); // En los pueblos
   cierto(
     (await p.$$eval('#info .fila-explora', a => a.length)) < total,
