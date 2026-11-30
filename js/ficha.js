@@ -24,7 +24,13 @@ function pintarFoto(id) {
 function pintarFotoDe(foto) {
   $('#ph').hidden = $('#pc').hidden = !foto;
   if (!foto) return;
-  $('#ph').src = foto[0];
+  const img = $('#ph');
+  // Entra con un fundido al cargar; si es la misma foto que ya estaba, no parpadea
+  if (img.getAttribute('src') != foto[0]) {
+    img.classList.add('cargando');
+    img.onload = img.onerror = () => img.classList.remove('cargando');
+    img.src = foto[0];
+  }
   $('#ph').alt = foto[1].split('. Foto')[0];
   $('#pc').textContent = foto[1];
 }

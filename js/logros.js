@@ -433,11 +433,27 @@ const barra = fraccion => {
   return crear('span', 'pb', i);
 };
 
+// La barra del siguiente logro: si es el mismo que antes y ha avanzado, sale desde donde estaba y crece
+function barraQueCrece(sig, antes) {
+  const caja = barra(sig.c / sig.m);
+  if (antes && antes.id == sig.id && antes.fraccion < sig.c / sig.m) {
+    const i = caja.firstChild,
+      final = i.style.width;
+    i.style.width = Math.round(antes.fraccion * 100) + '%';
+    requestAnimationFrame(() => requestAnimationFrame(() => (i.style.width = final)));
+  }
+  return caja;
+}
+
 // Logro al que suma una zona al marcarla («5 de 7 en Norte completo»): el de su grupo
 function progresoDeZona(z) {
   const a = calcularLogros().find(x => x.id == 'k' + z.g);
   return a && a.c < a.m ? a.c + ' de ' + a.m + ' en «' + a.n + '»' : '';
 }
+
+// Lo que enseñaba el marcador la última vez: si sube, la cifra late y la barra del siguiente crece desde donde estaba
+let logrosPintados = null,
+  siguientePintado = null;
 
 function pintarLogros() {
   const logros = calcularLogros(),
@@ -455,10 +471,14 @@ function pintarLogros() {
   // Junto a lo explorado, los logros conseguidos: llevan a la pestaña de logros de «Tu Salamanca»
   const conseguidos = $('#lgr');
   conseguidos.textContent = '';
-  conseguidos.append(
-    medallaDecorativa('medalla', '🏅'),
-    crear('span', '', crear('b', '', String(hechos)), '/' + logros.length + ' logros')
-  );
+  const medalla = medallaDecorativa('medalla', '🏅'),
+    cifra = crear('b', '', String(hechos));
+  conseguidos.append(medalla, crear('span', '', cifra, '/' + logros.length + ' logros'));
+  if (logrosPintados != null && hechos > logrosPintados) {
+    animarUnaVez(cifra, 'sube');
+    animarUnaVez(medalla, 'latido');
+  }
+  logrosPintados = hechos;
   conseguidos.setAttribute('aria-label', hechos + ' de ' + logros.length + ' logros: ver tus logros');
   conseguidos.onclick = () => abrirTuSalamanca('logros');
   // El siguiente, bajo el marcador solo cuando está al alcance; al pulsarlo se abren sus logros
@@ -477,8 +497,9 @@ function pintarLogros() {
         crear('small', '', sig.d + ' · ' + Math.min(sig.c, sig.m) + ' de ' + sig.m)
       ),
       crear('span', 'cuenta-sig', Math.min(sig.c, sig.m) + '/' + sig.m), // en el móvil, en vez de la descripción
-      barra(sig.c / sig.m)
+      barraQueCrece(sig, siguientePintado)
     );
+    siguientePintado = { id: sig.id, fraccion: sig.c / sig.m };
     linea.onclick = () => {
       const categoria = CATEGORIAS_LOGRO.find(c => c[2].includes(sig.cat));
       if (categoria) categoriasAbiertas.add(categoria[0]);

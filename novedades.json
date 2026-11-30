@@ -1,5 +1,21 @@
 [
   {
+    "version": "2.36.0",
+    "fecha": "2026-11-30",
+    "titulo": "Más fotos y pictogramas propios",
+    "usuario": [
+      "Las fichas enseñan la foto en grande, casi entera, y entra con un fundido suave.",
+      "Las listas de Monumentos, Dónde comer y Rutas llevan una foto pequeña en cada fila para reconocer cada sitio de un vistazo.",
+      "Los botones de «Explora» y «Tu Salamanca» estrenan pictogramas propios, con el mismo trazo que los monumentos del mapa.",
+      "Al marcar un sitio, el contador de zonas y el de logros se animan: la cifra sube, la medalla late y la barra brilla."
+    ],
+    "tecnico": [
+      "index.html: SVG en línea (.picto) en vez de emojis en #explorar y #tuyo; #ph sin estilo en línea, 3:2 hasta 240 px y .cargando para el fundido (pintarFotoDe).",
+      "util.js: miniaturaFoto(foto, sello) y animarUnaVez(elemento, clase). explorar.js y ruta.js: miniaturas (fotoDeRuta: primera parada con foto o, si no, la del barrio de la primera parada).",
+      "vistas.js y logros.js: #cn .cifra y .lgr b con .sube, medalla con .latido, .bar.brillo y barraQueCrece para el siguiente logro. Pruebas en fichas, explora e inicio."
+    ]
+  },
+  {
     "version": "2.35.0",
     "fecha": "2026-11-28",
     "titulo": "Más Salamanca desaparecida",
@@ -123,21 +139,6 @@
       "js/mapa-3d.js: fuente edificios-3d (se pide al abrir el 3D) con las capas casco (--piedra-villamayor), provincia-edificios (--oro) y provincia-nombres; mostrarParada3d abre la ficha con abrirParadaProvincia. Los edificios de OpenFreeMap pasan a --edificio-neutro. (La expresión within de MapLibre no sirve con polígonos: por eso se dibujan aparte.)",
       "herramientas/edificios-osm.js: los ayudantes de Overpass y geometría que ya usaba edificios-monumentos.js, compartidos (y simplificar, Douglas-Peucker). comprobar-datos mira datos-3d/edificios.json; prueba en pruebas/provincia.js.",
       "pruebas/inicio.js: «Funciona sin conexión» repite la visita a privacidad.html hasta que llega la página de verdad (recién vuelta la red, el service worker a veces servía la copia de la app) y espera a que la copia guardada sea la privacidad entera."
-    ]
-  },
-  {
-    "version": "2.30.0",
-    "fecha": "2026-11-27",
-    "titulo": "Más vuelos en 3D y «Mis pueblos»",
-    "usuario": [
-      "Cuatro vuelos nuevos en el 3D: Béjar con su sierra detrás, La Alberca mirando a la Peña de Francia, Ciudad Rodrigo dentro de su muralla y Ledesma sobre el Tormes.",
-      "Nuevo vuelo «★ Mis pueblos»: la cámara va de pueblo en pueblo por los que has marcado con «He estado» o «Quiero ir», del más cercano a la capital al más lejano, y al final te los enseña todos juntos.",
-      "Si mueves el mapa con el dedo durante el vuelo, se para y te deja seguir a ti."
-    ],
-    "tecnico": [
-      "js/datos/vuelos-3d.js: vuelos bejar, la-alberca, ciudad-rodrigo y ledesma (centro, zoom, pitch y rumbo comprobados con el relieve y capturas reales).",
-      "js/mapa-3d.js: recorrerMisPueblos3d (flyTo encadenados con once('moveend'), PAUSA_RECORRIDO, hasta MAX_RECORRIDO pueblos, fitBounds final; con menos movimiento solo el encuadre), ordenarRecorrido (vecino más cercano desde la capital) y pararRecorrido3d (al mover el mapa a mano, otro vuelo o cerrar).",
-      "El MapLibre falso de las pruebas guarda todos los flyTo (window.vuelos3d) y avisa de moveend; prueba de «Mis pueblos» en pruebas/provincia.js."
     ]
   }
 ]

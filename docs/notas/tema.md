@@ -36,6 +36,12 @@ La identidad no cambia (piedra, vítor, pictogramas, bordes, Alfa Slab y Lora); 
 - **Título grande que se encoge** (móvil): con `animation-timeline: scroll()` el `h1` pasa de 24 a 17 px, se endereza y se queda arriba sobre cristal; sin soporte o con menos movimiento, se queda como siempre.
 - **View Transitions**: `conTransicion()` (util.js) para los botones de pestaña; lo nuevo entra subiendo con muelle. Al cambiar de una ficha a otra sin cerrarla, título y contenido entran con la misma curva (`mostrarFicha`).
 
+## Pictogramas y microanimaciones
+
+- **Pictogramas propios** en los botones de «Explora» y en «Tu Salamanca»: SVG en línea en `index.html` (`.ico` > `svg.picto`, caja de 24 × 24, solo trazos de 1,8 en `--vitor-texto`), con el mismo trazo que los de los monumentos del mapa (`PICTOGRAMAS`, monumentos.js). Nada de emojis del sistema ahí; sobre el rojo («¿Qué puedo descubrir hoy?», pestaña activa) van en `currentColor`.
+- **Fotos grandes**: la de la ficha (`#ph`) va a lo ancho en 3:2 hasta 240 px de alto y entra con un fundido (`.cargando`, `pintarFotoDe` en ficha.js). Las listas de Monumentos, Dónde comer y Rutas llevan una miniatura (`miniaturaFoto(foto, sello)`, util.js) con el pictograma o el icono de la ruta en la esquina; sin foto, solo el sello.
+- **Marcador vivo**: al subir las zonas pisadas o los logros, la cifra entra desde abajo en rojo vítor (`.sube`), la medalla late (`.latido`), la barra lleva un brillo (`.brillo`) y la del siguiente logro crece desde donde estaba (`barraQueCrece`, logros.js). Todo con `animarUnaVez(elemento, clase)` (util.js); el texto ya es el final desde el primer momento y con «menos movimiento» no se anima nada.
+
 ## Modo oscuro
 
 En oscuro la base es casi negra y cálida, y las superficies se aclaran cuanto más arriba están (fondo `#14110b` < tarjeta `#221c13` < elevada `#2e2619`), como las capas de iOS. Un solo par de bloques: `@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){…}}` y `:root[data-theme="dark"]{…}`, con el mismo contenido (el segundo es el del botón «Tema oscuro»). Un token nuevo que cambie con el tema va en `:root` y en los dos bloques; `comprobar-datos` falla si los dos no son iguales o si se usa un `var(--…)` que no existe.

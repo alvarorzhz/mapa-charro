@@ -1,6 +1,6 @@
 // Pruebas · Fichas de zonas y monumentos, el buscador y marcar.
 // Se pasan desde herramientas/pruebas.js (PRUEBAS_ZONA=fichas pasa solo estas).
-const { prueba, igual, cierto, texto, hastaQue, sinTransiciones } = require('./comun');
+const { prueba, igual, cierto, texto, hastaQue, sinTransiciones, llegaA } = require('./comun');
 
 prueba('Nació en… en la ficha', async (p, url) => {
   await p.goto(url + '#labradores');
@@ -143,6 +143,22 @@ prueba('Buscar, abrir ficha y marcar', async p => {
     await texto(p, '#cn'),
     `1 de ${await p.evaluate(() => todasLasZonas.length)} zonas pisadas`,
     'contador tras marcar'
+  );
+  // Al subir, la cifra entra animada y la barra lleva un brillo (el texto ya es el final desde el principio)
+  cierto(
+    await p.evaluate(() => {
+      const anim = e => e.getAnimations().length > 0 || e.classList.contains('sube');
+      return (
+        anim(document.querySelector('#cn .cifra')) ||
+        !matchMedia('(prefers-reduced-motion: no-preference)').matches
+      );
+    }),
+    'la cifra de zonas pisadas se anima al subir'
+  );
+  await llegaA(
+    () => p.$eval('#cn .cifra', e => e.classList.contains('sube')),
+    false,
+    'y la animación se quita al acabar'
   );
   igual(
     await p.evaluate(() => JSON.parse(localStorage.charro2).z),
@@ -351,6 +367,21 @@ prueba('Fotos de monumentos y pueblos, y sitios de la ciudad de hoy', async (p, 
   await p.waitForSelector('#sh.o');
   cierto(await p.isVisible('#ph'), 'las Catedrales, con su foto');
   cierto((await texto(p, '#pc')).includes('Foto: Zarateman · CC0'), 'y su autoría');
+  // Foto grande (3:2, hasta 240 px de alto) que entra con un fundido y no se queda a medias
+  const foto = await p.$eval('#ph', e => ({
+    alto: e.getBoundingClientRect().height,
+    ancho: e.getBoundingClientRect().width
+  }));
+  cierto(
+    foto.alto > 160 && foto.alto <= 241,
+    'la foto de la ficha es grande (' + Math.round(foto.alto) + ' px)'
+  );
+  cierto(foto.alto <= foto.ancho, 'y apaisada');
+  await llegaA(
+    () => p.$eval('#ph', e => e.classList.contains('cargando')),
+    false,
+    'la foto termina de entrar'
+  );
   // Un sitio de la ciudad de hoy: se presenta como sitio, no como monumento
   await p.evaluate(() => abrirMonumento('estacion-tren'));
   cierto((await texto(p, '#k')).startsWith('Sitio · '), 'la estación es un sitio');

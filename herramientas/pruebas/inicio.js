@@ -243,6 +243,15 @@ prueba('Tres niveles: lo principal, «Explora» y «Lo tuyo»', async p => {
     cierto((await arriba('#explorar')) < (await arriba('#tuyo')), 'Lo tuyo, después');
   }
   for (const id of ['#perfil', '#sv']) cierto(await p.$('#tuyo ' + id), id + ' en «Lo tuyo»');
+  // Pictogramas propios (el trazo de los monumentos del mapa), no emojis del sistema
+  igual(
+    await p.$$eval(
+      '#explorar .ico, #tuyo .tu-salamanca .ico',
+      a => a.filter(e => !e.querySelector('svg.picto')).length
+    ),
+    0,
+    'los botones llevan pictogramas propios'
+  );
   cierto(await p.isVisible('#error'), '«Avisar de un error» a la vista arriba');
 });
 

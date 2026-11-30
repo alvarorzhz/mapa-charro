@@ -109,7 +109,7 @@ function abrirMonumentos() {
       const b = crear(
         'button',
         'fila-explora',
-        iconoMonumento(m.tipo, 30),
+        miniaturaFoto(fotoDeMonumento(m), iconoMonumento(m.tipo, 24)),
         crear(
           'span',
           'texto',
@@ -152,14 +152,22 @@ function sitiosParaComer() {
   Object.entries(DONDE_COMER).forEach(([id, lista]) => {
     const z = buscarZona(id);
     lista.forEach(s =>
-      sitios.push({ s, donde: z.n, grupo: z.g, capital: z.g < 5, abrir: () => abrirFicha(id) })
+      sitios.push({
+        s,
+        donde: z.n,
+        grupo: z.g,
+        capital: z.g < 5,
+        foto: FOTOS[id],
+        abrir: () => abrirFicha(id)
+      })
     );
   });
   PROVINCIA.m.forEach(m => {
     const f = PUEBLOS[m.n];
     if (!f || !f.comer) return;
+    const foto = f.foto || fotoDePueblo(paradasDeMunicipio(m), culturaDeMunicipio(m));
     f.comer.forEach(s =>
-      sitios.push({ s, donde: m.n, grupo: 99, capital: false, abrir: () => abrirPueblo(m) })
+      sitios.push({ s, donde: m.n, grupo: 99, capital: false, foto, abrir: () => abrirPueblo(m) })
     );
   });
   return sitios;
@@ -204,6 +212,7 @@ function abrirDondeComer() {
       const b = crear(
         'button',
         'fila-explora',
+        miniaturaFoto(x.foto),
         crear(
           'span',
           'texto',
