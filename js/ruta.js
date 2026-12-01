@@ -167,6 +167,7 @@ function marcarRutaSinLogros(id, s) {
     aviso(s == 'v' ? '¡Vítor! Ruta hecha: ' + n : 'Apuntada para hacerla: ' + n, {
       tipo: s == 'v' ? 'exito' : 'info'
     });
+    if (s == 'v') tocarTamboril();
   }
 }
 // La etiqueta de las tarjetas de la lista

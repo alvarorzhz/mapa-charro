@@ -473,3 +473,38 @@ prueba(
     }
   }
 );
+
+prueba('Identidad: arranque, cartela, rosa de los vientos, medallas y tamboril al marcar', async (p, url) => {
+  await p.goto(url);
+  // El arranque solo sale con la app instalada: en el navegador no se ve ni tapa nada
+  igual(await p.$eval('.arranque', e => getComputedStyle(e).display), 'none', 'sin arranque en el navegador');
+  igual((await p.$$('.arranque path, .arranque circle')).length, 6, 'el vítor, en seis trazos');
+  // Cartela y rosa de los vientos en el mapa, sin recibir toques ni leerse
+  igual(await texto(p, '.leyenda-mini .cartela-titulo'), 'Salamanca', 'la cartela con su título');
+  igual(await p.$eval('.rosa-vientos', e => getComputedStyle(e).pointerEvents), 'none', 'la rosa no se toca');
+  igual(await p.$eval('.rosa-vientos', e => e.getAttribute('aria-hidden')), 'true', 'ni se lee');
+  // Medallas y aviso de error con pictograma propio, sin emojis
+  cierto(await p.$('#lgr .medalla svg.picto'), 'la medalla de logros es un pictograma');
+  cierto(!(await texto(p, '#error')).includes('⚠'), 'Avisar sin emoji');
+  // El tamboril: apagado; desde el pie se pone (y suena), se recuerda y suena al marcar «He estado»
+  await p.evaluate(() => {
+    window.toques = 0;
+    const original = window.golpeDeTamboril;
+    window.golpeDeTamboril = (...a) => {
+      window.toques++;
+      original(...a);
+    };
+  });
+  const boton = p.locator('#ver button', { hasText: 'tamboril' });
+  igual(await boton.textContent(), 'Poner el tamboril al marcar', 'apagado al principio');
+  await p.evaluate(() => tocarTamboril());
+  igual(await p.evaluate(() => window.toques), 0, 'apagado no suena');
+  await boton.click();
+  igual(await boton.textContent(), 'Quitar el tamboril al marcar', 'puesto');
+  igual(await p.evaluate(() => localStorage.getItem('charro-tamboril')), '1', 'se recuerda');
+  igual(await p.evaluate(() => window.toques), 3, 'al ponerlo suena el ta-ta-tán');
+  await p.evaluate(() => marcarZona('centro', 'v'));
+  igual(await p.evaluate(() => window.toques), 6, 'y al marcar «He estado»');
+  await boton.click();
+  igual(await p.evaluate(() => localStorage.getItem('charro-tamboril')), null, 'se quita');
+});

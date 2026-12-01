@@ -433,7 +433,10 @@ function marcarZona(id, marca) {
           (falta ? ' · ' + falta : ''),
         { tipo: 'exito' }
       );
-      if (marca == 'v') animarVitor(buscarZona(id));
+      if (marca == 'v') {
+        animarVitor(buscarZona(id));
+        tocarTamboril();
+      }
     }
     if (estadoApp.progreso.z[id] != 'v') estadoApp.progreso.gv = estadoApp.progreso.gv.filter(k => k != id);
     guardar();

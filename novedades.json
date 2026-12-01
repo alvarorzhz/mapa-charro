@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.37.0",
+    "fecha": "2026-11-30",
+    "titulo": "Más carácter charro",
+    "usuario": [
+      "Al abrir la app instalada en el móvil, un vítor se pinta a trazos sobre la piedra antes de entrar.",
+      "El mapa de la capital estrena cartela con su título y una rosa de los vientos, como los planos antiguos.",
+      "El fondo tiene el grano de la piedra de Villamayor y una filigrana charra separa el marcador y el pie.",
+      "Las medallas de los logros y el botón «Avisar» llevan pictogramas propios en vez de emojis.",
+      "Nuevo, al pie: «Poner el tamboril al marcar». Si lo pones, suena un toque de tamboril cada vez que marcas «He estado». Viene apagado."
+    ],
+    "tecnico": [
+      "index.html: .arranque (vítor SVG en seis trazos, solo en display-mode standalone), cartela en .leyenda-mini y .rosa-vientos; herramientas/pantallas-arranque.js genera arranque/*.png y los apple-touch-startup-image (version.js no los guarda sin conexión).",
+      "estilos.css: tokens --grano-piedra (uno por tema), --filigrana (máscara) y --capa-arranque; privacidad.html admite img-src data:.",
+      "logros.js: MEDALLAS con trazos SVG y medallaDecorativa(clase, trazo). tamboril.js: tocarTamboril y botonTamboril (Web Audio, charro-tamboril en localStorage), llamado desde ficha.js, provincia.js, logros.js y ruta.js. Prueba en pruebas/inicio.js."
+    ]
+  },
+  {
     "version": "2.36.0",
     "fecha": "2026-11-30",
     "titulo": "Más fotos y pictogramas propios",
@@ -123,22 +140,6 @@
       "herramientas/edificios-osm.js: piezasConTejado hace los tejados con roof:shape y roof:height de OSM (dome, onion, pyramidal, cone, hipped, gabled) en 5 rodajas cada vez más estrechas (las de dos aguas, solo de lado, según el lado más largo o roof:orientation). edificios-monumentos.js lo usa: 962 piezas.",
       "Las piezas van a datos-3d/monumentos.json (~320 KB, ~25 KB comprimido), que el 3D pide al abrirse; js/datos/edificios-monumentos.js solo dice qué monumento tiene edificio (de 91 KB a 1,7 KB al arrancar).",
       "js/mapa-3d.js: ocultarBajoTejados3d esconde por id, al quedarse quieto el mapa, los edificios de OpenFreeMap que suben más que una rodaja de tejado en su centro (asomaban por las cúpulas)."
-    ]
-  },
-  {
-    "version": "2.31.0",
-    "fecha": "2026-11-27",
-    "titulo": "Centro histórico en piedra y monumentos de la provincia en 3D",
-    "usuario": [
-      "En el 3D de la capital, los edificios del centro histórico salen del color dorado de la piedra de Villamayor, y el resto de la ciudad en un tono más neutro: se ve de un vistazo dónde está la ciudad vieja.",
-      "En la provincia, los edificios importantes de las rutas salen en dorado y con su nombre: la catedral, el castillo y el ayuntamiento de Ciudad Rodrigo, la torre de los duques y las iglesias de Alba de Tormes, Santa María la Mayor de Ledesma, el castillo de San Felices y más. Pulsa uno para abrir su ficha.",
-      "Estos edificios solo se descargan al abrir el 3D."
-    ],
-    "tecnico": [
-      "herramientas/edificios-3d.js genera datos-3d/edificios.json (GeoJSON, ~540 KB, ~80 KB comprimido): los edificios de OpenStreetMap cuyo centro cae en el centro histórico (cascoEnGeojson, sacado de la app con Playwright), simplificados y ensanchados 0,5 m, y los de PARADAS_CON_EDIFICIO de RUTAS_PROVINCIA con un punto para el nombre.",
-      "js/mapa-3d.js: fuente edificios-3d (se pide al abrir el 3D) con las capas casco (--piedra-villamayor), provincia-edificios (--oro) y provincia-nombres; mostrarParada3d abre la ficha con abrirParadaProvincia. Los edificios de OpenFreeMap pasan a --edificio-neutro. (La expresión within de MapLibre no sirve con polígonos: por eso se dibujan aparte.)",
-      "herramientas/edificios-osm.js: los ayudantes de Overpass y geometría que ya usaba edificios-monumentos.js, compartidos (y simplificar, Douglas-Peucker). comprobar-datos mira datos-3d/edificios.json; prueba en pruebas/provincia.js.",
-      "pruebas/inicio.js: «Funciona sin conexión» repite la visita a privacidad.html hasta que llega la página de verdad (recién vuelta la red, el service worker a veces servía la copia de la app) y espera a que la copia guardada sea la privacidad entera."
     ]
   }
 ]

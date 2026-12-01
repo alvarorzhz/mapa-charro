@@ -58,6 +58,7 @@ function marcarEnProvincia(clave, marca, nombre) {
           : nombre + ': apuntado en «Quiero ir»',
         { tipo: 'exito' }
       );
+      if (marca == 'v') tocarTamboril();
     }
     if (estadoApp.progreso.p[clave] != 'v')
       estadoApp.progreso.gv = estadoApp.progreso.gv.filter(x => x != clave);

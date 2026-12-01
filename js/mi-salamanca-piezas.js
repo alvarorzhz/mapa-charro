@@ -423,7 +423,7 @@ function apartadoVitrina(logros) {
           crear(
             'div',
             'medalla-vitrina',
-            medallaDecorativa('medalla con', MEDALLAS[a.cat] || '🏆'),
+            medallaDecorativa('medalla con', MEDALLAS[a.cat]),
             crear('b', '', a.n)
           )
         )
@@ -436,7 +436,7 @@ function apartadoVitrina(logros) {
         const b = crear(
           'button',
           'objetivo',
-          medallaDecorativa('medalla', MEDALLAS[a.cat] || '🏆'),
+          medallaDecorativa('medalla', MEDALLAS[a.cat]),
           crear('span', 'texto', crear('b', '', a.n), crear('small', '', a.d)),
           crear('span', 'cuenta', a.c + ' de ' + a.m),
           barra(a.c / a.m)
@@ -455,7 +455,7 @@ function apartadoVitrina(logros) {
     cabecera = crear(
       'div',
       'vitrina-cab',
-      medallaDecorativa('medalla grande' + (hechos.length ? ' con' : ''), '🏆'),
+      medallaDecorativa('medalla grande' + (hechos.length ? ' con' : ''), MEDALLAS.trofeo),
       crear(
         'div',
         'texto',

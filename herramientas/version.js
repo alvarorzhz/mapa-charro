@@ -77,7 +77,10 @@ escribir('index.html', html);
 // sin ?v= y sw.js las busca sin mirarlo, pero así una foto que no cambia no se vuelve a bajar
 const locales = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
   .map(m => m[1])
-  .filter(u => !/^(https?:|data:|#)/.test(u));
+  .filter(u => !/^(https?:|data:|#)/.test(u))
+  // Las pantallas de arranque del iPhone (herramientas/pantallas-arranque.js) las pide iOS al instalar la app:
+  // no hace falta guardar las 20 para usar sin conexión
+  .filter(u => !u.startsWith('arranque/'));
 const datos = [...puente.matchAll(/from '\.\/(datos\/[^']+)'/g)].map(m => 'js/' + m[1]);
 const carpeta = d =>
   fs

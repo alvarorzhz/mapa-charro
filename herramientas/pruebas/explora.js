@@ -1,6 +1,6 @@
 // Pruebas · «Explora»: ¿Qué puedo descubrir hoy?, Monumentos y Dónde comer, rutas a pie, Salamanca en el tiempo, Cultura, Agenda, la hora dorada, Salamanca desaparecida, detalles escondidos y el juego.
 // Se pasan desde herramientas/pruebas.js (PRUEBAS_ZONA=explora pasa solo estas).
-const { prueba, igual, cierto, texto, fichaAbierta, llegaA, pulsarPestana } = require('./comun');
+const { prueba, igual, cierto, texto, fichaAbierta, llegaA, hastaQue, pulsarPestana } = require('./comun');
 
 prueba('Salamanca en el tiempo: cada etapa enlazada con monumentos, personajes y pueblos', async (p, url) => {
   // La francesada (clave 10, enlace #tiempo/11): Julián Sánchez y Arapiles (1812)
@@ -813,7 +813,11 @@ prueba('«¿Qué puedo descubrir hoy?»: recomendación, ir a la ficha y volver'
   igual(await texto(p, '#nm'), rec.n, 'abre su ficha');
   cierto(await p.isVisible('#volverhoy'), 'con el botón para volver');
   await p.click('#volverhoy');
-  cierto((await texto(p, '#k')).startsWith('¿Qué puedo descubrir hoy?'), 'el botón vuelve a Hoy');
+  // El cambio de ficha entra con transición: se espera a que el título sea el de Hoy
+  await hastaQue(
+    async () => (await texto(p, '#k')).startsWith('¿Qué puedo descubrir hoy?'),
+    'el botón vuelve a Hoy'
+  );
   await p.click('.lista-explora .fila-explora:not(.fila-cita)');
   igual(await texto(p, '#nm'), 'La Vega', 'Continúa explorando abre su ficha');
   // La × cierra la ficha (no se queda dando vueltas entre Hoy y la ficha)

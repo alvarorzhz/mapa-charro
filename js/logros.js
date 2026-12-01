@@ -360,6 +360,7 @@ function marcarVisita(v = estadoApp.visitaAbierta) {
     } else {
       ponerVisita(v, true);
       aviso('¡Vítor! ' + v.n + (progresoDeLogro(v) ? ' · ' + progresoDeLogro(v) : ''), { tipo: 'exito' });
+      tocarTamboril();
     }
   });
 }
@@ -378,25 +379,33 @@ function progresoDeLogro(v) {
 }
 
 // --- Pintar: el siguiente logro, a la vista, y la lista con medallas -----------------------
+// Medallas: pictogramas propios (caja de 24 × 24, solo trazos, como los de «Explora» y los monumentos)
 const MEDALLAS = {
-  zonas: '📍',
-  grupo: '🧭',
-  leyendas: '📜',
-  rio: '🌉',
-  deseo: '⭐',
-  rana: '🐸',
-  detalle: '🔍',
-  noche: '🕯️',
-  gps: '🥾',
-  provincia: '🗺️',
-  comarca: '🌾',
-  epoca: '🏰',
-  ruta: '🚶',
-  monumento: '🏛️',
-  reto: '🎯',
-  lectura: '📖',
-  compartir: '📣',
-  palabras: '🗣️'
+  zonas:
+    'M12 21.5s-6.5-6.3-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11.5-6.5 11.5zM9.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  grupo: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M15.5 8.5l-2 5-5 2 2-5z',
+  leyendas:
+    'M6 3.5h12v14a3 3 0 0 1-3 3H6a3 3 0 0 1 0-6h9M6 3.5a2.25 2.25 0 0 0 0 4.5h2M10.5 8h4.5M10.5 11.5h4.5',
+  rio: 'M2 9h20M2 9v11h1.5a4.25 4.25 0 0 1 8.5 0 4.25 4.25 0 0 1 8.5 0H22V9',
+  deseo: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+  rana: 'M5 10a3 3 0 1 1 5-2.2h4A3 3 0 1 1 19 10c1.3 1.3 2 3 2 4.5C21 18 17 20 12 20s-9-2-9-5.5C3 13 3.7 11.3 5 10zM6.5 7.5h.01M17.5 7.5h.01M8.5 15c2 1.3 5 1.3 7 0',
+  detalle: 'M4 10.5a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0M15.2 15.2 21 21',
+  noche: 'M9 10h6v11H9zM7 21h10M12 10V8.5M12 2.5c1.5 1.8 2 3 2 3.8a2 2 0 0 1-4 0c0-.8.5-2 2-3.8z',
+  gps: 'M7 3h5v8l6.5 3a3 3 0 0 1 2 2.8V19H4V3zM4 15h16.5M7 7h5',
+  provincia: 'M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18l-6 2.5zM9 3.5V18M15 6v14.5',
+  comarca:
+    'M12 22V8M12 8c-2-1-3-3-3-5 2 1 3 3 3 5zm0 0c2-1 3-3 3-5-2 1-3 3-3 5zM12 13c-2-1-3.5-3-3.5-5 2 .8 3.5 3 3.5 5zm0 0c2-1 3.5-3 3.5-5-2 .8-3.5 3-3.5 5zM12 18c-2-1-3.5-3-3.5-5 2 .8 3.5 3 3.5 5zm0 0c2-1 3.5-3 3.5-5-2 .8-3.5 3-3.5 5z',
+  epoca: 'M4 21V9h3v2h2V9h2v2h2V9h2v2h2V9h3v12M3 21h18M10 21v-4a2 2 0 0 1 4 0v4',
+  ruta: 'M8 3c1.7 0 2.5 2 2.5 4.5S9.5 12 8 12 5.5 10 5.5 7.5 6.3 3 8 3zM6 14.5h4V16a2 2 0 0 1-4 0zM16 8c1.7 0 2.5 2 2.5 4.5S17.5 17 16 17s-2.5-2-2.5-4.5S14.3 8 16 8zM14 19.5h4V21a2 2 0 0 1-4 0z',
+  monumento: 'M3 9l9-5 9 5zM5.5 9v9M9.5 9v9M14.5 9v9M18.5 9v9M3 18h18M2 21h20',
+  reto: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M11 12a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+  lectura: 'M2 5c3-1 7-1 10 1.5C15 4 19 4 22 5v14c-3-1-7-1-10 1.5C9 18 5 18 2 19zM12 6.5v14',
+  compartir: 'M3 10v4h3l8 5V5L6 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',
+  palabras: 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',
+  // La de «logros» del marcador y el trofeo de lo que no tiene categoría
+  logros:
+    'M8 2.5l2.5 6M16 2.5l-2.5 6M7 15a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-1-1.8 1 .35-2L9.1 14.6l2-.3z',
+  trofeo: 'M7 3h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4'
 };
 // Un logro conseguido no se pierde porque la app crezca: j.lg apunta con cuántas cosas se consiguió
 // ({ id: m }) y sigue conseguido mientras no se quite nada de lo que lo dio (apuntarLogros, al guardar)
@@ -411,9 +420,11 @@ function apuntarLogros() {
   j.lg = lg;
   j.rm = mejorRacha();
 }
-// El emoji de la medalla es adorno: el lector no lo lee («trofeo», «chincheta»…)
-const medallaDecorativa = (clase, emoji) => {
-  const e = crear('span', clase, emoji);
+// La medalla es adorno (el lector no la lee): un círculo con el pictograma (trazo de MEDALLAS)
+const medallaDecorativa = (clase, trazo) => {
+  const e = crear('span', clase),
+    svg = crearSvg('svg', { class: 'picto', viewBox: '0 0 24 24' }, e);
+  crearSvg('path', { d: trazo || MEDALLAS.trofeo }, svg);
   e.setAttribute('aria-hidden', 'true');
   return e;
 };
@@ -471,7 +482,7 @@ function pintarLogros() {
   // Junto a lo explorado, los logros conseguidos: llevan a la pestaña de logros de «Tu Salamanca»
   const conseguidos = $('#lgr');
   conseguidos.textContent = '';
-  const medalla = medallaDecorativa('medalla', '🏅'),
+  const medalla = medallaDecorativa('medalla', MEDALLAS.logros),
     cifra = crear('b', '', String(hechos));
   conseguidos.append(medalla, crear('span', '', cifra, '/' + logros.length + ' logros'));
   if (logrosPintados != null && hechos > logrosPintados) {
@@ -489,7 +500,7 @@ function pintarLogros() {
   linea.removeAttribute('tabindex'); // en el HTML no se alcanza con el tabulador hasta tener contenido
   if (sig) {
     linea.append(
-      medallaDecorativa('medalla', MEDALLAS[sig.cat] || '🏆'),
+      medallaDecorativa('medalla', MEDALLAS[sig.cat]),
       crear(
         'span',
         'texto',
@@ -547,7 +558,7 @@ function listaDeLogros(logros = calcularLogros()) {
           crear(
             'div',
             'ac' + (hecho ? ' ok' : ''),
-            medallaDecorativa('medalla', MEDALLAS[a.cat] || '🏆'),
+            medallaDecorativa('medalla', MEDALLAS[a.cat]),
             crear(
               'div',
               'texto',
@@ -562,22 +573,22 @@ function listaDeLogros(logros = calcularLogros()) {
   });
   return caja;
 }
-// Categorías de la lista de logros: [nombre, medalla, categorías de los logros (cat)]
+// Categorías de la lista de logros: [nombre, trazo de la medalla, categorías de los logros (cat)]
 const CATEGORIAS_LOGRO = [
-  ['Barrios y zonas', '📍', ['zonas', 'grupo']],
-  ['Pisado con GPS', '🥾', ['gps']],
-  ['Provincia', '🗺️', ['provincia']],
-  ['Comarcas', '🌾', ['comarca']],
-  ['Monumentos', '🏛️', ['monumento']],
-  ['Rutas', '🚶', ['ruta']],
-  ['Historia', '🏰', ['epoca']],
-  ['Lectura', '📖', ['lectura']],
-  ['Reto «¿Dónde está?»', '🎯', ['reto']],
-  ['Palabras charras', '🗣️', ['palabras']],
-  ['Compartir', '📣', ['compartir']],
-  ['Detalles escondidos', '🔍', ['detalle']],
-  ['De noche', '🕯️', ['noche']],
-  ['Sorpresas', '🐸', ['leyendas', 'rio', 'deseo', 'rana']]
+  ['Barrios y zonas', MEDALLAS.zonas, ['zonas', 'grupo']],
+  ['Pisado con GPS', MEDALLAS.gps, ['gps']],
+  ['Provincia', MEDALLAS.provincia, ['provincia']],
+  ['Comarcas', MEDALLAS.comarca, ['comarca']],
+  ['Monumentos', MEDALLAS.monumento, ['monumento']],
+  ['Rutas', MEDALLAS.ruta, ['ruta']],
+  ['Historia', MEDALLAS.epoca, ['epoca']],
+  ['Lectura', MEDALLAS.lectura, ['lectura']],
+  ['Reto «¿Dónde está?»', MEDALLAS.reto, ['reto']],
+  ['Palabras charras', MEDALLAS.palabras, ['palabras']],
+  ['Compartir', MEDALLAS.compartir, ['compartir']],
+  ['Detalles escondidos', MEDALLAS.detalle, ['detalle']],
+  ['De noche', MEDALLAS.noche, ['noche']],
+  ['Sorpresas', MEDALLAS.rana, ['leyendas', 'rio', 'deseo', 'rana']]
 ];
 const categoriasAbiertas = new Set(); // las que se han abierto, para que sigan abiertas al repintar
 
