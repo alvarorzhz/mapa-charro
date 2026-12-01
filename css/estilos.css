@@ -33,6 +33,10 @@
   /* Franja bajo la hora y la batería (app instalada): un poco oscura en claro, que el reloj va en blanco */
   --barra-estado: color-mix(in srgb, var(--tinta) 32%, transparent);
   --vitor-texto: #a8221c;
+  /* Medallas de los logros conseguidos: fondo, trazo del pictograma y aro */
+  --medalla-fondo: var(--tarjeta);
+  --medalla-trazo: var(--vitor-texto);
+  --medalla-aro: var(--vitor);
   --oro-texto: #5e3e08;
   --campo: #d9cc9f;
   --vecino: #cab588;
@@ -77,6 +81,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --vitor-texto: #ef7a6e;
+    --medalla-fondo: #5a2019;
+    --medalla-trazo: #f8e6b8;
+    --medalla-aro: #e0b050;
     --oro-texto: #e0b050;
     --campo: #463f2e;
     --vecino: #342d21;
@@ -123,6 +130,9 @@
 }
 :root[data-theme='dark'] {
   --vitor-texto: #ef7a6e;
+  --medalla-fondo: #5a2019;
+  --medalla-trazo: #f8e6b8;
+  --medalla-aro: #e0b050;
   --oro-texto: #e0b050;
   --campo: #463f2e;
   --vecino: #342d21;
@@ -2536,8 +2546,8 @@ body.tiempo .dt.v {
 .ac.ok .medalla {
   filter: none;
   opacity: 1;
-  border-color: var(--vitor);
-  background: var(--tarjeta);
+  border-color: var(--medalla-aro);
+  background: var(--medalla-fondo);
 }
 .ac .texto {
   flex: 1;
@@ -5750,8 +5760,8 @@ html.con-ventana body {
   width: 44px;
   height: 44px;
   font-size: var(--letra-titulo);
-  border-color: var(--vitor);
-  background: var(--tarjeta);
+  border-color: var(--medalla-aro);
+  background: var(--medalla-fondo);
 }
 .medalla-vitrina b {
   font-size: var(--letra-nota);
@@ -6809,10 +6819,16 @@ label,
   opacity: 0.75;
 }
 
-/* Medallas con pictograma propio (antes, emojis del sistema) */
+/* Medallas con pictograma propio (antes, emojis del sistema); en modo noche, trazo crema y algo más grueso */
 .medalla .picto {
   width: 62%;
   height: 62%;
+  stroke: var(--medalla-trazo);
+  stroke-width: 2;
+}
+.medalla.con {
+  background: var(--medalla-fondo);
+  border-color: var(--medalla-aro);
 }
 .ayuda-btn .ico {
   display: inline-flex;

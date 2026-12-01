@@ -15,6 +15,21 @@
     ]
   },
   {
+    "version": "2.37.1",
+    "fecha": "2026-12-01",
+    "titulo": "Una medalla para cada logro",
+    "usuario": [
+      "Cada logro tiene ya su propio dibujo: se acabaron las medallas repetidas (Explorador lleva prismáticos; Callejero, un poste de calles; Charro de pura cepa, el sombrero; cada época de «Salamanca en el tiempo», el suyo…).",
+      "En modo noche las medallas se ven mucho mejor: dibujo en crema sobre fondo granate con aro dorado.",
+      "El logro de sacar 800 puntos en «¿Dónde está?» se llama ahora «Puntería», para no confundirlo con «Buen ojo» de los detalles escondidos."
+    ],
+    "tecnico": [
+      "logros.js: unos 70 pictogramas nuevos en MEDALLAS y medallaDe(logro), que elige el de cada logro (ICONO_LOGRO por id, ICONO_ETAPA por clave de etapa, ICONO_ESTILO por estilo, coche para las rutas en coche; si no, el de su categoría). Las categorías siguen con el suyo.",
+      "estilos.css: tokens --medalla-fondo, --medalla-trazo y --medalla-aro (claro y oscuro); trazo de 2 en las medallas.",
+      "Prueba nueva en tu-salamanca.js: ningún pictograma repetido salvo entre comarcas y entre rutas del mismo tipo. j8 pasa a «Puntería» (el id no cambia)."
+    ]
+  },
+  {
     "version": "2.37.0",
     "fecha": "2026-11-30",
     "titulo": "Más carácter charro",
@@ -128,19 +143,6 @@
     ],
     "tecnico": [
       "datos-3d/monumentos.json y edificios.json se piden con la huella de su contenido (?v=), que pone herramientas/version.js en js/mapa-3d.js y revisa comprobar-datos. sw.js guarda cada archivo de la web la primera vez y luego lo sirve de la copia, y GitHub Pages deja 10 minutos de caché: sin huella, un móvil podía quedarse con los edificios anteriores."
-    ]
-  },
-  {
-    "version": "2.32.1",
-    "fecha": "2026-11-27",
-    "titulo": "Torre de la catedral entera y centro histórico sin parpadeos en 3D",
-    "usuario": [
-      "La torre de las campanas de la Catedral Nueva sale ya en dorado y entera en el 3D, con su cúpula y su linterna, y la Catedral Vieja con la torre del Gallo también va en dorado.",
-      "Los edificios del centro histórico en piedra de Villamayor ya no parpadean al acercarte o moverte."
-    ],
-    "tecnico": [
-      "edificios-monumentos.js: MAS_EDIFICIOS añade a un monumento otros edificios de OSM (catedrales: la Catedral Vieja, way/59010501, en cuya planta están las partes de la torre); EDIFICIOS_MONUMENTOS lleva «mas». Cada parte va con un solo edificio (piezasDeEdificio apunta las usadas). 1083 piezas.",
-      "El parpadeo era z-fighting: la capa «casco» y los edificios de OpenFreeMap casi a la misma altura, y en los monumentos también la piedra con el dorado. edificios-3d.js ya no pone en piedra los edificios de los monumentos (1467), y ocultarEdificiosTapados3d (antes ocultarBajoTejados3d) esconde por id, en idle, los de OpenFreeMap cuyo centro cae en el centro histórico (enCasco3d)."
     ]
   }
 ]
