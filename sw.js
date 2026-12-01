@@ -1,18 +1,18 @@
 // Service worker: deja la app guardada en el móvil para que funcione sin conexión.
 // No edites VERSION ni ARCHIVOS a mano: los actualiza `node herramientas/version.js`.
-const VERSION = 322;
+const VERSION = 323;
 const CACHE = 'mapa-charro-v' + VERSION;
 // <archivos>
 const ARCHIVOS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'novedades.json?v=2f5b9c9f43',
+  'novedades.json?v=890625e0e7',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'fuentes/alfa-slab-one.woff2',
   'fuentes/lora.woff2',
-  'css/estilos.css?v=48cbe2b733',
+  'css/estilos.css?v=4c269a39a3',
   'js/util.js?v=b3ea84d469',
   'js/medicion.js?v=bd99144da6',
   'js/datos-globales.js?v=575c8ae40d',
@@ -27,7 +27,7 @@ const ARCHIVOS = [
   'js/ruta-contexto.js?v=f67897773e',
   'js/ruta.js?v=24e9786c73',
   'js/ruta-provincia.js?v=1dba6cedc7',
-  'js/logros.js?v=fa825595e8',
+  'js/logros.js?v=c8b47793f4',
   'js/palabras.js?v=aaf06869cb',
   'js/vistas.js?v=328e12b021',
   'js/ubicacion.js?v=f7ee88537d',
@@ -36,7 +36,7 @@ const ARCHIVOS = [
   'js/provincia.js?v=bb3660abf8',
   'js/pueblos.js?v=5c322f20ec',
   'js/perfil.js?v=9311ccb1ef',
-  'js/imagen.js?v=535085a37f',
+  'js/imagen.js?v=3b6ec65d92',
   'js/explorar.js?v=82ca5f6a42',
   'js/cultura.js?v=9cfd245123',
   'js/agenda.js?v=fd791db272',
@@ -60,7 +60,7 @@ const ARCHIVOS = [
   'js/cuenta.js?v=bc6ea470b9',
   'js/fiestas.js?v=c1d6ac0279',
   'js/tamboril.js?v=5cdc27ac8c',
-  'js/boton-charro.js?v=4945cb4845',
+  'js/boton-charro.js?v=73bee9fb85',
   'js/inicio.js?v=b62daa7c8c',
   'js/avisar.js?v=45bc2af670',
   'js/datos/zonas.js?v=93312c76ad',

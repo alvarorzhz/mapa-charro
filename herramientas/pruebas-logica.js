@@ -115,6 +115,29 @@ prueba('Botón charro: un barrio está completo si está pisado y con todos sus 
   igual(completos({ centro: 'v' }, centro), ['centro'], 'el Centro, con todos');
 });
 
+prueba('Botón charro: comarcas y épocas tienen su celebración; los demás logros van juntos', app => {
+  const ci = 0,
+    i = 3, // la etapa de la Repoblación (1102–1217)
+    clave = app('CLAVES_ETAPA')[i],
+    celebraciones = app('celebracionesDeLogros')([
+      { id: 'p', n: 'Primer vítor' },
+      { id: 'co' + ci, n: 'x' },
+      { id: 'ep' + clave, n: 'y' },
+      { id: 'mo1', n: 'Otro' }
+    ]);
+  igual(
+    celebraciones.map(c => [c.titulo, c.texto, c.fecha]),
+    [
+      ['Comarca completa', app('PROVINCIA').com[ci], undefined],
+      ['Época completa', app('ETAPAS')[i][1], app('ETAPAS')[i][0]],
+      ['Logro conseguido', 'Primer vítor (y 1 más)', undefined]
+    ],
+    'comarca, época con sus fechas y el resto juntos'
+  );
+  igual(app('celebracionesDeLogros')([]), [], 'sin logros, nada');
+  igual(app('trazosBotonCharro')().hilos.length, 22, 'doce pétalos, ocho lazos y dos aros');
+});
+
 prueba('Rutas: dificultad por distancia y subida, solo si hay perfil', app => {
   const dificultad = app('dificultadRuta');
   igual(dificultad(2500, { sube: 25 }), 'Fácil', 'corta y llana');

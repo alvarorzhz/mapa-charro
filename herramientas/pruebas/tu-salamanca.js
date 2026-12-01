@@ -208,9 +208,21 @@ prueba('Imagen «Mi Salamanca»', async p => {
   });
   const info = await p.evaluate(async () => {
     const b = await crearImagenMiSalamanca(),
-      img = await createImageBitmap(b);
-    return { tipo: b.type, ancho: img.width, alto: img.height, resumen: resumenProgreso() };
+      img = await createImageBitmap(b),
+      lienzo = new OffscreenCanvas(img.width, img.height),
+      ctx = lienzo.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    // El centro del botón charro de la esquina (la cúpula) es de plata, no del fondo
+    const [r, g, bl] = ctx.getImageData(952, 116, 1, 1).data;
+    return {
+      tipo: b.type,
+      ancho: img.width,
+      alto: img.height,
+      resumen: resumenProgreso(),
+      sello: [r, g, bl]
+    };
   });
+  igual(info.sello, [0x5f, 0x67, 0x70], 'lleva el botón charro de sello en la esquina');
   igual([info.tipo, info.ancho, info.alto], ['image/png', 1080, 1350], 'imagen PNG de 1080×1350');
   igual([info.resumen.pisadas, info.resumen.porVisitar], [2, 1], 'cuenta lo pisado y lo pendiente');
   await p.click('#perfil'); // abre «Tu Salamanca»; la imagen, con su botón

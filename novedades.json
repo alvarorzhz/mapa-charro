@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.39.0",
+    "fecha": "2026-12-01",
+    "titulo": "Más botón charro",
+    "usuario": [
+      "Al completar una comarca de la provincia (todos sus pueblos pisados), el botón charro grande la celebra con su nombre.",
+      "Al pisar todas las zonas de una época de «Salamanca en el tiempo», sale el botón charro con las fechas de la época grabadas debajo.",
+      "La imagen para compartir de «Tu Salamanca» lleva el botón charro como sello en la esquina."
+    ],
+    "tecnico": [
+      "boton-charro.js: trazosBotonCharro() (el dibujo, compartido), pintarBotonCharro(ctx, x, y, r, color) para el lienzo y celebracionesDeLogros(nuevos) (co<n> y ep<clave> con la suya; el resto juntos). Campo fecha en celebrarConBotonCharro (.fecha-grabada).",
+      "imagen.js: sello en (952, 116), color plata en COLORES_IMAGEN. Pruebas en pruebas-logica.js y pruebas/tu-salamanca.js."
+    ]
+  },
+  {
     "version": "2.38.0",
     "fecha": "2026-12-01",
     "titulo": "El botón charro",
@@ -132,17 +146,6 @@
       "edificios-monumentos.js: PLAZAS (los edificios que tocan el place=square de OSM, a menos de 1,5 m) y PUENTES (el man_made=bridge, 3 m sobre el suelo, porque en OSM no tienen altura). piezasDeEdificio(…, vaciar) dibuja la planta sin lo que ocupan sus partes (polygon-clipping), y así quedan los soportales (partes con building:min_level=1). 1145 piezas.",
       "edificios-3d.js: los demás puentes sobre el Tormes (pu: 1, capa «puentes») y las casas a menos de 150 m del centro histórico (c: 2, capa «alrededor», del color de OpenFreeMap).",
       "OpenFreeMap junta varias casas seguidas en un solo edificio (MultiPolygon). enCasco3d mira ahora todas, no solo la primera, y ocultarEdificiosTapados3d usa querySourceFeatures (muy inclinado, queryRenderedFeatures no devolvía nada) y repasa cada tesela al llegar (sourcedata). Los edificios a medias que se escapaban eran los grises que asomaban por la piedra y parpadeaban."
-    ]
-  },
-  {
-    "version": "2.32.2",
-    "fecha": "2026-11-28",
-    "titulo": "Los edificios del 3D se actualizan siempre",
-    "usuario": [
-      "Cuando cambian los edificios del mapa en 3D (como la torre de la catedral), el móvil baja los nuevos en cuanto se actualiza la app, en vez de seguir un rato con los de antes."
-    ],
-    "tecnico": [
-      "datos-3d/monumentos.json y edificios.json se piden con la huella de su contenido (?v=), que pone herramientas/version.js en js/mapa-3d.js y revisa comprobar-datos. sw.js guarda cada archivo de la web la primera vez y luego lo sirve de la copia, y GitHub Pages deja 10 minutos de caché: sin huella, un móvil podía quedarse con los edificios anteriores."
     ]
   }
 ]

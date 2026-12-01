@@ -763,12 +763,7 @@ function conAvisoDeLogros(cambio) {
     barrios.forEach(id =>
       celebrarConBotonCharro({ tipo: 'barrio', titulo: 'Barrio completo', texto: buscarZona(id).n })
     );
-    if (nuevos.length)
-      celebrarConBotonCharro({
-        tipo: 'logro',
-        titulo: 'Logro conseguido',
-        texto: nuevos[0].n + (nuevos.length > 1 ? ' (y ' + (nuevos.length - 1) + ' más)' : '')
-      });
+    celebracionesDeLogros(nuevos).forEach(celebrarConBotonCharro);
   };
   if (nuevos.length || barrios.length) setTimeout(celebrar, 2100);
 }
