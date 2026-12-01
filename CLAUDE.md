@@ -36,7 +36,7 @@ Lógica en `js/`, datos en `js/datos/`, nota en `docs/notas/` entre paréntesis.
 - **Cultura, agenda**: `cultura.js`, `agenda.js`; datos: `cultura.js` (contenido)
 - **Salamanca en el tiempo, desaparecida**: `tiempo.js`, `desaparecida.js`; datos: `tiempo.js`, `desaparecida.js` (contenido)
 - **Detalles escondidos, hora dorada**: `detalles.js`, `hora-dorada.js`; datos: `detalles.js`, `fachadas.js`, `orientacion-fachadas.js` (contenido)
-- **Logros, Tu/Mi Salamanca, juego**: `logros.js`, `perfil.js`, `mi-salamanca-calculos.js` → `-piezas.js` → `mi-salamanca.js`, `imagen.js`, `juego.js` (logros-y-tu-salamanca)
+- **Logros, Tu/Mi Salamanca, juego**: `logros.js`, `boton-charro.js`, `perfil.js`, `mi-salamanca-calculos.js` → `-piezas.js` → `mi-salamanca.js`, `imagen.js`, `juego.js` (logros-y-tu-salamanca)
 - **Palabras, avisar, medición**: `palabras.js`, `avisar.js`, `medicion.js`; datos: `palabras.js` (interfaz)
 - **Estilos y tema**: `css/estilos.css` (tema)
 - **Pruebas**: `herramientas/pruebas-logica.js` (sin navegador), `herramientas/pruebas.js` + `herramientas/pruebas/<zona>.js` (pruebas)

@@ -592,26 +592,32 @@ const CATEGORIAS_LOGRO = [
 ];
 const categoriasAbiertas = new Set(); // las que se han abierto, para que sigan abiertas al repintar
 
-// Ejecuta «cambio» y, si con él se consigue algún logro nuevo, lo anuncia después del aviso del cambio
+// Ejecuta «cambio» y, si con él se consigue algún logro nuevo o se completa un barrio, lo celebra con el botón
+// charro (boton-charro.js) después del aviso del cambio
 function conAvisoDeLogros(cambio) {
   const antes = new Set(
-    calcularLogros()
-      .filter(conseguido)
-      .map(a => a.id)
-  );
+      calcularLogros()
+        .filter(conseguido)
+        .map(a => a.id)
+    ),
+    barriosAntes = new Set(barriosCompletos());
   cambio();
-  const nuevos = calcularLogros().filter(a => conseguido(a) && !antes.has(a.id));
+  const nuevos = calcularLogros().filter(a => conseguido(a) && !antes.has(a.id)),
+    barrios = barriosCompletos().filter(id => !barriosAntes.has(id));
   // Después del aviso del cambio; si hay uno con «Deshacer» a la vista, se espera a que se vaya
-  const avisarLogro = () =>
-    $('#ts').classList.contains('con-accion')
-      ? setTimeout(avisarLogro, 800)
-      : aviso(
-          '🏆 Logro: ' + nuevos[0].n + (nuevos.length > 1 ? ' (y ' + (nuevos.length - 1) + ' más)' : ''),
-          {
-            tipo: 'logro'
-          }
-        );
-  if (nuevos.length) setTimeout(avisarLogro, 2100);
+  const celebrar = () => {
+    if ($('#ts').classList.contains('con-accion')) return setTimeout(celebrar, 800);
+    barrios.forEach(id =>
+      celebrarConBotonCharro({ tipo: 'barrio', titulo: 'Barrio completo', texto: buscarZona(id).n })
+    );
+    if (nuevos.length)
+      celebrarConBotonCharro({
+        tipo: 'logro',
+        titulo: 'Logro conseguido',
+        texto: nuevos[0].n + (nuevos.length > 1 ? ' (y ' + (nuevos.length - 1) + ' más)' : '')
+      });
+  };
+  if (nuevos.length || barrios.length) setTimeout(celebrar, 2100);
 }
 
 // La rana escondida en una esquina del mapa
@@ -621,5 +627,9 @@ $('#fr').onclick = () => {
   guardar();
   actualizar();
   aviso('¡Has encontrado la rana!', { tipo: 'logro' });
-  if (primeraVez) setTimeout(() => aviso('🏆 Logro: Rana a la vista', { tipo: 'logro' }), 2100);
+  if (primeraVez)
+    setTimeout(
+      () => celebrarConBotonCharro({ tipo: 'logro', titulo: 'Logro conseguido', texto: 'Rana a la vista' }),
+      2100
+    );
 };
