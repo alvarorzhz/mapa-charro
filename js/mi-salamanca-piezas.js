@@ -420,12 +420,7 @@ function apartadoVitrina(logros) {
       ...hechos
         .sort((a, b) => (fechaDe.get(b.id) || '').localeCompare(fechaDe.get(a.id) || ''))
         .map(a =>
-          crear(
-            'div',
-            'medalla-vitrina',
-            medallaDecorativa('medalla con', MEDALLAS[a.cat]),
-            crear('b', '', a.n)
-          )
+          crear('div', 'medalla-vitrina', medallaDecorativa('medalla con', medallaDe(a)), crear('b', '', a.n))
         )
     ),
     // Los próximos: tarjetas que llevan a su categoría, abierta
@@ -436,7 +431,7 @@ function apartadoVitrina(logros) {
         const b = crear(
           'button',
           'objetivo',
-          medallaDecorativa('medalla', MEDALLAS[a.cat]),
+          medallaDecorativa('medalla', medallaDe(a)),
           crear('span', 'texto', crear('b', '', a.n), crear('small', '', a.d)),
           crear('span', 'cuenta', a.c + ' de ' + a.m),
           barra(a.c / a.m)

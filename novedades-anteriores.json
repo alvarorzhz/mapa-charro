@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.32.0",
+    "fecha": "2026-11-27",
+    "titulo": "Catedrales y Clerecía con sus tejados en 3D",
+    "usuario": [
+      "Los monumentos de la capital tienen ahora tejados de verdad en el 3D: las cúpulas y los chapiteles de las catedrales y de la Clerecía, y los tejados a dos aguas de sus naves, en vez de bloques planos.",
+      "El 3D pesa menos al abrir la app: los edificios de los monumentos solo se descargan al entrar en el 3D."
+    ],
+    "tecnico": [
+      "herramientas/edificios-osm.js: piezasConTejado hace los tejados con roof:shape y roof:height de OSM (dome, onion, pyramidal, cone, hipped, gabled) en 5 rodajas cada vez más estrechas (las de dos aguas, solo de lado, según el lado más largo o roof:orientation). edificios-monumentos.js lo usa: 962 piezas.",
+      "Las piezas van a datos-3d/monumentos.json (~320 KB, ~25 KB comprimido), que el 3D pide al abrirse; js/datos/edificios-monumentos.js solo dice qué monumento tiene edificio (de 91 KB a 1,7 KB al arrancar).",
+      "js/mapa-3d.js: ocultarBajoTejados3d esconde por id, al quedarse quieto el mapa, los edificios de OpenFreeMap que suben más que una rodaja de tejado en su centro (asomaban por las cúpulas)."
+    ]
+  },
+  {
     "version": "2.31.0",
     "fecha": "2026-11-27",
     "titulo": "Centro histórico en piedra y monumentos de la provincia en 3D",

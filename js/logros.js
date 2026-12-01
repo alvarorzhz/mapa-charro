@@ -229,7 +229,7 @@ function calcularLogros() {
     {
       id: 'j8',
       cat: 'reto',
-      n: 'Buen ojo',
+      n: 'Puntería',
       d: 'Saca 800 puntos o más en una partida',
       c: j.m >= 800 ? 1 : 0,
       m: 1
@@ -402,11 +402,164 @@ const MEDALLAS = {
   lectura: 'M2 5c3-1 7-1 10 1.5C15 4 19 4 22 5v14c-3-1-7-1-10 1.5C9 18 5 18 2 19zM12 6.5v14',
   compartir: 'M3 10v4h3l8 5V5L6 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11',
   palabras: 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',
+  // Pictogramas de cada logro (ICONO_LOGRO): que no se repitan entre los de una misma familia
+  brocha: 'M12 2.5V9M9 9h6v3H9zM9 12c0 3.5-.8 6-2 9h10c-1.2-3-2-5.5-2-9M12 16v5',
+  prismaticos:
+    'M3 16.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M14 16.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M4 15l2-9h3l1 10M20 15l-2-9h-3l-1 10M10 12h4',
+  poste: 'M12 2.5v19M9 21.5h6M12 5h7l2 2.25-2 2.25h-7M12 11.5H5l-2 2.25L5 16h7',
+  mitad: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 3v18M12 7h7.5M12 10h8.8M12 14h8.8M12 17h7.5',
+  sombrero:
+    'M2 16c0 1.7 4.5 3 10 3s10-1.3 10-3-4.5-2.5-10-2.5S2 14.3 2 16zM7 15V9.5C7 7 9 5.5 12 5.5s5 1.5 5 4V15M7 12.5c3 .8 7 .8 10 0',
+  casas: 'M2 21h20M3 21V11l4-4 4 4v10M11 21V8l5-5 5 5v13M6 14h2M6 17.5h2M14 11h4M14 15h4',
+  catedral: 'M3 21h18M5 21v-8h5M10 21V8l2.5-5L15 8v13M15 13h4v8M12.5 21v-3M11.5 11h2',
+  norte: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 5.5 15 12l-3 1.5L9 12zM12 13.5V18',
+  este: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M18.5 12 12 15l-1.5-3L12 9zM10.5 12H6',
+  oeste: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M5.5 12 12 9l1.5 3L12 15zM13.5 12H18',
+  sur: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 18.5 9 12l3-1.5 3 1.5zM12 10.5V6',
+  vuelta: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5M11 12a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+  diana:
+    'M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M9.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 2v3M12 19v3M2 12h3M19 12h3',
+  suela:
+    'M9.5 2.5c3 0 4.5 2.5 4.5 6 0 2.5-1 4-1 6.5 0 3.5-1 6.5-3.5 6.5S6 19 6 15.5c0-2-1-4-1-7 0-3.5 1.5-6 4.5-6zM8 16.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M7.5 7h4.5M7.5 10.5h4.5',
+  libros: 'M4 4h4v17H4zM8 6h4v15H8zM13 5.5l3.8-1 4 15.5-3.8 1zM4 8h4M8 10h4',
+  reloj: 'M6 2.5h12M6 21.5h12M7 2.5c0 5 5 6 5 9.5s-5 4.5-5 9.5M17 2.5c0 5-5 6-5 9.5s5 4.5 5 9.5M9.5 18.5h5',
+  choza: 'M2 20.5h20M4.5 20.5V13M19.5 20.5V13M3 13.5 12 5l9 8.5M10 20.5v-4a2 2 0 0 1 4 0v4M12 5V3',
+  arco: 'M2.5 6h19M3 9h18M4 9v12M20 9v12M3 21h4M17 21h4M4 6V4h16v2M8 21v-6a4 4 0 0 1 8 0v6',
+  corona: 'M4 18h16M4 18 3 8l5 4 4-6 4 6 5-4-1 10M4 21h16M12 14.5h.01',
+  birrete: 'M2 9l10-4.5L22 9l-10 4.5zM6 11v5c1.5 1.5 3.5 2 6 2s4.5-.5 6-2v-5M22 9v6',
+  pluma: 'M20.5 3.5C12 4 7 10 5.5 18.5M20.5 3.5c-.5 7-5.5 12-13 13M3.5 21l2-2.5M11 11.5l-2.5-1',
+  soportales:
+    'M2 20.5h20M3 20.5V6h18v14.5M2 6h20M3 10h18M5.5 20.5v-4a2.5 2.5 0 0 1 5 0v4M13.5 20.5v-4a2.5 2.5 0 0 1 5 0v4',
+  canon:
+    'M3 9.5 17 5l1.5 4.5L5 14zM18 5.8l2.5-.8.9 2.8-2.5.8M5 16.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M8.5 16.5h.01M2 21h20',
+  tren: 'M3 17V9h8v8M11 12h7l2.5 5M5 9V5h4v4M14 12V7h2v5M2 17h19M5.5 19.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M14.5 19.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M5 12h4',
+  fabrica: 'M2 21h20M3 21V11l5 3v-3l5 3v-3l5 3M18 21V4h3v17M7 18h2M12 18h2',
+  radio: 'M3 9h18v11H3zM7 9l9-5M7.5 14.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M15 12.5h3M15 15h3M15 17.5h3',
+  torres:
+    'M2 21h20M4 21V10h6v11M10 21V4h6v17M16 21v-8h4v8M12.5 7.5h1M12.5 11h1M12.5 14.5h1M6.5 13.5h1M6.5 17h1',
+  entrada: 'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2M15 11v2M15 15v2',
+  camara: 'M3 8h4l2-3h6l2 3h4v12H3zM8.5 13.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0',
+  concha:
+    'M12 20.5 3 11c0-4.5 4-7.5 9-7.5s9 3 9 7.5zM12 20.5V3.5M12 20.5 7.5 4.5M12 20.5l4.5-16M12 20.5 4 7.5M12 20.5l8-13',
+  salomonica: 'M8.5 3h7M8.5 21h7M10 3c4 2-4 4 0 6s-4 4 0 6-4 4 0 6M14 3c-4 2 4 4 0 6s4 4 0 6 4 4 0 6',
+  romanico: 'M5 21V10a7 7 0 0 1 14 0v11zM2.5 21h19M9 21v-8a3 3 0 0 1 6 0v8',
+  gotico:
+    'M5 21V11c0-5 4-7.5 7-9 3 1.5 7 4 7 9v10zM2.5 21h19M9.5 21v-8c0-2 1.2-3.5 2.5-4.5 1.3 1 2.5 2.5 2.5 4.5v8',
+  cupula: 'M3 21h18M5 21v-6h14v6M5 15a7 7 0 0 1 14 0M12 8V3M10.5 4.5h3M9 21v-3M15 21v-3',
+  lirio:
+    'M12 21v-9M12 12c-4 0-6-3-6-7 3 0 6 2 6 7zm0 0c4 0 6-3 6-7-3 0-6 2-6 7zM12 17c-2.5 0-4.5-1-5.5-3M12 17c2.5 0 4.5-1 5.5-3',
+  coche: 'M3 16v-4l2.5-5h13l2.5 5v4zM3 12h18M5 16v2.5M19 16v2.5M6.5 14h.01M17.5 14h.01',
+  meta: 'M5 21V3M5 4h14v9H5M5 8.5h14M9.5 4v9M14 4v9',
+  mochila: 'M6 9a6 6 0 0 1 12 0v11H6zM9 4V3h6v1M6 13h12M10 13v2.5h4V13',
+  montana: 'M2 20l7-12 4 6 3-4 6 10zM7.5 10.5 9 12l1.5-1.5',
+  globo: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3c3 3 3.5 15 0 18M12 3c-3 3-3.5 15 0 18',
+  carretera: 'M9 3 4 21M15 3l5 18M12 5v2.5M12 10.5v3M12 16.5V20',
+  pregunta: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
+  tresEnRaya: 'M9 3.5v17M15 3.5v17M3.5 9h17M3.5 15h17M4.5 19.5l15-15',
+  calendario:
+    'M3 6h18v15H3zM3 10h18M8 3.5v4M16 3.5v4M7 14h.01M10.3 14h.01M13.6 14h.01M17 14h.01M7 17.5h.01M10.3 17.5h.01M13.6 17.5h.01',
+  llama:
+    'M12 21.5c-4 0-6.5-2.8-6.5-6.5 0-4 3-6 4-10 2 1.5 3 3.5 3 5.5 1-.7 1.8-2 2-3.5 2 2 4 4.5 4 8 0 3.7-2.5 6.5-6.5 6.5zM12 21.5c-1.7 0-3-1.2-3-3 0-2 1.5-3 2-4.5 1.5 1 4 2.5 4 4.5 0 1.8-1.3 3-3 3z',
+  pleno: 'M2 12.5l4.5 4.5L15 7.5M10.5 15.5 12 17l9.5-10.5',
+  foto: 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M15.5 8.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
+  ojo: 'M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+  lince:
+    'M5 9.5 4 3l5 3.5h6L20 3l-1 6.5c1.3 1.6 2 3.4 2 5.5 0 3.5-4 6-9 6s-9-2.5-9-6c0-2.1.7-3.9 2-5.5zM4 3V1.5M20 3V1.5M9 12.5h.01M15 12.5h.01M10.5 16l1.5 1 1.5-1',
+  fantasma:
+    'M5 21V10a7 7 0 0 1 14 0v11l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2zM9.5 10.5h.01M14.5 10.5h.01M10.5 14a2 2 0 0 0 3 0',
+  pajaro:
+    'M3 13c2 0 3.5-1 4.5-3A5 5 0 0 1 17 9.5l3.5-1-2.5 2.5c0 4.5-3.5 8-8.5 8C6 19 4 16.5 3 13zM14.5 9.5h.01M9 19l-1 2.5M12 18.5l1 3',
+  abecedario: 'M4 4h13a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3zM4 18a3 3 0 0 1 3-3h13M9 12l3-6.5 3 6.5M10 10h4',
+  salida: 'M4 4h11l5 5-5 5H4zM12 14v7.5M9 21.5h6M7.5 9h6M11 6.5 13.5 9 11 11.5',
+  sombrilla: 'M3 11a9 9 0 0 1 18 0zM12 11v8.5a2 2 0 0 1-4 0M12 2v2',
+  mapaHecho: 'M3 6l6-2.5 6 2.5 6-2.5v8M3 6v14.5L9 18l4 1.7M9 3.5V18M15 6v6M14.5 18l2.5 2.5 4.5-5',
+  casita: 'M3 11 12 4l9 7M5 9.5V20h14V9.5M10 20v-5h4v5',
+  espadana:
+    'M4 21V10l8-7 8 7v11M2 21h20M9 13V9.5a3 3 0 0 1 6 0V13zM10.5 12c0-1.2.6-2 1.5-2s1.5.8 1.5 2zM10 21v-4h4v4',
+  escudo: 'M4 4h16v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10zM12 4v17M4 11h16',
+  toro: 'M3 5c0 3 2 4.5 5 4.5M21 5c0 3-2 4.5-5 4.5M8 9.5h8l-.5 6c-.3 3-1.7 5-3.5 5s-3.2-2-3.5-5zM8 10.5 5.5 12M16 10.5l2.5 1.5M10 17.5h.01M14 17.5h.01M9.8 12.5h.01M14.2 12.5h.01',
   // La de «logros» del marcador y el trofeo de lo que no tiene categoría
   logros:
     'M8 2.5l2.5 6M16 2.5l-2.5 6M7 15a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-1-1.8 1 .35-2L9.1 14.6l2-.3z',
   trofeo: 'M7 3h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5v4'
 };
+// Cada logro con su pictograma (si no está aquí, el de su categoría): los de una misma serie no se repiten
+const ICONO_LOGRO = {
+  p: 'brocha',
+  e: 'prismaticos',
+  z25: 'poste',
+  h: 'mitad',
+  t: 'sombrero',
+  k0: 'catedral',
+  k1: 'norte',
+  k2: 'este',
+  k3: 'oeste',
+  k4: 'sur',
+  k5: 'vuelta',
+  gr: 'casas',
+  g1: 'diana',
+  g15: 'suela',
+  flt: 'libros',
+  et: 'reloj',
+  mo1: 'entrada',
+  mo5: 'camara',
+  'ru-todas': 'meta',
+  rh1: 'mochila',
+  rh3: 'montana',
+  rht: 'globo',
+  rhp: 'carretera',
+  jn1: 'pregunta',
+  jn10: 'trofeo',
+  jr3: 'tresEnRaya',
+  jr7: 'calendario',
+  jr30: 'llama',
+  j10: 'pleno',
+  ms: 'foto',
+  de5: 'ojo',
+  deall: 'lince',
+  noall: 'fantasma',
+  pam: 'pajaro',
+  pat: 'abecedario',
+  p1: 'salida',
+  pu10: 'sombrilla',
+  p100: 'mapaHecho',
+  pe1: 'casita',
+  pe10: 'espadana',
+  pfi: 'escudo',
+  tch: 'toro'
+};
+// Las épocas de «Salamanca en el tiempo», por su clave fija (CLAVES_ETAPA), y los estilos de monumento
+const ICONO_ETAPA = {
+  0: 'choza',
+  1: 'arco',
+  7: 'corona',
+  2: 'epoca',
+  3: 'birrete',
+  8: 'pluma',
+  9: 'soportales',
+  10: 'canon',
+  4: 'tren',
+  5: 'fabrica',
+  11: 'radio',
+  6: 'torres'
+};
+const ICONO_ESTILO = {
+  plateresco: 'concha',
+  barroco: 'salomonica',
+  romanico: 'romanico',
+  gotico: 'gotico',
+  renacentista: 'cupula',
+  modernista: 'lirio'
+};
+function medallaDe(a) {
+  const clave =
+    ICONO_LOGRO[a.id] ||
+    (/^ep\d+$/.test(a.id) && ICONO_ETAPA[a.id.slice(2)]) ||
+    (a.id.startsWith('es-') && ICONO_ESTILO[a.id.slice(3).replace(/-/g, '')]) ||
+    (a.id.startsWith('ru-') && RUTAS_PROVINCIA.some(r => 'ru-' + r.id == a.id) && 'coche') ||
+    a.cat;
+  return MEDALLAS[clave];
+}
 // Un logro conseguido no se pierde porque la app crezca: j.lg apunta con cuántas cosas se consiguió
 // ({ id: m }) y sigue conseguido mientras no se quite nada de lo que lo dio (apuntarLogros, al guardar)
 const conseguido = a => a.c >= a.m || (datoJ('lg', {})[a.id] > 0 && a.c >= datoJ('lg', {})[a.id]);
@@ -500,7 +653,7 @@ function pintarLogros() {
   linea.removeAttribute('tabindex'); // en el HTML no se alcanza con el tabulador hasta tener contenido
   if (sig) {
     linea.append(
-      medallaDecorativa('medalla', MEDALLAS[sig.cat]),
+      medallaDecorativa('medalla', medallaDe(sig)),
       crear(
         'span',
         'texto',
@@ -558,7 +711,7 @@ function listaDeLogros(logros = calcularLogros()) {
           crear(
             'div',
             'ac' + (hecho ? ' ok' : ''),
-            medallaDecorativa('medalla', MEDALLAS[a.cat]),
+            medallaDecorativa('medalla', medallaDe(a)),
             crear(
               'div',
               'texto',

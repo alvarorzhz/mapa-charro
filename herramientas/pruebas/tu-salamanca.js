@@ -94,6 +94,21 @@ prueba(
       await p.evaluate(() => calcularLogros().length),
       'todos los logros en su pestaña'
     );
+    // Cada medalla con su pictograma: solo se repite entre rutas del mismo tipo y entre comarcas
+    const repetidas = await p.evaluate(() => {
+      const familia = a =>
+          /^co\d+$/.test(a.id) ? 'comarca' : /^ru-/.test(a.id) && a.id != 'ru-todas' ? 'ruta' : a.id,
+        visto = new Map();
+      return calcularLogros()
+        .filter(a => {
+          const d = medallaDe(a),
+            otro = visto.get(d);
+          visto.set(d, otro || familia(a));
+          return !d || (otro && otro != familia(a));
+        })
+        .map(a => a.n);
+    });
+    igual(repetidas.join(', '), '', 'medallas sin pictogramas repetidos');
     cierto((await texto(p, '#info')).includes('Partidas'), 'y el juego');
     // Con la cuenta de Claude (o de Google) saluda por el nombre, que no se guarda en el progreso
     await p.evaluate(() => {
