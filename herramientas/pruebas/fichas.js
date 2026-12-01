@@ -200,6 +200,51 @@ prueba('Los avisos no tapan la ficha', async (p, url) => {
   cierto(abajoAviso <= techo, 'el aviso queda por encima (en el móvil, de toda la ficha)');
 });
 
+prueba('Botón charro: celebra el barrio completo y el logro, sin estorbar', async (p, url) => {
+  await p.clock.install();
+  // El Arrabal tiene un solo monumento, el Puente Romano: visto el puente, pisar el barrio lo completa
+  await p.goto(url + '#monumento/puenteromano');
+  await p.click('.bt button[data-s=v]');
+  await p.clock.runFor(6000); // que pase lo que celebre el primer monumento
+  await p.evaluate(() => document.querySelectorAll('.celebracion-charra').forEach(e => e.remove()));
+  await p.goto(url + '#arrabal');
+  await p.click('.bt button[data-s=v]');
+  cierto(!(await p.$('.celebracion-charra')), 'no tapa el aviso del vítor');
+  await p.clock.runFor(2200);
+  igual(await p.$eval('.celebracion-charra', e => e.getAttribute('role')), 'status', 'lo lee el lector');
+  igual(await p.$$eval('.celebracion-charra .hilo', a => a.length), 20, 'doce pétalos y ocho lazos');
+  cierto(
+    await p.$eval('.celebracion-charra', e => getComputedStyle(e).pointerEvents == 'none'),
+    'no recibe toques: no estorba'
+  );
+  // Van uno detrás de otro; un toque en cualquier sitio cierra el que está y sale el siguiente
+  const vistos = [];
+  for (let i = 0; i < 6 && (await p.$('.celebracion-charra')); i++) {
+    vistos.push(
+      await p.$eval(
+        '.celebracion-charra',
+        e =>
+          (e.classList.contains('grande') ? 'grande: ' : 'pequeño: ') + e.querySelector('strong').textContent
+      )
+    );
+    await p.mouse.click(5, 5);
+    await p.clock.runFor(300);
+  }
+  const barrio = vistos.indexOf('pequeño: Arrabal'),
+    logro = vistos.indexOf('grande: Primer vítor');
+  cierto(
+    barrio >= 0 && logro > barrio,
+    'el barrio completo en pequeño y luego el logro en grande: ' + vistos
+  );
+  // Sin tocar, se va solo
+  await p.evaluate(() =>
+    celebrarConBotonCharro({ tipo: 'logro', titulo: 'Logro conseguido', texto: 'Prueba' })
+  );
+  cierto(await p.$('.celebracion-charra.grande'), 'sale');
+  await p.clock.runFor(3600);
+  cierto(!(await p.$('.celebracion-charra')), 'y se va solo');
+});
+
 prueba('Monumentos', async (p, url) => {
   await p.goto(url + '#monumento/catedrales');
   igual(await texto(p, '#nm'), 'Catedrales Nueva y Vieja', 'abre el monumento');

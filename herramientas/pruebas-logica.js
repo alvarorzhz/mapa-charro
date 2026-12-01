@@ -19,7 +19,8 @@ const LOGICA = [
   'js/agenda.js',
   'js/fiestas.js',
   'js/hora-dorada.js',
-  'js/mi-salamanca-calculos.js'
+  'js/mi-salamanca-calculos.js',
+  'js/boton-charro.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -95,6 +96,25 @@ prueba('Textos: sin tildes y en minúsculas, y slugs', app => {
 });
 
 // --- Contexto de las rutas (ruta-contexto.js) ---------------------------
+prueba('Botón charro: un barrio está completo si está pisado y con todos sus monumentos vistos', app => {
+  const delBarrio = id =>
+      app('MONUMENTOS')
+        .filter(m => m.zona == id)
+        .map(m => m.id),
+    arrabal = delBarrio('arrabal'),
+    centro = delBarrio('centro');
+  cierto(arrabal.length == 1 && centro.length > 1, 'el Arrabal tiene un monumento y el Centro varios');
+  const completos = app('barriosCompletos');
+  igual(
+    completos({ arrabal: 'v', centro: 'v', tejares: 'v' }, [...arrabal, centro[0]]),
+    ['arrabal'],
+    'solo el Arrabal'
+  );
+  igual(completos({ arrabal: 'q' }, arrabal), [], '«Quiero ir» no cuenta');
+  igual(completos({ tejares: 'v' }, []), [], 'un barrio sin monumentos no se completa así');
+  igual(completos({ centro: 'v' }, centro), ['centro'], 'el Centro, con todos');
+});
+
 prueba('Rutas: dificultad por distancia y subida, solo si hay perfil', app => {
   const dificultad = app('dificultadRuta');
   igual(dificultad(2500, { sube: 25 }), 'Fácil', 'corta y llana');
