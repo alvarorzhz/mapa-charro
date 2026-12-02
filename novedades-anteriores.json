@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.32.2",
+    "fecha": "2026-11-28",
+    "titulo": "Los edificios del 3D se actualizan siempre",
+    "usuario": [
+      "Cuando cambian los edificios del mapa en 3D (como la torre de la catedral), el móvil baja los nuevos en cuanto se actualiza la app, en vez de seguir un rato con los de antes."
+    ],
+    "tecnico": [
+      "datos-3d/monumentos.json y edificios.json se piden con la huella de su contenido (?v=), que pone herramientas/version.js en js/mapa-3d.js y revisa comprobar-datos. sw.js guarda cada archivo de la web la primera vez y luego lo sirve de la copia, y GitHub Pages deja 10 minutos de caché: sin huella, un móvil podía quedarse con los edificios anteriores."
+    ]
+  },
+  {
     "version": "2.32.1",
     "fecha": "2026-11-27",
     "titulo": "Torre de la catedral entera y centro histórico sin parpadeos en 3D",

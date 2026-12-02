@@ -40,7 +40,7 @@ Reglas para ampliar la app:
 | 21 | `provincia.js` | — | `util.js`, `medicion.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `mapa.js`, `ficha.js`, `logros.js`, `vistas.js`, `ubicacion.js`, `mapa-3d.js`, `pueblos.js`, `cultura.js`, `enlaces.js`, `tamboril.js` | 13 |
 | 22 | `pueblos.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `mapa-vias.js`, `ficha.js`, `monumentos.js`, `ruta.js`, `ruta-provincia.js`, `logros.js`, `vistas.js`, `ubicacion.js`, `provincia.js`, `cultura.js`, `tiempo.js`, `enlaces.js` | 11 |
 | 23 | `perfil.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `monumentos.js`, `ruta.js`, `logros.js`, `detalles.js`, `cuenta.js` | 5 |
-| 24 | `imagen.js` | — | `util.js`, `estado.js`, `logros.js`, `enlaces.js` | 10 |
+| 24 | `imagen.js` | — | `util.js`, `estado.js`, `logros.js`, `enlaces.js`, `boton-charro.js` | 10 |
 | 25 | `explorar.js` | `util.js` | `medicion.js`, `datos-globales.js`, `estado.js`, `ficha.js`, `monumentos.js`, `ruta.js`, `logros.js`, `pueblos.js`, `cultura.js`, `detalles.js`, `hora-dorada.js`, `desaparecida.js`, `noche.js`, `enlaces.js` | 8 |
 | 26 | `cultura.js` | `util.js` | `datos-globales.js`, `estado.js`, `ficha.js`, `monumentos.js`, `ruta.js`, `ruta-provincia.js`, `vistas.js`, `provincia.js`, `pueblos.js`, `agenda.js`, `tiempo.js`, `enlaces.js` | 14 |
 | 27 | `agenda.js` | — | `util.js`, `datos-globales.js`, `ficha.js`, `ruta.js`, `imagen.js`, `cultura.js`, `enlaces.js` | 7 |
@@ -64,7 +64,7 @@ Reglas para ampliar la app:
 | 45 | `cuenta.js` | `util.js` | `datos-globales.js`, `estado.js`, `guardado.js`, `ubicacion.js`, `imagen.js` | 5 |
 | 46 | `fiestas.js` | — | `util.js`, `datos-globales.js`, `cultura.js`, `agenda.js` | 1 |
 | 47 | `tamboril.js` | — | `util.js` | 5 |
-| 48 | `boton-charro.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `logros.js` | 2 |
+| 48 | `boton-charro.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `logros.js` | 3 |
 | 49 | `inicio.js` | `util.js`, `medicion.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `mapa.js`, `mapa-fondo.js`, `mapa-vias.js`, `mapa-vista.js`, `ficha.js`, `monumentos.js`, `ruta-contexto.js`, `ruta.js`, `ruta-provincia.js`, `logros.js`, `palabras.js`, `vistas.js`, `ubicacion.js`, `mapa-real.js`, `mapa-3d.js`, `provincia.js`, `pueblos.js`, `perfil.js`, `explorar.js`, `cultura.js`, `agenda.js`, `detalles.js`, `hora-dorada.js`, `hoy.js`, `mi-salamanca-calculos.js`, `mi-salamanca-piezas.js`, `mi-salamanca.js`, `juego.js`, `bienvenida.js`, `tiempo.js`, `desaparecida.js`, `noche.js`, `enlaces.js`, `cuenta.js`, `fiestas.js`, `tamboril.js`, `boton-charro.js` | `imagen.js`, `paseo.js` | 0 |
 | 50 | `avisar.js` | `util.js` | `estado.js`, `imagen.js`, `enlaces.js` | 1 |
 

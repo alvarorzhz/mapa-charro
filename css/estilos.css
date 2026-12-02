@@ -6901,6 +6901,26 @@ label,
     serif;
   font-weight: normal;
 }
+.fecha-grabada {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--plata) 45%, transparent);
+  font:
+    var(--letra-media) 'Alfa Slab One',
+    Georgia,
+    serif;
+  letter-spacing: 0.12em;
+  color: var(--plata);
+  /* Grabada: una línea clara debajo, como el bisel de un corte en la plata */
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+  animation: celebracion-dentro-fecha 0.4s ease-out 1.25s both;
+}
+@keyframes celebracion-dentro-fecha {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+}
 .pequena .celebracion-texto {
   text-align: left;
   white-space: nowrap;

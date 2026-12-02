@@ -8,6 +8,7 @@ const COLORES_IMAGEN = {
   tinta: '#35240f',
   rojo: '#a8221c',
   oro: '#7c5410',
+  plata: '#5f6770',
   linea: '#6e4f22',
   rio: '#7ea2ad',
   tarjeta: '#f1e4bd',
@@ -180,6 +181,9 @@ async function crearImagenMiSalamanca() {
   ctx.fillStyle = C.tinta;
   ctx.font = '400 34px Lora, Georgia, serif';
   ctx.fillText('Mapa charro · lo que he pisado de la ciudad', 72, 186);
+
+  // El botón charro, como un sello en la esquina (boton-charro.js)
+  pintarBotonCharro(ctx, 952, 116, 68, C.plata);
 
   dibujarMapaImagen(ctx, 60, 222, 960, 770);
 
