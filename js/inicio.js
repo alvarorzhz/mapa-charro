@@ -88,8 +88,8 @@ async function mostrarNovedadesNuevas() {
   const botones = document.querySelectorAll('.modal .botones button');
   botones[botones.length - 1].focus({ preventScroll: true });
 }
-// Versión al pie de la página: la de package.json (1.4.0) y, entre paréntesis, el número interno que sube
-// herramientas/version.js en cada cambio (el de sw.js, que hace que el móvil baje los archivos nuevos).
+// Versión al pie de la página: la de package.json (1.4.0) y, entre paréntesis, la interna que pone
+// herramientas/version.js al publicar (la huella de todo lo que se guarda, que hace que el móvil baje lo nuevo).
 // Al pulsarla salen las novedades de cada versión (novedades.json, los puntos para el usuario).
 {
   const meta = document.querySelector('meta[name="version"]'),

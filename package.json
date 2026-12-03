@@ -1,15 +1,15 @@
 {
   "name": "mapa-charro",
-  "version": "2.39.0",
+  "version": "2.39.1",
   "private": true,
   "description": "Mapa charro de Salamanca: barrios de la capital, pueblos de la provincia, rutas, curiosidades y dónde comer",
   "scripts": {
-    "version-nueva": "node herramientas/version.js",
+    "novedades": "node herramientas/novedades.js",
     "comprobar": "node herramientas/comprobar-datos.js",
     "dependencias": "node herramientas/dependencias.js",
     "pruebas": "node herramientas/pruebas.js",
     "pruebas-logica": "node herramientas/pruebas-logica.js",
-    "antes-del-commit": "node herramientas/version.js && node herramientas/dependencias.js && node herramientas/comprobar-datos.js && eslint . && node herramientas/pruebas-logica.js && node herramientas/pruebas.js",
+    "antes-del-commit": "node herramientas/novedades.js && node herramientas/dependencias.js && node herramientas/comprobar-datos.js && eslint . && node herramientas/pruebas-logica.js && node herramientas/pruebas.js",
     "formato": "prettier --write \"js/**/*.js\" sw.js \"herramientas/**/*.js\" \"css/**/*.css\"",
     "revisar": "eslint .",
     "revisar-enlaces": "node herramientas/revisar-enlaces.js"

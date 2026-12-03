@@ -25,17 +25,21 @@ const TIPOS = {
   '.webmanifest': 'application/manifest+json'
 };
 
-// Servidor estático mínimo en localhost (el modo sin conexión necesita localhost o https)
+// Servidor estático mínimo en localhost (el modo sin conexión necesita localhost o https). Sirve la web como
+// se publica: index.html, sw.js y los que llevan huellas, sellados en memoria (herramientas/version.js)
+const SELLADOS = require('./version').sellar(RAIZ).archivos;
 function servir() {
   const srv = http.createServer((req, res) => {
     let f = decodeURIComponent(req.url.split('?')[0]);
     if (f.endsWith('/')) f += 'index.html';
-    const ruta = path.join(RAIZ, f);
+    const ruta = path.join(RAIZ, f),
+      sellado = SELLADOS[path.relative(RAIZ, ruta).split(path.sep).join('/')];
     if (!ruta.startsWith(RAIZ) || !fs.existsSync(ruta)) {
       res.writeHead(404);
       return res.end();
     }
     res.writeHead(200, { 'Content-Type': TIPOS[path.extname(ruta)] || 'application/octet-stream' });
+    if (sellado != null) return res.end(sellado);
     fs.createReadStream(ruta).pipe(res);
   });
   return new Promise(ok => srv.listen(0, '127.0.0.1', () => ok(srv)));
