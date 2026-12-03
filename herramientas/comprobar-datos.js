@@ -611,7 +611,8 @@ for (const id in D.EPOCA_ZONA) {
 
 // --- index.html y sw.js -------------------------------------------------------
 const html = leer('index.html');
-const enlazados = [...html.matchAll(/(?:src|href)="([^"#:]+?)(\?v=([0-9a-f]+))?"/g)];
+// En el repositorio, cada ?v= va vacío (lo rellena version.js al publicar)
+const enlazados = [...html.matchAll(/(?:src|href)="([^"#:]+?)(\?v=([0-9a-f]*))?"/g)];
 enlazados.forEach(m => comprobar(existe(m[1]), `index.html enlaza ${m[1]}, que no existe`));
 // La frase de arriba cuenta lo mismo que el marcador: barrios, pueblos y el resto de la provincia
 const barrios = D.ZONAS.filter(z => z[3] < 5).length,
@@ -620,27 +621,35 @@ comprobar(
   html.includes(`class="sub">${barrios} barrios, ${pueblosMapa} pueblos y el resto de la provincia.`),
   `index.html: la frase de arriba debe decir «${barrios} barrios, ${pueblosMapa} pueblos y el resto de la provincia»`
 );
-// Cada ?v= es la huella del contenido de su archivo (herramientas/version.js): si no cuadra, el móvil
-// seguiría usando la copia vieja
+// Las huellas (?v=), la versión y la lista de sw.js se ponen al publicar (herramientas/version.js): en el
+// repositorio van sin sellar, para que dos cambios a la vez no choquen en las mismas líneas
+const { sellar, SIN_SELLAR } = require('./version');
+for (const [f, sinSellar] of Object.entries(SIN_SELLAR))
+  comprobar(
+    sinSellar(leer(f)),
+    `${f} está sellado (huellas ?v=, versión o lista de sw.js): en el repositorio va sin sellar. ` +
+      'Deshazlo con git checkout origin/main -- ' +
+      f +
+      ' y vuelve a hacer tus cambios (version.js sella solo copias, ver docs/notas/publicar.md)'
+  );
+// Lo demás se mira sobre la web como se publica, sellada en memoria
+const RECUERDA_VERSION = ': revisa herramientas/version.js';
+let sellado = null;
+try {
+  sellado = sellar(RAIZ);
+} catch (e) {
+  mal('No se puede sellar la web para publicarla: ' + e.message);
+}
+const htmlSellado = sellado ? sellado.archivos['index.html'] : html,
+  sw = sellado ? sellado.archivos['sw.js'] : leer('sw.js');
 const huella = f =>
   require('crypto')
     .createHash('sha256')
     .update(fs.readFileSync(path.join(RAIZ, f)))
     .digest('hex')
     .slice(0, 10);
-const RECUERDA_VERSION = ': ejecuta node herramientas/version.js';
-enlazados
-  .filter(m => m[3] && existe(m[1]))
-  .forEach(m =>
-    comprobar(m[3] == huella(m[1]), `index.html: ${m[1]} ha cambiado y su ?v= no` + RECUERDA_VERSION)
-  );
-const sw = leer('sw.js');
-const v = (sw.match(/const VERSION = (\d+);/) || [])[1];
-comprobar(
-  html.includes('<meta name="version-interna" content="' + v + '">'),
-  'sw.js no tiene la versión interna de index.html' + RECUERDA_VERSION
-);
-enlazados
+const enlazadosSellados = [...htmlSellado.matchAll(/(?:src|href)="([^"#:]+?)(\?v=([0-9a-f]+))?"/g)];
+enlazadosSellados
   .filter(m => m[3])
   .forEach(m =>
     comprobar(sw.includes("'" + m[1] + '?v=' + m[3] + "'"), `sw.js no guarda ${m[1]} para usar sin conexión`)
@@ -650,10 +659,10 @@ enlazados
 // todo lo de img/ e icons/, las fotos de las fichas y los iconos del manifest
 const listaSw = (sw.match(/\/\/ <archivos>([\s\S]*?)\/\/ <\/archivos>/) || [null, ''])[1],
   enSw = new Set([...listaSw.matchAll(/'([^']+)'/g)].map(m => m[1]));
-comprobar(enSw.size > 0, 'sw.js no tiene lista de archivos: ejecuta node herramientas/version.js');
+comprobar(enSw.size > 0, 'sw.js no tiene lista de archivos' + RECUERDA_VERSION);
 enSw.forEach(a => {
   const f = a.split('?')[0];
-  comprobar(f == './' || existe(f), `sw.js guarda ${f}, que no existe: ejecuta node herramientas/version.js`);
+  comprobar(f == './' || existe(f), `sw.js guarda ${f}, que no existe` + RECUERDA_VERSION);
 });
 for (const f of fs.readdirSync(path.join(RAIZ, 'icons')).filter(f => !f.startsWith('.')))
   comprobar(enSw.has('icons/' + f), `sw.js no guarda icons/${f}` + RECUERDA_VERSION);
@@ -681,8 +690,8 @@ comprobar(
   `package.json: la versión ${versionPaquete} no tiene formato 1.4.0`
 );
 comprobar(
-  html.includes('<meta name="version" content="' + versionPaquete + '">'),
-  'index.html no tiene la versión de package.json: ejecuta node herramientas/version.js'
+  htmlSellado.includes('<meta name="version" content="' + versionPaquete + '">'),
+  'index.html no tiene dónde poner la versión de package.json' + RECUERDA_VERSION
 );
 
 // Novedades: una entrada por versión, de la más nueva a la más vieja; la primera es la de package.json. Las
@@ -693,7 +702,7 @@ comprobar(
     const recientes = JSON.parse(leer('novedades.json'));
     comprobar(
       recientes.length <= 10,
-      'novedades.json tiene más de diez versiones: ejecuta node herramientas/version.js'
+      'novedades.json tiene más de diez versiones: ejecuta node herramientas/novedades.js'
     );
     novedades = [...recientes, ...JSON.parse(leer('novedades-anteriores.json'))];
   } catch (e) {
@@ -790,11 +799,12 @@ if (imagenOg) {
 
 for (const f of fs.readdirSync(path.join(RAIZ, 'js')).filter(f => f.endsWith('.js')))
   comprobar(html.includes('js/' + f + '?'), `js/${f} no está enlazado en index.html`);
-// Los datos del 3D (datos-3d/), con la huella de su contenido: sw.js sirve siempre la copia guardada
-for (const [, f, v] of leer('js/mapa-3d.js').matchAll(/'(datos-3d\/[^'?]+)(?:\?v=([0-9a-f]+))?'/g))
+// Los datos del 3D (datos-3d/), con la huella de su contenido al sellar: sw.js sirve siempre la copia guardada
+const sellado3d = sellado ? sellado.archivos['js/mapa-3d.js'] : leer('js/mapa-3d.js');
+for (const [, f, v] of sellado3d.matchAll(/'(datos-3d\/[^'?]+)(?:\?v=([0-9a-f]+))?'/g))
   comprobar(v == huella(f), `js/mapa-3d.js: ${f} ha cambiado y su ?v= no` + RECUERDA_VERSION);
-// Los datos son módulos: los importa js/datos-globales.js, cada uno con la huella de su contenido
-const puente = leer('js/datos-globales.js');
+// Los datos son módulos: los importa js/datos-globales.js, cada uno con la huella de su contenido al sellar
+const puente = sellado ? sellado.archivos['js/datos-globales.js'] : leer('js/datos-globales.js');
 for (const f of fs.readdirSync(path.join(RAIZ, 'js/datos')).filter(f => f.endsWith('.js')))
   comprobar(
     puente.includes("'./datos/" + f + '?v=' + huella('js/datos/' + f) + "'"),

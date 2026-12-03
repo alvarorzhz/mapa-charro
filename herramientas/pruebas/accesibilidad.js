@@ -74,7 +74,7 @@ prueba('Mapa con teclado y lector de pantalla', async p => {
   cierto(await p.evaluate(() => !document.activeElement.closest('#zg')), 'con Tab se sale del mapa');
   // Versión al pie y sin el botón de «Resto de la provincia»
   cierto(
-    /^Versión \d+\.\d+\.\d+ \(\d+\)$/.test(await texto(p, '#ver button:first-child')),
+    /^Versión \d+\.\d+\.\d+ \([0-9a-f]{8}\)$/.test(await texto(p, '#ver button:first-child')),
     'versión al pie, con la interna entre paréntesis'
   );
   await p.click('#ver button');

@@ -14,6 +14,7 @@ const RAIZ = path.join(__dirname, '..');
 const LOGICA = [
   'js/util.js',
   'js/estado.js',
+  'js/guardado.js',
   'js/ruta-contexto.js',
   'js/logros.js',
   'js/agenda.js',
@@ -304,6 +305,199 @@ prueba('Tu Salamanca: inicio de cada periodo', app => {
   igual(inicio('todo', hoy), null, 'siempre');
 });
 
+// --- Juntar el progreso del navegador con el de la cuenta (guardado.js) ----------
+// Es lo que corre al entrar en una cuenta con progreso en el navegador, o cuando han cambiado los dos lados:
+// si falla, alguien pierde lo que llevaba. Cada caso, con ids que existen (los raros los quita limpiarProgreso).
+const ids = app => {
+  const zonas = app('todasLasZonas').map(z => z.id),
+    pueblos = app('pueblos').map(m => m.k),
+    ruta = app('RUTAS').find(r => r.paradas.some(p => typeof p != 'string')),
+    paradas = ruta.paradas.filter(p => typeof p != 'string').map(p => p.id);
+  return {
+    zonas,
+    pueblos,
+    mo: app('MONUMENTOS').map(m => m.id),
+    ruta: ruta.id,
+    paradas,
+    rutaProvincia: app('RUTAS_PROVINCIA')[0].id
+  };
+};
+
+prueba('Juntar progresos: con un lado vacío, el otro queda tal cual', app => {
+  const juntar = app('juntarProgresos'),
+    limpiar = app('limpiarProgreso'),
+    { zonas, pueblos, mo } = ids(app),
+    lleno = limpiar({
+      z: { [zonas[0]]: 'v', [zonas[1]]: 'w' },
+      p: { [pueblos[0]]: 'v' },
+      gv: [zonas[0]],
+      f: 1,
+      j: { m: 40, d: '2026-11-30', h: ['2026-11-29', '2026-11-30'], mo: [mo[0]], n: 3, rm: 5 }
+    }),
+    sinT = ({ t, ...resto }) => resto;
+  igual(sinT(juntar(lleno, {})), sinT(lleno), 'lleno + vacío');
+  igual(sinT(juntar({}, lleno)), sinT(lleno), 'vacío + lleno');
+  igual(sinT(juntar({}, {})), sinT(limpiar({})), 'vacío + vacío');
+  cierto(juntar({}, {}).t > 0, 'lo juntado lleva la hora de ahora, para que gane a las dos copias');
+});
+
+prueba('Juntar progresos: «He estado» gana a «Quiero ir», venga del lado que venga', app => {
+  const juntar = app('juntarProgresos'),
+    { zonas, pueblos, ruta, rutaProvincia } = ids(app),
+    [a, b, c, d] = zonas,
+    r = juntar(
+      { z: { [a]: 'v', [b]: 'w', [c]: 'w' }, p: { [pueblos[0]]: 'w' }, j: { rs: { [ruta]: 'v' } } },
+      {
+        z: { [a]: 'w', [b]: 'v', [d]: 'w' },
+        p: { [pueblos[0]]: 'v' },
+        j: { rs: { [ruta]: 'w', [rutaProvincia]: 'w' } }
+      }
+    );
+  igual(r.z, { [a]: 'v', [b]: 'v', [c]: 'w', [d]: 'w' }, 'zonas de la capital');
+  igual(r.p, { [pueblos[0]]: 'v' }, 'pueblos');
+  igual(r.j.rs, { [ruta]: 'v', [rutaProvincia]: 'w' }, 'rutas: «la he hecho» gana a «la quiero hacer»');
+});
+
+prueba('Juntar progresos: las listas se suman sin repetir y los contadores se quedan con el mayor', app => {
+  const juntar = app('juntarProgresos'),
+    { zonas, mo, ruta, paradas } = ids(app),
+    r = juntar(
+      {
+        z: { [zonas[0]]: 'v', [zonas[1]]: 'v' },
+        gv: [zonas[0]],
+        j: {
+          m: 80,
+          n: 2,
+          ms: 9,
+          cp: 1,
+          rm: 3,
+          h: ['2026-11-01'],
+          mo: [mo[0], mo[1]],
+          r: { [ruta]: [paradas[0]] }
+        }
+      },
+      {
+        z: { [zonas[0]]: 'v', [zonas[1]]: 'v' },
+        gv: [zonas[0], zonas[1]],
+        f: 1,
+        j: {
+          m: 30,
+          n: 7,
+          ms: 4,
+          cp: 6,
+          rm: 8,
+          pf: 1,
+          h: ['2026-11-01', '2026-11-02'],
+          mo: [mo[1]],
+          r: { [ruta]: [paradas[0], paradas[1]] }
+        }
+      }
+    );
+  igual(r.gv, [zonas[0], zonas[1]], 'zonas marcadas con el GPS, una vez cada una');
+  igual(r.j.h, ['2026-11-01', '2026-11-02'], 'días del reto, sin repetir y en orden');
+  igual(r.j.mo, [mo[0], mo[1]], 'monumentos visitados');
+  igual(r.j.r, { [ruta]: [paradas[0], paradas[1]] }, 'paradas de las rutas');
+  igual([r.j.m, r.j.n, r.j.ms, r.j.cp, r.j.rm], [80, 7, 9, 6, 8], 'puntos, partidas, racha, etc.: el mayor');
+  igual([r.f, r.j.pf], [1, 1], 'la rana y la partida perfecta, si están en un lado');
+});
+
+prueba('Juntar progresos: logros con su cifra más baja y el día de juego del lado más reciente', app => {
+  const juntar = app('juntarProgresos'),
+    r = juntar(
+      { j: { d: '2026-11-20', s: 70, lg: { p: 1, e: 12 } } },
+      { j: { d: '2026-11-25', s: 40, lg: { e: 10, z25: 25 } } }
+    );
+  igual(
+    r.j.lg,
+    { p: 1, e: 10, z25: 25 },
+    'un logro en los dos lados se queda con lo que costó conseguirlo antes'
+  );
+  igual([r.j.d, r.j.s], ['2026-11-25', 40], 'la partida de hoy, la del lado que jugó más tarde');
+  const alReves = juntar({ j: { d: '2026-11-25', s: 40 } }, { j: { d: '2026-11-20', s: 70 } });
+  igual([alReves.j.d, alReves.j.s], ['2026-11-25', 40], 'da igual el orden');
+});
+
+prueba('Juntar progresos: lo raro o roto de un lado no se cuela ni rompe el otro', app => {
+  const juntar = app('juntarProgresos'),
+    { zonas } = ids(app),
+    r = juntar(
+      {
+        z: { [zonas[0]]: 'v', 'no-existe': 'v' },
+        gv: ['no-existe', 7],
+        j: { m: -5, h: ['ayer', '2026-11-03'], mo: ['inventado'] }
+      },
+      { z: { [zonas[1]]: 'x' }, j: { m: 'mucho', n: 1e9, lg: { 'id con espacios': 3 } } }
+    );
+  igual(r.z, { [zonas[0]]: 'v' }, 'solo zonas que existen y con marca válida');
+  igual(r.gv, [], 'GPS solo de zonas pisadas');
+  igual([r.j.m, r.j.n], [0, 1e6], 'contadores dentro de sus límites');
+  igual(r.j.h, ['2026-11-03'], 'solo fechas');
+  igual([r.j.mo, r.j.lg], [[], {}], 'ni monumentos ni logros inventados');
+});
+
+prueba('Juntar historiales: cada cosa una vez, con la fecha más antigua que se conozca', app => {
+  const juntar = app('juntarHistoriales');
+  igual(juntar(undefined, undefined), undefined, 'sin historial en ningún lado, sigue sin haberlo');
+  igual(juntar(undefined, [['2026-11-01', 'z', 'centro']]), [['2026-11-01', 'z', 'centro']], 'un solo lado');
+  igual(
+    juntar(
+      [
+        ['2026-11-05', 'z', 'centro'],
+        ['2026-11-02', 'mo', 'catedrales']
+      ],
+      [
+        ['2026-11-01', 'z', 'centro'],
+        ['2026-11-09', 'mo', 'catedrales'],
+        ['2026-11-03', 'p', 'm']
+      ]
+    ),
+    [
+      ['2026-11-01', 'z', 'centro'],
+      ['2026-11-02', 'mo', 'catedrales'],
+      ['2026-11-03', 'p', 'm']
+    ],
+    'la fecha más antigua de cada cosa'
+  );
+  igual(
+    juntar([['', 'z', 'centro']], [['2026-11-04', 'z', 'centro']]),
+    [['2026-11-04', 'z', 'centro']],
+    'una fecha conocida gana a «de antes» (sin fecha)'
+  );
+  igual(
+    juntar([['2026-11-04', 'z', 'centro']], [['', 'z', 'centro']]),
+    [['2026-11-04', 'z', 'centro']],
+    'y al revés también'
+  );
+  igual(
+    juntar([['2026-11-04', 'z', 'centro'], 'roto', null], []),
+    [['2026-11-04', 'z', 'centro']],
+    'sin entradas rotas'
+  );
+  const juntarProgresos = app('juntarProgresos'),
+    r = juntarProgresos(
+      {
+        j: {
+          hi: [
+            ['2026-11-05', 'z', 'centro'],
+            ['2026-11-06', 'zz', 'x']
+          ]
+        }
+      },
+      { j: { hi: [['2026-11-02', 'z', 'centro']] } }
+    );
+  igual(r.j.hi, [['2026-11-02', 'z', 'centro']], 'dentro de juntarProgresos, y sin tipos que no existen');
+});
+
+prueba('Juntar progresos: con Firestore (listas envueltas) se recupera igual', app => {
+  const aLaNube = app('aLaNube'),
+    desdeLaNube = app('desdeLaNube'),
+    progreso = { z: { centro: 'v' }, j: { hi: [['2026-11-01', 'z', 'centro']], h: ['2026-11-01'] } },
+    subido = aLaNube(progreso);
+  cierto(!subido.j.hi.some(Array.isArray), 'sin listas dentro de listas al subir');
+  igual(desdeLaNube(subido), progreso, 'y al bajar, igual que estaba');
+  igual(desdeLaNube(progreso), progreso, 'lo que no iba envuelto (cuenta de Claude) no cambia');
+});
+
 // --- Modo sin conexión (sw.js) --------------------------------------------------
 // El service worker, con unas cachés y una red de mentira que apuntan lo que se pide
 function cargarSw(codigo, almacen, pedidos) {
@@ -377,7 +571,7 @@ function cargarSw(codigo, almacen, pedidos) {
 }
 
 prueba('Sin conexión: una versión nueva solo baja lo que ha cambiado', async () => {
-  const sw = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8'),
+  const sw = require('./version').sellar(RAIZ).archivos['sw.js'],
     archivos = [...sw.match(/const ARCHIVOS = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]),
     almacen = new Map(),
     pedidos = [];
@@ -385,7 +579,7 @@ prueba('Sin conexión: una versión nueva solo baja lo que ha cambiado', async (
   igual(pedidos.length, archivos.length, 'la primera vez lo baja todo');
   // Versión siguiente en la que solo ha cambiado util.js
   const nueva = sw
-    .replace(/const VERSION = (\d+);/, (_, n) => 'const VERSION = ' + (+n + 1) + ';')
+    .replace(/const VERSION = '([^']*)';/, (_, v) => `const VERSION = '${v}-otra';`)
     .replace(/'js\/util\.js\?v=[0-9a-f]+'/, "'js/util.js?v=otra'");
   pedidos.length = 0;
   const otra = cargarSw(nueva, almacen, pedidos);

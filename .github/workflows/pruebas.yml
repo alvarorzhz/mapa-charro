@@ -81,10 +81,15 @@ jobs:
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Preparar la web (solo los archivos del repositorio, sin herramientas ni configuración)
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Preparar la web (solo los archivos del repositorio, sellados, sin herramientas ni configuración)
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
+          # Huellas ?v=, versión y lista de sw.js: en el repositorio van sin sellar (herramientas/version.js)
+          node herramientas/version.js _site
           cd _site
           rm -rf .github herramientas package.json package-lock.json eslint.config.js lighthouserc.json \
             .prettierrc.json .prettierignore CLAUDE.md

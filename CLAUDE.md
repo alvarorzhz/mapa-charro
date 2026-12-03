@@ -13,7 +13,7 @@ PWA en JavaScript sin framework (scripts clásicos con `defer` y ámbito global 
 - Idioma de la app y de los commits: español. Nombres en español y descriptivos; Prettier.
 - No inventes datos: curiosidades, restaurantes, leyendas y cultura llevan fuente verificable.
 - «Haz el commit» = publicarlo en la web: `npm run antes-del-commit` (si falla, no hay commit: encadena con `&&`), commit y push a la rama de trabajo, PR con squash a `main` titulado «2.x.y: …» y merge cuando GitHub Actions esté en verde. Cada cambio publicado sube la versión de `package.json` (al menos la tercera cifra) y lleva su entrada en `novedades.json` (`usuario` y `tecnico`, la más nueva primero). Detalle en `docs/notas/publicar.md`.
-- No toques a mano los `?v=` (huellas) de `index.html` y `js/datos-globales.js` ni la lista de `sw.js`: lo hace `node herramientas/version.js`.
+- Las huellas `?v=`, la versión de `index.html` y la lista de `sw.js` van vacías en el repositorio: las pone `node herramientas/version.js <carpeta>` al publicar, sobre una copia (GitHub Actions para Pages; a mano para el Artifact). No las rellenes ni selles el repositorio.
 - El código tiene que funcionar dentro de Claude (`window.claude.use(...)`) y en la web (null, todo en localStorage `charro2`).
 - No cambies los campos del progreso (`z`, `p`, `gv`, `f`, `t`, `j`) ni los ids de zonas, logros, rutas o detalles: lo nuevo va dentro de `j`. Ver `docs/notas/guardado.md`.
 - Nada de `innerHTML`, `eval` ni HTML como texto: se construye con `crear()` (util.js). Ver `docs/notas/seguridad.md`.

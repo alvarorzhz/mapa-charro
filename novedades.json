@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.39.1",
+    "fecha": "2026-12-03",
+    "titulo": "Más seguro al juntar tu progreso",
+    "usuario": [
+      "Más pruebas para que, al entrar en tu cuenta con progreso en el navegador, se junte todo sin perder nada.",
+      "El número entre paréntesis junto a la versión, al pie, ahora es un código corto (identifica exactamente cada publicación)."
+    ],
+    "tecnico": [
+      "pruebas-logica.js: 7 pruebas nuevas de juntarProgresos, juntarHistoriales y aLaNube/desdeLaNube (carga guardado.js).",
+      "Huellas al publicar: en el repositorio, ?v= vacíos, metas de versión vacías, imports sin huella y sw.js con VERSION '' y ARCHIVOS []. version.js exporta sellar() y sella solo una copia (node herramientas/version.js <carpeta>); GitHub Actions sella _site antes de subirlo a Pages. pruebas.js sirve la web sellada en memoria; comprobar-datos falla si se sube sellada. Versión interna = huella de 8 cifras de la versión y la lista de sw.js. Las novedades viejas las archiva novedades.js.",
+      "Artifact de Claude: publicarlo desde una copia sellada (docs/notas/publicar.md)."
+    ]
+  },
+  {
     "version": "2.39.0",
     "fecha": "2026-12-01",
     "titulo": "Más botón charro",
@@ -131,21 +145,6 @@
     ],
     "tecnico": [
       "ocultarEdificiosTapados3d (2.33.0) se repetía con cada tesela y hacía 750 queryRenderedFeatures, uno por rodaja de tejado, aunque el mapa estuviera lejos de la capital: 4,5 s cada vez en Playwright, 13,6 s en el vuelo a Ciudad Rodrigo. Ahora no hace nada fuera de la caja de la capital (cajaDe), mira cada trozo de edificio de querySourceFeatures una sola vez (mapa3d.revisados) y busca los tejados dentro de cada edificio, en vez de un edificio bajo cada tejado. El polígono del centro histórico lleva su caja para descartar rápido (cascoEnLaLo). Ahora son 3 ms en todo el vuelo."
-    ]
-  },
-  {
-    "version": "2.33.0",
-    "fecha": "2026-11-28",
-    "titulo": "Plaza Mayor y puentes en 3D",
-    "usuario": [
-      "La Plaza Mayor sale en dorado en el mapa en 3D, con todos los edificios que la cierran y sus soportales huecos por debajo.",
-      "El Puente Romano y el de Enrique Estevan salen en dorado sobre el Tormes, y los demás puentes de la capital, en gris.",
-      "Se acabaron los edificios grises que asomaban entre la piedra del centro histórico y la hacían parpadear al acercarte."
-    ],
-    "tecnico": [
-      "edificios-monumentos.js: PLAZAS (los edificios que tocan el place=square de OSM, a menos de 1,5 m) y PUENTES (el man_made=bridge, 3 m sobre el suelo, porque en OSM no tienen altura). piezasDeEdificio(…, vaciar) dibuja la planta sin lo que ocupan sus partes (polygon-clipping), y así quedan los soportales (partes con building:min_level=1). 1145 piezas.",
-      "edificios-3d.js: los demás puentes sobre el Tormes (pu: 1, capa «puentes») y las casas a menos de 150 m del centro histórico (c: 2, capa «alrededor», del color de OpenFreeMap).",
-      "OpenFreeMap junta varias casas seguidas en un solo edificio (MultiPolygon). enCasco3d mira ahora todas, no solo la primera, y ocultarEdificiosTapados3d usa querySourceFeatures (muy inclinado, queryRenderedFeatures no devolvía nada) y repasa cada tesela al llegar (sourcedata). Los edificios a medias que se escapaban eran los grises que asomaban por la piedra y parpadeaban."
     ]
   }
 ]
