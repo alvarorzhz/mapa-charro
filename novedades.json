@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.39.2",
+    "fecha": "2026-12-06",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "Castellanos de Moriscos: su primer papel de 1212, la torre que llegó porque no se oían las campanas, los cuarenta años con la iglesia cerrada, su escudo y la tradición del Cristo de las Batallas escondido de los franceses.",
+      "Castellanos de Villiquera: la iglesia de Rodrigo Gil de Hontañón, el reloj de sol de 1704 en la Vía de la Plata y Las Águedas.",
+      "Labradores: el tren que se fue en 1954, cómo abrió el Mercado de San Juan y la zona de los «hotelitos».",
+      "La Glorieta: cómo se construyó, cuánta gente cabía y la estatua de Julio Robles."
+    ],
+    "tecnico": [
+      "contenido.js: 14 curiosidades nuevas (castmoriscos, castvilliquera, labradores, glorieta) y la primera leyenda de castmoriscos, cada una con su // Fuente."
+    ]
+  },
+  {
     "version": "2.39.1",
     "fecha": "2026-12-03",
     "titulo": "Más seguro al juntar tu progreso",
@@ -134,17 +148,6 @@
       "datos/tiempo.js: ETAPAS en orden con CLAVES_ETAPA, la clave fija de cada una (las siete de antes conservan la 0 a 6; las nuevas, 7 a 11). La clave es lo que guarda j.et, el número del enlace (#tiempo/<clave + 1>) y el id del logro ep<clave>. comprobar-datos mira que haya una por etapa y que las siete de antes sigan en orden.",
       "HITOS_TIEMPO: [cuándo, año, texto, fuente, lugar 'm:'|'z:'|'d:']; se reparten por RANGOS_ETAPA (hitosDeEtapa). Sin fuente solo si su lugar es una ficha que da el dato. lineaAnioAnio y marcarHito (tiempo.js) pintan la lista y la señal #thito, que late en el mapa; reproducirEtapas recorre los hitos con PAUSA_HITO.",
       "Reasignados a las etapas nuevas EPOCA_ZONA, levantado y perdido de DESAPARECIDOS, MURALLA (levantada 3, derribada 8) y RELACIONES_ETAPA (15 monumentos más). Fechas nuevas de rollo, carmelitas, tormes, teso y montalvos, de sus fichas; La Platina, Salas Bajas, Marín y Los Alcaldes siguen sin fecha porque no hay fuente."
-    ]
-  },
-  {
-    "version": "2.33.1",
-    "fecha": "2026-11-28",
-    "titulo": "El 3D ya no se bloquea al sobrevolar Ciudad Rodrigo",
-    "usuario": [
-      "El mapa en 3D ya no se queda bloqueado al volar a Ciudad Rodrigo ni a otros pueblos lejos de la capital."
-    ],
-    "tecnico": [
-      "ocultarEdificiosTapados3d (2.33.0) se repetía con cada tesela y hacía 750 queryRenderedFeatures, uno por rodaja de tejado, aunque el mapa estuviera lejos de la capital: 4,5 s cada vez en Playwright, 13,6 s en el vuelo a Ciudad Rodrigo. Ahora no hace nada fuera de la caja de la capital (cajaDe), mira cada trozo de edificio de querySourceFeatures una sola vez (mapa3d.revisados) y busca los tejados dentro de cada edificio, en vez de un edificio bajo cada tejado. El polígono del centro histórico lleva su caja para descartar rápido (cascoEnLaLo). Ahora son 3 ms en todo el vuelo."
     ]
   }
 ]
