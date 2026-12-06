@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.33.1",
+    "fecha": "2026-11-28",
+    "titulo": "El 3D ya no se bloquea al sobrevolar Ciudad Rodrigo",
+    "usuario": [
+      "El mapa en 3D ya no se queda bloqueado al volar a Ciudad Rodrigo ni a otros pueblos lejos de la capital."
+    ],
+    "tecnico": [
+      "ocultarEdificiosTapados3d (2.33.0) se repetía con cada tesela y hacía 750 queryRenderedFeatures, uno por rodaja de tejado, aunque el mapa estuviera lejos de la capital: 4,5 s cada vez en Playwright, 13,6 s en el vuelo a Ciudad Rodrigo. Ahora no hace nada fuera de la caja de la capital (cajaDe), mira cada trozo de edificio de querySourceFeatures una sola vez (mapa3d.revisados) y busca los tejados dentro de cada edificio, en vez de un edificio bajo cada tejado. El polígono del centro histórico lleva su caja para descartar rápido (cascoEnLaLo). Ahora son 3 ms en todo el vuelo."
+    ]
+  },
+  {
     "version": "2.33.0",
     "fecha": "2026-11-28",
     "titulo": "Plaza Mayor y puentes en 3D",

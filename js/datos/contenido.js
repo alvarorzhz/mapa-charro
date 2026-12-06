@@ -80,7 +80,13 @@ export const CURIOSIDADES = {
     'A la avenida de Portugal la llamaban el «Broadway charro» por sus cines, bares y salas de fiesta, y en carnaval llegaban a juntarse mil disfrazados entre la calle Valencia y la avenida.',
     'El Mercado de San Juan se proyectó en 1939, obra de Luis Gutiérrez Soto y Javier Barroso.',
     // Fuente: https://es.wikipedia.org/wiki/Barrio_del_Oeste
-    'La avenida de Portugal fue vía de tren: el ramal norte se terminó en 1896 y se desmontó en 1957. Las calles se quedaron a la altura de la vía, y de ahí vienen sus desniveles.'
+    'La avenida de Portugal fue vía de tren: el ramal norte se terminó en 1896 y se desmontó en 1957. Las calles se quedaron a la altura de la vía, y de ahí vienen sus desniveles.',
+    // Fuente: https://www.lagacetadesalamanca.es/salamanca/asi-surgio-el-ensanche-de-labradores-y-salesas-DC6488454
+    'Ya en 1934 los alcaldes de Salamanca y Tejares pidieron sacar de aquí el tren de Portugal. La guerra lo retrasó, y la variante de Tejares no se estrenó hasta el 8 de agosto de 1954.',
+    // Fuente: https://www.lagacetadesalamanca.es/salamanca/asi-surgio-el-ensanche-de-labradores-y-salesas-DC6488454
+    'El Mercado de San Juan abrió en 1945 para dar servicio a la zona norte. Tenía 103 puestos dentro, ocho tiendas por fuera, 86 bancas para verduras y vendedores ambulantes, y hasta un bar.',
+    // Fuente: https://lacronicadesalamanca.com/241812-un-paseo-por-labradores/
+    'A esta zona la llamaban la de los «hotelitos», por sus casas sueltas con jardín. Una de las que siguen en pie es la biblioteca Gabriel y Galán, de 1912 y de estilo ecléctico, obra del arquitecto catalán Joaquín Secall.'
   ],
   salesas: [
     'El nombre viene del monasterio de las Salesas, de la Orden de la Visitación, fundado en 1910; hoy es la parroquia de María Mediadora.',
@@ -151,7 +157,13 @@ export const CURIOSIDADES = {
     // Fuente: https://www.lagacetadesalamanca.es/salamanca/las-tres-plazas-de-toros-que-ha-tenido-salamanca-FK10298836
     'Es la tercera plaza de toros fija de la ciudad, después de la del Campo de San Francisco (1840-1863) y la de los Mínimos (1864-1892). Desde que abrió solo se ha quedado sin toros dos veces: en 1936, por la Guerra Civil, y en septiembre de 2020, por la pandemia.',
     // Fuente: https://es.wikipedia.org/wiki/Plaza_de_toros_de_Salamanca
-    'Su ruedo ha visto de todo: en 1960, un rodeo benéfico de militares estadounidenses de la base de Morón, y la llegada de una contrarreloj de la Vuelta a España.'
+    'Su ruedo ha visto de todo: en 1960, un rodeo benéfico de militares estadounidenses de la base de Morón, y la llegada de una contrarreloj de la Vuelta a España.',
+    // Fuente: https://es.wikipedia.org/wiki/Plaza_de_toros_de_Salamanca
+    'Se levantó en poco más de un año: las obras empezaron el 30 de mayo de 1892. Mezcla ladrillo, piedra de Villamayor y hierro en la galería de arriba, y sus palcos tienen adornos de aire árabe.',
+    // Fuente: https://es.wikipedia.org/wiki/Plaza_de_toros_de_Salamanca
+    'Al abrir cabían unas 10.850 personas: 5.839 en el tendido, 2.722 en las gradas y 2.297 en palcos y andanadas. En 1993, al cumplir cien años, se amplió hasta las 11.800 localidades.',
+    // Fuente: https://www.elespanol.com/castilla-y-leon/region/20190114/julio-robles-recuerdo-dias-oscuros-frios/368464686_0.html
+    'Junto a la plaza está la estatua del torero Julio Robles, obra de Salvador Amaya. Cada enero el Ayuntamiento y las peñas taurinas le llevan flores: murió el 14 de enero de 2001, once años después de una grave cogida en Béziers.'
   ],
   alamedilla: [
     // Fuente: https://aytosalamanca.es/documents/d/guest/la-alamedilla-el-primer-parque-moderno-de-salamanca
@@ -484,7 +496,15 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Castellanos_de_Moriscos
     'Madoz cuenta que el nombre recuerda el reparto de Raimundo de Borgoña, hacia 1100: los franceses se quedaron casi toda La Armuña, y los castellanos, esta parte. Por eso hay un Castellanos de Moriscos y un Castellanos de Villiquera.',
     // Fuente: https://es.wikipedia.org/wiki/Castellanos_de_Moriscos
-    'Su patrón es el Cristo de las Batallas, que tenía ermita propia en el siglo XIX, a las afueras del pueblo.'
+    'Su patrón es el Cristo de las Batallas, que tenía ermita propia en el siglo XIX, a las afueras del pueblo.',
+    // Fuente: https://castellanosdemoriscos.es/opencms/opencms/municipio/historia/
+    'Su primera noticia escrita es del 14 de enero de 1212. El nombre completo aparece por primera vez en 1289, en la venta de una tierra por 36 maravedís «de la moneda blanca de la guerra».',
+    // Fuente: https://castellanosdemoriscos.es/opencms/opencms/municipio/lugares-de-interes/
+    'A principios del siglo XVII la iglesia no tenía torre y las campanas no se oían en una parte del pueblo. La torre llegó en 1631, de mano del cantero Juan Ruano. La bóveda de la capilla mayor es de 1520.',
+    // Fuente: https://castellanosdemoriscos.es/opencms/opencms/municipio/lugares-de-interes/
+    'En los años 70 la iglesia de San Esteban estaba tan ruinosa que se cerró al culto. Las imágenes y hasta las campanas se fueron a una capilla en la antigua casa del cura, y así estuvo casi cuarenta años.',
+    // Fuente: https://castellanosdemoriscos.es/opencms/opencms/municipio/blason-municipal/
+    'Su escudo lleva una media luna de plata por los moriscos que se quedaron tras la Reconquista, tres espigas por el trigo candeal y un lago por la laguna que había en el centro del pueblo.'
   ],
   castvilliquera: [
     'Lo repoblaron hacia el año 975 castellanos del ejército de Ramiro II. «Villiquera» podría venir del latín villicus, el administrador de una finca romana.',
@@ -492,7 +512,13 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Castellanos_de_Villiquera
     'Los repobladores eligieron un alto para librarse de las crecidas del arroyo de la Encina. El pueblo de Villiquera, más antiguo, estaba uno o dos kilómetros al sur.',
     // Fuente: https://es.wikipedia.org/wiki/Castellanos_de_Villiquera
-    'Su escudo es de 2014 y lleva alrededor catorce espigas de oro. En 2017 su pedanía de Mozodiel de Sanchiñigo pasó a Villamayor.'
+    'Su escudo es de 2014 y lleva alrededor catorce espigas de oro. En 2017 su pedanía de Mozodiel de Sanchiñigo pasó a Villamayor.',
+    // Fuente: https://www.mancomunidaddeledesma.com/Galerias-F1.php?d=municipios-%2Fcastellanos-de-villiquera-%2Fhistoria-cultura-turismo%2F&tp=No&r=Galerias.php%3Fd%3Dmunicipios-%2Fcastellanos-de-villiquera-%2F&ro=AZ&ud=Castellanos+de+Villiquera.
+    'La nave, la portada y la torre de la iglesia de San Juan Bautista son del siglo XVI, obra de Rodrigo Gil de Hontañón. La capilla mayor y la sacristía las añadió Pedro Gutiérrez en el XVII.',
+    // Fuente: https://www.gronze.com/castilla-y-leon/salamanca/castellanos-villiquera
+    'Es parada de los peregrinos de la Vía de la Plata camino de Santiago. En la torre de su iglesia tienen un reloj de sol de 1704.',
+    // Fuente: https://www.mancomunidaddeledesma.com/Galerias-F1.php?d=municipios-%2Fcastellanos-de-villiquera-%2Fhistoria-cultura-turismo%2F&tp=No&r=Galerias.php%3Fd%3Dmunicipios-%2Fcastellanos-de-villiquera-%2F&ro=AZ&ud=Castellanos+de+Villiquera.
+    'Por Las Águedas, el 5 de febrero, las mujeres mandan en el pueblo, y por la noche queman un muñeco de paja. En su pedanía de Carbajosa de Armuña, el retablo de la iglesia es de José Benito Churriguera.'
   ],
   fontana: [
     'Del monasterio de Santa María de la Vega, de hacia 1150 y después de los canónigos de San Agustín, quedan cinco arcos con 16 capiteles de escenas de caza, bailes y animales.',
@@ -654,6 +680,10 @@ export const CURIOSIDADES = {
 };
 // Leyendas: { idZona: [párrafo, ...] }
 export const LEYENDAS = {
+  castmoriscos: [
+    // Fuente: https://castellanosdemoriscos.es/opencms/opencms/municipio/ferias-y-fiestas/
+    'Cuenta la tradición que, cuando los franceses ocuparon Salamanca en la Guerra de la Independencia, un vecino escondió a tiempo la talla del Cristo de las Batallas y la libró del saqueo. Por eso su fiesta está tan arraigada. Antes era en junio, pero chocaba con la recogida de las lentejas y pasó a agosto.'
+  ],
   centro: [
     // Fuentes: https://es.wikipedia.org/wiki/Torre_del_Clavero y https://www.terranostrum.es/turismo/torre-del-clavero-salamanca
     'Se cuenta que, para acabar con las luchas de los bandos, los Reyes Católicos mandaron desmochar las torres de los nobles. La del Clavero se libró; la de la Casa de las Conchas quedó mucho más baja.',
