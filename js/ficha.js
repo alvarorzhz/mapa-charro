@@ -528,11 +528,13 @@ $('#cmp').onclick = () => compartir();
       0
     );
   };
-  // Lo que asoma con .sh y .sh.grande en estilos.css (max-height 42vh y 88vh), sin pasar de lo que lleva dentro
+  // Lo que asoma con .sh y .sh.grande en estilos.css (max-height 42vh y 88vh, o hasta 12px bajo la zona segura), sin pasar de lo que lleva dentro
   const alturas = () => {
     const natural = sh.offsetHeight - sb.clientHeight + sb.scrollHeight,
       m = marco();
-    return [Math.min(innerHeight * 0.42 + m, natural), Math.min(innerHeight * 0.88 + m, natural)];
+    // Por arriba, nunca bajo la hora ni la isla del iPhone (el relleno de arriba de la página es esa zona segura)
+    const techo = innerHeight - (parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0) - 12;
+    return [Math.min(innerHeight * 0.42 + m, natural), Math.min(innerHeight * 0.88 + m, techo, natural)];
   };
   let arrastre = null;
   function empezar(y) {
