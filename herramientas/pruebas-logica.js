@@ -89,6 +89,19 @@ prueba('Fechas: texto en español', app => {
   );
 });
 
+// --- Hoja que sigue al dedo (util.js) -----------------------------------------
+prueba('Hoja: al soltarla va a la parada más cercana o, con impulso, a la siguiente', app => {
+  const parada = app('paradaAlSoltar'),
+    paradas = [0, 300, 700];
+  igual(parada(480, 0, paradas), 300, 'despacio, la más cercana');
+  igual(parada(520, 0, paradas), 700, 'despacio, pasada la mitad, la grande');
+  igual(parada(320, -0.6, paradas), 700, 'lanzada hacia arriba, la siguiente por encima');
+  igual(parada(690, 0.6, paradas), 300, 'lanzada hacia abajo desde la grande, la pequeña');
+  igual(parada(290, 0.6, paradas), 0, 'lanzada hacia abajo desde la pequeña, se cierra');
+  igual(parada(700, -0.8, paradas), 700, 'más arriba de la grande no hay nada');
+  igual(parada(200, 0.3, paradas), 0, 'con algo de inercia hacia abajo, cerca del suelo, se cierra');
+});
+
 // --- Textos (util.js, logros.js) ----------------------------------------------
 prueba('Textos: sin tildes y en minúsculas, y slugs', app => {
   igual(app('normalizar')('Ávila, PEÑARANDA y Güeña'), 'avila, penaranda y guena', 'normalizar');

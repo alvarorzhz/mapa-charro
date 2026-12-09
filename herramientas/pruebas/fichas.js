@@ -187,6 +187,83 @@ prueba('Ficha sin apartados vacíos y panel del móvil', async (p, url) => {
   }
 });
 
+prueba('La ficha del móvil sigue al dedo', async (p, url) => {
+  if (await p.evaluate(() => esEscritorio())) return;
+  await p.goto(url + '#centro');
+  await p.waitForSelector('#sh.o');
+  await sinTransiciones(p);
+  const alto = () => p.$eval('#sh', e => e.getBoundingClientRect().height);
+  const arriba = () => p.$eval('#sh', e => e.getBoundingClientRect().top);
+  const grande = () => p.$eval('#sh', e => e.classList.contains('grande'));
+  const { x, y } = await p.$eval('#asa', e => {
+    const r = e.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  const antes = await alto();
+  // Despacio hacia arriba: la hoja crece con el dedo y, pasada la mitad, se queda grande
+  await p.mouse.move(x, y);
+  await p.mouse.down();
+  await p.mouse.move(x, y - 60, { steps: 6 });
+  cierto(
+    Math.abs((await alto()) - (antes + 60)) < 3,
+    'mientras se arrastra, crece lo mismo que sube el dedo'
+  );
+  await p.mouse.move(x, y - 250, { steps: 10 });
+  await p.waitForTimeout(150);
+  await p.mouse.up();
+  await sinTransiciones(p);
+  cierto(await grande(), 'al soltarla arriba se queda grande');
+  // Hacia abajo desde arriba: vuelve a la altura pequeña
+  const y2 = (await arriba()) + 10;
+  await p.mouse.move(x, y2);
+  await p.mouse.down();
+  await p.mouse.move(x, y2 + 300, { steps: 10 });
+  await p.waitForTimeout(150);
+  await p.mouse.up();
+  await sinTransiciones(p);
+  cierto(!(await grande()) && (await p.$eval('#sh', e => e.classList.contains('o'))), 'baja a la pequeña');
+  // Desde el contenido, con el dedo: hacia arriba la agranda sin desplazar el texto
+  const toque = (tipo, cy) =>
+    p.$eval(
+      '#sh .sb',
+      (sb, [tipo, cy]) => {
+        const t = new Touch({ identifier: 1, target: sb, clientX: 100, clientY: cy });
+        const e = new TouchEvent(tipo, {
+          touches: tipo == 'touchend' ? [] : [t],
+          changedTouches: [t],
+          bubbles: true,
+          cancelable: true
+        });
+        sb.dispatchEvent(e);
+        return e.defaultPrevented;
+      },
+      [tipo, cy]
+    );
+  const y3 = (await p.$eval('#sh .sb', e => e.getBoundingClientRect().top)) + 40;
+  await toque('touchstart', y3);
+  for (let i = 1; i <= 10; i++) cierto(await toque('touchmove', y3 - i * 30), 'la hoja se lleva el gesto');
+  await p.waitForTimeout(150);
+  await toque('touchend', y3 - 300);
+  await sinTransiciones(p);
+  cierto(await grande(), 'arrastrando el contenido hacia arriba se agranda');
+  igual(await p.$eval('#sh .sb', e => e.scrollTop), 0, 'sin desplazar el texto');
+  // Ya grande, con el texto desplazado, hacia abajo se desplaza el texto (no la hoja)
+  await p.$eval('#sh .sb', e => (e.scrollTop = 200));
+  await toque('touchstart', y3);
+  cierto(!(await toque('touchmove', y3 + 20)), 'con el texto bajado, lo desplaza el navegador');
+  await toque('touchend', y3 + 20);
+  // Lanzada hacia abajo desde la pequeña con el ratón en el asa: se cierra
+  await p.$eval('#sh .sb', e => (e.scrollTop = 0));
+  await p.evaluate(() => $('#sh').classList.remove('grande'));
+  await sinTransiciones(p);
+  const y4 = (await arriba()) + 10;
+  await p.mouse.move(x, y4);
+  await p.mouse.down();
+  await p.mouse.move(x, y4 + 200, { steps: 2 });
+  await p.mouse.up();
+  await hastaQue(() => p.$eval('#sh', e => !e.classList.contains('o')), 'lanzada hacia abajo, se cierra');
+});
+
 prueba('Los avisos no tapan la ficha', async (p, url) => {
   await p.goto(url + '#centro');
   await p.waitForSelector('#sh.o');

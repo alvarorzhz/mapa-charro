@@ -511,25 +511,140 @@ $('#x').onclick = () => {
 };
 $('#cmp').onclick = () => compartir();
 
-// Asa del panel en el móvil: tocarla o arrastrarla hacia arriba lo agranda; hacia abajo lo reduce o lo cierra
+// La ficha en el móvil es una hoja que sigue al dedo: se arrastra desde el asa o la cabecera (y desde el
+// contenido cuando no hay que desplazarlo: hacia arriba si aún es pequeña, hacia abajo si está arriba del
+// todo). Al soltarla se queda pequeña, grande o se cierra según dónde y con qué impulso se suelte.
+// Tocar el asa o la cabecera la agranda o la reduce.
 {
-  const asa = $('#asa');
-  let inicio = null;
-  const alternar = () => $('#sh').classList.toggle('grande');
-  asa.addEventListener('pointerdown', e => {
-    inicio = e.clientY;
-    asa.setPointerCapture(e.pointerId);
+  const sh = $('#sh'),
+    sb = sh.querySelector('.sb'),
+    asa = $('#asa');
+  const alternar = () => sh.classList.toggle('grande');
+  // Relleno y borde de arriba y abajo: max-height no los cuenta, pero sí lo que asoma la hoja
+  const marco = () => {
+    const c = getComputedStyle(sh);
+    return ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce(
+      (s, k) => s + parseFloat(c[k]),
+      0
+    );
+  };
+  // Lo que asoma con .sh y .sh.grande en estilos.css (max-height 42vh y 88vh), sin pasar de lo que lleva dentro
+  const alturas = () => {
+    const natural = sh.offsetHeight - sb.clientHeight + sb.scrollHeight,
+      m = marco();
+    return [Math.min(innerHeight * 0.42 + m, natural), Math.min(innerHeight * 0.88 + m, natural)];
+  };
+  let arrastre = null;
+  function empezar(y) {
+    const [pequena, grande] = alturas();
+    arrastre = {
+      marco: marco(),
+      y,
+      alto: sh.offsetHeight,
+      pequena,
+      grande,
+      ahora: sh.offsetHeight,
+      pasos: [[y, performance.now()]]
+    };
+    sh.style.transition = 'none';
+  }
+  function mover(y) {
+    const a = arrastre;
+    let alto = a.alto - (y - a.y);
+    // Por encima de la altura grande cuesta más (como una goma)
+    if (alto > a.grande) alto = a.grande + (alto - a.grande) / 3;
+    a.ahora = Math.max(0, alto);
+    sh.style.maxHeight = Math.max(a.ahora, a.pequena) - a.marco + 'px';
+    sh.style.transform = a.ahora < a.pequena ? `translateY(${a.pequena - a.ahora}px)` : 'none';
+    const t = performance.now();
+    a.pasos.push([y, t]);
+    while (a.pasos.length > 2 && t - a.pasos[0][1] > 100) a.pasos.shift();
+  }
+  function soltar() {
+    const a = arrastre;
+    arrastre = null;
+    const [y0, t0] = a.pasos[0],
+      [y1, t1] = a.pasos[a.pasos.length - 1],
+      // Si el dedo se paró antes de soltar, no hay impulso
+      velocidad = t1 > t0 && performance.now() - t1 < 100 ? (y1 - y0) / (t1 - t0) : 0,
+      paradas = a.grande - a.pequena > 20 ? [0, a.pequena, a.grande] : [0, a.pequena],
+      destino = paradaAlSoltar(a.ahora, velocidad, paradas);
+    // Sin los estilos del arrastre, la hoja va con su muelle desde donde la dejó el dedo a su sitio
+    sh.style.transition = sh.style.maxHeight = sh.style.transform = '';
+    if (destino == 0) $('#x').click();
+    else sh.classList.toggle('grande', destino > a.pequena);
+  }
+
+  // Asa y cabecera: con el puntero (dedo, ratón o lápiz)
+  let puntero = null;
+  sh.addEventListener('pointerdown', e => {
+    if (esEscritorio() || arrastre || e.button) return;
+    if (e.target != asa && e.target.closest('.sb, .bt, button, a, input')) return;
+    puntero = { id: e.pointerId, y: e.clientY, movido: false };
+    sh.setPointerCapture(e.pointerId);
   });
-  asa.addEventListener('pointerup', e => {
-    if (inicio === null) return;
-    const dy = e.clientY - inicio;
-    inicio = null;
-    const sh = $('#sh');
-    if (Math.abs(dy) < 8) alternar();
-    else if (dy < 0) sh.classList.add('grande');
-    else if (sh.classList.contains('grande')) sh.classList.remove('grande');
-    else $('#x').click();
+  sh.addEventListener('pointermove', e => {
+    if (!puntero || e.pointerId != puntero.id) return;
+    if (!puntero.movido && Math.abs(e.clientY - puntero.y) > UMBRAL_TOQUE) {
+      puntero.movido = true;
+      empezar(puntero.y);
+    }
+    if (puntero.movido) mover(e.clientY);
   });
+  const finPuntero = e => {
+    if (!puntero || e.pointerId != puntero.id) return;
+    const movido = puntero.movido;
+    puntero = null;
+    if (movido) soltar();
+    else if (e.type == 'pointerup') alternar();
+  };
+  sh.addEventListener('pointerup', finPuntero);
+  sh.addEventListener('pointercancel', finPuntero);
+
+  // Contenido: con los dedos, para decidir antes que el navegador si se desplaza el texto o se mueve la hoja
+  let dedo = null;
+  const arriba = () => sb.scrollTop <= 0;
+  const hojaSeLlevaElGesto = dy =>
+    dy < 0 ? !sh.classList.contains('grande') && alturas()[1] - sh.offsetHeight > 20 : arriba();
+  sb.addEventListener(
+    'touchstart',
+    e => {
+      dedo =
+        !esEscritorio() && e.touches.length == 1
+          ? { y: e.touches[0].clientY, decidido: false, mio: false }
+          : null;
+    },
+    { passive: true }
+  );
+  sb.addEventListener(
+    'touchmove',
+    e => {
+      if (!dedo) return;
+      const y = e.touches[0].clientY,
+        dy = y - dedo.y;
+      if (!dedo.decidido) {
+        if (!dy) return;
+        if (!e.cancelable || !hojaSeLlevaElGesto(dy)) {
+          dedo = null; // lo desplaza el navegador
+          return;
+        }
+        e.preventDefault();
+        if (Math.abs(dy) <= UMBRAL_TOQUE) return;
+        dedo.decidido = true;
+        empezar(dedo.y);
+      }
+      e.preventDefault();
+      mover(y);
+    },
+    { passive: false }
+  );
+  const finDedo = () => {
+    if (dedo && dedo.decidido) soltar();
+    dedo = null;
+  };
+  sb.addEventListener('touchend', finDedo);
+  sb.addEventListener('touchcancel', finDedo);
+
   asa.addEventListener('keydown', e => {
     if (e.key == 'Enter' || e.key == ' ') {
       e.preventDefault();

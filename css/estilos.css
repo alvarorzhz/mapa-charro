@@ -3271,6 +3271,13 @@ a.llegar.principal {
     height: 28px;
     margin: -14px 0 0;
   }
+  /* La hoja sigue al dedo (ficha.js): fuera del contenido, el navegador no desplaza la página por debajo */
+  .sh {
+    touch-action: none;
+  }
+  .sh .sb {
+    touch-action: auto;
+  }
   .asa:before {
     top: 11px;
   }

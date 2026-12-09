@@ -308,6 +308,18 @@ function crearBotonesFiltro(actual, alElegir) {
   return fila;
 }
 
+// --- Hoja que se arrastra con el dedo (la ficha en el móvil) -----------------
+// A qué altura se queda la hoja al soltarla: alto = píxeles que asoma ahora, velocidad = px/ms del dedo
+// (positiva hacia abajo), paradas = alturas posibles de menor a mayor (0 = cerrada). Con un gesto rápido
+// va a la siguiente parada en esa dirección; si no, a la más cercana a donde llegaría por la inercia.
+const VELOCIDAD_LANZAR = 0.4;
+function paradaAlSoltar(alto, velocidad, paradas) {
+  if (velocidad <= -VELOCIDAD_LANZAR) return paradas.find(p => p > alto + 4) ?? paradas[paradas.length - 1];
+  if (velocidad >= VELOCIDAD_LANZAR) return [...paradas].reverse().find(p => p < alto - 4) ?? paradas[0];
+  const destino = alto - velocidad * 200;
+  return paradas.reduce((a, b) => (Math.abs(b - destino) < Math.abs(a - destino) ? b : a));
+}
+
 // --- Gestos sobre un mapa SVG -----------------------------------------------
 // Arrastrar con un dedo o el ratón, pellizcar con dos dedos y rueda del ratón.
 //   aPunto(clientX, clientY) -> [x, y] en coordenadas del mapa
