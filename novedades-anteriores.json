@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.34.1",
+    "fecha": "2026-11-29",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "Villamayor: la primera casa de los jesuitas en Salamanca, los nombres de sus canteras (San Esteban, la Clerecía, la Catedral) y cuánto ha crecido.",
+      "Cabrerizos: qué cuenta su escudo (cabra, castillo y media luna) y cómo era el pueblo a comienzos del siglo XVII.",
+      "Carbajosa: la noche antes de los Arapiles, con el ejército aliado acampado y Wellington en La Pinilla, y el cantero de Villamayor que labró un arco de su iglesia en 1523. Su dato de población ya llega a 2023.",
+      "Villares de la Reina: el poblado de Panaderos, que daba pan a Salamanca, y dónde estaba la casa de la reina Berenguela."
+    ],
+    "tecnico": [
+      "datos/contenido.js: 9 curiosidades nuevas con su fuente (webs de los ayuntamientos de Villamayor, Cabrerizos, Carbajosa y Villares, y SALAMANCArtv AL DÍA de julio de 2024) en villamayor, cabrerizos, carbajosa y villares.",
+      "Carbajosa: el crecimiento 2000-2011 (271 %) pasa a 2000-2023 (de 1.674 a 7.553 vecinos, 351 %, INE vía SALAMANCArtv)."
+    ]
+  },
+  {
     "version": "2.34.0",
     "fecha": "2026-11-28",
     "titulo": "Salamanca en el tiempo, año a año",

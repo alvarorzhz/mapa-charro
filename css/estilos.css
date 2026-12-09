@@ -1569,8 +1569,13 @@ main {
       transform var(--muelle-tiempo) var(--muelle),
       max-height var(--muelle-tiempo) var(--muelle);
   }
+  /* Grande, sin meterse bajo la hora ni la isla (app instalada en el iPhone): deja 12px bajo la zona segura.
+     max-height no cuenta borde (3px) ni relleno (12px arriba, 14px + zona segura abajo): de ahí los 41px */
   .sh.grande {
-    max-height: 88vh;
+    max-height: min(
+      88vh,
+      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 41px)
+    );
   }
   .sh .sb {
     max-height: none;

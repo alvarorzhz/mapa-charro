@@ -213,6 +213,7 @@ prueba('La ficha del móvil sigue al dedo', async (p, url) => {
   await p.mouse.up();
   await sinTransiciones(p);
   cierto(await grande(), 'al soltarla arriba se queda grande');
+  cierto((await arriba()) >= 12, 'grande, no llega hasta arriba del todo');
   // Hacia abajo desde arriba: vuelve a la altura pequeña
   const y2 = (await arriba()) + 10;
   await p.mouse.move(x, y2);
