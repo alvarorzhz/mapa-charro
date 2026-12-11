@@ -475,6 +475,22 @@ function pintarBotonesFicha() {
           ? estadoMunicipio(estadoApp.puebloAbierto)
           : estadoApp.progreso.z[estadoApp.zonaAbierta];
   document.querySelectorAll('.bt button[data-s]').forEach(b => marcarInterruptor(b, marca == b.dataset.s));
+  pintarSelloVitor(marca == 'v');
+}
+
+// Junto al nombre de la ficha, un vítor pintado (como los de las fachadas) si ya has estado. Si se acaba de
+// marcar con la ficha abierta, se estampa; al abrir una ficha ya marcada, sale quieto
+function pintarSelloVitor(visitado) {
+  const nm = $('#nm'),
+    nombre = nm.textContent,
+    antes = nm.dataset.sello;
+  let sello = nm.querySelector('.sello-vitor');
+  if (visitado && !sello) {
+    sello = dibujoVitor('sello-vitor');
+    if (antes == nombre + '|') sello.classList.add('estampa');
+    nm.append(sello);
+  } else if (!visitado && sello) sello.remove();
+  nm.dataset.sello = nombre + '|' + (visitado ? 'v' : '');
 }
 
 function cerrarFicha() {

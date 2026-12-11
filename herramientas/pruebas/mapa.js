@@ -1,6 +1,6 @@
 // Pruebas · Mapa de la capital: carga, gestos, zoom, avenidas, calles reales de fondo, capas, filtros y «Estoy aquí».
 // Se pasan desde herramientas/pruebas.js (PRUEBAS_ZONA=mapa pasa solo estas).
-const { prueba, igual, cierto, texto, fichaAbierta, mapLibreFalso, llegaA } = require('./comun');
+const { prueba, igual, cierto, texto, fichaAbierta, mapLibreFalso, llegaA, hastaQue } = require('./comun');
 
 prueba('Carga el mapa', async p => {
   igual(
@@ -56,6 +56,53 @@ prueba('Arrastrar y acercar el mapa', async p => {
   await p.mouse.click(punto[0], punto[1]);
   cierto(await fichaAbierta(p), 'un toque abre la zona');
   cierto((await p.$eval('.lim.sel', e => e.getAttribute('d'))).length > 10, 'se marca el límite de la zona');
+});
+
+prueba('Mantener pulsada una zona enseña su vista previa', async p => {
+  // Una zona cuyo centro se vea en pantalla y caiga en su polígono (no en un pictograma o una avenida)
+  const zona = await p.evaluate(() => {
+    const m = mapaSvg.getScreenCTM();
+    for (const z of zonas) {
+      if (!z.e || estadoApp.progreso.z[z.id]) continue;
+      const x = m.a * z.x + m.c * z.y + m.e,
+        y = m.b * z.x + m.d * z.y + m.f;
+      if (x > 40 && y > 220 && x < innerWidth - 40 && document.elementFromPoint(x, y) == z.e)
+        return { id: z.id, n: z.n, x, y };
+    }
+  });
+  cierto(zona, 'hay una zona a la vista');
+  const mantener = async () => {
+    await p.mouse.move(zona.x, zona.y);
+    await p.mouse.down();
+    await p.waitForTimeout(650);
+    await p.mouse.up();
+  };
+  await mantener();
+  await hastaQue(() => p.$('.vista-previa'), 'sale la vista previa');
+  igual(await texto(p, '.vista-previa strong'), zona.n, 'con el nombre de la zona');
+  cierto((await texto(p, '.vp-estado')).includes('Aún sin pisar'), 'y si ya has estado');
+  cierto(!(await fichaAbierta(p)), 'soltar no abre la ficha');
+  await p.keyboard.press('Escape');
+  await hastaQue(async () => !(await p.$('.vista-previa')), 'Escape la cierra');
+  // Otra vez, ya pisada, y ahora se toca la tarjeta: abre la ficha
+  await p.evaluate(id => (estadoApp.progreso.z[id] = 'v'), zona.id);
+  await mantener();
+  await hastaQue(() => p.$('.vista-previa .vp-vitor'), 'ya pisada, lleva el vítor');
+  await p.click('.vista-previa');
+  await llegaA(() => texto(p, '#nm'), zona.n, 'tocar la tarjeta abre la ficha');
+  cierto(await p.$('#nm .sello-vitor'), 'con el sello del vítor junto al nombre');
+  await hastaQue(async () => !(await p.$('.vista-previa')), 'y la tarjeta se va');
+  // Un toque corto sigue abriendo la ficha sin vista previa
+  await p.click('#x');
+  // Al abrirla, el mapa se ha acercado a la zona: se busca otra vez su sitio
+  const [x, y] = await p.evaluate(id => {
+    const z = buscarZona(id),
+      m = mapaSvg.getScreenCTM();
+    return [m.a * z.x + m.c * z.y + m.e, m.b * z.x + m.d * z.y + m.f];
+  }, zona.id);
+  await p.mouse.click(x, y);
+  await llegaA(() => fichaAbierta(p), true, 'el toque corto abre la ficha');
+  igual(await p.$$eval('.vista-previa', a => a.length), 0, 'sin vista previa');
 });
 
 prueba(

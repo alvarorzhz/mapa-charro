@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.41.0",
+    "fecha": "2026-12-11",
+    "titulo": "Vista previa al mantener pulsado y más vítor",
+    "usuario": [
+      "Mantén pulsado un barrio o un pueblo en el mapa (también en el de la provincia) y sale una tarjetita con su foto, una curiosidad y si ya has estado, sin abrir la ficha. Tócala para ver la ficha entera; toca fuera para quitarla. En el ordenador, con el botón derecho.",
+      "El vítor sale en más sitios: se pinta al lado del «¡Vítor!» al marcar «He estado», queda como sello rojo junto al nombre de la ficha de los sitios donde ya has estado y te espera en «Tu Salamanca» mientras no hayas marcado nada.",
+      "El botón charro celebra también el reto del día hecho (con tu racha) y queda prendido en cada categoría de logros que completes."
+    ],
+    "tecnico": [
+      "vista-previa.js (nuevo, después de pueblos.js): activarPulsacionLarga escucha pointerdown/move/up y contextmenu sin tocar activarGestos; traga el clic de después de soltar. datosVistaPreviaZona/Pueblo, con su prueba en pruebas-logica.js y pruebas de navegador en pruebas/mapa.js y pruebas/provincia.js.",
+      "util.js: dibujoVitor (TRAZOS_VITOR, los del arranque) y el aviso de «¡Vítor!» lo lleva; ficha.js: pintarSelloVitor; juego.js: botón charro pequeño al terminar el reto del día; logros.js: .boton-charro-prendido en las categorías completas."
+    ]
+  },
+  {
     "version": "2.40.1",
     "fecha": "2026-12-09",
     "titulo": "La ficha grande no se sale por arriba",
@@ -126,20 +140,6 @@
       "index.html: SVG en línea (.picto) en vez de emojis en #explorar y #tuyo; #ph sin estilo en línea, 3:2 hasta 240 px y .cargando para el fundido (pintarFotoDe).",
       "util.js: miniaturaFoto(foto, sello) y animarUnaVez(elemento, clase). explorar.js y ruta.js: miniaturas (fotoDeRuta: primera parada con foto o, si no, la del barrio de la primera parada).",
       "vistas.js y logros.js: #cn .cifra y .lgr b con .sube, medalla con .latido, .bar.brillo y barraQueCrece para el siguiente logro. Pruebas en fichas, explora e inicio."
-    ]
-  },
-  {
-    "version": "2.35.0",
-    "fecha": "2026-11-28",
-    "titulo": "Más Salamanca desaparecida",
-    "usuario": [
-      "Salamanca desaparecida pasa de 8 a 18 lugares: el Alcázar, el Colegio del Rey, el Trilingüe, el colegio viejo de San Bartolomé, el monasterio de la Victoria, el convento de San Andrés y las puertas de Zamora, San Bernardo y del Río, además del postigo ciego de la cerca vieja.",
-      "Cada uno trae su historia, cuándo se levantó, cuándo se perdió y qué hay hoy en su sitio, con sus fuentes.",
-      "En «Salamanca en el tiempo» aparecen en su época, y el «Año a año» suma cinco momentos nuevos: el primer colegio mayor, el derribo del Alcázar, el Trilingüe y la caída de dos puertas."
-    ],
-    "tecnico": [
-      "datos/desaparecida.js: 10 lugares nuevos (DESAPARECIDOS: 18), con las fuentes FUENTE_AYER_BALMES, FUENTE_PASO_PUERTAS, Wikipedia (Salamanca, Murallas, San Bartolomé) y Turismo de Salamanca. Puntos de OpenStreetMap; aproximada donde las fuentes solo dan la zona. El Alcázar comparte punto con San Cayetano y el postigo ciego con la puerta del Río, y salen uno al lado del otro.",
-      "HITOS_TIEMPO: 1401, 1472, 1554, 1855 y 1867, con lugar d: y sin fuente propia (la da la ficha del lugar)."
     ]
   }
 ]

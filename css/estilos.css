@@ -421,6 +421,8 @@ h1 {
 #m {
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none; /* mantener pulsado enseña la vista previa, no el menú de iOS */
 }
 .zb {
   position: absolute;
@@ -556,6 +558,8 @@ h1 {
   border-radius: var(--radio-tarjeta);
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .pmm {
   fill: var(--zona-1);
@@ -7052,5 +7056,194 @@ label,
   from {
     opacity: 0;
     transform: translate(-50%, -12px);
+  }
+}
+
+/* --- El vítor dibujado (dibujoVitor, util.js): el mismo del arranque. Se pinta trazo a trazo (--i es el turno de
+   cada letra); el estado final es el de reposo, así que con «menos movimiento» sale ya pintado --- */
+.vitor-dibujo {
+  --i: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vitor-dibujo path {
+  stroke-dasharray: 1;
+}
+/* En el aviso de «¡Vítor!»: al lado del texto, en blanco sobre el rojo, pintándose */
+#ts .vitor-aviso {
+  width: 1.25em;
+  height: 1.5em;
+  margin: -0.2em 7px -0.2em 0;
+  vertical-align: -0.35em;
+}
+#ts.on .vitor-aviso path {
+  animation: vitor-trazo 0.2s ease-out calc(var(--i) * 0.08s) both;
+}
+/* Sello junto al nombre de la ficha cuando ya has estado: rojo, un poco torcido, como pintado en la piedra */
+.sello-vitor {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.26em;
+  margin: -0.2em 0 -0.1em 0.3em;
+  vertical-align: -0.22em;
+  color: var(--vitor-texto);
+  transform: rotate(-8deg);
+}
+.sello-vitor.estampa {
+  animation: vitor-estampa 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.sello-vitor.estampa path {
+  animation: vitor-trazo 0.18s ease-out calc(0.12s + var(--i) * 0.06s) both;
+}
+/* Estado vacío de «Tu Salamanca»: el vítor apagado, esperando el primero */
+.ms-vacio .vitor-vacio {
+  float: right;
+  width: 40px;
+  height: 48px;
+  margin: 0 0 4px 10px;
+  color: var(--vitor-texto);
+  opacity: 0.3;
+}
+@keyframes vitor-trazo {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes vitor-estampa {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(1.8);
+  }
+}
+
+/* Botón charro prendido en la cabecera de una categoría de logros completa: quieto, sin montarse */
+.boton-charro-prendido {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.boton-charro-prendido .boton-charro,
+.boton-charro-prendido .boton-charro * {
+  animation: none;
+}
+.boton-charro-prendido .boton-charro {
+  stroke-width: 3.4;
+}
+
+/* --- Vista previa al mantener pulsado un barrio o un pueblo (vista-previa.js) --- */
+.vista-previa {
+  position: fixed;
+  z-index: var(--capa-flotante);
+  display: flex;
+  flex-direction: column;
+  width: min(280px, calc(100vw - 16px));
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio-tarjeta);
+  background: var(--grano-piedra), var(--material-denso);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--sombra-flotante);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: vista-previa-dentro 0.18s ease-out both;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.vista-previa.fuera {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.vp-foto {
+  display: block;
+  height: 120px;
+  background: var(--arena);
+}
+.vp-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vp-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 11px;
+}
+.vp-texto small {
+  font:
+    600 var(--letra-pequena) Lora,
+    serif;
+  color: var(--oro-texto);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+.vp-texto strong {
+  font:
+    var(--letra-destacada) / 1.2 'Alfa Slab One',
+    Georgia,
+    serif;
+  font-weight: normal;
+}
+.vp-linea {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: var(--letra-chica);
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+.vp-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: var(--letra-pequena);
+}
+.vp-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio-pastilla);
+  font-weight: 600;
+}
+.vp-estado.v {
+  border-color: var(--vitor);
+  color: var(--vitor-texto);
+}
+.vp-estado.w {
+  border-color: var(--oro);
+  color: var(--oro-texto);
+}
+.vp-estado .vp-vitor {
+  width: 1.2em;
+  height: 1.45em;
+  margin: -0.3em 0;
+}
+.vp-estado .vp-vitor path {
+  animation: vitor-trazo 0.18s ease-out calc(0.15s + var(--i) * 0.06s) both;
+}
+.vp-ver {
+  color: var(--vitor-texto);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@keyframes vista-previa-dentro {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
   }
 }

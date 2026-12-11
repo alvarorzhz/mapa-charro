@@ -349,6 +349,8 @@ function construirMinimapa(contenedor) {
     puedeMover: () => vista.w < W // con la provincia entera a la vista no hay nada que arrastrar
   });
   ajustar();
+  // Mantener pulsado un municipio: su vista previa (vista-previa.js, carga después)
+  if (typeof activarVistaPreviaProvincia == 'function') activarVistaPreviaProvincia(sv, caminos);
 
   // Acerca el minimapa al municipio m (sin alejarlo si ya estaba cerca)
   const encuadrar = m => {

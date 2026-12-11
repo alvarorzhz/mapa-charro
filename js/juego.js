@@ -325,7 +325,17 @@ function siguientePregunta() {
 }
 
 function terminarJuego() {
+  const diario = juego.diario;
   conAvisoDeLogros(terminarJuegoYGuardar);
+  // El reto del día hecho es algo conseguido: botón charro pequeño, con la racha si ya son varios días
+  if (diario && typeof celebrarConBotonCharro == 'function') {
+    const racha = rachaReto();
+    celebrarConBotonCharro({
+      tipo: 'reto',
+      titulo: 'Reto del día hecho',
+      texto: racha > 1 ? 'Racha de ' + racha + ' días' : juego.puntos + ' puntos'
+    });
+  }
 }
 function terminarJuegoYGuardar() {
   const j = estadoApp.progreso.j || {},

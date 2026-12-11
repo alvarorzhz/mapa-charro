@@ -212,7 +212,8 @@ function avisoSinNada() {
   return crear(
     'div',
     'ms-vacio',
-    crear('p', '', 'Aún no has marcado nada, así que todo está por descubrir.'),
+    dibujoVitor('vitor-vacio'),
+    crear('p', '', 'Aún no has marcado nada, así que todo está por descubrir: tu primer vítor te espera.'),
     crear(
       'p',
       'mu',

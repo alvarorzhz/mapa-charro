@@ -118,7 +118,8 @@ function celebracionesDeLogros(nuevos) {
 const colaBotonCharro = [];
 let botonCharroFuera = null;
 
-// celebrarConBotonCharro({ tipo: 'logro' | 'barrio', titulo, texto, fecha? }): lo pone en cola y lo enseña
+// celebrarConBotonCharro({ tipo: 'logro' | 'barrio' | 'reto', titulo, texto, fecha? }): lo pone en cola y lo
+// enseña (el logro, grande en el centro; lo demás, pequeño arriba)
 function celebrarConBotonCharro(celebracion) {
   colaBotonCharro.push(celebracion);
   if (!botonCharroFuera) siguienteBotonCharro();

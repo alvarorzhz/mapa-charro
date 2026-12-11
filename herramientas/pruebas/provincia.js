@@ -113,6 +113,41 @@ prueba('Ficha de pueblo', async (p, url) => {
   igual(await p.evaluate(() => JSON.parse(localStorage.charro2).p), { m37010: 'w' }, 'marca el pueblo');
 });
 
+prueba('Mantener pulsado un pueblo en el minimapa enseña su vista previa', async p => {
+  await pulsarPestana(p, '#vprov');
+  await p.evaluate(() => transicionActual && transicionActual.finished); // durante el cambio no se toca nada
+  // Ciudad Rodrigo tiene ficha: su centro en la pantalla, si cae en su término
+  const punto = await p.evaluate(() => {
+    const m = PROVINCIA.m.find(m => m.n == 'Ciudad Rodrigo'),
+      camino = vistaProvincia.caminos.get(m);
+    camino.scrollIntoView({ block: 'center' });
+    const r = camino.getBoundingClientRect();
+    for (let d = 0; d < 30; d += 3)
+      for (const [dx, dy] of [
+        [d, 0],
+        [-d, 0],
+        [0, d],
+        [0, -d]
+      ]) {
+        const x = r.x + r.width / 2 + dx,
+          y = r.y + r.height / 2 + dy;
+        if (document.elementFromPoint(x, y) == camino) return [x, y];
+      }
+  });
+  cierto(punto, 'Ciudad Rodrigo se ve en el minimapa');
+  await p.mouse.move(punto[0], punto[1]);
+  await p.mouse.down();
+  await p.waitForTimeout(650);
+  await p.mouse.up();
+  await hastaQue(() => p.$('.vista-previa'), 'sale la vista previa');
+  igual(await texto(p, '.vista-previa strong'), 'Ciudad Rodrigo', 'con su nombre');
+  cierto((await texto(p, '.vista-previa small')).startsWith('Pueblo · '), 'y su comarca');
+  cierto((await texto(p, '.vp-linea')).length > 20, 'y una curiosidad');
+  cierto(!(await texto(p, '#psb')).includes('Ciudad Rodrigo'), 'sin elegir el pueblo en la barra');
+  await p.click('.vista-previa');
+  await llegaA(() => texto(p, '#nm'), 'Ciudad Rodrigo', 'tocarla abre su ficha');
+});
+
 prueba('La ficha del pueblo se abre desde su fila de la provincia', async p => {
   await pulsarPestana(p, '#vprov');
   const conFicha = await p.evaluate(() => Object.keys(PUEBLOS).length);
