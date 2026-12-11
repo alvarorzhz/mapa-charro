@@ -695,7 +695,11 @@ function listaDeLogros(logros = calcularLogros()) {
             crear('b', '', nombre),
             crear('small', '', hechosCat + ' de ' + deLaCategoria.length)
           ),
-          barra(hechosCat / deLaCategoria.length)
+          barra(hechosCat / deLaCategoria.length),
+          // Categoría entera: lleva prendido un botón charro, quieto (lo conseguido)
+          hechosCat == deLaCategoria.length && typeof dibujoBotonCharro == 'function'
+            ? crear('span', 'boton-charro-prendido', dibujoBotonCharro())
+            : null
         )
       );
     plegable.dataset.cat = nombre;

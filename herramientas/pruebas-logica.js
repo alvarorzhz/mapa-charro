@@ -21,7 +21,8 @@ const LOGICA = [
   'js/fiestas.js',
   'js/hora-dorada.js',
   'js/mi-salamanca-calculos.js',
-  'js/boton-charro.js'
+  'js/boton-charro.js',
+  'js/vista-previa.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -150,6 +151,33 @@ prueba('Botón charro: comarcas y épocas tienen su celebración; los demás log
   );
   igual(app('celebracionesDeLogros')([]), [], 'sin logros, nada');
   igual(app('trazosBotonCharro')().hilos.length, 22, 'doce pétalos, ocho lazos y dos aros');
+});
+
+prueba('Vista previa: nombre, foto, una curiosidad y si ya has estado', app => {
+  const zonas = app('zonas'),
+    conFoto = zonas.find(z => app('FOTOS')[z.id] && z.cur.length),
+    sinNada = { id: 'x', n: 'Prueba', g: 0, c: 'Frase corta', cur: [] };
+  const d = app('datosVistaPreviaZona')(conFoto, 'v');
+  igual(
+    [d.titulo, d.antetitulo, d.foto, d.linea, d.marca],
+    [conFoto.n, app('NOMBRES_GRUPOS')[conFoto.g], app('FOTOS')[conFoto.id], conFoto.cur[0], 'v'],
+    'zona con foto y curiosidades'
+  );
+  const s = app('datosVistaPreviaZona')(sinNada, undefined);
+  igual(
+    [s.foto, s.linea, s.marca],
+    [null, 'Frase corta', ''],
+    'sin curiosidades, la frase corta; sin marca, vacía'
+  );
+  const PUEBLOS = app('PUEBLOS'),
+    m = app('PROVINCIA').m.find(m => PUEBLOS[m.n] && PUEBLOS[m.n].cur && PUEBLOS[m.n].cur.length && !m.cap),
+    p = app('datosVistaPreviaPueblo')(m, 'w');
+  igual(
+    [p.titulo, p.antetitulo, p.linea, p.marca],
+    [m.n, 'Pueblo · ' + app('PROVINCIA').com[m.c], PUEBLOS[m.n].cur[0], 'w'],
+    'pueblo con ficha: su comarca y su primera curiosidad'
+  );
+  igual(app('TRAZOS_VITOR').length, 6, 'el vítor: V, I, T, R, O y C');
 });
 
 prueba('Rutas: dificultad por distancia y subida, solo si hay perfil', app => {

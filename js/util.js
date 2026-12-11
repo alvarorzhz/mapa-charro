@@ -185,6 +185,26 @@ function miniaturaFoto(foto, sello) {
   return caja;
 }
 
+// El vítor de la app (el mismo del arranque, index.html): V, I, T, R, O y C, cada trazo con su turno (--i) para
+// pintarse en orden con stroke-dashoffset. Lo usan el aviso de «¡Vítor!», el sello de la ficha y la vista previa
+const TRAZOS_VITOR = [
+  'M14 22 50 112 86 22',
+  'M50 112V10',
+  'M33 10h34',
+  'M50 18h9a11 11 0 0 1 0 22h-9m7 0 10 19',
+  'M41 68a9 9 0 1 0 18 0a9 9 0 1 0-18 0',
+  'M61 54a17 17 0 1 0 0 28'
+];
+function dibujoVitor(clase = '') {
+  const svg = crearSvg('svg', {
+    class: 'vitor-dibujo ' + clase,
+    viewBox: '0 0 100 120',
+    'aria-hidden': 'true'
+  });
+  TRAZOS_VITOR.forEach((d, i) => crearSvg('path', { d, pathLength: 1, style: '--i:' + i }, svg));
+  return svg;
+}
+
 // Carga un script de otra web (cdnjs, gstatic) solo si es exactamente el esperado: «integridad» es su huella
 // (SRI, sha384); si el archivo cambia, el navegador no lo ejecuta y la promesa falla
 const cargarScriptExterno = (src, integridad) =>
@@ -247,6 +267,8 @@ const aviso = (texto, opciones = {}) => {
       if (b) b.remove(); // que no se quede un botón invisible al que se llegue con el tabulador
     };
   t.textContent = '';
+  // Al marcar «He estado» (y en los demás «¡Vítor!»), el vítor se pinta a trazos al lado del texto
+  if (tipo == 'exito' && texto.startsWith('¡Vítor!')) t.append(dibujoVitor('vitor-aviso'));
   t.append(crear('span', '', texto));
   if (accion) {
     const b = crear('button', '', accion[0]);
