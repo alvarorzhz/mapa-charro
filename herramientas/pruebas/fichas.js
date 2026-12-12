@@ -48,6 +48,15 @@ prueba('Buscador', async p => {
     (await texto(p, '#sr')).startsWith('¿Querías decir…?') && (await resultados())[0].startsWith('Chamberí'),
     '¿Querías decir…?'
   );
+  await p.fill('#q', 'ciudad rodirgo');
+  cierto(
+    (await texto(p, '#sr')).startsWith('¿Querías decir…?') &&
+      (await resultados())[0].startsWith('Ciudad Rodrigo'),
+    'perdona erratas y lo más parecido sale primero (ciudad rodirgo → Ciudad Rodrigo)'
+  );
+  cierto((await resultados()).length > 1, 'con erratas, varios parecidos');
+  await p.fill('#q', 'PENARANDA');
+  cierto((await resultados())[0].startsWith('Peñaranda'), 'sin tildes ni mayúsculas (PENARANDA → Peñaranda)');
   // Con flechas y Intro, y luego aparece en recientes
   await p.fill('#q', 'tejares');
   await p.keyboard.press('ArrowDown');

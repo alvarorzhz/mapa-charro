@@ -158,6 +158,47 @@ prueba(
   { aParte: true }
 ); // mira fotogramas sueltos de una animación: con otras pruebas a la vez se los salta
 
+prueba('Los rótulos del mapa no se pisan ni quedan debajo de los botones', async p => {
+  const choques = () =>
+    p.evaluate(() => {
+      const caja = el => {
+          const r = el.getBoundingClientRect();
+          return r.width ? [r.left, r.top, r.right, r.bottom, el.textContent.trim() || el.className] : null;
+        },
+        pisan = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3],
+        visible = el => el.style.display != 'none' && el.style.visibility != 'hidden',
+        rotulos = [
+          ...zonas.filter(z => z.etiqueta).map(z => z.etiqueta.el),
+          ...etiquetasFondo.map(e => e.t).filter(visible),
+          ...[$('#rl')].filter(visible)
+        ]
+          .map(caja)
+          .filter(Boolean),
+        flotan = [...document.querySelectorAll(FLOTAN_SOBRE_EL_MAPA)].map(caja).filter(Boolean),
+        r = [];
+      rotulos.forEach((a, i) => {
+        rotulos.slice(i + 1).forEach(b => pisan(a, b) && r.push(a[4] + ' / ' + b[4]));
+        flotan.forEach(f => pisan(a, f) && r.push(a[4] + ' bajo ' + f[4]));
+      });
+      return r;
+    });
+  for (const [ancho, alto] of [
+    [390, 844],
+    [375, 667],
+    [1280, 800]
+  ]) {
+    await p.setViewportSize({ width: ancho, height: alto });
+    await p.evaluate(() => ajustarVista());
+    igual(await choques(), [], `sin choques a ${ancho}×${alto}`);
+  }
+  // Más lejos, con los pueblos de alrededor
+  await p.evaluate(() => {
+    centrarMapaEn(200, 240, 380);
+    ajustarVista();
+  });
+  igual(await choques(), [], 'sin choques con el mapa alejado');
+});
+
 prueba('Nombres de avenidas solo al pulsarlas', async p => {
   const etiqueta = () => p.$eval('.ava', g => (g.style.display == 'none' ? '' : g.textContent));
   // Cerca, sobre una avenida, sin nada pulsado: no hay ningún nombre

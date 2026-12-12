@@ -131,21 +131,52 @@ function pintarCarreterasProvincia(capa, aLienzo) {
   // Primero todos los bordes y luego los trazos, para que los cruces queden limpios
   orden.forEach((c, i) => crearSvg('path', { d: caminos[i], class: 'pmv-b ' + c.t }, capa));
   orden.forEach((c, i) => crearSvg('path', { d: caminos[i], class: 'pmv-t ' + c.t }, capa));
-  // Un escudo por carretera, a mitad de su tramo más largo
-  const escudos = orden.map(c => {
-    const P = c.l.map(decodificarLinde).sort((a, b) => b.length - a.length)[0],
-      [x, y] = aLienzo(P[Math.floor(P.length / 2)]),
-      g = crearSvg('g', { class: 'pmv-e ' + c.t }, capa),
-      w = c.ref.length * 5.4 + 8;
-    crearSvg('rect', { x: -w / 2, y: -7, width: w, height: 14, rx: 3 }, g);
-    crearSvg('text', { y: 3.3, 'text-anchor': 'middle' }, g).textContent = c.ref;
-    crearSvg('title', {}, g).textContent = c.ref + ': ' + c.n;
-    return { g, x, y };
-  });
-  return f =>
-    escudos.forEach(({ g, x, y }) =>
-      g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${f.toFixed(4)})`)
-    );
+  // Un escudo por carretera en su tramo más largo: a mitad o, si ahí pisa otro escudo, los botones del
+  // mapa o se sale de lo que se ve, en el primero de los otros sitios del tramo donde quepa (si no, no sale)
+  const SITIOS_ESCUDO = [0.5, 0.35, 0.65, 0.2, 0.8],
+    escudos = orden.map(c => {
+      const P = c.l.map(decodificarLinde).sort((a, b) => b.length - a.length)[0],
+        g = crearSvg('g', { class: 'pmv-e ' + c.t }, capa),
+        w = c.ref.length * 5.4 + 8;
+      crearSvg('rect', { x: -w / 2, y: -7, width: w, height: 14, rx: 3 }, g);
+      crearSvg('text', { y: 3.3, 'text-anchor': 'middle' }, g).textContent = c.ref;
+      crearSvg('title', {}, g).textContent = c.ref + ': ' + c.n;
+      return { g, w, sitios: SITIOS_ESCUDO.map(t => aLienzo(P[Math.floor((P.length - 1) * t)])) };
+    });
+  return f => {
+    const svg = capa.ownerSVGElement,
+      vb = svg && svg.viewBox.baseVal,
+      matriz = svg && svg.getScreenCTM(),
+      puestos = [],
+      pisan = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    // Los botones de zoom, en unidades del lienzo
+    if (matriz && svg.parentNode)
+      svg.parentNode.querySelectorAll('.zb').forEach(el => {
+        const r = el.getBoundingClientRect(),
+          inv = matriz.inverse(),
+          p1 = new DOMPoint(r.left, r.top).matrixTransform(inv),
+          p2 = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+        if (r.width) puestos.push([p1.x, p1.y, p2.x, p2.y]);
+      });
+    const dentro = c =>
+      !vb ||
+      !vb.width ||
+      (c[0] >= vb.x && c[1] >= vb.y && c[2] <= vb.x + vb.width && c[3] <= vb.y + vb.height);
+    escudos.forEach(({ g, w, sitios }) => {
+      const caja = ([x, y]) => [x - (w / 2 + 1) * f, y - 8 * f, x + (w / 2 + 1) * f, y + 8 * f],
+        sitio = sitios.find(q => {
+          const c = caja(q);
+          return dentro(c) && !puestos.some(o => pisan(c, o));
+        });
+      g.style.display = sitio ? '' : 'none';
+      if (!sitio) return;
+      puestos.push(caja(sitio));
+      g.setAttribute(
+        'transform',
+        `translate(${sitio[0].toFixed(2)} ${sitio[1].toFixed(2)}) scale(${f.toFixed(4)})`
+      );
+    });
+  };
 }
 
 function construirMinimapa(contenedor) {

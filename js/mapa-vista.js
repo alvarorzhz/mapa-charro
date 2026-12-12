@@ -190,6 +190,72 @@ function recolocarSegunZoom(siempre) {
   // marcaPosicion se declara en ubicacion.js, que carga después: aquí puede no existir aún
   if (typeof marcaPosicion != 'undefined' && marcaPosicion)
     marcaPosicion.m.setAttribute('transform', escalaFija(marcaPosicion.x, marcaPosicion.y, u));
+  apartarRotulos();
+}
+
+// Que ningún rótulo pise a otro ni quede debajo de lo que flota sobre el mapa (botón «Lista», botones
+// de zoom, cartela de la leyenda, rosa de los vientos, crédito del mapa real). Se mide en pantalla, ya
+// colocado todo. Por orden de importancia:
+// - los nombres de las zonas (ya repartidos entre sí en quitarEtiquetasQueSeTapan) solo ceden ante lo
+//   que flota y si no caben enteros en el mapa (se quedan con su punto); el de la zona abierta, nunca;
+// - el del río y los de los pueblos vecinos ceden también ante los nombres de las zonas, los monumentos,
+//   los escudos de las carreteras y entre sí (los vecinos prueban antes a moverse un poco arriba o abajo),
+//   y los vecinos también se esconden si no caben enteros.
+// Lo que se esconde vuelve al acercar, alejar o mover el mapa.
+const FLOTAN_SOBRE_EL_MAPA = '#vlist, .zb, .leyenda-mini, .rosa-vientos, .credito-fondo-real';
+const HOLGURA_ROTULOS = 2, // px de aire entre dos rótulos
+  RODEO_ROTULOS = 12; // px que se mueve el nombre de un vecino arriba o abajo para no chocar (hasta dos veces)
+function apartarRotulos() {
+  const marco = document.querySelector('.mw')?.getBoundingClientRect();
+  if (!marco || !marco.width) return;
+  const medir = el => {
+      const r = el.getBoundingClientRect();
+      return r.width || r.height ? [r.left, r.top, r.right, r.bottom] : null;
+    },
+    pisan = (a, b) =>
+      a[0] < b[2] + HOLGURA_ROTULOS &&
+      b[0] < a[2] + HOLGURA_ROTULOS &&
+      a[1] < b[3] + HOLGURA_ROTULOS &&
+      b[1] < a[3] + HOLGURA_ROTULOS,
+    cabe = c => c[0] >= marco.left && c[1] >= marco.top && c[2] <= marco.right && c[3] <= marco.bottom,
+    flotan = [...document.querySelectorAll(FLOTAN_SOBRE_EL_MAPA)].map(medir).filter(Boolean),
+    puestos = [];
+  zonas.forEach(z => {
+    if (!z.etiqueta) return;
+    const c = medir(z.etiqueta.el);
+    if (!c) return;
+    if (z.id != estadoApp.zonaAbierta && (!cabe(c) || flotan.some(f => pisan(c, f)))) {
+      z.etiqueta.el.style.display = 'none';
+      z.dt.style.display = '';
+      z.etiqueta = null;
+    } else puestos.push(c);
+  });
+  const iconos = [
+      ...document.querySelectorAll('#mon > *'),
+      ...escudosEscalables.map(q => q.g).filter(g => g.textContent), // los escudos; los nudos (círculos), no
+      ...(typeof marcaPosicion != 'undefined' && marcaPosicion ? [marcaPosicion.m] : [])
+    ]
+      .map(medir)
+      .filter(Boolean),
+    estorba = c => [...flotan, ...iconos, ...puestos].some(o => pisan(c, o)),
+    rio = $('#rl');
+  rio.style.visibility = '';
+  const cRio = medir(rio);
+  if (cRio && estorba(cRio)) rio.style.visibility = 'hidden';
+  else if (cRio) puestos.push(cRio);
+  // Los vecinos, si chocan donde van, prueban un poco más arriba o más abajo antes de esconderse
+  etiquetasFondo.forEach(e => {
+    if (e.t.style.display == 'none') return;
+    const c = medir(e.t);
+    if (!c) return;
+    const dy = [0, -RODEO_ROTULOS, RODEO_ROTULOS, -2 * RODEO_ROTULOS, 2 * RODEO_ROTULOS].find(d => {
+      const m = [c[0], c[1] + d, c[2], c[3] + d];
+      return cabe(m) && !estorba(m);
+    });
+    if (dy === undefined) return (e.t.style.display = 'none');
+    if (dy) e.t.setAttribute('transform', e.t.getAttribute('transform') + ` translate(0 ${dy})`);
+    puestos.push([c[0], c[1] + dy, c[2], c[3] + dy]);
+  });
 }
 
 // Si el nombre de una zona pisa el de otra, se queda el de la más importante (la abierta, luego las

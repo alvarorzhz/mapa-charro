@@ -110,6 +110,22 @@ prueba('Textos: sin tildes y en minúsculas, y slugs', app => {
   igual(app('slugLogro')('Plaza Mayor!'), 'plaza-mayor-', 'slugLogro los deja (ids ya guardados)');
 });
 
+prueba('Textos: erratas que perdona el buscador', app => {
+  const d = app('distanciaEdicion'),
+    e = app('erratasEntre');
+  igual(d('salamnca', 'salamanca'), 1, 'una letra de menos');
+  igual(d('slaamanca', 'salamanca'), 1, 'dos letras cruzadas cuentan como una');
+  igual(d('tormes', 'tormez'), 1, 'una letra cambiada');
+  igual(d('abc', 'xyzxyz', 2), 3, 'pasado el tope devuelve tope + 1');
+  igual(e('salamnca', 'salamanca'), 1, 'salamnca → salamanca');
+  igual(e('chamberri', 'chamberi'), 1, 'chamberri → chamberí');
+  igual(e('salamn', 'salamanca'), 1, 'a medio escribir, contra el principio de la palabra');
+  igual(e('sal', 'salamanca'), 0, 'corta: solo si empieza igual');
+  igual(e('sol', 'salamanca'), null, 'corta: sin erratas');
+  igual(e('rana', 'roma'), null, 'cuatro letras: una errata como mucho');
+  igual(e('catedral', 'clerecia'), null, 'palabras distintas no se parecen');
+});
+
 // --- Contexto de las rutas (ruta-contexto.js) ---------------------------
 prueba('Botón charro: un barrio está completo si está pisado y con todos sus monumentos vistos', app => {
   const delBarrio = id =>

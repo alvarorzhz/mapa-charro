@@ -5,7 +5,8 @@
 // - El nombre exacto, primero; después lo del mapa antes que el resto de la provincia, y dentro, lo que empieza
 //   por lo buscado y lo que tiene una palabra que empieza así (ver «orden»); luego las curiosidades y al
 //   final lo que solo lo lleva en medio de una palabra.
-// - Con la caja vacía, las últimas búsquedas elegidas (en este navegador). Sin resultados, «¿Querías decir…?».
+// - Con la caja vacía, las últimas búsquedas elegidas (en este navegador). Sin resultados exactos, «¿Querías decir…?»
+//   con lo que se parece aunque haya erratas («salamnca», «chamberri»).
 // - Flechas arriba y abajo para moverse por los resultados; Intro abre el primero.
 
 const CLAVE_RECIENTES = 'charro-busquedas',
@@ -175,26 +176,43 @@ function enCuriosidades(palabras) {
   return r;
 }
 
-// Distancia de edición (para «¿Querías decir…?»)
-function distancia(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++)
-    for (let j = 1; j <= b.length; j++)
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
+// Sin resultados exactos, los que se parecen con alguna errata (para «¿Querías decir…?»): cada palabra
+// buscada tiene que estar tal cual o parecerse a una palabra del candidato (ver erratasEntre en util.js).
+// Orden: menos erratas primero (contando media más si la palabra no está en el nombre sino en lo que
+// lo acompaña), luego el nombre de largo más parecido a lo buscado y, a igualdad, el orden de siempre.
+const palabrasEn = texto => [...new Set(texto.split(/[^a-z0-9]+/).filter(Boolean))];
+function erratasCandidato(c, palabras) {
+  c.palabrasNombre ||= palabrasEn(normalizar(c.texto));
+  c.palabras ||= palabrasEn(c.buscable);
+  let total = 0;
+  for (const p of palabras) {
+    const mejorEn = lista => {
+      let mejor = null;
+      for (const w of lista) {
+        const d = w.includes(p) ? 0 : erratasEntre(p, w);
+        if (d !== null && (mejor === null || d < mejor)) mejor = d;
+        if (mejor === 0) break;
+      }
+      return mejor;
+    };
+    const enNombre = mejorEn(c.palabrasNombre),
+      enTodo = enNombre === 0 ? 0 : mejorEn(c.palabras);
+    if (enNombre === null && enTodo === null) return null;
+    total += Math.min(enNombre ?? Infinity, enTodo === null ? Infinity : enTodo + 0.5);
+  }
+  return total;
 }
-function parecido(frase) {
-  let mejor = null,
-    dm = Infinity;
-  candidatos()
-    .filter(c => ['zona', 'monumento', 'pueblo', 'municipio', 'via'].includes(c.tipo))
-    .forEach(c => {
-      const n = normalizar(c.texto),
-        d = Math.min(distancia(frase, n), distancia(frase, n.slice(0, frase.length)) + 1);
-      if (d < dm) [mejor, dm] = [c, d];
-    });
-  return dm <= Math.max(2, Math.floor(frase.length / 4)) ? mejor : null;
+function aproximados(palabras, frase) {
+  if (!palabras.some(p => erratasPermitidas(p))) return [];
+  const largo = c => Math.abs(normalizar(c.texto).length - frase.length);
+  return candidatos()
+    .map(c => [erratasCandidato(c, palabras), c])
+    .filter(([e]) => e !== null)
+    .sort(
+      (a, b) => a[0] - b[0] || largo(a[1]) - largo(b[1]) || orden([1, a[1]], frase) - orden([1, b[1]], frase)
+    )
+    .slice(0, MAX_RESULTADOS)
+    .map(([, c]) => c);
 }
 
 // --- Búsquedas recientes (comodidad de este navegador) ---------------------------------
@@ -284,18 +302,24 @@ function buscar() {
     return anunciarBusqueda(
       mostrados.length + (mostrados.length == 1 ? ' resultado' : ' resultados') + '. Baja con las flechas.'
     );
-  const sugerencia = parecido(frase);
+  const sugerencias = aproximados(palabras, frase);
   anunciarBusqueda(
-    sugerencia ? 'Sin resultados. ¿Querías decir ' + sugerencia.texto + '?' : 'Sin resultados.'
+    sugerencias.length
+      ? 'Sin resultados exactos. ¿Querías decir ' +
+          sugerencias[0].texto +
+          '? ' +
+          sugerencias.length +
+          (sugerencias.length == 1 ? ' parecido.' : ' parecidos.')
+      : 'Sin resultados.'
   );
-  if (!sugerencia) {
+  if (!sugerencias.length) {
     caja.appendChild(
       crear('p', 'sinres', 'Sin resultados. Prueba con un barrio, un pueblo, un monumento o una calle.')
     );
     return;
   }
   caja.appendChild(crear('p', 'sinres', '¿Querías decir…?'));
-  caja.appendChild(botonResultado(sugerencia, []));
+  sugerencias.forEach(c => caja.appendChild(botonResultado(c, [])));
 }
 
 function mostrarRecientes() {
