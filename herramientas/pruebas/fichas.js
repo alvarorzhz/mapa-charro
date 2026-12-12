@@ -50,7 +50,8 @@ prueba('Buscador', async p => {
   );
   await p.fill('#q', 'ciudad rodirgo');
   cierto(
-    (await texto(p, '#sr')).startsWith('¿Querías decir…?') && (await resultados())[0].startsWith('Ciudad Rodrigo'),
+    (await texto(p, '#sr')).startsWith('¿Querías decir…?') &&
+      (await resultados())[0].startsWith('Ciudad Rodrigo'),
     'perdona erratas y lo más parecido sale primero (ciudad rodirgo → Ciudad Rodrigo)'
   );
   cierto((await resultados()).length > 1, 'con erratas, varios parecidos');
