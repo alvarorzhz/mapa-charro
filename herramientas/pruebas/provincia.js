@@ -20,9 +20,10 @@ prueba('Término de Salamanca y municipios vecinos', async p => {
   cierto((await p.$$('#fondo .vecino')).length >= 10, 'y los municipios vecinos');
   const rotulo = () =>
     p.$$eval('#lgf text', ts => ts.filter(t => t.style.display != 'none').map(t => t.textContent));
+  // Alejado y con el rótulo del término a la vista (si cae fuera del marco del mapa, se esconde)
   await p.evaluate(() => {
-    vistaMapa.x = vistaMapa.y = 0;
-    vistaMapa.w = 400;
+    const e = etiquetasFondo.find(e => e.t.textContent == 'Término de Salamanca');
+    centrarMapaEn(e.x, e.y, 400);
     ajustarVista();
   });
   cierto((await rotulo()).includes('Término de Salamanca'), 'con su nombre al alejar el mapa');

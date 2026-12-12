@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.42.0",
+    "fecha": "2026-12-12",
+    "titulo": "Buscador que perdona erratas y rótulos que no se pisan",
+    "usuario": [
+      "El buscador perdona las erratas: si escribes «ciudad rodirgo», «univrsidad» o «garido norte», te propone lo que más se parece. Como antes, da igual poner tildes o mayúsculas («penaranda» encuentra Peñaranda).",
+      "Los nombres del mapa ya no se pisan entre sí ni quedan debajo del botón «Lista», los botones del zoom o la leyenda: si un nombre no cabe, se queda su punto hasta que acercas el mapa. Los escudos de las carreteras de la provincia tampoco se montan unos encima de otros, y el aviso de «Listo: funciona sin conexión» ya no tapa la leyenda."
+    ],
+    "tecnico": [
+      "util.js: distanciaEdicion (con tope y letras cruzadas), erratasPermitidas y erratasEntre, con su prueba en pruebas-logica.js; buscador.js: aproximados y erratasCandidato sustituyen a distancia/parecido y muestran hasta 8 parecidos.",
+      "mapa-vista.js: apartarRotulos al final de recolocarSegunZoom (mide en pantalla; FLOTAN_SOBRE_EL_MAPA); provincia.js: SITIOS_ESCUDO para los escudos; util.js: alturaLibreAviso esquiva la cartela. Pruebas en pruebas/mapa.js y pruebas/fichas.js."
+    ]
+  },
+  {
     "version": "2.41.0",
     "fecha": "2026-12-11",
     "titulo": "Vista previa al mantener pulsado y más vítor",
@@ -124,22 +137,6 @@
       "index.html: .arranque (vítor SVG en seis trazos, solo en display-mode standalone), cartela en .leyenda-mini y .rosa-vientos; herramientas/pantallas-arranque.js genera arranque/*.png y los apple-touch-startup-image (version.js no los guarda sin conexión).",
       "estilos.css: tokens --grano-piedra (uno por tema), --filigrana (máscara) y --capa-arranque; privacidad.html admite img-src data:.",
       "logros.js: MEDALLAS con trazos SVG y medallaDecorativa(clase, trazo). tamboril.js: tocarTamboril y botonTamboril (Web Audio, charro-tamboril en localStorage), llamado desde ficha.js, provincia.js, logros.js y ruta.js. Prueba en pruebas/inicio.js."
-    ]
-  },
-  {
-    "version": "2.36.0",
-    "fecha": "2026-11-30",
-    "titulo": "Más fotos y pictogramas propios",
-    "usuario": [
-      "Las fichas enseñan la foto en grande, casi entera, y entra con un fundido suave.",
-      "Las listas de Monumentos, Dónde comer y Rutas llevan una foto pequeña en cada fila para reconocer cada sitio de un vistazo.",
-      "Los botones de «Explora» y «Tu Salamanca» estrenan pictogramas propios, con el mismo trazo que los monumentos del mapa.",
-      "Al marcar un sitio, el contador de zonas y el de logros se animan: la cifra sube, la medalla late y la barra brilla."
-    ],
-    "tecnico": [
-      "index.html: SVG en línea (.picto) en vez de emojis en #explorar y #tuyo; #ph sin estilo en línea, 3:2 hasta 240 px y .cargando para el fundido (pintarFotoDe).",
-      "util.js: miniaturaFoto(foto, sello) y animarUnaVez(elemento, clase). explorar.js y ruta.js: miniaturas (fotoDeRuta: primera parada con foto o, si no, la del barrio de la primera parada).",
-      "vistas.js y logros.js: #cn .cifra y .lgr b con .sube, medalla con .latido, .bar.brillo y barraQueCrece para el siguiente logro. Pruebas en fichas, explora e inicio."
     ]
   }
 ]

@@ -64,6 +64,48 @@ const distanciaKm = (la1, lo1, la2, lo2) => Math.hypot((la1 - la2) * 111.2, (lo1
 
 // Minúsculas y sin tildes, para buscar
 const normalizar = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// Cuántas letras hay que cambiar, poner, quitar o cruzar (dos seguidas al revés) para pasar de a a b.
+// Deja de contar al pasar de «tope» y devuelve tope + 1: así una palabra muy distinta cuesta poco.
+function distanciaEdicion(a, b, tope = Infinity) {
+  if (Math.abs(a.length - b.length) > tope) return tope + 1;
+  let antes = null,
+    fila = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    let menor = i;
+    for (let j = 1; j <= b.length; j++) {
+      const igual = a[i - 1] == b[j - 1];
+      let d = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (igual ? 0 : 1));
+      if (antes && i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1])
+        d = Math.min(d, antes[j - 2] + 1);
+      nueva.push(d);
+      menor = Math.min(menor, d);
+    }
+    if (menor > tope) return tope + 1;
+    [antes, fila] = [fila, nueva];
+  }
+  return Math.min(fila[b.length], tope + 1);
+}
+
+// Erratas que se perdonan según lo larga que es la palabra buscada: ninguna hasta 3 letras,
+// una hasta 5 y dos desde 6 («salamnca» → salamanca, «chamberri» → chamberí)
+const erratasPermitidas = palabra => (palabra.length <= 3 ? 0 : palabra.length <= 5 ? 1 : 2);
+
+// Erratas entre lo buscado y una palabra (ya normalizadas), contando también el principio de la palabra
+// para lo que aún se está escribiendo («penarand» → peñaranda); null si son demasiadas
+function erratasEntre(buscada, palabra) {
+  const tope = erratasPermitidas(buscada);
+  if (!tope) return palabra.startsWith(buscada) ? 0 : null;
+  const d = Math.min(
+    distanciaEdicion(buscada, palabra, tope),
+    palabra.length > buscada.length
+      ? distanciaEdicion(buscada, palabra.slice(0, buscada.length), tope)
+      : Infinity
+  );
+  return d <= tope ? d : null;
+}
+
 const slug = s =>
   normalizar(s)
     .replace(/[^a-z0-9]+/g, '-')
@@ -243,7 +285,7 @@ const crearSvg = (etiqueta, atributos, padre) => {
 let temporizadorAviso, ocultarAviso;
 // Dónde se pone el aviso para no tapar nada de abajo: encima de la ficha abierta en el móvil (sobre el
 // mapa, no sobre su foto ni su texto), encima de su fila de botones en el escritorio y encima de la
-// tarjeta del primer paseo si está abajo. Devuelve el `bottom` en px, o '' para dejar el de estilos.css.
+// tarjeta del primer paseo si está abajo, y encima de la leyenda del mapa si está donde iría. Devuelve el `bottom` en px, o '' para dejar el de estilos.css.
 const alturaLibreAviso = () => {
   const techos = [],
     visible = el => el && el.offsetHeight && el.getBoundingClientRect(),
@@ -253,6 +295,9 @@ const alturaLibreAviso = () => {
   if (caja && caja.top > 60) techos.push(caja.top);
   else if (ficha && visible($('#sh .bt'))) techos.push(visible($('#sh .bt')).top);
   if (paseo && paseo.top > innerHeight / 2) techos.push(paseo.top);
+  // La cartela de la leyenda del mapa, si está abajo del todo, donde iría el aviso
+  const leyenda = visible($('.leyenda-mini'));
+  if (leyenda && leyenda.bottom > innerHeight - 80 && leyenda.top < innerHeight) techos.push(leyenda.top);
   const arriba = Math.min(...techos.filter(y => y > 0 && y < innerHeight));
   return arriba < innerHeight ? innerHeight - arriba + 10 + 'px' : '';
 };
