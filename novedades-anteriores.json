@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.37.1",
+    "fecha": "2026-12-01",
+    "titulo": "Una medalla para cada logro",
+    "usuario": [
+      "Cada logro tiene ya su propio dibujo: se acabaron las medallas repetidas (Explorador lleva prismáticos; Callejero, un poste de calles; Charro de pura cepa, el sombrero; cada época de «Salamanca en el tiempo», el suyo…).",
+      "En modo noche las medallas se ven mucho mejor: dibujo en crema sobre fondo granate con aro dorado.",
+      "El logro de sacar 800 puntos en «¿Dónde está?» se llama ahora «Puntería», para no confundirlo con «Buen ojo» de los detalles escondidos."
+    ],
+    "tecnico": [
+      "logros.js: unos 70 pictogramas nuevos en MEDALLAS y medallaDe(logro), que elige el de cada logro (ICONO_LOGRO por id, ICONO_ETAPA por clave de etapa, ICONO_ESTILO por estilo, coche para las rutas en coche; si no, el de su categoría). Las categorías siguen con el suyo.",
+      "estilos.css: tokens --medalla-fondo, --medalla-trazo y --medalla-aro (claro y oscuro); trazo de 2 en las medallas.",
+      "Prueba nueva en tu-salamanca.js: ningún pictograma repetido salvo entre comarcas y entre rutas del mismo tipo. j8 pasa a «Puntería» (el id no cambia)."
+    ]
+  },
+  {
     "version": "2.37.0",
     "fecha": "2026-11-30",
     "titulo": "Más carácter charro",

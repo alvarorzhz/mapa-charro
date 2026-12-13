@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.42.2",
+    "fecha": "2026-12-13",
+    "titulo": "Documentación al día",
+    "usuario": [
+      "Por dentro: la descripción del proyecto se ha puesto al día con todo lo que tiene ya la app (mapa en 3D, Salamanca en el tiempo, botón charro, vista previa, buscador con erratas…). No cambia nada de lo que ves."
+    ],
+    "tecnico": [
+      "README.md: «Qué tiene», estructura de archivos, generadores y fuentes al día con la 2.42.1 (3D, tiempo y desaparecida, noche, hora dorada, censos, visitas, audio, arranque, z/).",
+      "CLAUDE.md: el mapa de «Dónde está cada cosa» nombra los archivos que faltaban (fiestas, vista-previa, ruta-contexto, noche, tamboril, censos, visitas, perfil-rutas, edificios-monumentos) y la lista de datos voluminosos suma censos.js, edificios-monumentos.js y las carpetas generadas."
+    ]
+  },
+  {
     "version": "2.42.1",
     "fecha": "2026-12-13",
     "titulo": "Más curiosidades",
@@ -120,21 +132,6 @@
       "js/boton-charro.js (nuevo, tras tamboril.js): barriosCompletos(), dibujoBotonCharro() (SVG por trazos con --i) y celebrarConBotonCharro({ tipo, titulo, texto }) con cola.",
       "logros.js: conAvisoDeLogros celebra con el botón charro los logros nuevos y los barrios completos (antes, aviso «🏆 Logro»); también la rana.",
       "estilos.css: bloque .celebracion-charra al final y tokens --plata y --plata-cupula en los temas. Pruebas en pruebas-logica.js y pruebas/fichas.js."
-    ]
-  },
-  {
-    "version": "2.37.1",
-    "fecha": "2026-12-01",
-    "titulo": "Una medalla para cada logro",
-    "usuario": [
-      "Cada logro tiene ya su propio dibujo: se acabaron las medallas repetidas (Explorador lleva prismáticos; Callejero, un poste de calles; Charro de pura cepa, el sombrero; cada época de «Salamanca en el tiempo», el suyo…).",
-      "En modo noche las medallas se ven mucho mejor: dibujo en crema sobre fondo granate con aro dorado.",
-      "El logro de sacar 800 puntos en «¿Dónde está?» se llama ahora «Puntería», para no confundirlo con «Buen ojo» de los detalles escondidos."
-    ],
-    "tecnico": [
-      "logros.js: unos 70 pictogramas nuevos en MEDALLAS y medallaDe(logro), que elige el de cada logro (ICONO_LOGRO por id, ICONO_ETAPA por clave de etapa, ICONO_ESTILO por estilo, coche para las rutas en coche; si no, el de su categoría). Las categorías siguen con el suyo.",
-      "estilos.css: tokens --medalla-fondo, --medalla-trazo y --medalla-aro (claro y oscuro); trazo de 2 en las medallas.",
-      "Prueba nueva en tu-salamanca.js: ningún pictograma repetido salvo entre comarcas y entre rutas del mismo tipo. j8 pasa a «Puntería» (el id no cambia)."
     ]
   }
 ]
