@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.42.1",
+    "fecha": "2026-12-13",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "Santo Tomás: el templo que fue bastión en la guerra de los bandos, sus 700 marcas de cantero, la Virgen de las dos cerezas y su vuelta al culto anglicano en 2023.",
+      "Sancti-Spíritus: quién labró su portada y su retablo, y cómo el convento acabó siendo cárcel y se derribó en 1965.",
+      "Úrsulas: el Torreón y sus gárgolas, los cuatro linajes que podían entrar y el claustro de 1790.",
+      "San Cristóbal: la restauración premiada por Europa Nostra, la torre que se cayó y sus capiteles de leones."
+    ],
+    "tecnico": [
+      "contenido.js: 11 curiosidades nuevas con su fuente en santotomas, sancti, ursulas y sancristobal; la fecha de restauración de San Cristóbal pasa a la frase con fuente (1985–1994).",
+      "zonas.js: la frase de San Cristóbal ya no habla de una «torre románica» que se derrumbó; tarjeta regenerada."
+    ]
+  },
+  {
     "version": "2.42.0",
     "fecha": "2026-12-12",
     "titulo": "Buscador que perdona erratas y rótulos que no se pisan",
@@ -120,23 +135,6 @@
       "logros.js: unos 70 pictogramas nuevos en MEDALLAS y medallaDe(logro), que elige el de cada logro (ICONO_LOGRO por id, ICONO_ETAPA por clave de etapa, ICONO_ESTILO por estilo, coche para las rutas en coche; si no, el de su categoría). Las categorías siguen con el suyo.",
       "estilos.css: tokens --medalla-fondo, --medalla-trazo y --medalla-aro (claro y oscuro); trazo de 2 en las medallas.",
       "Prueba nueva en tu-salamanca.js: ningún pictograma repetido salvo entre comarcas y entre rutas del mismo tipo. j8 pasa a «Puntería» (el id no cambia)."
-    ]
-  },
-  {
-    "version": "2.37.0",
-    "fecha": "2026-11-30",
-    "titulo": "Más carácter charro",
-    "usuario": [
-      "Al abrir la app instalada en el móvil, un vítor se pinta a trazos sobre la piedra antes de entrar.",
-      "El mapa de la capital estrena cartela con su título y una rosa de los vientos, como los planos antiguos.",
-      "El fondo tiene el grano de la piedra de Villamayor y una filigrana charra separa el marcador y el pie.",
-      "Las medallas de los logros y el botón «Avisar» llevan pictogramas propios en vez de emojis.",
-      "Nuevo, al pie: «Poner el tamboril al marcar». Si lo pones, suena un toque de tamboril cada vez que marcas «He estado». Viene apagado."
-    ],
-    "tecnico": [
-      "index.html: .arranque (vítor SVG en seis trazos, solo en display-mode standalone), cartela en .leyenda-mini y .rosa-vientos; herramientas/pantallas-arranque.js genera arranque/*.png y los apple-touch-startup-image (version.js no los guarda sin conexión).",
-      "estilos.css: tokens --grano-piedra (uno por tema), --filigrana (máscara) y --capa-arranque; privacidad.html admite img-src data:.",
-      "logros.js: MEDALLAS con trazos SVG y medallaDecorativa(clase, trazo). tamboril.js: tocarTamboril y botonTamboril (Web Audio, charro-tamboril en localStorage), llamado desde ficha.js, provincia.js, logros.js y ruta.js. Prueba en pruebas/inicio.js."
     ]
   }
 ]
