@@ -32,7 +32,11 @@ export const CURIOSIDADES = {
     'Lo llevaban las comendadoras de la Orden de Santiago, que acogían a las mujeres de los caballeros salmantinos mientras ellos estaban en la guerra.',
     'Guarda el Cristo de los Milagros, del siglo XIV, y un artesonado mudéjar en el coro.',
     // Fuente: https://www.turismocastillayleon.com/es/patrimonio-cultura/iglesias-ermitas/iglesia-sancti-spiritus
-    'En la portada plateresca hay dos medallones con bustos de un hombre y una mujer, seguramente los fundadores, con sus escudos a los lados.'
+    'En la portada plateresca hay dos medallones con bustos de un hombre y una mujer, seguramente los fundadores, con sus escudos a los lados.',
+    // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_Sancti_Spiritus_(Salamanca)
+    'La portada la labró Martín de Santiago con Pedro de Ibarra, y casi todas las figuras del retablo mayor, del siglo XVII, son de Antonio de Paz. La iglesia es monumento nacional desde 1931.',
+    // Fuentes: https://es.wikipedia.org/wiki/Iglesia_de_Sancti_Spiritus_(Salamanca) y https://en.wikipedia.org/wiki/Church_of_Sancti_Spiritus
+    'Con la desamortización las monjas tuvieron que irse entre 1837 y 1840, y el convento llegó a ser cárcel. En 1965 lo derribaron entero: solo quedó la iglesia, y en el solar se hicieron pisos y se abrió el rondín de Sancti-Spíritus.'
   ],
   sanjuan: [
     'La iglesia de San Juan de Barbalos es de 1150 y la levantaron los caballeros de la Orden del Hospital de San Juan de Jerusalén. «Barbalos» era el pueblo donde la orden tenía sus tierras.',
@@ -57,14 +61,26 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Convento_de_las_%C3%9Arsulas_(Salamanca)
     'El sepulcro del arzobispo lo talló Diego de Siloé en 1529, en Granada, con mármol de la sierra de los Filabres.',
     // Fuente: https://es.wikipedia.org/wiki/Convento_de_las_%C3%9Arsulas_(Salamanca)
-    'Las monjas se fueron en abril de 2018 y desde entonces cuida el edificio la Fundación Las Edades del Hombre. Su museo, abierto en 1968 en el coro bajo, se renovó en 2019.'
+    'Las monjas se fueron en abril de 2018 y desde entonces cuida el edificio la Fundación Las Edades del Hombre. Su museo, abierto en 1968 en el coro bajo, se renovó en 2019.',
+    // Fuente: https://salamanca.es/que-ver/monumentos/convento-de-las-ursulas
+    'Su ábside poligonal se alza como un castillo y lo llaman el Torreón de las Úrsulas. Mira sus gárgolas: son animales fantásticos.',
+    // Fuente: https://salamanca.es/que-ver/monumentos/convento-de-las-ursulas
+    'Las reglas del convento solo dejaban entrar a mujeres de los linajes Fonseca, Acevedo, Ulloa y Maldonado, y nunca llegó a las cincuenta monjas que se esperaban.',
+    // Fuente: https://salamancartvaldia.es/noticia/2020-08-08-el-claustro-de-las-ursulas-la-pequena-joya-escondida-del-centro-de-la-ciudad-24538
+    'El claustro, de hacia 1790, es obra de García de Quiñones: un cuadrado de 27 metros de lado y dos pisos que aprovecha los antepechos góticos del claustro anterior.'
   ],
   sancristobal: [
-    'La iglesia de San Cristóbal es de 1128 y desde 1145 fue de la Orden de San Juan de Jerusalén. En 1919 se convirtió en colegio, cerró en 1960 y se restauró a partir de 1991.',
+    'La iglesia de San Cristóbal es de 1128 y desde 1145 fue de la Orden de San Juan de Jerusalén. En 1919 se convirtió en colegio y cerró en 1960.',
     'Bajo su ábside apareció una necrópolis con tumbas excavadas en la roca, y dentro se guarda el Cristo de los Carboneros, una talla románica.',
     'En el convento de Santa Clara, en febrero de 1973, unos obreros que arreglaban el tejado encontraron un artesonado mudéjar de los siglos XIV y XV, oculto unos 250 años sobre la bóveda barroca. Hoy se visita por pasarelas.',
     // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Cristóbal_(Salamanca)
-    'En la repoblación de la ciudad, desde 1102, fueron gentes venidas de Toro las que se asentaron aquí y le dieron el nombre de San Cristóbal. En 1901 a la iglesia se le hundió el techo y quedó casi en ruinas hasta las obras de 1918.'
+    'En la repoblación de la ciudad, desde 1102, fueron gentes venidas de Toro las que se asentaron aquí y le dieron el nombre de San Cristóbal. En 1901 a la iglesia se le hundió el techo y quedó casi en ruinas hasta las obras de 1918.',
+    // Fuente: https://europeanheritageawards-archive.eu/laureates-1978-2022/detail/restoration-of-san-christobal-church-salamanca
+    'Cuando empezaron a restaurarla estaba casi en ruinas. Las obras, en tres fases entre 1985 y 1994, las dirigieron los arquitectos salmantinos José Carlos Marcos Berrocal, Ángel León y Pablo Núñez, y ganaron un diploma de los premios Europa Nostra de 1999.',
+    // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Crist%C3%B3bal_(Salamanca)
+    'Tuvo una torre campanario a los pies, sobre la tribuna, pero se derrumbó hace siglos y no se volvió a levantar.',
+    // Fuente: https://www.turismocastillayleon.com/es/patrimonio-cultura/iglesias-ermitas/iglesia-san-cristobal
+    'Lo mejor está en los capiteles: en uno se entrelazan unos leones y en otros dos crece un follaje de aire bizantino.'
   ],
   sanesteban: [
     'En 1527 encarcelaron aquí a Ignacio de Loyola, y Colón se alojó con los dominicos mientras buscaba apoyo para su viaje. La fachada del convento es plateresca.',
@@ -187,7 +203,13 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_Santo_Tom%C3%A1s_Cantuariense_(Salamanca)
     'Desde 1514 fue su cura Lucas Fernández, el dramaturgo salmantino, el mismo año en que se imprimieron sus «Farsas y églogas».',
     // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_Santo_Tom%C3%A1s_Cantuariense_(Salamanca)
-    'En un capitel del crucero pelean dos jinetes: se lee como una imagen de la guerra entre cristianos y musulmanes. La iglesia es Bien de Interés Cultural desde 1983.'
+    'En un capitel del crucero pelean dos jinetes: se lee como una imagen de la guerra entre cristianos y musulmanes. La iglesia es Bien de Interés Cultural desde 1983.',
+    // Fuente: https://alfayomega.es/fue-la-primera-en-memoria-de-santo-tomas-becket/
+    'En la guerra de los bandos del siglo XV fue un bastión de los de San Benito: por eso algunas ventanas, como las de la torre, tienen forma de saetera.',
+    // Fuente: https://alfayomega.es/fue-la-primera-en-memoria-de-santo-tomas-becket/
+    'Sus sillares llevan unas 700 marcas de cantero, que decían de qué cantera salía cada piedra y qué maestro la había trabajado. Dentro hay una tabla del siglo XVI de la Virgen de la Consolación con una cesta de fruta y dos cerezas.',
+    // Fuente: https://www.salamanca.es/que-ver/monumentos/iglesia-de-santo-tomas-cantuariense
+    'La fundaron dos ingleses y vuelve a tener culto de tradición inglesa: en 2023 el obispado la cedió a la Iglesia Española Reformada Episcopal, de la Comunión Anglicana.'
   ],
   delicias: [
     'Lo bautizaron los ferroviarios que vivían aquí, inspirados en el barrio madrileño de Las Delicias.',

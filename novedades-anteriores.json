@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.37.0",
+    "fecha": "2026-11-30",
+    "titulo": "Más carácter charro",
+    "usuario": [
+      "Al abrir la app instalada en el móvil, un vítor se pinta a trazos sobre la piedra antes de entrar.",
+      "El mapa de la capital estrena cartela con su título y una rosa de los vientos, como los planos antiguos.",
+      "El fondo tiene el grano de la piedra de Villamayor y una filigrana charra separa el marcador y el pie.",
+      "Las medallas de los logros y el botón «Avisar» llevan pictogramas propios en vez de emojis.",
+      "Nuevo, al pie: «Poner el tamboril al marcar». Si lo pones, suena un toque de tamboril cada vez que marcas «He estado». Viene apagado."
+    ],
+    "tecnico": [
+      "index.html: .arranque (vítor SVG en seis trazos, solo en display-mode standalone), cartela en .leyenda-mini y .rosa-vientos; herramientas/pantallas-arranque.js genera arranque/*.png y los apple-touch-startup-image (version.js no los guarda sin conexión).",
+      "estilos.css: tokens --grano-piedra (uno por tema), --filigrana (máscara) y --capa-arranque; privacidad.html admite img-src data:.",
+      "logros.js: MEDALLAS con trazos SVG y medallaDecorativa(clase, trazo). tamboril.js: tocarTamboril y botonTamboril (Web Audio, charro-tamboril en localStorage), llamado desde ficha.js, provincia.js, logros.js y ruta.js. Prueba en pruebas/inicio.js."
+    ]
+  },
+  {
     "version": "2.36.0",
     "fecha": "2026-11-30",
     "titulo": "Más fotos y pictogramas propios",
