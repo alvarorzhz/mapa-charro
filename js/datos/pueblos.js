@@ -2205,5 +2205,362 @@ export const PUEBLOS = {
       'Su calle de los Mesones recuerda las posadas del camino de Salamanca a Madrid. Su patrón es San Bartolomé, el 24 de agosto.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Huerta_(Salamanca)']]
+  },
+  'Monterrubio de Armuña': {
+    cur: [
+      'En el siglo XIII se llamaba Monte Ruvio. El «de Armuña» se le añadió para no confundirlo con otros Monterrubio, como el de la Sierra.',
+      'Por su cercanía a Salamanca, su población se ha multiplicado por diez desde 1991. En 1848 Madoz le contaba 126 vecinos y unas 48 casas.',
+      'Además de la iglesia de San Miguel, tiene la ermita de Nuestra Señora del Viso.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_Armu%C3%B1a']]
+  },
+  'Calvarrasa de Abajo': {
+    cur: [
+      'En la Edad Media se llamaba Calvarrasa Danaya.',
+      'El 7 de junio de 2012 inauguró, detrás de la iglesia, una plaza dedicada al programa de televisión «Sálvame».',
+      'Su término reúne los núcleos de Amatos, El Salinar, Los Arenales y Valdecarretas, y el despoblado de La Cabezuela.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      epoca: 'Finales del siglo XVI o principios del XVII',
+      estilo: 'Románico',
+      datos: [['Núcleos', 'Amatos, El Salinar, Los Arenales y Valdecarretas']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calvarrasa_de_Abajo']]
+  },
+  Aldealengua: {
+    cur: [
+      'En la Edad Media se llamaba Aldealuenga, que en leonés vendría a ser «aldea lejana» o «aldea larga». Perteneció al cuarto de Villoria.',
+      'El Tormes le sirve de límite, y en sus orillas se rema y se nada.',
+      'Preparaba salas para los peregrinos, que salían del pueblo por el llamado Camino de Santiaguillo. Sus fiestas son San Juan, el 23 y el 24 de junio.'
+    ],
+    mon: {
+      n: 'Iglesia de Santiago Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Terminada hacia el siglo XV, sobre una iglesia de los siglos XII y XIII',
+      estilo: 'Románico-mudéjar',
+      datos: [['Fiestas', 'San Juan, 23 y 24 de junio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldealengua']]
+  },
+  Villoruela: {
+    cur: [
+      'Fernando II de León la donó en 1184 a la Orden de Santiago. El primer documento que la nombra, de 1201, la llama Villoriola.',
+      'Se decía que aquí había nacido Felipe II, porque en la parroquia apareció un registro de su bautismo de 1527. Hoy se sabe que nació en Valladolid.',
+      'Vive del campo y del mimbre, que se trabaja de forma artesana.',
+      'Su fiesta del Cristo de la Esperanza, el 29 de mayo, es una fiesta de voto que nació tras las granizadas de 1799.',
+      'En 1510 Catalina de Anaya fundó el monasterio de trinitarias de Santa María la Alta. La borrasca Filomena dañó el edificio en 2021 y las monjas tuvieron que irse a El Toboso.'
+    ],
+    mon: {
+      n: 'Monasterio de Santa María la Alta',
+      tipo: 'iglesia',
+      epoca: 'Fundado en 1510; el edificio es del siglo XVII',
+      estilo: 'Convento de trinitarias de clausura',
+      datos: [['Incendio', '26 de enero de 1956']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villoruela']]
+  },
+  'Galindo y Perahuy': {
+    cur: [
+      'Tiene al menos cuatro monumentos megalíticos, dos dólmenes y dos cámaras, de entre el 3000 y el 1500 antes de Cristo: una de las mayores concentraciones del Campo Charro.',
+      'Entre 1976 y 1981 estuvo unido al municipio de Barbadillo.',
+      'Por Santa Lucía, la noche del 12 de diciembre, los vecinos rodean una hoguera. Y el martes de Carnaval el Ayuntamiento invita a longaniza, queso y escabeche.',
+      'Su campo de fútbol lleva el nombre de la santa salmantina Bonifacia Rodríguez Castro.'
+    ],
+    mon: {
+      n: 'Iglesia de Santo Tomás Apóstol',
+      tipo: 'iglesia',
+      epoca: '1835',
+      estilo: 'Con pila bautismal románica',
+      datos: [['Pila', 'traída del antiguo convento de Santo Tomé']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Galindo_y_Perahuy']]
+  },
+  'Encinas de Abajo': {
+    cur: [
+      'En la Edad Media se llamaba Orzinas y pertenecía al cuarto de Villoria.',
+      'Cilloruelo, que forma parte del municipio, ya existía en el siglo XIII con el nombre de Celleruelo.',
+      'Su patrón es Santo Domingo, el 8 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinas_de_Abajo']]
+  },
+  'Matilla de los Caños del Río': {
+    cur: [
+      'Fernando el Católico mandó destruir su castillo en 1505. En el Teso del Castillo quedan tramos de muralla y han aparecido balas de cañón y hasta una armadura completa.',
+      'Aquí estudió el escultor Venancio Blanco: sus antiguas escuelas son hoy un museo con su nombre, y la iglesia de Santiago guarda dos obras suyas, San Isidro (1944) y Santa Águeda (1990).',
+      'En su término estuvo el aeródromo de San Fernando, donde se reunió la Junta de Defensa Nacional en 1936.',
+      'El lunes de Carnaval los quintos preparan la comida típica de limones.'
+    ],
+    mon: {
+      n: 'Ermita de la Virgen del Cueto',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVII; camarín del XVIII',
+      estilo: 'Decoración interior rococó',
+      datos: [['Dónde', 'a unos 6 km del pueblo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Matilla_de_los_Ca%C3%B1os_del_R%C3%ADo']]
+  },
+  'Los Santos': {
+    cur: [
+      'Felipe IV le dio el título de villa, y sus vecinos compraron después la jurisdicción al duque de Béjar.',
+      'Es pueblo de canteros: el granito tiene aquí cuatro cooperativas. En 1849 Madoz contaba también fraguas y talleres de cencerros.',
+      'Su Parque Temático del Granito recorre la historia de la cantería, con una calzada romana y esculturas de Amable Diego.',
+      'La Virgen del Gozo se celebra el lunes siguiente al primer lunes después de Pascua, con subasta de donaciones. Su patrón es San Bartolomé, el 24 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Los_Santos_(Salamanca)']]
+  },
+  'La Vellés': {
+    cur: [
+      'Se fundó con el nombre de Avilés, quizá con gente llegada de Asturias, y el nombre acabó en La Vellés.',
+      'Desde el siglo XII fue del Abadengo de la Armuña, el señorío del cabildo de la catedral de Salamanca.',
+      'En 1849 Madoz lo describía con 150 casas de un solo piso y «6 calles desempedradas y sucias».'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Vell%C3%A9s']]
+  },
+  Aldearrubia: {
+    cur: [
+      'En la Edad Media se llamaba Aldea Ruvia, y fue señorío de los duques de Alba.',
+      'Su iglesia de San Miguel es Bien de Interés Cultural desde el 29 de julio de 1993. Dentro destaca el Cristo de la Esperanza.',
+      'Celebra la Asunción el 15 de agosto y San Miguel el 29 de septiembre.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      epoca: 'Casi toda del siglo XVII, con restos anteriores',
+      estilo: 'Bien de Interés Cultural',
+      datos: [['BIC', '29 de julio de 1993']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrubia']]
+  },
+  Mozárbez: {
+    cur: [
+      'Su nombre viene de que lo repoblaron mozárabes: en la Edad Media se escribía Moçaraves.',
+      'Se cree que la pizarra gris verdosa de sus canteras se usó en el suelo de la Plaza Mayor de Salamanca.',
+      'Por San Blas, el 3 de febrero, se reparten gargantillas bendecidas; la víspera son «Las Candelas» y el día 4, «San Blasito».',
+      'La torre del reloj de su ayuntamiento se acabó en 1903.'
+    ],
+    mon: {
+      n: 'Iglesia de Santo Tomás Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVIII',
+      estilo: 'De formas sencillas, en piedra, ladrillo y enfoscado',
+      datos: [['Torre del reloj', '1903']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Moz%C3%A1rbez']]
+  },
+  'Miranda de Azán': {
+    cur: [
+      'En la Alquería de Azán hubo una lujosa villa romana, habitada entre los siglos I y IV, junto a la calzada de Astorga a Mérida.',
+      'El documento más antiguo que la nombra es de 1190: una donación a la Iglesia.',
+      'En julio de 1812 los vecinos dejaron el pueblo y se refugiaron en Salamanca; en el pico de Miranda chocaron aliados y franceses.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Miranda_de_Az%C3%A1n']]
+  },
+  'Santibáñez de Béjar': {
+    cur: [
+      'Antiguamente se llamaba San Juan, y de ahí viene Santibáñez.',
+      'Su torre medieval se libró del derribo gracias a Isabel la Católica, al contrario que la de El Guijo.',
+      'La encina del Carrasco tiene unos 450 años y unos 15 metros de alto.',
+      'En su término hay unas 930 norias, aunque solo se usan unas 40. Su colegio, de 1912, es el más antiguo de la comarca.',
+      'Su patrona es la Virgen de Valparaíso, talla románica del siglo XII y una de las esculturas más importantes de la provincia. Su fiesta es el primer fin de semana de octubre.'
+    ],
+    mon: {
+      n: 'Iglesia de Santiago Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Mediados del siglo XV',
+      estilo: 'Con campanario de 24,5 metros',
+      datos: [['Patrona', 'Virgen de Valparaíso, siglo XII']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santib%C3%A1%C3%B1ez_de_B%C3%A9jar']]
+  },
+  Machacón: {
+    cur: [
+      'En la Edad Media perteneció al cuarto de Peña del Rey de la tierra de Salamanca.',
+      'Nuevo Francos lo levantó en 1963 el Instituto Nacional de Colonización para regar con el canal de Villagonzalo.',
+      'Tiene dos iglesias: la de San Benito en Machacón y la de San Cipriano en Francos Viejo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Machac%C3%B3n']]
+  },
+  Garcihernández: {
+    cur: [
+      'En el siglo XIII se llamaba Garci Fernández. Tiene restos vetones en la Cuesta de Santa Ana y una villa romana en La Serna.',
+      'El 23 de julio de 1812, un día después de los Arapiles, los dragones de la Legión Alemana del Rey rompieron aquí un cuadro de infantería francesa, algo que la caballería casi nunca lograba.',
+      'Algunas unidades de caballería alemanas llevaban todavía en la Primera Guerra Mundial el nombre de Garcihernández como honor de batalla.',
+      'Su patrón es San Juan Bautista, el 24 de junio. Por el pueblo pasa el río Gamo.'
+    ],
+    mon: {
+      n: 'Iglesia de San Juan Bautista',
+      tipo: 'iglesia',
+      epoca: 'Reformada',
+      estilo: 'Mudéjar',
+      datos: [['Batalla', '23 de julio de 1812']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Garcihern%C3%A1ndez']]
+  },
+  Galinduste: {
+    cur: [
+      'En 1265 se escribía Galind Iuste: un nombre y un apellido juntos, quizá de un poblador vascón.',
+      'La Torre del Reloj es lo que queda de un antiguo castillo, con muros de casi dos metros. En el siglo XVIII servía de panera y de sala del concejo.',
+      'En 1950 llegó a 1.574 vecinos; hoy tiene la cuarta parte.',
+      'Su iglesia de Nuestra Señora de la Zarza guarda una techumbre mudéjar de finales del siglo XVI.'
+    ],
+    mon: {
+      n: 'Torre del Reloj',
+      tipo: 'torre',
+      epoca: 'Medieval; muy reformada en 1920',
+      estilo: 'Defensivo',
+      datos: [['BIC', '1949']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Galinduste']]
+  },
+  Barbadillo: {
+    cur: [
+      'En la Edad Media se llamaba Barvadiello y pertenecía al cuarto de Baños.',
+      'Gejo de Doña Mencía y Valverde de Valmuza son trozos de su término separados del resto.',
+      'La estación de Barbadillo y Calzada, que lleva su nombre, está en realidad en Calzada de Don Diego.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barbadillo_(Salamanca)']]
+  },
+  'El Cubo de Don Sancho': {
+    cur: [
+      'Al principio se llamaba solo El Cubo, por la torre defensiva de los reyes de León. El «de Don Sancho» llegó en el siglo XVIII.',
+      'La tradición dice que en su casa fuerte estuvo preso el infante don Sancho, aunque otros autores atribuyen el nombre al rey Sancho IV.',
+      'Tiene dólmenes en El Campo, grabados prehistóricos en la Peña del Tejado y el molino del marqués de Cerralbo, junto al río Huebra.'
+    ],
+    mon: {
+      n: 'Fortaleza',
+      tipo: 'torre',
+      epoca: 'Siglo XIV',
+      estilo: 'Casa fuerte, hoy en ruina',
+      datos: [['Iglesia', 'Nuestra Señora de la O, siglos XVII–XVIII']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cubo_de_Don_Sancho']]
+  },
+  'El Cerro': {
+    cur: [
+      'Hacia 1227 Alfonso IX lo integró en el concejo de Montemayor del Río.',
+      'Desde el área recreativa de La Dehesa, a un kilómetro, se ve tanto que lo llaman «el Balcón de Extremadura».',
+      'Hasta trece de sus vecinos han llegado a los cien años. Su patrón es San Ramón, el 31 de agosto, y a sus vecinos se les llama cerrúos.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cerro_(Salamanca)']]
+  },
+  'San Miguel de Valero': {
+    cur: [
+      'Su nombre vendría del romano Valerio. En el siglo XVII el duque de Béjar creó el marquesado de Valero, y en el XVIII el pueblo compró su libertad al duque.',
+      'La batalla de Segolluela, en su castillo, entre musulmanes y don Rodrigo, está en el origen de la leyenda de la Reina Quilama.',
+      'Su fiesta mayor es San Miguel, el 29 de septiembre, con jota; la Fiesta Chica, el 8 de mayo, con hoguera. Sus platos son los frejones y las patatas meneás.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel',
+      tipo: 'iglesia',
+      epoca: 'Siglos XV–XVII',
+      estilo: 'Con artesonado mudéjar',
+      datos: [['Fiesta', 'San Miguel, 29 de septiembre']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Miguel_de_Valero']]
+  },
+  Bañobárez: {
+    cur: [
+      'Antiguamente se llamaba Vañevárez. A finales del siglo XII los reyes de León dejaron el Abadengo en manos de la Orden del Temple.',
+      'En la dehesa de Medinilla hay una necrópolis tardorromana y visigoda, y hay restos de la Edad del Bronce de unos tres mil años.',
+      'Su ayuntamiento es de 1792. El 14 de septiembre celebra al Cristo de la Salud, y el 7 de junio, su feria de ganado.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Siglos XV–XVI',
+      estilo: 'De granito, con retablo renacentista',
+      datos: [['Retablo', 'de los mejores de la diócesis de Ciudad Rodrigo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ba%C3%B1ob%C3%A1rez']]
+  },
+  Valverdón: {
+    cur: [
+      'En la Edad Media pertenecía al cuarto de Armuña de la tierra de Salamanca. Su término tiene dos núcleos, Valverdón y Zorita.',
+      'Además de San Juan, el 24 de junio, celebra la «Fiesta Nueva» el 15 de junio.',
+      'Aquí nació en 1931 el poeta, ensayista y traductor Luis Frayle Delgado.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valverd%C3%B3n']]
+  },
+  'Serradilla del Arroyo': {
+    cur: [
+      'Cuando Fernando II creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Arroyo.',
+      'Su escudo lleva cinco flores de lino y una lanzadera de tejer.',
+      'Parte de su término está en el parque natural de Las Batuecas-Sierra de Francia. Celebra San Blas, San Lorenzo y el Cristo de los Afligidos, el 14 de septiembre.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Arroyo']]
+  },
+  Palaciosrubios: {
+    cur: [
+      '«Palacio» era antes un granero y «rubio», rojo: el nombre hablaría de un granero rojo, quizá de ladrillo, o de un almacén de rubión, una clase de trigo.',
+      'Aquí nació Juan López de Vivero (1450-1524), consejero de los Reyes Católicos, conocido como Juan López de Palacios Rubios.',
+      'El 1 de septiembre de 1637 compró a Felipe IV el título de villa.',
+      'En 2011 fue el pueblo más pequeño de los treinta que recibieron el distintivo «Ciudad de la Ciencia y la Innovación».'
+    ],
+    mon: {
+      n: 'Iglesia de San Andrés',
+      tipo: 'iglesia',
+      epoca: 'Finales del siglo XII o principios del XIII; torre del XVIII',
+      estilo: 'Tres naves con bóvedas de crucería',
+      datos: [['Virgen del Rosario', '«La Tropezona»']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palaciosrubios']]
+  },
+  Monleras: {
+    cur: [
+      'La tradición dice que su nombre viene de «molineras», por las mujeres que atendían los molinos; un lingüista lo saca del latín «molinarias», los canales que llevaban el agua a los molinos.',
+      'Sancho «el de la Paz» tuvo aquí su palacio y empezó una iglesia que quedó sin terminar al morir él.',
+      'El embalse de Almendra, de los años sesenta, anegó un castro y los puentes que lo unían con Zamora, entre ellos uno de hierro.',
+      'En sus fiestas de agosto se elige mozo y moza, y no faltan las perronillas y el aguardiente.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monleras']]
+  },
+  'Villaseco de los Reyes': {
+    cur: [
+      'Antes se llamaba Villarseco de Yuso; tomó el «de los Reyes» de la ermita de Nuestra Señora de los Reyes, que Madoz llamó «grandiosa».',
+      'Su pedanía de Berganciano se llamaba Bregançiano porque la repoblaron gentes de Braganza.',
+      'La presa de Almendra, levantada entre 1965 y 1970, anegó las tierras fértiles del norte del municipio.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villaseco_de_los_Reyes']]
+  },
+  'Fuentes de Béjar': {
+    cur: [
+      'Su nombre viene de los muchos veneros, fuentes y manantiales de su término.',
+      'Sus canteros trabajaron el granito desde el siglo XVI hasta mediados del XX.',
+      'En el cerro quedan restos de un castillo que podrían ser de los siglos VIII al XII, y su ermita de San Blas estaría sobre un posible templo romano.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuentes_de_B%C3%A9jar']]
+  },
+  Cabrillas: {
+    cur: [
+      'Aparece por primera vez como Cabrelas, en un documento de Fernando II de León de diciembre de 1173.',
+      'Su señorío nació a finales del siglo XIV con Pedro de Anaya, y en 1894 Alfonso XIII lo convirtió en condado.',
+      'Su Semana Santa tiene más de siete siglos y pasos de Luis Salvador Carmona y Mariano Benlliure.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabrillas_(Salamanca)']]
+  },
+  Cantagallo: {
+    cur: [
+      'La tradición dice que su Cristo de las Batallas estuvo en la batalla de las Navas de Tolosa, en 1212.',
+      'Por su término pasa el límite con Extremadura, en el pico Peña Negra, de 1.634 metros.',
+      'Por San Gregorio, el 9 de mayo, el Ayuntamiento invita a bizcochos y vino.'
+    ],
+    mon: {
+      n: 'Ermita del Cristo de las Batallas',
+      tipo: 'iglesia',
+      epoca: 'Siglo XII',
+      estilo: 'Ermita',
+      datos: [['Iglesia', 'Nuestra Señora del Rosario, siglo XVI']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantagallo_(Salamanca)']]
+  },
+  Boada: {
+    cur: [
+      'En 1905 sus autoridades escribieron al presidente de Argentina para proponerle trasladar allí el pueblo entero, porque la venta de los bienes comunales había dejado sin tierras a casi todos los vecinos.',
+      'Cuando los llamaron antipatriotas, respondieron que «el patriotismo consiste en comer y en dar de comer a sus hijos». En 1906 el Estado creó en Boada un campo de demostración de cultivo.',
+      'Madoz lo describía en 1846 sobre una pequeña altura en medio de un llano, con una laguna de «muy buenas tencas».'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Boada_(Salamanca)']]
   }
 };

@@ -311,5 +311,68 @@ export const PALABRAS_CHARRAS = [
     e: 'Quedamos a las doce debajo del reloj.',
     f: 'rtv2022',
     z: ['centro']
-  }
+  },
+  // --- Ampliación de diciembre de 2026 ---
+  {
+    id: 'ahibado',
+    p: 'Ahibado',
+    s: 'Distraído, atontado, sin enterarse de nada.',
+    e: 'Te pasabas las clases ahibado.',
+    f: 'tiatula2022'
+  },
+  {
+    id: 'rescolgarse',
+    p: 'Rescolgarse',
+    s: 'Colgarse de un sitio agarrándose con las manos.',
+    e: 'Me he hecho daño en un hombro por rescolgarme del árbol.',
+    f: 'tiatula2022'
+  },
+  { id: 'estrumpir', p: 'Estrumpir', s: 'Estruendo.', e: '¡Menudo estrumpir han armado!', f: 'salamancahoy' },
+  {
+    id: 'soplamocos',
+    p: 'Soplamocos',
+    s: 'Tortazo, bofetada.',
+    e: 'Como sigas así te llevas un soplamocos.',
+    f: 'gaceta'
+  },
+  {
+    id: 'voceras',
+    p: 'Voceras',
+    s: 'Restos de comida alrededor de la boca, como los berretes. También quien dice lo que no debe.',
+    e: 'Límpiate esas voceras.',
+    f: 'gaceta'
+  },
+  { id: 'perillan', p: 'Perillán', s: 'Niño travieso.', e: '¡Ven aquí, perillán!', f: 'gaceta' },
+  {
+    id: 'cabrillas',
+    p: 'Cabras, cabrillas o chivas',
+    s: 'Las manchas rojas que salían en las piernas de tanto arrimarse al brasero.',
+    e: 'Tienes las piernas llenas de cabrillas.',
+    f: 'gaceta'
+  },
+  {
+    id: 'perra',
+    p: 'La perra que ha cogido',
+    s: 'El berrinche o enfado de un niño.',
+    e: '¡Vaya perra que ha cogido el crío!',
+    f: 'gaceta'
+  },
+  { id: 'garrapo', p: 'Garrapo', s: 'Cerdo.', e: 'Este año matamos el garrapo en diciembre.', f: 'gaceta' },
+  {
+    id: 'chiscar',
+    p: 'Chiscar',
+    s: 'Encender el cigarro o los cohetes.',
+    e: 'Chisca el cohete y aparta.',
+    f: 'gaceta'
+  },
+  { id: 'moro', p: 'Moro', s: 'El garbanzo negro del cocido.', e: 'Te ha tocado el moro.', f: 'gaceta' },
+  {
+    id: 'ajuntarse',
+    p: 'Ajuntarse',
+    s: 'Hacer las paces, entre niños.',
+    e: '¿Ya os habéis ajuntado?',
+    f: 'gaceta'
+  },
+  { id: 'cosquina', p: 'Cosquiña', s: 'Cosquillas.', e: '¡No me hagas cosquiñas!', f: 'gaceta' },
+  { id: 'to', p: '¡To!', s: 'Exclamación de sorpresa.', e: '¡To, ya decía yo!', f: 'gaceta' }
 ];
