@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.39.0",
+    "fecha": "2026-12-01",
+    "titulo": "Más botón charro",
+    "usuario": [
+      "Al completar una comarca de la provincia (todos sus pueblos pisados), el botón charro grande la celebra con su nombre.",
+      "Al pisar todas las zonas de una época de «Salamanca en el tiempo», sale el botón charro con las fechas de la época grabadas debajo.",
+      "La imagen para compartir de «Tu Salamanca» lleva el botón charro como sello en la esquina."
+    ],
+    "tecnico": [
+      "boton-charro.js: trazosBotonCharro() (el dibujo, compartido), pintarBotonCharro(ctx, x, y, r, color) para el lienzo y celebracionesDeLogros(nuevos) (co<n> y ep<clave> con la suya; el resto juntos). Campo fecha en celebrarConBotonCharro (.fecha-grabada).",
+      "imagen.js: sello en (952, 116), color plata en COLORES_IMAGEN. Pruebas en pruebas-logica.js y pruebas/tu-salamanca.js."
+    ]
+  },
+  {
     "version": "2.38.0",
     "fecha": "2026-12-01",
     "titulo": "El botón charro",

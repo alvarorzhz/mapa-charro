@@ -2207,6 +2207,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Huerta_(Salamanca)']]
   },
   'Monterrubio de Armuña': {
+    // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Monterrubio_de_Armu%C3%B1a.jpg
+    foto: [
+      'img/pueblo-monterrubio-de-armuna.jpg',
+      'Ayuntamiento de Monterrubio de Armuña. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En el siglo XIII se llamaba Monte Ruvio. El «de Armuña» se le añadió para no confundirlo con otros Monterrubio, como el de la Sierra.',
       'Por su cercanía a Salamanca, su población se ha multiplicado por diez desde 1991. En 1848 Madoz le contaba 126 vecinos y unas 48 casas.',
@@ -2215,6 +2220,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_Armu%C3%B1a']]
   },
   'Calvarrasa de Abajo': {
+    // https://commons.wikimedia.org/wiki/File:Calvarrasa_de_Abajo,_Ayuntamiento.jpg
+    foto: [
+      'img/pueblo-calvarrasa-de-abajo.jpg',
+      'Ayuntamiento de Calvarrasa de Abajo. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se llamaba Calvarrasa Danaya.',
       'El 7 de junio de 2012 inauguró, detrás de la iglesia, una plaza dedicada al programa de televisión «Sálvame».',
@@ -2230,6 +2240,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calvarrasa_de_Abajo']]
   },
   Aldealengua: {
+    // https://commons.wikimedia.org/wiki/File:Aldealengua,_Ayuntamiento.jpg
+    foto: [
+      'img/pueblo-aldealengua.jpg',
+      'Ayuntamiento de Aldealengua. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se llamaba Aldealuenga, que en leonés vendría a ser «aldea lejana» o «aldea larga». Perteneció al cuarto de Villoria.',
       'El Tormes le sirve de límite, y en sus orillas se rema y se nada.',
@@ -2245,6 +2260,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldealengua']]
   },
   Villoruela: {
+    // https://commons.wikimedia.org/wiki/File:Villoruela,_Convento_Monasterio_de_Santa_Maria_La_Alta.jpg
+    foto: [
+      'img/pueblo-villoruela.jpg',
+      'Monasterio de Santa María la Alta. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Fernando II de León la donó en 1184 a la Orden de Santiago. El primer documento que la nombra, de 1201, la llama Villoriola.',
       'Se decía que aquí había nacido Felipe II, porque en la parroquia apareció un registro de su bautismo de 1527. Hoy se sabe que nació en Valladolid.',
@@ -2262,6 +2282,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villoruela']]
   },
   'Galindo y Perahuy': {
+    // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Galindo_y_Perahuy.jpg
+    foto: [
+      'img/pueblo-galindo-y-perahuy.jpg',
+      'Ayuntamiento de Galindo y Perahuy. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Tiene al menos cuatro monumentos megalíticos, dos dólmenes y dos cámaras, de entre el 3000 y el 1500 antes de Cristo: una de las mayores concentraciones del Campo Charro.',
       'Entre 1976 y 1981 estuvo unido al municipio de Barbadillo.',
@@ -2278,6 +2303,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Galindo_y_Perahuy']]
   },
   'Encinas de Abajo': {
+    // https://commons.wikimedia.org/wiki/File:Encinas_de_Abajo,_Iglesia_de_Santo_Domingo_de_Guzm%C3%A1n.jpg
+    foto: [
+      'img/pueblo-encinas-de-abajo.jpg',
+      'Iglesia de Santo Domingo de Guzmán. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se llamaba Orzinas y pertenecía al cuarto de Villoria.',
       'Cilloruelo, que forma parte del municipio, ya existía en el siglo XIII con el nombre de Celleruelo.',
@@ -2286,6 +2316,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinas_de_Abajo']]
   },
   'Matilla de los Caños del Río': {
+    // https://commons.wikimedia.org/wiki/File:091003_1317_6594_ViL_-_Matilla_de_los_Ca%C3%B1os_del_R%C3%ADo_-_Desde_Teso_Pelado_-T91.jpg
+    foto: [
+      'img/pueblo-matilla-de-los-canos-del-rio.jpg',
+      'Matilla desde el Teso Pelado. Foto: Juan Pablo Zumel Arranz · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Fernando el Católico mandó destruir su castillo en 1505. En el Teso del Castillo quedan tramos de muralla y han aparecido balas de cañón y hasta una armadura completa.',
       'Aquí estudió el escultor Venancio Blanco: sus antiguas escuelas son hoy un museo con su nombre, y la iglesia de Santiago guarda dos obras suyas, San Isidro (1944) y Santa Águeda (1990).',
@@ -2302,6 +2337,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Matilla_de_los_Ca%C3%B1os_del_R%C3%ADo']]
   },
   'Los Santos': {
+    // https://commons.wikimedia.org/wiki/File:Parque_tem%C3%A1tico_del_granito_en_Los_Santos.jpg
+    foto: [
+      'img/pueblo-los-santos.jpg',
+      'Parque temático del granito. Foto: Hovallef · CC BY 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Felipe IV le dio el título de villa, y sus vecinos compraron después la jurisdicción al duque de Béjar.',
       'Es pueblo de canteros: el granito tiene aquí cuatro cooperativas. En 1849 Madoz contaba también fraguas y talleres de cencerros.',
@@ -2311,6 +2351,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Los_Santos_(Salamanca)']]
   },
   'La Vellés': {
+    // https://commons.wikimedia.org/wiki/File:La_Vell%C3%A9s,_calle_Mayor.jpg
+    foto: [
+      'img/pueblo-la-velles.jpg',
+      'Calle Mayor de La Vellés. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Se fundó con el nombre de Avilés, quizá con gente llegada de Asturias, y el nombre acabó en La Vellés.',
       'Desde el siglo XII fue del Abadengo de la Armuña, el señorío del cabildo de la catedral de Salamanca.',
@@ -2334,6 +2379,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrubia']]
   },
   Mozárbez: {
+    // https://commons.wikimedia.org/wiki/File:Moz%C3%A1rbez,_Ayuntamiento.jpg
+    foto: [
+      'img/pueblo-mozarbez.jpg',
+      'Ayuntamiento de Mozárbez. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene de que lo repoblaron mozárabes: en la Edad Media se escribía Moçaraves.',
       'Se cree que la pizarra gris verdosa de sus canteras se usó en el suelo de la Plaza Mayor de Salamanca.',
@@ -2350,6 +2400,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Moz%C3%A1rbez']]
   },
   'Miranda de Azán': {
+    // https://commons.wikimedia.org/wiki/File:Miranda_de_Az%C3%A1n,_Arco_e_Iglesia.jpg
+    foto: [
+      'img/pueblo-miranda-de-azan.jpg',
+      'Arco e iglesia de Miranda de Azán. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Alquería de Azán hubo una lujosa villa romana, habitada entre los siglos I y IV, junto a la calzada de Astorga a Mérida.',
       'El documento más antiguo que la nombra es de 1190: una donación a la Iglesia.',
@@ -2358,6 +2413,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Miranda_de_Az%C3%A1n']]
   },
   'Santibáñez de Béjar': {
+    // https://commons.wikimedia.org/wiki/File:Vista_de_la_iglesia_de_Santib%C3%A1%C3%B1ez.jpg
+    foto: [
+      'img/pueblo-santibanez-de-bejar.jpg',
+      'Iglesia de Santiago Apóstol. Foto: Salmantino0 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Antiguamente se llamaba San Juan, y de ahí viene Santibáñez.',
       'Su torre medieval se libró del derribo gracias a Isabel la Católica, al contrario que la de El Guijo.',
@@ -2375,6 +2435,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santib%C3%A1%C3%B1ez_de_B%C3%A9jar']]
   },
   Machacón: {
+    // https://commons.wikimedia.org/wiki/File:Plaza_en_Machac%C3%B3n.jpg
+    foto: ['img/pueblo-machacon.jpg', 'Plaza de Machacón. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'En la Edad Media perteneció al cuarto de Peña del Rey de la tierra de Salamanca.',
       'Nuevo Francos lo levantó en 1963 el Instituto Nacional de Colonización para regar con el canal de Villagonzalo.',
@@ -2383,6 +2445,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Machac%C3%B3n']]
   },
   Garcihernández: {
+    // https://commons.wikimedia.org/wiki/File:Northen_%E2%80%93_Battle_of_Garc%C3%ADa_Hern%C3%A1ndez.JPG
+    foto: [
+      'img/pueblo-garcihernandez.jpg',
+      'La carga de Garcihernández, cuadro de Adolph Northen. Foto: Adolph Northen · Dominio público · Wikimedia Commons'
+    ],
     cur: [
       'En el siglo XIII se llamaba Garci Fernández. Tiene restos vetones en la Cuesta de Santa Ana y una villa romana en La Serna.',
       'El 23 de julio de 1812, un día después de los Arapiles, los dragones de la Legión Alemana del Rey rompieron aquí un cuadro de infantería francesa, algo que la caballería casi nunca lograba.',
@@ -2399,6 +2466,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Garcihern%C3%A1ndez']]
   },
   Galinduste: {
+    // https://commons.wikimedia.org/wiki/File:Castillo_de_Galinduste_(Salamanca).JPG
+    foto: [
+      'img/pueblo-galinduste.jpg',
+      'Torre del Reloj, resto del castillo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1265 se escribía Galind Iuste: un nombre y un apellido juntos, quizá de un poblador vascón.',
       'La Torre del Reloj es lo que queda de un antiguo castillo, con muros de casi dos metros. En el siglo XVIII servía de panera y de sala del concejo.',
@@ -2415,6 +2487,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Galinduste']]
   },
   Barbadillo: {
+    // https://commons.wikimedia.org/wiki/File:Plaza_monumental_con_fuente_en_Barbadillo.jpg
+    foto: [
+      'img/pueblo-barbadillo.jpg',
+      'Plaza con fuente en Barbadillo. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se llamaba Barvadiello y pertenecía al cuarto de Baños.',
       'Gejo de Doña Mencía y Valverde de Valmuza son trozos de su término separados del resto.',
@@ -2423,6 +2500,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barbadillo_(Salamanca)']]
   },
   'El Cubo de Don Sancho': {
+    // https://commons.wikimedia.org/wiki/File:Cubo_de_El_Cubo_de_Don_Sancho.jpg
+    foto: [
+      'img/pueblo-el-cubo-de-don-sancho.jpg',
+      'El cubo, la torre que da nombre al pueblo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Al principio se llamaba solo El Cubo, por la torre defensiva de los reyes de León. El «de Don Sancho» llegó en el siglo XVIII.',
       'La tradición dice que en su casa fuerte estuvo preso el infante don Sancho, aunque otros autores atribuyen el nombre al rey Sancho IV.',
@@ -2438,6 +2520,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cubo_de_Don_Sancho']]
   },
   'El Cerro': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_El_Cerro_(Salamanca).JPG
+    foto: [
+      'img/pueblo-el-cerro.jpg',
+      'Iglesia de San Nicolás. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Hacia 1227 Alfonso IX lo integró en el concejo de Montemayor del Río.',
       'Desde el área recreativa de La Dehesa, a un kilómetro, se ve tanto que lo llaman «el Balcón de Extremadura».',
@@ -2446,6 +2533,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cerro_(Salamanca)']]
   },
   'San Miguel de Valero': {
+    // https://commons.wikimedia.org/wiki/File:San_Miguel_de_Valero_-_casas_r%C3%BAa_de_La_Pe%C3%B1a.jpg
+    foto: [
+      'img/pueblo-san-miguel-de-valero.jpg',
+      'Casas de la rúa de La Peña. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre vendría del romano Valerio. En el siglo XVII el duque de Béjar creó el marquesado de Valero, y en el XVIII el pueblo compró su libertad al duque.',
       'La batalla de Segolluela, en su castillo, entre musulmanes y don Rodrigo, está en el origen de la leyenda de la Reina Quilama.',
@@ -2461,6 +2553,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Miguel_de_Valero']]
   },
   Bañobárez: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Ap%C3%B3stol,_Ba%C3%B1ob%C3%A1rez_01.jpg
+    foto: [
+      'img/pueblo-banobarez.jpg',
+      'Iglesia de San Pedro Apóstol. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Antiguamente se llamaba Vañevárez. A finales del siglo XII los reyes de León dejaron el Abadengo en manos de la Orden del Temple.',
       'En la dehesa de Medinilla hay una necrópolis tardorromana y visigoda, y hay restos de la Edad del Bronce de unos tres mil años.',
@@ -2476,6 +2573,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ba%C3%B1ob%C3%A1rez']]
   },
   Valverdón: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia-Front%C3%B3n_de_Valverd%C3%B3n.jpg
+    foto: [
+      'img/pueblo-valverdon.jpg',
+      'Iglesia y frontón de Valverdón. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media pertenecía al cuarto de Armuña de la tierra de Salamanca. Su término tiene dos núcleos, Valverdón y Zorita.',
       'Además de San Juan, el 24 de junio, celebra la «Fiesta Nueva» el 15 de junio.',
@@ -2484,6 +2586,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valverd%C3%B3n']]
   },
   'Serradilla del Arroyo': {
+    // https://commons.wikimedia.org/wiki/File:El_valle_de_Serradilla_del_Arroyo.jpg
+    foto: [
+      'img/pueblo-serradilla-del-arroyo.jpg',
+      'El valle de Serradilla del Arroyo. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Cuando Fernando II creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Arroyo.',
       'Su escudo lleva cinco flores de lino y una lanzadera de tejer.',
@@ -2508,6 +2615,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palaciosrubios']]
   },
   Monleras: {
+    // https://commons.wikimedia.org/wiki/File:20210909_113152_Monleras.jpg
+    foto: [
+      'img/pueblo-monleras.jpg',
+      'Vista de Monleras. Foto: FLAVIVSAETIVS · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'La tradición dice que su nombre viene de «molineras», por las mujeres que atendían los molinos; un lingüista lo saca del latín «molinarias», los canales que llevaban el agua a los molinos.',
       'Sancho «el de la Paz» tuvo aquí su palacio y empezó una iglesia que quedó sin terminar al morir él.',
@@ -2517,6 +2629,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monleras']]
   },
   'Villaseco de los Reyes': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Villaseco_de_los_Reyes.jpg
+    foto: [
+      'img/pueblo-villaseco-de-los-reyes.jpg',
+      'Iglesia de Villaseco de los Reyes. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Antes se llamaba Villarseco de Yuso; tomó el «de los Reyes» de la ermita de Nuestra Señora de los Reyes, que Madoz llamó «grandiosa».',
       'Su pedanía de Berganciano se llamaba Bregançiano porque la repoblaron gentes de Braganza.',
@@ -2525,6 +2642,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villaseco_de_los_Reyes']]
   },
   'Fuentes de Béjar': {
+    // https://commons.wikimedia.org/wiki/File:Fuentes_de_Bejar_Iglesia.jpg
+    foto: [
+      'img/pueblo-fuentes-de-bejar.jpg',
+      'Iglesia de Fuentes de Béjar. Foto: Ytha67 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene de los muchos veneros, fuentes y manantiales de su término.',
       'Sus canteros trabajaron el granito desde el siglo XVI hasta mediados del XX.',
@@ -2533,6 +2655,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuentes_de_B%C3%A9jar']]
   },
   Cabrillas: {
+    // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Cabrillas.jpg
+    foto: [
+      'img/pueblo-cabrillas.jpg',
+      'Ayuntamiento de Cabrillas. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Aparece por primera vez como Cabrelas, en un documento de Fernando II de León de diciembre de 1173.',
       'Su señorío nació a finales del siglo XIV con Pedro de Anaya, y en 1894 Alfonso XIII lo convirtió en condado.',
@@ -2556,6 +2683,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantagallo_(Salamanca)']]
   },
   Boada: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_y_Torre_del_Reloj_en_Boada.jpg
+    foto: [
+      'img/pueblo-boada.jpg',
+      'Iglesia de la Asunción y Torre del Reloj. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1905 sus autoridades escribieron al presidente de Argentina para proponerle trasladar allí el pueblo entero, porque la venta de los bienes comunales había dejado sin tierras a casi todos los vecinos.',
       'Cuando los llamaron antipatriotas, respondieron que «el patriotismo consiste en comer y en dar de comer a sus hijos». En 1906 el Estado creó en Boada un campo de demostración de cultivo.',
