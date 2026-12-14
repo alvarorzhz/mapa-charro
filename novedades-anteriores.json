@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.38.0",
+    "fecha": "2026-12-01",
+    "titulo": "El botón charro",
+    "usuario": [
+      "Al conseguir un logro, en el centro de la pantalla se monta un botón charro de filigrana pétalo a pétalo, le pasa un brillo de plata y debajo sale el nombre del logro.",
+      "Cuando completas un barrio (lo has pisado y has visto todos sus monumentos), sale un botón charro pequeño que gira y brilla.",
+      "Se van solos o con un toque en cualquier sitio, y no tapan nada: puedes seguir usando el mapa. Con «reducir movimiento» salen quietos."
+    ],
+    "tecnico": [
+      "js/boton-charro.js (nuevo, tras tamboril.js): barriosCompletos(), dibujoBotonCharro() (SVG por trazos con --i) y celebrarConBotonCharro({ tipo, titulo, texto }) con cola.",
+      "logros.js: conAvisoDeLogros celebra con el botón charro los logros nuevos y los barrios completos (antes, aviso «🏆 Logro»); también la rana.",
+      "estilos.css: bloque .celebracion-charra al final y tokens --plata y --plata-cupula en los temas. Pruebas en pruebas-logica.js y pruebas/fichas.js."
+    ]
+  },
+  {
     "version": "2.37.1",
     "fecha": "2026-12-01",
     "titulo": "Una medalla para cada logro",

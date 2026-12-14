@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.43.0",
+    "fecha": "2026-12-14",
+    "titulo": "Treinta pueblos más y muchas palabras charras",
+    "usuario": [
+      "30 pueblos nuevos con ficha (ya son 140): Boada, que en 1905 quiso mudarse entero a Argentina; Garcihernández y la carga de los dragones del día después de los Arapiles; Villoruela y el bautismo de Felipe II que no fue; Palaciosrubios, Mozárbez, Santibáñez de Béjar, Matilla de los Caños, Los Santos, Galinduste, El Cubo de Don Sancho y muchos más.",
+      "14 palabras charras nuevas: ahibado, rescolgarse, estrumpir, soplamocos, perillán, garrapo, chiscar, el moro del cocido, cosquiña, ¡to!…",
+      "Dos leyendas nuevas en la Universidad: cómo los Maldonado sacaron su apellido de un malentendido en francés y el Cristo de las Batallas que acompañaba al Cid.",
+      "San Esteban: el retablo gigante de Churriguera, los cuadros de Coello y Palomino y el claustro de los Reyes."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 30 fichas nuevas (cur, mon cuando la fuente da época y estilo, fuente), todas con su artículo de Wikipedia; sin foto todavía.",
+      "js/datos/palabras.js: 14 palabras de las fuentes ya citadas (gaceta, tiatula2022, salamancahoy); los ids nuevos no chocan con los de antes.",
+      "js/datos/contenido.js: 2 leyendas en univ (Casa de las Conchas en Wikipedia; Cristo de las Batallas en La Gaceta, dic. 2026) y 3 curiosidades en sanesteban (Wikipedia).",
+      "Se dejaron fuera a propósito sucesos de violencia (crimen de Matilla de 1880, maquis de Los Santos en 1946, disparos de Palaciosrubios en 1931) y datos con fechas que se contradicen."
+    ]
+  },
+  {
     "version": "2.42.2",
     "fecha": "2026-12-13",
     "titulo": "Documentación al día",
@@ -117,21 +134,6 @@
     "tecnico": [
       "boton-charro.js: trazosBotonCharro() (el dibujo, compartido), pintarBotonCharro(ctx, x, y, r, color) para el lienzo y celebracionesDeLogros(nuevos) (co<n> y ep<clave> con la suya; el resto juntos). Campo fecha en celebrarConBotonCharro (.fecha-grabada).",
       "imagen.js: sello en (952, 116), color plata en COLORES_IMAGEN. Pruebas en pruebas-logica.js y pruebas/tu-salamanca.js."
-    ]
-  },
-  {
-    "version": "2.38.0",
-    "fecha": "2026-12-01",
-    "titulo": "El botón charro",
-    "usuario": [
-      "Al conseguir un logro, en el centro de la pantalla se monta un botón charro de filigrana pétalo a pétalo, le pasa un brillo de plata y debajo sale el nombre del logro.",
-      "Cuando completas un barrio (lo has pisado y has visto todos sus monumentos), sale un botón charro pequeño que gira y brilla.",
-      "Se van solos o con un toque en cualquier sitio, y no tapan nada: puedes seguir usando el mapa. Con «reducir movimiento» salen quietos."
-    ],
-    "tecnico": [
-      "js/boton-charro.js (nuevo, tras tamboril.js): barriosCompletos(), dibujoBotonCharro() (SVG por trazos con --i) y celebrarConBotonCharro({ tipo, titulo, texto }) con cola.",
-      "logros.js: conAvisoDeLogros celebra con el botón charro los logros nuevos y los barrios completos (antes, aviso «🏆 Logro»); también la rana.",
-      "estilos.css: bloque .celebracion-charra al final y tokens --plata y --plata-cupula en los temas. Pruebas en pruebas-logica.js y pruebas/fichas.js."
     ]
   }
 ]

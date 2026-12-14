@@ -83,6 +83,12 @@ export const CURIOSIDADES = {
     'Lo mejor está en los capiteles: en uno se entrelazan unos leones y en otros dos crece un follaje de aire bizantino.'
   ],
   sanesteban: [
+    // Fuente: https://es.wikipedia.org/wiki/Convento_de_San_Esteban_(Salamanca)
+    'Su retablo mayor lo trazó José Benito de Churriguera en 1692: mide unos 16 metros de ancho y 24 de alto. La madera vino de los pinares de Valsaín y de Soria, más cien troncos que regaló la Casa de Alba desde Piedrahíta.',
+    // Fuente: https://es.wikipedia.org/wiki/Convento_de_San_Esteban_(Salamanca)
+    'En el retablo, el martirio de san Esteban lo pintó Claudio Coello. En el coro está «El triunfo de la Iglesia», de Antonio Palomino.',
+    // Fuente: https://es.wikipedia.org/wiki/Convento_de_San_Esteban_(Salamanca)
+    'El claustro de los Reyes se hizo entre 1533 y 1544, dirigido por fray Martín de Santiago: abajo, dieciséis medallones de profetas; arriba, cuarenta arcos de medio punto.',
     'En 1527 encarcelaron aquí a Ignacio de Loyola, y Colón se alojó con los dominicos mientras buscaba apoyo para su viaje. La fachada del convento es plateresca.',
     // Fuente: https://es.wikipedia.org/wiki/Convento_de_San_Esteban_(Salamanca)
     'La escalera de Soto la trazó Rodrigo Gil de Hontañón entre 1553 y 1556 y la pagó fray Domingo de Soto. Unía la iglesia, la sacristía, el coro, la biblioteca y las celdas.',
@@ -714,6 +720,10 @@ export const LEYENDAS = {
     'Cuenta la tradición que en 1706, en la Guerra de Sucesión, los salmantinos se encomendaron a la Virgen de la Vega y rechazaron a las tropas portuguesas; como premio, Felipe V habría concedido a la ciudad su Plaza Mayor.'
   ],
   univ: [
+    // Fuente: https://es.wikipedia.org/wiki/Casa_de_las_Conchas
+    'Las flores de lis de los Maldonado: cuenta la leyenda que su antepasado Aldana venció en duelo al duque de Normandía, y el rey de Francia le dejó llevar la flor de lis diciendo «cette fleur de plat est maldonnée». Aldana, que no sabía francés, creyó que le daba un apellido y desde entonces se llamaron Maldonado.',
+    // Fuente: https://www.lagacetadesalamanca.es/salamanca/pequeno-cristo-acompano-cid-campeador-20261204170112-nt.html
+    'El Cristo de las Batallas, en la cabecera de la Catedral Nueva, es según la tradición el que acompañaba al Cid: antes de cada batalla, él y sus hombres se encomendaban a esta pequeña talla románica en las misas del obispo Jerónimo, que llegó a Salamanca en 1102.',
     'La Casa de las Conchas: dicen que bajo una de sus conchas hay escondido un tesoro en monedas de oro.',
     'Calle Tentenecio: un toro bravo escapado iba a embestir a san Juan de Sahagún, patrón de la ciudad, que le dijo «Tente, necio» y el animal se amansó.',
     'El Huerto de Calixto y Melibea, junto a la Casa Lis, es el jardín donde la tradición sitúa los amores de «La Celestina».'
