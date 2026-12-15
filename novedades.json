@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.45.0",
+    "fecha": "2026-12-15",
+    "titulo": "Treinta y nueve pueblos más",
+    "usuario": [
+      "39 pueblos nuevos con ficha (ya son 256): El Tejado, donde nació el hombre más viejo del mundo en 2013 y está el cerro del Berrueco; Pedrosillo el Ralo, que da nombre al garbanzo pedrosillano; Sepulcro-Hilario y el barro que doraba los cencerros; Villares de Yeltes y su castillo con menhir; Saldeana y el mirador del Fraile y la Monja; Pinedas y su callejita en túnel, y muchos más."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 39 fichas nuevas (cur, mon cuando hay monumento con datos, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión (la API de Commons responde 429 casi siempre).",
+      "Zamarra se queda sin ficha: su artículo no da para tres curiosidades. Se dejó fuera la leyenda de «La Migá» de Abusejo por ser solo una anécdota sin contexto."
+    ]
+  },
+  {
     "version": "2.44.0",
     "fecha": "2026-12-15",
     "titulo": "Setenta y siete pueblos más",
@@ -115,20 +127,6 @@
     "tecnico": [
       "ficha.js: la hoja del móvil sigue al dedo (max-height y translateY en línea durante el arrastre, sin transición) desde el asa y la cabecera con pointer events, y desde .sb con touch events no pasivos que deciden antes que el navegador si desplazan el texto o mueven la hoja. Al soltar, paradaAlSoltar (util.js) elige cerrada, pequeña o grande por posición e impulso.",
       "estilos.css: touch-action none en la ficha del móvil salvo en su contenido. Pruebas nuevas en pruebas-logica.js y pruebas/fichas.js."
-    ]
-  },
-  {
-    "version": "2.39.2",
-    "fecha": "2026-12-06",
-    "titulo": "Más curiosidades",
-    "usuario": [
-      "Castellanos de Moriscos: su primer papel de 1212, la torre que llegó porque no se oían las campanas, los cuarenta años con la iglesia cerrada, su escudo y la tradición del Cristo de las Batallas escondido de los franceses.",
-      "Castellanos de Villiquera: la iglesia de Rodrigo Gil de Hontañón, el reloj de sol de 1704 en la Vía de la Plata y Las Águedas.",
-      "Labradores: el tren que se fue en 1954, cómo abrió el Mercado de San Juan y la zona de los «hotelitos».",
-      "La Glorieta: cómo se construyó, cuánta gente cabía y la estatua de Julio Robles."
-    ],
-    "tecnico": [
-      "contenido.js: 13 curiosidades nuevas (castmoriscos, castvilliquera, labradores, glorieta) y la primera leyenda de castmoriscos, cada una con su // Fuente."
     ]
   }
 ]
