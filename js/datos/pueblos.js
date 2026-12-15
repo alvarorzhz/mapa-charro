@@ -3609,5 +3609,420 @@ export const PUEBLOS = {
       datos: [['Fiestas', 'Los Mártires, en agosto']]
     },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelageve']]
+  },
+  'Aldehuela de Yeltes': {
+    cur: [
+      'En la Edad Media se llamaba Aldeyuela, de donde viene su nombre de hoy. Quedó en la diócesis de Ciudad Rodrigo, creada por Fernando II de León en el siglo XII.',
+      'Tiene dos humedales muy valiosos por los que pasan aves migratorias: la Laguna del Cristo y la Charca de la Cervera.',
+      'Su Torre del Reloj se levantó en 1886. Celebra al Cristo de la Laguna el 14 de septiembre.'
+    ],
+    mon: {
+      n: 'Iglesia de la Purísima',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVIII',
+      datos: [['Torre del Reloj', '1886']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldehuela_de_Yeltes']]
+  },
+  'La Maya': {
+    cur: [
+      'Nació en el siglo XIV con el nombre de Amaya, dentro del cuarto de Allende el Río de la tierra de Alba de Tormes.',
+      'Madoz le contaba en 1848 treinta vecinos y 97 almas. Sus patronos son Santiago y San Blas.',
+      'Lo cruzan la autovía de la Ruta de la Plata y la N-630, y es zona de paso de grullas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Maya_(Salamanca)']]
+  },
+  Cristóbal: {
+    cur: [
+      'Se repobló hacia 1227 con Alfonso IX de León, dentro del concejo de Montemayor del Río, y toma el nombre de quien dirigió aquella repoblación.',
+      'En junio de 1922 pasó por el pueblo Alfonso XIII, que iba de Las Hurdes a Béjar.',
+      'Madoz le contaba en 1847 451 habitantes, 170 casas y tres fuentes. Su patrón es el Cristo del Humilladero, con su ermita.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Crist%C3%B3bal_(Salamanca)']]
+  },
+  'Sepulcro-Hilario': {
+    cur: [
+      'Según la tradición se llamaba Colmenar Viejo, hasta que apareció un sepulcro que una inscripción atribuía a un obispo Hilario. El nombre ya figura en 1480, aunque no está probado que ese obispo existiera.',
+      'Del barro colorado de Las Barrizas salían tejas y ladrillos, y mezclado con paja daba a la lata de los cencerros un tono dorado y más dureza.',
+      'La concentración parcelaria dejó sus 23 467 parcelas en menos de mil, con 64 kilómetros de caminos nuevos.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro ad Vincula',
+      tipo: 'iglesia',
+      datos: [
+        ['Naves', 'dos: la tercera no se hizo porque se acabó el dinero'],
+        ['Retablo mayor', 'renacentista']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sepulcro-Hilario']]
+  },
+  Abusejo: {
+    cur: [
+      'Aparece por primera vez, como «Aguseio», en un documento de Fernando II de León del 14 de enero de 1174.',
+      'Su fiesta mayor es el primer domingo de mayo, por San José; la segunda, por San Sebastián, el último fin de semana de enero.',
+      'Su iglesia de la Asunción es moderna: la antigua, mucho más valiosa, se derribó en los años sesenta.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Abusejo']]
+  },
+  'Pedrosillo el Ralo': {
+    cur: [
+      '«Ralo» vendría de que sus casas antiguas estaban más separadas de lo normal. En 1240 un documento de la diócesis lo llama Perosillo Raro.',
+      'El garbanzo pequeño se llama «pedrosillano» en otras regiones por este pueblo, que era donde más se cultivaba.',
+      'Su ermita de Nuestra Señora de Gracia es del siglo XV.'
+    ],
+    mon: {
+      n: 'Iglesia de San Andrés',
+      tipo: 'iglesia',
+      epoca: 'Mediados o finales del siglo XVI',
+      estilo: 'Barroco',
+      datos: [
+        ['Reforma', '1749, Manuel de Lara Churriguera'],
+        ['Retablos', 'José de Churriguera, hacia 1700']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_el_Ralo']]
+  },
+  Aldearrodrigo: {
+    cur: [
+      'Un documento de Alfonso VII del 3 de enero de 1136 lo llama «Aldeam de domno Rodríguez»: el nombre vendría de un repoblador llamado Rodrigo.',
+      'En 1185 los obispos de Salamanca y Zamora firmaron una concordia sobre la «Aldea de don Rodrigo», que se quedó en la diócesis salmantina.',
+      'La Rivera de Cañedo debe su nombre a los cañaverales, donde se refugian aves como la polluela y el rascón.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      epoca: 'Siglo XII',
+      estilo: 'Románico',
+      datos: [['Rehecha', 'casi entera en época renacentista']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrodrigo']]
+  },
+  Endrinal: {
+    cur: [
+      'Un mapa de 1700 lo llama «Landrina» y otro de 1800, «El Andrinal».',
+      'Sus fiestas van del 24 de junio a la primera semana de julio, con romería y capeas; el patrón es San Pedro.',
+      'Madoz le contaba en 1847 524 habitantes, 115 casas y una escuela con cincuenta niños y niñas. Al municipio pertenecen también Casas de Monleón y Villar de Leche.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI',
+      datos: [
+        ['Cabecera', 'sillares de granito y bóvedas de nervios'],
+        ['Antes', 'un templo anterior, quizá del siglo XI']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Endrinal_(municipio)']]
+  },
+  'Palacios del Arzobispo': {
+    cur: [
+      'Según la tradición, el arzobispo del nombre es el de Santiago de Compostela: Alfonso VII le habría dado estas tierras en 1140, y una carta del papa de 1178 muestra a esa sede como dueña de la villa.',
+      'A principios del siglo XVII ya era de Salamanca, y tenía cinco ermitas bien conservadas.',
+      'Celebra San Juan el 24 de junio y, en agosto, las fiestas de la asociación cultural La Morera.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palacios_del_Arzobispo']]
+  },
+  Éjeme: {
+    cur: [
+      'En el siglo XIII se llamaba Fexem, y en el XV, Fexeme. Era del cuarto de Cantalberque, en la tierra de Alba de Tormes.',
+      'A sus vecinos se les llama ejemeños, ejemenses y también cigueños. El patrón es San Agustín.',
+      'Además de Éjeme, el municipio tiene los núcleos de Portillo y Martín Vicente. El Tormes cruza su término.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/%C3%89jeme']]
+  },
+  'Serradilla del Llano': {
+    cur: [
+      'Cuando Fernando II de León creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Llano.',
+      'Su patrona es Santa Catalina, el 25 de noviembre, pero la fiesta más concurrida es la del Cristo, el 6 de agosto.',
+      'Tiene vistas a la sierra de Gata y lo riega el río Agadón. Al municipio pertenece también Porteros.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Llano']]
+  },
+  Bogajo: {
+    cur: [
+      'Aparece por primera vez en la bula con la que Alejandro III erigió la diócesis de Ciudad Rodrigo, en 1175.',
+      'El tren de La Fuente de San Esteban a Barca de Alba, abierto en 1887, paró en Bogajo hasta que se cerró la línea en 1985.',
+      'Su patrona es Nuestra Señora del Peral, que da nombre a la iglesia, y sus fiestas son por San Juan, el 24 de junio.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bogajo']]
+  },
+  Peromingo: {
+    cur: [
+      'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
+      'Desde 1425 votaba en Cortes con Salamanca, porque Béjar había perdido su voto.',
+      'Madoz le contaba en 1849 65 casas, 293 habitantes y una escuela con cincuenta niños. Su iglesia es de Santo Domingo de Guzmán.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peromingo']]
+  },
+  'Dios le Guarde': {
+    cur: [
+      'En el siglo XII, cuando se creó la diócesis de Ciudad Rodrigo, ya se llamaba Diosloguarde.',
+      'En su término el río Morasverdes desemboca en el Yeltes, y casi todas sus calles están en cuesta.',
+      'Su fiesta es el Cristo, el 14 de septiembre; el último día, voluntarios cocinan paella y carne para una comida popular a las afueras.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Dios_le_Guarde']]
+  },
+  Madroñal: {
+    cur: [
+      'Desde 1213 formó parte del alfoz de Miranda del Castañar, creado por Alfonso IX de León en la sierra de Francia.',
+      'Madoz le contaba en 1848 32 casas y 131 almas. A unos doscientos pasos del pueblo, una fuente abundante daba origen al arroyo del Coso.',
+      'Su término mide poco más de kilómetro y medio cuadrado, de los más pequeños de la provincia.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Madro%C3%B1al_(Salamanca)']]
+  },
+  'Carpio de Azaba': {
+    cur: [
+      'En 1962 ganó el premio de honor del II Concurso de Embellecimiento de Pueblos.',
+      'Su municipio reúne siete núcleos: Carpio, Aldeanueva de Azaba, la Aldehuela, Fonseca, Hincapié, Manzano y Palacios.',
+      'Su patrón es San Isidro Labrador, el 15 de mayo. Madoz le contaba en 1846 186 habitantes.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Carpio_de_Azaba']]
+  },
+  Buenamadre: {
+    cur: [
+      'Su nombre viene de «Bonam Matrem», como figura en la donación de Fernando II de León de enero de 1167, la primera vez que se nombra.',
+      'Con aquella donación el rey se lo dio en señorío al alcaide de Salamanca, Miguel Sexmiro.',
+      'En tiempos de Madoz, su ermita de la Virgen de los Remedios tenía fiesta el primer lunes después de Pascua. Al municipio pertenecen Los Campos y Aldeávila de Revilla.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Buenamadre']]
+  },
+  'Villalba de los Llanos': {
+    cur: [
+      'Antes se llamaba Garcivelasco. Cambió de nombre en el siglo XV, cuando cambió de dueño y recibió el título de villa.',
+      'El 26 de julio de 1454 Enrique Enríquez y su mujer fundaron con sus bienes de aquí un mayorazgo, con licencia de Juan II.',
+      'Vive sobre todo de la vaca morucha, el toro de lidia y el cerdo ibérico, en fincas como Maza de San Pedro, Monte Alto o Negrillos.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      estilo: 'Románico',
+      datos: [
+        ['Dentro', 'la tumba de María Rodríguez de Monroy, con el escudo de los Enríquez'],
+        ['Está en', 'la plaza El Toral']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villalba_de_los_Llanos']]
+  },
+  'Villares de Yeltes': {
+    cur: [
+      'Tiene un menhir fálico de la Edad de los Metales, uno de los pocos de su clase en la provincia.',
+      'Su escudo lleva dos bordones de peregrino y veneras, porque por aquí pasaba un ramal del Camino de Santiago.',
+      'En 1462 Enrique IV hizo conde de Ledesma a Beltrán de la Cueva, con rentas de este pueblo. Fue de la diócesis de Salamanca hasta 1958, y desde entonces es de la de Ciudad Rodrigo.'
+    ],
+    mon: {
+      n: 'Castillo de Villares de Yeltes',
+      tipo: 'torre',
+      epoca: 'Siglo XV',
+      estilo: 'Torre medieval',
+      datos: [
+        ['Muros', 'pizarra con esquinas de granito, almenados'],
+        ['Dentro', 'tuvo cuatro pisos de madera']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villares_de_Yeltes']]
+  },
+  'La Mata de Ledesma': {
+    cur: [
+      'En la Edad Media aparece como La Mata, Porcariza y Sexu. Desde el siglo XII fue de la tierra de Ledesma.',
+      'En El Guijo hay diez túmulos megalíticos del Calcolítico, y el dolmen de El Mesón, en Porqueriza, está casi intacto.',
+      'Sus fiestas van del 13 al 16 de agosto, con el día grande el 15, por la Asunción.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      estilo: 'Románico',
+      datos: [['Conserva', 'su portada románica']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Mata_de_Ledesma']]
+  },
+  'Tabera de Abajo': {
+    cur: [
+      'Tras la repoblación medieval se llamaba Tavan de Moriel, y en el censo de 1842 aparece como Tavera de Abajo.',
+      'Su término reúne más de una docena de núcleos, como Carreros, Padierno, Tabera de Arriba o Tellosancho, y varios despoblados.',
+      'Madoz le contaba en 1849 unas veinte casas y 63 almas. Su patrón es San Juan y su patrona, Santa Bárbara.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tabera_de_Abajo']]
+  },
+  Saldeana: {
+    cur: [
+      'Según la leyenda, los romanos alzaron sobre el castro un templo a Diana, «Saltus Dianae», de donde vendría el nombre.',
+      'Está dentro del parque natural de Arribes del Duero. Su mirador del Fraile y la Monja se llama así por dos rocas con esas formas.',
+      'En 1185 se resolvió un pleito entre las diócesis de Zamora y Salamanca por el pueblo, que pasó casi enseguida a la Orden de Santiago.'
+    ],
+    mon: {
+      n: 'Castro de El Castillo',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      estilo: 'Poblado fortificado vetón',
+      datos: [
+        ['Superficie', 'unas 3,5 hectáreas'],
+        ['Conserva', 'parte de la muralla y un campo de piedras hincadas']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Saldeana']]
+  },
+  'Villar de Argañán': {
+    cur: [
+      'Hasta los años cincuenta del siglo XX se llamó Villar de Puerco. «Villar» es «pueblo» en leonés, y «de Argañán», por el campo en el que está.',
+      'En el dolmen de Hurtada aparecieron objetos de adorno: aquí ya vivía gente en la Prehistoria.',
+      'Además de Villar, el municipio tiene los núcleos de Hurtada, Martillán y Sexmiro.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Arga%C3%B1%C3%A1n']]
+  },
+  'La Alberguería de Argañán': {
+    cur: [
+      'Quedó en la frontera cuando León perdió el Riba-Côa por el Tratado de Alcañices, en 1297.',
+      'Por Santa Ana, el 26 de julio, se ofrecen roscones que luego se subastan, y al día siguiente, Santa Ana Chica, hay vaquillas.',
+      'Tiene escudo aprobado, pero su ayuntamiento todavía no ha adoptado bandera.'
+    ],
+    mon: {
+      n: 'Castillo de La Alberguería',
+      tipo: 'torre',
+      epoca: 'Siglo XIV, con reformas hasta el XVI',
+      datos: [
+        ['Bien de interés cultural', 'desde 1949'],
+        ['Hoy', 'en ruinas']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alberguer%C3%ADa_de_Arga%C3%B1%C3%A1n']]
+  },
+  'Santa María de Sando': {
+    cur: [
+      'En 1339 Lope de Estúñiga dio parte de su término a los agustinos, que lo conservaron hasta el siglo XIX.',
+      'Fue de la tierra de Ledesma. A sus vecinos se les llama santamarigüeños.',
+      'Su patrón es el Cristo de las Batallas. Madoz le contaba en 1849 215 habitantes, 60 casas y una escuela con veinte niños.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santa_Mar%C3%ADa_de_Sando']]
+  },
+  'Aldeanueva de la Sierra': {
+    cur: [
+      'Se cree que nació con la repoblación de Alfonso IX de León, a principios del siglo XIII, dentro del concejo de Miranda del Castañar.',
+      'Está en Las Quilamas, en la sierra de Francia, a 981 metros de altitud. A sus vecinos se les llama colambreros.',
+      'Su iglesia está dedicada a San Pedro Apóstol, y sus campos son de secano, sobre todo de trigo y cebada.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeanueva_de_la_Sierra']]
+  },
+  Pinedas: {
+    cur: [
+      'Nació con la repoblación de Alfonso IX de León hacia 1227, dentro del concejo de Montemayor del Río.',
+      '«La Callejita» es un pequeño túnel que une la calle Larga con la plaza Mayor.',
+      'Madoz le contaba en 1849 170 habitantes y 32 casas.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de las Nieves',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI, reformada después',
+      datos: [
+        ['Planta', 'una sola nave'],
+        ['Torre', 'campanario adosado y un pequeño pórtico']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pinedas']]
+  },
+  'El Arco': {
+    cur: [
+      'En 1136 Alfonso VII de León se lo dio al obispado de Salamanca.',
+      'Está en la Tierra de Ledesma, a 776 metros de altitud. Su iglesia está dedicada a San Félix.',
+      'Madoz le contaba en 1845 103 habitantes, unas treinta casas y 261 fanegas de tierra de cultivo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Arco_(Salamanca)']]
+  },
+  'El Tejado': {
+    cur: [
+      'Es el primer pueblo de la provincia por el que entra el Tormes. Su ayuntamiento está en La Magdalena, y al municipio pertenece también La Casilla.',
+      'Aquí nació, el 8 de junio de 1901, Salustiano Sánchez Blázquez, que entre junio y septiembre de 2013 fue el hombre vivo de más edad del mundo.',
+      'En 1539 pasó de la Orden de Calatrava a los duques de Alba. Hasta principios del siglo XVII fue de la Comunidad de Villa y Tierra de Ávila.'
+    ],
+    mon: {
+      n: 'Cerro del Berrueco',
+      tipo: 'roca',
+      epoca: 'Del Paleolítico Superior a la Edad del Hierro',
+      estilo: 'Conjunto arqueológico',
+      datos: [
+        ['Monumento histórico-artístico', 'desde 1931'],
+        ['Cumbre', '1354 m, en la Casa del Santo']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Tejado']]
+  },
+  'La Sagrada': {
+    cur: [
+      'En el siglo XIII ya se llamaba así. En el XV sus pedanías eran «Lañaya» y «Carrascalexo», hoy Anaya de Huebra y Carrascalejo de Huebra.',
+      'Carrascalejo de Huebra es un pueblo de colonización de los años sesenta: sus obras salieron a subasta el 31 de julio de 1961. El Carrascalejo antiguo está despoblado.',
+      'Madoz le contaba en 1849 unas 45 casas y 140 almas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Sagrada_(Salamanca)']]
+  },
+  'Berrocal de Huebra': {
+    cur: [
+      'Toma el nombre del río Huebra, que da nombre también a su comarca. Fue de la Valdobla de Salamanca.',
+      'Madoz hablaba de una romería «muy concurrida» a la ermita de Nuestra Señora de la Esperanza, a media legua al sur del pueblo.',
+      'Su municipio reúne Berrocal, Domingo Señor, Coca de Huebra y Coquilla de Huebra, y los despoblados de Gallinero, Torre de Velayos y Villar del Profeta.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Huebra']]
+  },
+  'Nava de Béjar': {
+    cur: [
+      'Está a 1054 metros de altitud, y su término sube hasta 1266 metros en un pico del suroeste.',
+      'Entre 1974 y 1982 estuvo agregado a Guijuelo, hasta que recuperó su ayuntamiento.',
+      'Junto a la carretera de Ledrada está el «lago de las ranas», una charca donde hay ranas casi todo el año. Sus fiestas son por Santo Domingo de Guzmán, el 4 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_B%C3%A9jar']]
+  },
+  Pelayos: {
+    cur: [
+      'En el siglo XIII ya se llamaba así. Madoz le contaba en 1849 226 almas y una iglesia de San Pedro.',
+      'La N-630 y la autovía de la Ruta de la Plata cruzan su término por la presa del embalse de Santa Teresa.',
+      'Al municipio pertenecen Santa Teresa, Derrengada-Valhondos, Cañal y Velayos, y despoblados como Torre Clemente de Abajo y de Arriba.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelayos']]
+  },
+  'Chagarcía Medianero': {
+    cur: [
+      '«Medianero» porque estaba en la raya entre León y Castilla, en el lado leonés de la tierra de Alba de Tormes.',
+      'En los censos de 1842 y 1857 aparece con el nombre de Cubo de Don Sancho.',
+      'Está a 1031 metros de altitud. Madoz le contaba en 1847 185 habitantes, 49 casas y una escuela con 29 niños. Al municipio pertenece también Juarros.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Chagarc%C3%ADa_Medianero']]
+  },
+  'Sanchón de la Ribera': {
+    cur: [
+      'Fue de la tierra de Ledesma, y desde 1844 del partido judicial de Vitigudino.',
+      'Hacia 1850 se le unió Carrasco, que sigue siendo su otro núcleo.',
+      'Madoz le contaba en 1849 24 casas y 66 almas. Además de la iglesia de San Cristóbal, tiene la ermita de El Humilladero.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sanch%C3%B3n_de_la_Ribera']]
+  },
+  'Cabezabellosa de la Calzada': {
+    cur: [
+      'Su nombre vendría del latín «villosus», velludo: compara la vegetación de un altozano con el pelo de una cabeza. En la Edad Media se escribía Cabeçavellosa.',
+      '«De la Calzada» porque está sobre la antigua calzada que unía Salamanca con Medina del Campo.',
+      'Madoz contaba en 1846 que sus anejos de La Mata y La Puebla de Escalonilla estaban ya destruidos y despoblados.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabezabellosa_de_la_Calzada']]
+  },
+  Barbalos: {
+    cur: [
+      'Dos de sus núcleos ya existían en la Edad Media, con los nombres de Endura y El Corral: hoy son Hondura de Huebra y Corral de Garcíñigo.',
+      'Su municipio reúne además Alcazarén y Moraleja de Huebra, y el despoblado de Garcíñigo.',
+      'Madoz le contaba en 1846 28 casas, dos fuentes que no se secaban y correo una vez a la semana desde Tamames.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barbalos']]
+  },
+  Casafranca: {
+    cur: [
+      'Nació con la repoblación de Alfonso IX de León, a principios del siglo XIII, dentro del alfoz de Salvatierra.',
+      'En el Antiguo Régimen fue anejo de Fuenterroble de Salvatierra, hasta que se separó.',
+      'Su iglesia está dedicada a los santos Fabián y Sebastián. Al municipio pertenece también Aldeanueva de Campomojado.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Casafranca']]
+  },
+  'La Alameda de Gardón': {
+    cur: [
+      'El Tratado de Alcañices, en 1297, la dejó en la frontera, y para reforzarla se levantó el castillo de Gardón.',
+      'En el censo de 1842 aparece solo como «Alameda».',
+      'Además de la iglesia de Santiago Apóstol, tiene la ermita del Cristo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alameda_de_Gard%C3%B3n']]
   }
 };
