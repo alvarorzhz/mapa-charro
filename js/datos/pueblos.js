@@ -4024,5 +4024,413 @@ export const PUEBLOS = {
       'Además de la iglesia de Santiago Apóstol, tiene la ermita del Cristo.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alameda_de_Gard%C3%B3n']]
+  },
+  'Aldeavieja de Tormes': {
+    cur: [
+      'A un kilómetro al sureste del pueblo está el dolmen de El Terriñuelo, bien de interés cultural: es el rastro más antiguo de gente en su término.',
+      'Lo fundó la repoblación de Alfonso IX de León a principios del siglo XIII, dentro del alfoz de Salvatierra. Hoy se asoma al embalse de Santa Teresa.',
+      'Madoz contaba en 1845 sus 313 habitantes dedicados al campo, al ganado y a la «trajinería con asnos». En 1974 lo unieron a Guijuelo, y en 1982 volvió a ser municipio.'
+    ],
+    mon: {
+      n: 'Dolmen de El Terriñuelo',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      estilo: 'Sepulcro megalítico',
+      datos: [['Protección', 'Bien de interés cultural']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeavieja_de_Tormes']]
+  },
+  Arcediano: {
+    cur: [
+      'Toma el nombre de su dueño y poblador, el arcediano Rozalino o Rozalín, de origen gallego, hacia 1120. Después fue señorío del obispo de Salamanca.',
+      'Una leyenda local cuenta que el emperador Adriano, muerto de sed en un verano armuñés, descubrió aquí el botijo gracias a un labrador.',
+      'Su Cruz del Humilladero es de 1783 y tiene buenas vistas de La Armuña. Por Santiago celebra sus fiestas grandes, y por San Miguel, las «fiestas chicas».'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      epoca: 'Gótica, con retablos del siglo XVII',
+      estilo: 'Una sola nave con fuertes contrafuertes',
+      datos: [
+        ['Tribuna del coro', 'plateresca, de Juan Negrete'],
+        ['Capilla mayor', 'trompas aveneradas de Pedro de Lanestosa']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Arcediano_(Salamanca)']]
+  },
+  'Berrocal de Salvatierra': {
+    cur: [
+      'En su término nace el río Alhándiga, donde se juntan los arroyos de Navalcuerno y Valdelosanchos.',
+      'Madoz lo describía partido en dos barrios, uno en ladera y otro en llano, con un puente de madera «bastante seguro» sobre el arroyo.',
+      'Su iglesia de la Asunción, del siglo XVIII, está en lo alto de la Peña Abunacada. El 2 de julio, día de la Visitación, se juntan vecinos y forasteros de los pueblos de al lado.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Salvatierra']]
+  },
+  Cantaracillo: {
+    cur: [
+      'Aparece como Cantarziello desde 1250. Vendría de «Campo de Arziello», y «arziello» es un diminutivo antiguo de arco: quizá un resto de piedra que llamó la atención de los repobladores.',
+      'Estaba en la frontera entre Castilla y León, y como Cantalapiedra tuvo una torre fortificada. Fue de la Comunidad de Villa y Tierra de Ávila hasta 1833.',
+      'Madoz la situaba en la carretera de Madrid a Portugal por Ciudad Rodrigo, con 120 casas y ganado lanar churro.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Asunción',
+      tipo: 'iglesia',
+      estilo: 'Con ábside mudéjar',
+      datos: [['Ermita', 'del Santísimo Cristo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantaracillo']]
+  },
+  'Coca de Alba': {
+    cur: [
+      'Su nombre viene del lugar de origen de sus repobladores: gentes de Coca, en Segovia.',
+      'Por estar cerca de la frontera entre León y Castilla, las tropas castellanas lo atacaron y saquearon en 1196.',
+      'Su escudo, de 2014, lleva el ábside de la iglesia, cinco espigas y el ajedrezado de los duques de Alba. Aquí nació el jesuita Gaspar Astete.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Coca_de_Alba']]
+  },
+  'El Pedroso de la Armuña': {
+    cur: [
+      'En 1532 Gonzalo de Ovalle cedió a los vecinos los «quiñones», tierras que hoy son del Ayuntamiento y que arrienda a gente empadronada en el pueblo.',
+      'En 1487 la Corona mandó derribar la torre de Suero de Solís, que no se entendía con los vecinos; con su piedra y su solar se levantó la iglesia de San Pedro.',
+      'Hasta 1916 se llamaba solo El Pedroso: cambió de nombre para no confundirse con un pueblo andaluz. Su estación del tren de Medina a Salamanca abrió en 1877.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      epoca: 'Principios del siglo XVI',
+      estilo: 'Levantada con la piedra de una torre',
+      datos: [['Torre derribada', 'la de Suero de Solís, en 1487']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pedroso_de_la_Armu%C3%B1a']]
+  },
+  'El Tornadizo': {
+    cur: [
+      'Lo repoblaron los reyes de León entre finales del siglo XII y principios del XIII, dentro del alfoz de Monleón. El municipio incluye también Mata de Arriba.',
+      'Madoz lo describía en la ladera de un pequeño cerro, con clima «muy frío» y tres arroyuelos que regaban las tierras antes de bajar al Alagón.',
+      'Celebra la Virgen del Rosario el 8 de septiembre, con vaquillas y comidas de hermandad, y San Sebastián el 20 de enero.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Tornadizo']]
+  },
+  'Gallegos de Solmirón': {
+    cur: [
+      '«Gallegos» porque lo repoblaron gentes de Galicia, y «Solmirón» por estar al pie de la sierra del Mirón.',
+      'Fue de la Comunidad de Villa y Tierra de Ávila hasta principios del siglo XV; desde 1425 votaba en Cortes con Salamanca.',
+      'A mediados del siglo XIX tenía 739 habitantes y dos ermitas, la del Ecce Homo y la de Nuestra Señora de Gracia. Aquí nació el biblista Evaristo Martín Nieto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gallegos_de_Solmir%C3%B3n']]
+  },
+  'La Alamedilla': {
+    cur: [
+      'Nació por la frontera: el reino de León perdió frente a Portugal la comarca del Riba-Coa en 1297, y la raya quedó al lado. Su escudo lleva una atalaya y las tres columnas de Ciudad Rodrigo.',
+      'En 1811, en plena guerra de la Independencia, acampó aquí la 7.ª división del ejército anglo-portugués.',
+      'Fue un pueblo bilingüe donde se hablaba portugués. Su «fala» se parece a la del valle de Jálama, en Cáceres, y se tiene por un portugués con rasgos leoneses.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alamedilla']]
+  },
+  'La Atalaya': {
+    cur: [
+      'Tras la repoblación quedó en el Campo de Agadones, dentro de la diócesis de Ciudad Rodrigo que creó Fernando II de León en el siglo XII.',
+      'Su escudo lleva una atalaya, un alcornoque al que le falta parte del corcho, una mata de jara en flor y un cardador de lino.',
+      'Conserva muchas casas de pizarra a la vieja usanza. Su patrón, San Miguel, se celebra el 8 de mayo, y desde 1991 la juventud organiza otra fiesta a mediados de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Atalaya_(Salamanca)']]
+  },
+  'La Peña': {
+    cur: [
+      'Junto al pueblo se alza la Peña Gorda, una mole de episienita de 41 metros de alto y 71 de diámetro, catalogada como lugar de interés geológico.',
+      'La Peña Gorda se formó como granito hace unos 310-320 millones de años, a tres kilómetros bajo tierra; unas alteraciones la hicieron más dura y la erosión la dejó sola en la llanura.',
+      'En el siglo XIII se llamaba Penalfange, «Peña Alfanje», quizá por la curva de la roca. Su escudo, de 2016, lleva la peña y las armas de los duques de Alburquerque.'
+    ],
+    mon: {
+      n: 'La Peña Gorda',
+      tipo: 'roca',
+      epoca: 'Hace unos 310-320 millones de años',
+      estilo: 'Monte isla de episienita',
+      datos: [
+        ['Altura', '41 m'],
+        ['Diámetro', '71 m']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Pe%C3%B1a_(Salamanca)']]
+  },
+  'La Rinconada de la Sierra': {
+    cur: [
+      'Nació con la repoblación de los reyes de León y perteneció al arciprestazgo de la Valdobla, en la tierra de Salamanca.',
+      'Por Santiago, el 25 de julio, celebra su fiesta grande con una comida en la que se junta casi todo el pueblo.',
+      'Por las Candelas, el 2 de febrero, se presenta el ramo en la iglesia.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Rinconada_de_la_Sierra']]
+  },
+  'La Tala': {
+    cur: [
+      'Nació con la repoblación de Alfonso IX a principios del siglo XIII, dentro del alfoz de Salvatierra; hoy el embalse de Santa Teresa la separa de esa comarca.',
+      'Una parte de su término, alrededor del despoblado de Horcajo, fue de la Comunidad de Villa y Tierra de Ávila y de su obispado.',
+      'Madoz la situaba en el límite con Ávila, con monte de encina, buenos manantiales y la calzada que subía a Alba de Tormes.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Tala']]
+  },
+  'La Vídola': {
+    cur: [
+      'En 1923 los vecinos compraron el pueblo entero, con sus tierras, al sobrino francés de su última dueña, por cuatro millones de reales.',
+      'Del siglo XV al XVIII fue del Colegio Mayor de San Bartolomé de Salamanca. Ya aparece como «Bidola» en un documento de 1265.',
+      'La noche del 7 de diciembre celebra «Las Bolagas», una hoguera enorme de piornos; antes se quemaban bolagas, que ya escasean.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Inmaculada',
+      tipo: 'iglesia',
+      estilo: 'Con pinturas murales medievales',
+      datos: [['Al lado', 'el «Palacio», casa señorial del siglo XVIII']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_V%C3%ADdola']]
+  },
+  Malpartida: {
+    cur: [
+      'Es de los pueblos más jóvenes de la zona: se fundó en el siglo XV, en el cuarto de Rialmar de la tierra de Alba de Tormes.',
+      'Según Madoz, está en una altura junto a un riachuelo que nace en la sierra de Salrota y deja a un lado la villa y al otro Santiago de la Puebla.',
+      'Tenía una fuente «muy cargada de partículas nitrosas», buena para «extirpar ciertas dolencias». Su iglesia está dedicada a San Cristóbal.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Malpartida']]
+  },
+  Martinamor: {
+    cur: [
+      'En la Edad Media se escribía Martín Amor y pertenecía al cuarto de Allende el Río de la tierra de Alba de Tormes.',
+      'Sus pedanías de Revilla y Matamala ya existían en el siglo XIII, cuando la primera se llamaba Ribileya.',
+      'El pueblo está a 956 metros, en un altiplano que sube hasta los 1.009 del cerro Corral. Lo cruza la N-630 por su kilómetro 360.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martinamor']]
+  },
+  Moronta: {
+    cur: [
+      'En 1904, 24 vecinos compraron a los marqueses de Castellanos todo el término municipal por 379.500 pesetas.',
+      'Su origen estaría en la repoblación de Ramiro II de León, en el siglo X. Fernando II la cedió después a la Orden de Santiago, que la tuvo hasta el siglo XV.',
+      'A mediados del siglo XIX, Madoz contaba solo 22 casas y 94 habitantes, junto a la rivera de la Cabrera.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Moronta']]
+  },
+  'Nava de Sotrobal': {
+    cur: [
+      'Sotrobal aparece en 1178 y querría decir «bosque de lobos». Debe el apellido a un pueblo vecino, hoy despoblado, del que dependió.',
+      'Las tropas castellanas la saquearon en 1196, y las francesas de Soult volvieron a saquear pueblo e iglesia en noviembre de 1812.',
+      'Por San Miguel, el 29 de septiembre, se baila con dulzaina y tamboril y hay capea en la plaza de toros del Calvario. De aquí es el torero Flores Blázquez, que tomó la alternativa en 1967.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel',
+      tipo: 'iglesia',
+      epoca: 'Siglos XVI–XVIII',
+      estilo: 'Dos naves con armadura de madera',
+      datos: [
+        ['Tribuna', 'renacentista popular, del siglo XVI'],
+        ['Baptisterio', 'yeserías barrocas del siglo XVIII']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_Sotrobal']]
+  },
+  Navacarros: {
+    cur: [
+      'Parte de la estación de esquí de La Covatilla está en su término, que sube hasta los 2.364 metros del Canchal Negro.',
+      'Su iglesia fue parroquia de cuatro pueblos, Palomares, Vallejera, La Hoya y Navacarros, y aún se ven las puertas por las que entraban los vecinos de cada uno.',
+      'El «Libro Becerro» de la parroquia, empezado en 1729 por el cura Miguel Sánchez Castaño, cuenta la vida del pueblo hasta 1889. En el camino a Vallejera queda un puente romano.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Asunción',
+      tipo: 'iglesia',
+      epoca: 'Primera mitad del siglo XVII',
+      estilo: 'De las más grandes de la comarca',
+      datos: [
+        ['Lienzo', '«Las bodas místicas de Santa Catalina»'],
+        ['Ermita', 'El Humilladero, de 1645']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navacarros']]
+  },
+  'Negrilla de Palencia': {
+    cur: [
+      'Aparece como Nigriela en un documento de Fernando II del 29 de julio de 1173; en el siglo XIII ya se decía Negrilla.',
+      'El «de Palencia» se lo añadieron por estar junto a Palencia de Negrilla, que a su vez toma el apellido de ella.',
+      'Fue del cuarto de Armuña de la tierra de Salamanca y después señorío del obispo salmantino. Su iglesia es la de San Bartolomé.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Negrilla_de_Palencia']]
+  },
+  Peñacaballera: {
+    cur: [
+      'Su nombre viene de las «peñas caballeras»: grandes bolos de granito apoyados sobre una base estrecha, que parecen a punto de caerse.',
+      'Nació hacia 1227, cuando Alfonso IX de León creó el concejo de Montemayor del Río. Su escudo lleva hojas de castaño, una peña caballera y un miliario romano: su término está en la Ruta de la Plata.',
+      'En el paraje del Coto, hoy Colonia San Miguel, había un castaño que los entendidos tenían por uno de los más grandes de España, hasta que se secó y hubo que talarlo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1acaballera']]
+  },
+  Peñarandilla: {
+    cur: [
+      'Alfonso IX la nombra en 1217 como «Penaranda de Sordos». Luego fue Peñaranda a secas, y el diminutivo le llegó por la vecina y más grande Peñaranda de Bracamonte.',
+      'Su escudo y su bandera, de 2019, recuerdan el mudéjar de la zona, la casa de Alba y los últimos viajes de santa Teresa, con un libro y una pluma.',
+      'Su iglesia románico-mudéjar es de la época de la repoblación. El 15 de mayo el pueblo dedica una celebración a sus agricultores y ganaderos.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Asunción',
+      tipo: 'iglesia',
+      epoca: 'Edad Media',
+      estilo: 'Románico-mudéjar',
+      datos: [['Fiesta', 'la Asunción, el 15 de agosto']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1arandilla']]
+  },
+  Pizarral: {
+    cur: [
+      'Su nombre lo dice todo: el terreno es de pizarra, y de pizarra son sus fuentes y los puentecillos sobre el arroyo y el regato que cruzan el pueblo.',
+      'Aparece escrito como «Piçarral» en 1629. Su caserío de Torozos quizá recuerde a los repobladores venidos de los Montes de Torozos, entre Palencia y Valladolid.',
+      'Su escudo lleva un muro de pizarra, un rosario y una vaca negra. En 2020 estrenó su primera plaza pública, junto al Ayuntamiento.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pizarral']]
+  },
+  'Puebla de Yeltes': {
+    cur: [
+      'Lo cruza el río Yeltes y otro más pequeño, el Altejos, al que llaman el Chico. Sobre este queda un puente de dos ojos, de pizarra y argamasa, de finales del siglo XII o principios del XIII.',
+      'Por el Yeltes pasaba una calzada romana; de su puente quedan restos, y se usó hasta que en 1898 se levantó el Puente Nuevo, de cinco ojos.',
+      'Su escudo lleva una rueda de molino y una rueda de carro sobre ondas de agua. Celebra a San Gil el 1 de septiembre.'
+    ],
+    mon: {
+      n: 'Iglesia de la Degollación de San Juan Bautista',
+      tipo: 'iglesia',
+      estilo: 'Con artesonado mudéjar',
+      datos: [['Lo mejor', 'el artesonado que rodea el ábside']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Yeltes']]
+  },
+  Salmoral: {
+    cur: [
+      'Su nombre viene del latín «sal muria», salmuera: habla de suelos salinos. San Morales, cerca de la capital, tendría el mismo origen.',
+      'Fue de la Comunidad de Villa y Tierra de Ávila hasta el siglo XV, cuando pasó a la jurisdicción de Salamanca. Hoy linda con la provincia de Ávila.',
+      'Sus pellejeros fueron tan conocidos que en la comarca llamaban «pelliqueros» a todos los de Salmoral. Su fiesta grande es San Roque, el 16 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Salmoral']]
+  },
+  'San Pelayo de Guareña': {
+    cur: [
+      'Su iglesia románica es singular: por dentro es como un anfiteatro, con el altar más bajo que los fieles, que se sientan en gradas como en un teatro romano.',
+      'En 1136 Alfonso VII lo dio al obispado de Salamanca, cuando se llamaba «Sant Pelayo».',
+      'Hasta 1916 se llamó solo San Pelayo; ese año tomó el apellido de Guareña. Por su término corre la ribera de Cañedo, que nace en Topas.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pelayo',
+      tipo: 'iglesia',
+      estilo: 'Románica',
+      datos: [['Interior', 'en gradas, como un anfiteatro']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pelayo_de_Guare%C3%B1a']]
+  },
+  Sando: {
+    cur: [
+      'Lo repobló Ramiro II de León en el siglo X, y más tarde fue señorío de los agustinos.',
+      'Está en la ruta que, según la tradición, hizo San Francisco de Asís por la provincia de Salamanca.',
+      'Madoz lo describía en un terreno llano «y muy pintoresco», con monte de encina y roble y una iglesia de San Cristóbal que tenía como anejo el despoblado de Valero.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sando_(Salamanca)']]
+  },
+  Tenebrón: {
+    cur: [
+      'Dicen que aquí había un bosque tan espeso y oscuro, tan tenebroso, que de él viene el nombre; y que el vecino Dios le Guarde se llama así porque se bendecía a quien iba a cruzarlo.',
+      'El 17 de mayo de 1690 Carlos II creó el marquesado de Tenebrón para Félix Nieto de Silva.',
+      'En su cocina hay hornazo, patatas meneás y bollo maimón. La fiesta del pueblo es San Ceferino, el 26 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tenebr%C3%B3n']]
+  },
+  Valdehijaderos: {
+    cur: [
+      'Es «Val de Ahijaderos»: un ahijadero es, según la RAE, un prado salmantino que se reserva para que críen las ovejas.',
+      'El pueblo creció a lo largo de la Cañada Real Soriana Occidental, camino de los pastos de Extremadura. Sobre el arroyo de San Marcos, en la cañada, está «La Puente», de origen romano.',
+      'La calva es su gran diversión: el campeón de España de 2012 es de aquí.'
+    ],
+    mon: {
+      n: 'Iglesia de San Juan Degollado',
+      tipo: 'iglesia',
+      estilo: 'Parroquial',
+      datos: [['Pila bautismal', 'de origen visigodo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdehijaderos']]
+  },
+  Valderrodrigo: {
+    cur: [
+      'Su nombre es «valle de Rodrigo», por quien dirigió su repoblación; hay quien apunta a Rodrigo González Girón, el de Ciudad Rodrigo.',
+      'Fernando II lo dejó en manos de la Orden de Santiago en el siglo XII, y siguió en su obispado de León de Santiago hasta 1873.',
+      'Tiene una estatua del Torito Perdigón, que da nombre a su fiesta del último fin de semana de julio. En octubre celebra Las Madrinas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valderrodrigo']]
+  },
+  Valdunciel: {
+    cur: [
+      'Ya aparece como «Val Llonziel» en el fuero que Fernando II dio a Ledesma en 1161; en el siglo XIII se escribía Valnuziel.',
+      'Perteneció al cuarto de Armuña de la tierra de Salamanca. El pueblo está a 804 metros, junto al arroyo de la Vega.',
+      'A mediados del siglo XIX dependían de él las alquerías de Huelmos de Sañedo y Narros de Valdunciel. Su iglesia es la de San Vicente Mártir.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdunciel']]
+  },
+  Valsalabroso: {
+    cur: [
+      'Fernando II lo nombra «Vallem Salebrosum» en un documento de diciembre de 1169.',
+      'Los restos de un castro vetón muestran que ya había gente aquí en la Edad del Hierro.',
+      'En el siglo XVI era señorío compartido entre la Corona y el arciprestazgo de Santiago de Compostela. Su iglesia está dedicada a San Ildefonso.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valsalabroso']]
+  },
+  'Villar de Gallimazo': {
+    cur: [
+      'En 1180 lo tomaron los ejércitos castellanos de Alfonso VIII, y Fernando II de León lo recuperó tres años después con el tratado de Fresno-Lavandera.',
+      'La víspera de San Pedro ad Víncula, su fiesta grande del 1 de agosto, el pueblo se come las doce uvas frente al reloj del Ayuntamiento.',
+      'Junto a su pedanía de Pedrezuela de San Bricio está el azud de Riolobos, una de las mayores reservas de aves migratorias de la provincia.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro ad Víncula y San Felipe',
+      tipo: 'iglesia',
+      estilo: 'De ladrillo, con ábside románico-mudéjar',
+      datos: [['Torre', 'de sillería, a los pies']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Gallimazo']]
+  },
+  'Villar de Samaniego': {
+    cur: [
+      'Hasta 1910 se llamó Villar de Ciervos, y cambió de nombre por las confusiones con Villar de Ciervo.',
+      'Nació con la repoblación de Fernando II de León en el siglo XII. «Villar» quiere decir «pueblo» en leonés.',
+      'Madoz lo describía con 30 casas y una iglesia de Santo Toribio, aneja de La Vídola. La rivera de la Peña marca su límite norte.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Samaniego']]
+  },
+  Villarmayor: {
+    cur: [
+      'Su término guarda el dolmen de El Torrejón, los dólmenes de El Guijo y el poblado neolítico de Peñamecer.',
+      'Quedan una fuente romana y el arco de un puente romano, al que llaman «La Puente».',
+      'En la Virgen de las Nieves, el 5 de agosto, se canta «la parodia», coplas que critican al Ayuntamiento y lo más sonado del año. La víspera de Santa Águeda las mujeres encienden una hoguera para quemar lo malo.'
+    ],
+    mon: {
+      n: 'Dolmen de El Torrejón',
+      tipo: 'roca',
+      epoca: 'Megalítico',
+      estilo: 'Sepulcro de piedra',
+      datos: [['Cerca', 'los dólmenes de El Guijo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villarmayor_(Salamanca)']]
+  },
+  'Vallejera de Riofrío': {
+    cur: [
+      'En la fiesta del Cristo, el segundo fin de semana de mayo, la procesión va acompañada de un cerezo cortado la víspera, colgado de galletas, rosquillas y perrunillas que los vecinos se comen al acabar.',
+      'Antes se llamaba Vallegera de Béjar y era del cuarto de Valvaneda de la Comunidad de Villa y Tierra de Béjar. En su término está el puerto de Vallejera, a 1.200 metros.',
+      'El castaño es casi el 60 % de sus árboles: con los pueblos vecinos de la sierra forma una de las zonas más castañeras de Europa.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vallejera_de_Riofr%C3%ADo']]
+  },
+  Pelarrodríguez: {
+    cur: [
+      'Tomaría el nombre de un tal Pelay o Pelayo Rodríguez que dirigió su repoblación; por eso los del pueblo lo llaman a menudo «Pelayo».',
+      'En los documentos de Ramiro III y Bermudo II de León aparece un Pelayo Rodríguez, conde de Cea, cercano a la corte, aunque no se puede asegurar que fuera él.',
+      'El municipio incluye la pequeña pedanía de Peramato.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelarrodr%C3%ADguez']]
+  },
+  'Poveda de las Cintas': {
+    cur: [
+      'Tras la repoblación de los reyes de León quedó en el cuarto de Villoria de la tierra de Salamanca.',
+      'Madoz lo describía en una altura a la izquierda del río Guareña, cuyas aguas regaban algunos prados.',
+      'Entonces su iglesia era de Nuestra Señora del Castillo y los vecinos bebían de una fuente de agua «de mala calidad por su crudeza». Hoy la parroquia es la de Nuestra Señora del Rosario.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Poveda_de_las_Cintas']]
   }
 };
