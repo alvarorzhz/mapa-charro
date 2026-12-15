@@ -4026,6 +4026,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alameda_de_Gard%C3%B3n']]
   },
   'Aldeavieja de Tormes': {
+    // https://commons.wikimedia.org/wiki/File:Torre%C3%B3n_de_la_Iglesia_de_Aldeavieja_de_Tormes.jpg
+    foto: [
+      'img/pueblo-aldeavieja-de-tormes.jpg',
+      'Torre de la iglesia de Aldeavieja de Tormes. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'A un kilómetro al sureste del pueblo está el dolmen de El Terriñuelo, bien de interés cultural: es el rastro más antiguo de gente en su término.',
       'Lo fundó la repoblación de Alfonso IX de León a principios del siglo XIII, dentro del alfoz de Salvatierra. Hoy se asoma al embalse de Santa Teresa.',
@@ -4041,6 +4046,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeavieja_de_Tormes']]
   },
   Arcediano: {
+    // https://commons.wikimedia.org/wiki/File:Arcediano,_calle_de_Salamanca,_Ermita.jpg
+    foto: [
+      'img/pueblo-arcediano.jpg',
+      'Calle de Salamanca y ermita de Arcediano. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Toma el nombre de su dueño y poblador, el arcediano Rozalino o Rozalín, de origen gallego, hacia 1120. Después fue señorío del obispo de Salamanca.',
       'Una leyenda local cuenta que el emperador Adriano, muerto de sed en un verano armuñés, descubrió aquí el botijo gracias a un labrador.',
@@ -4059,6 +4069,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Arcediano_(Salamanca)']]
   },
   'Berrocal de Salvatierra': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n.jpg
+    foto: [
+      'img/pueblo-berrocal-de-salvatierra.jpg',
+      'Iglesia de la Asunción de Berrocal de Salvatierra. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En su término nace el río Alhándiga, donde se juntan los arroyos de Navalcuerno y Valdelosanchos.',
       'Madoz lo describía partido en dos barrios, uno en ladera y otro en llano, con un puente de madera «bastante seguro» sobre el arroyo.',
@@ -4081,6 +4096,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantaracillo']]
   },
   'Coca de Alba': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Coca_de_Alba.JPG
+    foto: [
+      'img/pueblo-coca-de-alba.jpg',
+      'Ábside de la iglesia de Coca de Alba. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene del lugar de origen de sus repobladores: gentes de Coca, en Segovia.',
       'Por estar cerca de la frontera entre León y Castilla, las tropas castellanas lo atacaron y saquearon en 1196.',
@@ -4089,6 +4109,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Coca_de_Alba']]
   },
   'El Pedroso de la Armuña': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Apostol_en_El_Pedroso_de_la_Armu%C3%B1a.jpg
+    foto: [
+      'img/pueblo-el-pedroso-de-la-armuna.jpg',
+      'Iglesia de San Pedro de El Pedroso de la Armuña. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1532 Gonzalo de Ovalle cedió a los vecinos los «quiñones», tierras que hoy son del Ayuntamiento y que arrienda a gente empadronada en el pueblo.',
       'En 1487 la Corona mandó derribar la torre de Suero de Solís, que no se entendía con los vecinos; con su piedra y su solar se levantó la iglesia de San Pedro.',
@@ -4104,6 +4129,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pedroso_de_la_Armu%C3%B1a']]
   },
   'El Tornadizo': {
+    // https://commons.wikimedia.org/wiki/File:El_Tornadizo_-_igrexa_de_San_Gabriel_o_arcanxo_2.jpg
+    foto: [
+      'img/pueblo-el-tornadizo.jpg',
+      'Iglesia de El Tornadizo. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Lo repoblaron los reyes de León entre finales del siglo XII y principios del XIII, dentro del alfoz de Monleón. El municipio incluye también Mata de Arriba.',
       'Madoz lo describía en la ladera de un pequeño cerro, con clima «muy frío» y tres arroyuelos que regaban las tierras antes de bajar al Alagón.',
@@ -4112,6 +4142,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Tornadizo']]
   },
   'Gallegos de Solmirón': {
+    // https://commons.wikimedia.org/wiki/File:Nevada_en_Gallego_de_Solmir%C3%B3n_en_marzo_de_2018.jpg
+    foto: [
+      'img/pueblo-gallegos-de-solmiron.jpg',
+      'Gallegos de Solmirón nevado, en marzo de 2018. Foto: Amesamora · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       '«Gallegos» porque lo repoblaron gentes de Galicia, y «Solmirón» por estar al pie de la sierra del Mirón.',
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta principios del siglo XV; desde 1425 votaba en Cortes con Salamanca.',
@@ -4120,6 +4155,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gallegos_de_Solmir%C3%B3n']]
   },
   'La Alamedilla': {
+    // https://commons.wikimedia.org/wiki/File:La_Alamedilla,_entrada.jpg
+    foto: [
+      'img/pueblo-la-alamedilla.jpg',
+      'Entrada a La Alamedilla. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Nació por la frontera: el reino de León perdió frente a Portugal la comarca del Riba-Coa en 1297, y la raya quedó al lado. Su escudo lleva una atalaya y las tres columnas de Ciudad Rodrigo.',
       'En 1811, en plena guerra de la Independencia, acampó aquí la 7.ª división del ejército anglo-portugués.',
@@ -4128,6 +4168,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alamedilla']]
   },
   'La Atalaya': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Miguel,_La_Atalaya_01.jpg
+    foto: [
+      'img/pueblo-la-atalaya.jpg',
+      'Iglesia de San Miguel de La Atalaya. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Tras la repoblación quedó en el Campo de Agadones, dentro de la diócesis de Ciudad Rodrigo que creó Fernando II de León en el siglo XII.',
       'Su escudo lleva una atalaya, un alcornoque al que le falta parte del corcho, una mata de jara en flor y un cardador de lino.',
@@ -4136,6 +4181,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Atalaya_(Salamanca)']]
   },
   'La Peña': {
+    // https://commons.wikimedia.org/wiki/File:Vista_de_La_Pe%C3%B1a,_Castilla_y_Le%C3%B3n_(Espa%C3%B1a).jpg
+    foto: ['img/pueblo-la-pena.jpg', 'Vista de La Peña. Foto: MaGrc · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Junto al pueblo se alza la Peña Gorda, una mole de episienita de 41 metros de alto y 71 de diámetro, catalogada como lugar de interés geológico.',
       'La Peña Gorda se formó como granito hace unos 310-320 millones de años, a tres kilómetros bajo tierra; unas alteraciones la hicieron más dura y la erosión la dejó sola en la llanura.',
@@ -4154,6 +4201,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Pe%C3%B1a_(Salamanca)']]
   },
   'La Rinconada de la Sierra': {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_La_Rinconada_de_La_Sierra.jpg
+    foto: [
+      'img/pueblo-la-rinconada-de-la-sierra.jpg',
+      'Vista de La Rinconada de la Sierra. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Nació con la repoblación de los reyes de León y perteneció al arciprestazgo de la Valdobla, en la tierra de Salamanca.',
       'Por Santiago, el 25 de julio, celebra su fiesta grande con una comida en la que se junta casi todo el pueblo.',
@@ -4162,6 +4214,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Rinconada_de_la_Sierra']]
   },
   'La Tala': {
+    // https://commons.wikimedia.org/wiki/File:La_Tala_panor%C3%A1mica.jpg
+    foto: ['img/pueblo-la-tala.jpg', 'Vista de La Tala. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Nació con la repoblación de Alfonso IX a principios del siglo XIII, dentro del alfoz de Salvatierra; hoy el embalse de Santa Teresa la separa de esa comarca.',
       'Una parte de su término, alrededor del despoblado de Horcajo, fue de la Comunidad de Villa y Tierra de Ávila y de su obispado.',
@@ -4170,6 +4224,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Tala']]
   },
   'La Vídola': {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_La_V%C3%ADdola.JPG
+    foto: [
+      'img/pueblo-la-vidola.jpg',
+      'Vista de La Vídola. Foto: Almaraduz · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1923 los vecinos compraron el pueblo entero, con sus tierras, al sobrino francés de su última dueña, por cuatro millones de reales.',
       'Del siglo XV al XVIII fue del Colegio Mayor de San Bartolomé de Salamanca. Ya aparece como «Bidola» en un documento de 1265.',
@@ -4184,6 +4243,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_V%C3%ADdola']]
   },
   Malpartida: {
+    // https://commons.wikimedia.org/wiki/File:Malpartida.jpg
+    foto: [
+      'img/pueblo-malpartida.jpg',
+      'Una calle de Malpartida. Foto: Craig pucela · Dominio público · Wikimedia Commons'
+    ],
     cur: [
       'Es de los pueblos más jóvenes de la zona: se fundó en el siglo XV, en el cuarto de Rialmar de la tierra de Alba de Tormes.',
       'Según Madoz, está en una altura junto a un riachuelo que nace en la sierra de Salrota y deja a un lado la villa y al otro Santiago de la Puebla.',
@@ -4192,6 +4256,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Malpartida']]
   },
   Martinamor: {
+    // https://commons.wikimedia.org/wiki/File:Parque_e_Iglesia_en_Martinamor_I.jpg
+    foto: [
+      'img/pueblo-martinamor.jpg',
+      'Parque e iglesia de Martinamor. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se escribía Martín Amor y pertenecía al cuarto de Allende el Río de la tierra de Alba de Tormes.',
       'Sus pedanías de Revilla y Matamala ya existían en el siglo XIII, cuando la primera se llamaba Ribileya.',
@@ -4200,6 +4269,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martinamor']]
   },
   Moronta: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_Magdalena_en_Moronta_lateral.jpg
+    foto: [
+      'img/pueblo-moronta.jpg',
+      'Iglesia de Santa María Magdalena de Moronta. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1904, 24 vecinos compraron a los marqueses de Castellanos todo el término municipal por 379.500 pesetas.',
       'Su origen estaría en la repoblación de Ramiro II de León, en el siglo X. Fernando II la cedió después a la Orden de Santiago, que la tuvo hasta el siglo XV.',
@@ -4208,6 +4282,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Moronta']]
   },
   'Nava de Sotrobal': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nava_de_Sotrobal.JPG
+    foto: [
+      'img/pueblo-nava-de-sotrobal.jpg',
+      'Iglesia de San Miguel de Nava de Sotrobal. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Sotrobal aparece en 1178 y querría decir «bosque de lobos». Debe el apellido a un pueblo vecino, hoy despoblado, del que dependió.',
       'Las tropas castellanas la saquearon en 1196, y las francesas de Soult volvieron a saquear pueblo e iglesia en noviembre de 1812.',
@@ -4226,6 +4305,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_Sotrobal']]
   },
   Navacarros: {
+    // https://commons.wikimedia.org/wiki/File:Navacarros_con_la_sierra_de_fondo.jpg
+    foto: [
+      'img/pueblo-navacarros.jpg',
+      'Navacarros con la sierra de Béjar al fondo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Parte de la estación de esquí de La Covatilla está en su término, que sube hasta los 2.364 metros del Canchal Negro.',
       'Su iglesia fue parroquia de cuatro pueblos, Palomares, Vallejera, La Hoya y Navacarros, y aún se ven las puertas por las que entraban los vecinos de cada uno.',
@@ -4244,6 +4328,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navacarros']]
   },
   'Negrilla de Palencia': {
+    // https://commons.wikimedia.org/wiki/File:Negrilla_de_Palencia,_Plaza_Mayor.jpg
+    foto: [
+      'img/pueblo-negrilla-de-palencia.jpg',
+      'Plaza Mayor de Negrilla de Palencia. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Aparece como Nigriela en un documento de Fernando II del 29 de julio de 1173; en el siglo XIII ya se decía Negrilla.',
       'El «de Palencia» se lo añadieron por estar junto a Palencia de Negrilla, que a su vez toma el apellido de ella.',
@@ -4252,6 +4341,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Negrilla_de_Palencia']]
   },
   Peñacaballera: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Pe%C3%B1acaballera_(Salamanca)_edited.jpg
+    foto: [
+      'img/pueblo-penacaballera.jpg',
+      'Iglesia de Peñacaballera. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene de las «peñas caballeras»: grandes bolos de granito apoyados sobre una base estrecha, que parecen a punto de caerse.',
       'Nació hacia 1227, cuando Alfonso IX de León creó el concejo de Montemayor del Río. Su escudo lleva hojas de castaño, una peña caballera y un miliario romano: su término está en la Ruta de la Plata.',
@@ -4260,6 +4354,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1acaballera']]
   },
   Peñarandilla: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Pe%C3%B1arandilla.JPG
+    foto: [
+      'img/pueblo-penarandilla.jpg',
+      'Iglesia de Peñarandilla. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Alfonso IX la nombra en 1217 como «Penaranda de Sordos». Luego fue Peñaranda a secas, y el diminutivo le llegó por la vecina y más grande Peñaranda de Bracamonte.',
       'Su escudo y su bandera, de 2019, recuerdan el mudéjar de la zona, la casa de Alba y los últimos viajes de santa Teresa, con un libro y una pluma.',
@@ -4283,6 +4382,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pizarral']]
   },
   'Puebla de Yeltes': {
+    // https://commons.wikimedia.org/wiki/File:Ermita_del_Santo_Cristo_del_Humilladero,_Puebla_de_Yeltes_01.jpg
+    foto: [
+      'img/pueblo-puebla-de-yeltes.jpg',
+      'Ermita del Santo Cristo del Humilladero. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Lo cruza el río Yeltes y otro más pequeño, el Altejos, al que llaman el Chico. Sobre este queda un puente de dos ojos, de pizarra y argamasa, de finales del siglo XII o principios del XIII.',
       'Por el Yeltes pasaba una calzada romana; de su puente quedan restos, y se usó hasta que en 1898 se levantó el Puente Nuevo, de cinco ojos.',
@@ -4297,6 +4401,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Yeltes']]
   },
   Salmoral: {
+    // https://commons.wikimedia.org/wiki/File:Salmoral_22.jpg
+    foto: [
+      'img/pueblo-salmoral.jpg',
+      'En la plaza de Salmoral. Foto: 19Tarrestnom65 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene del latín «sal muria», salmuera: habla de suelos salinos. San Morales, cerca de la capital, tendría el mismo origen.',
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta el siglo XV, cuando pasó a la jurisdicción de Salamanca. Hoy linda con la provincia de Ávila.',
@@ -4305,6 +4414,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Salmoral']]
   },
   'San Pelayo de Guareña': {
+    // https://commons.wikimedia.org/wiki/File:San_Pelayo_de_la_Guare%C3%B1a_(16448584074).jpg
+    foto: [
+      'img/pueblo-san-pelayo-de-guarena.jpg',
+      'Paisaje de San Pelayo de Guareña. Foto: Frayle from Salamanca · CC BY 2.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su iglesia románica es singular: por dentro es como un anfiteatro, con el altar más bajo que los fieles, que se sientan en gradas como en un teatro romano.',
       'En 1136 Alfonso VII lo dio al obispado de Salamanca, cuando se llamaba «Sant Pelayo».',
@@ -4319,6 +4433,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pelayo_de_Guare%C3%B1a']]
   },
   Sando: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Sando.jpg
+    foto: ['img/pueblo-sando.jpg', 'Iglesia de Sando. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Lo repobló Ramiro II de León en el siglo X, y más tarde fue señorío de los agustinos.',
       'Está en la ruta que, según la tradición, hizo San Francisco de Asís por la provincia de Salamanca.',
@@ -4335,6 +4451,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tenebr%C3%B3n']]
   },
   Valdehijaderos: {
+    // https://commons.wikimedia.org/wiki/File:Panoramicavaldehijaderos.jpg
+    foto: [
+      'img/pueblo-valdehijaderos.jpg',
+      'Vista de Valdehijaderos. Foto: W.R.C.D. · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Es «Val de Ahijaderos»: un ahijadero es, según la RAE, un prado salmantino que se reserva para que críen las ovejas.',
       'El pueblo creció a lo largo de la Cañada Real Soriana Occidental, camino de los pastos de Extremadura. Sobre el arroyo de San Marcos, en la cañada, está «La Puente», de origen romano.',
@@ -4349,6 +4470,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdehijaderos']]
   },
   Valderrodrigo: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_del_Rosario_en_Valderrodrigo.jpg
+    foto: [
+      'img/pueblo-valderrodrigo.jpg',
+      'Iglesia de Nuestra Señora del Rosario de Valderrodrigo. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre es «valle de Rodrigo», por quien dirigió su repoblación; hay quien apunta a Rodrigo González Girón, el de Ciudad Rodrigo.',
       'Fernando II lo dejó en manos de la Orden de Santiago en el siglo XII, y siguió en su obispado de León de Santiago hasta 1873.',
@@ -4357,6 +4483,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valderrodrigo']]
   },
   Valdunciel: {
+    // https://commons.wikimedia.org/wiki/File:Valdunciel,_vista_de_la_poblaci%C3%B3n.jpg
+    foto: [
+      'img/pueblo-valdunciel.jpg',
+      'Vista de Valdunciel. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Ya aparece como «Val Llonziel» en el fuero que Fernando II dio a Ledesma en 1161; en el siglo XIII se escribía Valnuziel.',
       'Perteneció al cuarto de Armuña de la tierra de Salamanca. El pueblo está a 804 metros, junto al arroyo de la Vega.',
@@ -4373,6 +4504,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valsalabroso']]
   },
   'Villar de Gallimazo': {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Villar_de_Gallimazo.jpg
+    foto: [
+      'img/pueblo-villar-de-gallimazo.jpg',
+      'Vista de Villar de Gallimazo. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1180 lo tomaron los ejércitos castellanos de Alfonso VIII, y Fernando II de León lo recuperó tres años después con el tratado de Fresno-Lavandera.',
       'La víspera de San Pedro ad Víncula, su fiesta grande del 1 de agosto, el pueblo se come las doce uvas frente al reloj del Ayuntamiento.',
@@ -4387,6 +4523,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Gallimazo']]
   },
   'Villar de Samaniego': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Santo_Toribio_lateral.jpg
+    foto: [
+      'img/pueblo-villar-de-samaniego.jpg',
+      'Iglesia de Santo Toribio de Villar de Samaniego. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Hasta 1910 se llamó Villar de Ciervos, y cambió de nombre por las confusiones con Villar de Ciervo.',
       'Nació con la repoblación de Fernando II de León en el siglo XII. «Villar» quiere decir «pueblo» en leonés.',
@@ -4395,6 +4536,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Samaniego']]
   },
   Villarmayor: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Villarmayor.jpg
+    foto: [
+      'img/pueblo-villarmayor.jpg',
+      'Iglesia de Villarmayor. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su término guarda el dolmen de El Torrejón, los dólmenes de El Guijo y el poblado neolítico de Peñamecer.',
       'Quedan una fuente romana y el arco de un puente romano, al que llaman «La Puente».',
@@ -4410,6 +4556,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villarmayor_(Salamanca)']]
   },
   'Vallejera de Riofrío': {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Vallejera..jpg
+    foto: [
+      'img/pueblo-vallejera-de-riofrio.jpg',
+      'Vista de Vallejera de Riofrío. Foto: Salmantino0 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la fiesta del Cristo, el segundo fin de semana de mayo, la procesión va acompañada de un cerezo cortado la víspera, colgado de galletas, rosquillas y perrunillas que los vecinos se comen al acabar.',
       'Antes se llamaba Vallegera de Béjar y era del cuarto de Valvaneda de la Comunidad de Villa y Tierra de Béjar. En su término está el puerto de Vallejera, a 1.200 metros.',
@@ -4418,6 +4569,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vallejera_de_Riofr%C3%ADo']]
   },
   Pelarrodríguez: {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Pelarrodr%C3%ADguez_desde_la_dehesa.jpg
+    foto: [
+      'img/pueblo-pelarrodriguez.jpg',
+      'Pelarrodríguez desde la dehesa. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Tomaría el nombre de un tal Pelay o Pelayo Rodríguez que dirigió su repoblación; por eso los del pueblo lo llaman a menudo «Pelayo».',
       'En los documentos de Ramiro III y Bermudo II de León aparece un Pelayo Rodríguez, conde de Cea, cercano a la corte, aunque no se puede asegurar que fuera él.',
@@ -4426,6 +4582,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelarrodr%C3%ADguez']]
   },
   'Poveda de las Cintas': {
+    // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Poveda_de_las_Cintas.jpg
+    foto: [
+      'img/pueblo-poveda-de-las-cintas.jpg',
+      'Ayuntamiento de Poveda de las Cintas. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Tras la repoblación de los reyes de León quedó en el cuarto de Villoria de la tierra de Salamanca.',
       'Madoz lo describía en una altura a la izquierda del río Guareña, cuyas aguas regaban algunos prados.',

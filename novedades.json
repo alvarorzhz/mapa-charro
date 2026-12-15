@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.46.1",
+    "fecha": "2026-12-15",
+    "titulo": "Fotos para la segunda tanda de pueblos",
+    "usuario": [
+      "34 de los 38 pueblos que llegaron en la 2.46.0 ya tienen foto: Navacarros con la sierra de Béjar nevada, la iglesia mudéjar de Peñarandilla, el ábside de Coca de Alba, La Peña con su peña y muchas más."
+    ],
+    "tecnico": [
+      "img/pueblo-<id>.jpg: 34 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Bajadas por las páginas HTML de Commons y miniaturas de upload.wikimedia.org, porque la API da 429. Sin foto: Cantaracillo y Tenebrón (solo GFDL), Valsalabroso (falló la descarga) y Pizarral (no hay foto en su artículo)."
+    ]
+  },
+  {
     "version": "2.46.0",
     "fecha": "2026-12-15",
     "titulo": "Treinta y ocho pueblos más",
@@ -114,17 +125,6 @@
     "tecnico": [
       "vista-previa.js (nuevo, después de pueblos.js): activarPulsacionLarga escucha pointerdown/move/up y contextmenu sin tocar activarGestos; traga el clic de después de soltar. datosVistaPreviaZona/Pueblo, con su prueba en pruebas-logica.js y pruebas de navegador en pruebas/mapa.js y pruebas/provincia.js.",
       "util.js: dibujoVitor (TRAZOS_VITOR, los del arranque) y el aviso de «¡Vítor!» lo lleva; ficha.js: pintarSelloVitor; juego.js: botón charro pequeño al terminar el reto del día; logros.js: .boton-charro-prendido en las categorías completas."
-    ]
-  },
-  {
-    "version": "2.40.1",
-    "fecha": "2026-12-09",
-    "titulo": "La ficha grande no se sale por arriba",
-    "usuario": [
-      "Con la app instalada en el iPhone, la ficha grande ya no se mete bajo la hora: se queda un poco por debajo, al subirla con el dedo y al abrirla grande."
-    ],
-    "tecnico": [
-      "estilos.css: .sh.grande con max-height min(88vh, 100dvh − zonas seguras − marco); ficha.js: el arrastre usa el mismo techo (relleno de arriba de html − 12px)."
     ]
   }
 ]

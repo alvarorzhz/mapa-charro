@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.40.1",
+    "fecha": "2026-12-09",
+    "titulo": "La ficha grande no se sale por arriba",
+    "usuario": [
+      "Con la app instalada en el iPhone, la ficha grande ya no se mete bajo la hora: se queda un poco por debajo, al subirla con el dedo y al abrirla grande."
+    ],
+    "tecnico": [
+      "estilos.css: .sh.grande con max-height min(88vh, 100dvh − zonas seguras − marco); ficha.js: el arrastre usa el mismo techo (relleno de arriba de html − 12px)."
+    ]
+  },
+  {
     "version": "2.40.0",
     "fecha": "2026-12-09",
     "titulo": "La ficha sigue al dedo",
