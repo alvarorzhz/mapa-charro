@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.40.0",
+    "fecha": "2026-12-09",
+    "titulo": "La ficha sigue al dedo",
+    "usuario": [
+      "En el móvil, la ficha de un barrio, un pueblo o un monumento se arrastra con el dedo: súbela y crece contigo hasta ocupar casi toda la pantalla; bájala y vuelve a media pantalla o se cierra. Si la sueltas a medias, se coloca sola según hacia dónde la lanzaste.",
+      "También puedes subirla arrastrando desde el texto y, con la ficha grande, bajarla tirando hacia abajo cuando estás arriba del todo. Tocar el asa o el título la sigue agrandando o reduciendo."
+    ],
+    "tecnico": [
+      "ficha.js: la hoja del móvil sigue al dedo (max-height y translateY en línea durante el arrastre, sin transición) desde el asa y la cabecera con pointer events, y desde .sb con touch events no pasivos que deciden antes que el navegador si desplazan el texto o mueven la hoja. Al soltar, paradaAlSoltar (util.js) elige cerrada, pequeña o grande por posición e impulso.",
+      "estilos.css: touch-action none en la ficha del móvil salvo en su contenido. Pruebas nuevas en pruebas-logica.js y pruebas/fichas.js."
+    ]
+  },
+  {
     "version": "2.39.2",
     "fecha": "2026-12-06",
     "titulo": "Más curiosidades",

@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.46.0",
+    "fecha": "2026-12-15",
+    "titulo": "Treinta y ocho pueblos más",
+    "usuario": [
+      "38 pueblos nuevos con ficha (ya son 294): La Vídola, cuyos vecinos compraron el pueblo entero en 1923; La Peña y su Peña Gorda de 41 metros; San Pelayo de Guareña y su iglesia en gradas como un anfiteatro; Villar de Gallimazo, que se come las uvas en agosto; Valdehijaderos, tierra de campeones de calva; Navacarros, con parte de La Covatilla, y muchos más."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 38 fichas nuevas (cur, mon cuando hay monumento con datos, fuente es.wikipedia). Sin ficha por falta de fuentes: Navarredonda de la Rinconada y Puebla de Azaba. Sin fotos todavía: la API de Commons está dando 429 casi siempre."
+    ]
+  },
+  {
     "version": "2.45.0",
     "fecha": "2026-12-15",
     "titulo": "Treinta y nueve pueblos más",
@@ -114,19 +125,6 @@
     ],
     "tecnico": [
       "estilos.css: .sh.grande con max-height min(88vh, 100dvh − zonas seguras − marco); ficha.js: el arrastre usa el mismo techo (relleno de arriba de html − 12px)."
-    ]
-  },
-  {
-    "version": "2.40.0",
-    "fecha": "2026-12-09",
-    "titulo": "La ficha sigue al dedo",
-    "usuario": [
-      "En el móvil, la ficha de un barrio, un pueblo o un monumento se arrastra con el dedo: súbela y crece contigo hasta ocupar casi toda la pantalla; bájala y vuelve a media pantalla o se cierra. Si la sueltas a medias, se coloca sola según hacia dónde la lanzaste.",
-      "También puedes subirla arrastrando desde el texto y, con la ficha grande, bajarla tirando hacia abajo cuando estás arriba del todo. Tocar el asa o el título la sigue agrandando o reduciendo."
-    ],
-    "tecnico": [
-      "ficha.js: la hoja del móvil sigue al dedo (max-height y translateY en línea durante el arrastre, sin transición) desde el asa y la cabecera con pointer events, y desde .sb con touch events no pasivos que deciden antes que el navegador si desplazan el texto o mueven la hoja. Al soltar, paradaAlSoltar (util.js) elige cerrada, pequeña o grande por posición e impulso.",
-      "estilos.css: touch-action none en la ficha del móvil salvo en su contenido. Pruebas nuevas en pruebas-logica.js y pruebas/fichas.js."
     ]
   }
 ]
