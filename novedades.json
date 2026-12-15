@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.44.0",
+    "fecha": "2026-12-15",
+    "titulo": "Setenta y siete pueblos más",
+    "usuario": [
+      "77 pueblos nuevos con ficha (ya son 217): Vecinos, que en la Edad Media se llamaba Malos Vezinos; Parada de Arriba, el pueblo de los lecheros; Guadramiro y su torre con pomas; Tejeda y Segoyuela, el castillo del señor que vació un pueblo; Cordovilla y su ronda de ramas de chopo; Fresnedoso, cuyo granito empedró la Plaza Mayor; Pitiegua, donde durmió Wellington, y muchos más."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 77 fichas nuevas (cur, mon cuando hay monumento, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión.",
+      "Se dejaron fuera a propósito sucesos de violencia (choque de trenes de 1965 en Aldehuela de la Bóveda, crimen de 1936 en La Orbada) y datos dudosos (la plaza de toros «del siglo I» de Calvarrasa de Arriba)."
+    ]
+  },
+  {
     "version": "2.43.1",
     "fecha": "2026-12-14",
     "titulo": "Fotos para los pueblos nuevos",
@@ -117,20 +129,6 @@
     ],
     "tecnico": [
       "contenido.js: 13 curiosidades nuevas (castmoriscos, castvilliquera, labradores, glorieta) y la primera leyenda de castmoriscos, cada una con su // Fuente."
-    ]
-  },
-  {
-    "version": "2.39.1",
-    "fecha": "2026-12-03",
-    "titulo": "Más seguro al juntar tu progreso",
-    "usuario": [
-      "Más pruebas para que, al entrar en tu cuenta con progreso en el navegador, se junte todo sin perder nada.",
-      "El número entre paréntesis junto a la versión, al pie, ahora es un código corto (identifica exactamente cada publicación)."
-    ],
-    "tecnico": [
-      "pruebas-logica.js: 7 pruebas nuevas de juntarProgresos, juntarHistoriales y aLaNube/desdeLaNube (carga guardado.js).",
-      "Huellas al publicar: en el repositorio, ?v= vacíos, metas de versión vacías, imports sin huella y sw.js con VERSION '' y ARCHIVOS []. version.js exporta sellar() y sella solo una copia (node herramientas/version.js <carpeta>); GitHub Actions sella _site antes de subirlo a Pages. pruebas.js sirve la web sellada en memoria; comprobar-datos falla si se sube sellada. Versión interna = huella de 8 cifras de la versión y la lista de sw.js. Las novedades viejas las archiva novedades.js.",
-      "Artifact de Claude: publicarlo desde una copia sellada (docs/notas/publicar.md)."
     ]
   }
 ]

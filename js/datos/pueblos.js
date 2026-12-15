@@ -2694,5 +2694,920 @@ export const PUEBLOS = {
       'Madoz lo describía en 1846 sobre una pequeña altura en medio de un llano, con una laguna de «muy buenas tencas».'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Boada_(Salamanca)']]
+  },
+  'Calvarrasa de Arriba': {
+    cur: [
+      'En la Edad Media se llamaba Calvarrasa de Genescal y pertenecía al cuarto de Peña del Rey, de la jurisdicción de Salamanca.',
+      'La batalla de los Arapiles, en 1812, se libró a pocos kilómetros del pueblo.',
+      'Su ermita barroca guarda a la Virgen de la Peña. Cuenta una leyenda que la imagen fue robada y llevada a la zona de la batalla de los Arapiles.'
+    ],
+    mon: {
+      n: 'Ermita de la Virgen de la Peña',
+      tipo: 'iglesia',
+      estilo: 'Barroco',
+      datos: [['Fiestas', 'Virgen de la Peña y San Pedro (29 de junio)']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calvarrasa_de_Arriba']]
+  },
+  Valdelosa: {
+    cur: [
+      'El fuero que Fernando II de León dio a Ledesma en 1161 ya la cita como «Val de la Ossa».',
+      'Los reyes de León la cedieron a la Orden de San Juan, dentro de la encomienda de Zamayón. Por eso su escudo lleva la cruz de Malta y la dehesa se llama Valencia de la Encomienda.',
+      'Tiene un gran alcornocal, el de Valdelosa. Celebra San Sebastián el 20 de enero y San Roque del 15 al 18 de agosto.'
+    ],
+    mon: {
+      n: 'Iglesia de San Sebastián',
+      tipo: 'iglesia',
+      datos: [['Naturaleza', 'Alcornocal de Valdelosa']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelosa']]
+  },
+  Buenavista: {
+    cur: [
+      'Hasta 1910 se llamaba Pocilgas. En la Edad Media era Bozigas, y en el siglo XV, Poçilgas.',
+      'Hoy el núcleo más poblado del término no es Buenavista, sino Cuatro Calzadas, que creció en el siglo XXI con sus urbanizaciones.',
+      'Celebra Santa Isabel el 2 de julio, con romería y campeonato de calva.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Buenavista_(Salamanca)']]
+  },
+  'San Morales': {
+    cur: [
+      'En el siglo XIII se llamaba Salmorales y pertenecía al cuarto de Villoria.',
+      'Carlos I dio su señorío a los Alba, quitándoselo a los Maldonado, como premio por apoyarle en la guerra de las Comunidades.',
+      'Cuentan que San Morales y la vecina Huerta comparten patrón, San Bartolomé (24 de agosto), porque cambiaron una imagen del santo por un verraco.'
+    ],
+    mon: {
+      n: 'Iglesia de San Bartolomé',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'San Bartolomé, 24 de agosto']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Morales']]
+  },
+  'Arabayona de Mógica': {
+    cur: [
+      'Los reyes leoneses la repoblaron con el nombre de Forniellos, del que salió Hornillos. Después fue Arabayona, y en los años noventa tomó su nombre de hoy.',
+      'Se la considera uno de los lugares más importantes de producción de patatas.',
+      'La romería del Santísimo Cristo de Hornillos, el último fin de semana de octubre, dura cinco días.'
+    ],
+    mon: {
+      n: 'Ermita del Santo Cristo de Hornillos',
+      tipo: 'iglesia',
+      datos: [['Iglesia', 'Nuestra Señora de la Zarza']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Arabayona_de_M%C3%B3gica']]
+  },
+  Rollán: {
+    cur: [
+      'Rollán es la forma de aquí de Roldán. Lucas Fernández, en el siglo XVI, ya juraba «¡Juro a sant Rollán!».',
+      'Perteneció a la Orden de Alcántara. Su escudo lleva la cruz de la orden y la corona de infante de don Luis Antonio Jaime, hijo de Felipe V y señor de la villa.',
+      'Conserva restos de un verraco vetón de hacia el año 200 a. C. Algunos vecinos se unieron a la guerrilla de Julián Sánchez «el Charro» contra los franceses.'
+    ],
+    mon: {
+      n: 'Iglesia de San Lorenzo',
+      tipo: 'iglesia',
+      datos: [['Ermitas', 'Cristo del Humilladero y Santos Mártires']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Roll%C3%A1n']]
+  },
+  Navales: {
+    cur: [
+      'En la Edad Media se llamaba Nabares, y pertenecía al cuarto de Cantalberque de la jurisdicción de Alba.',
+      'En 1430 pasó al señorío de Alba, que después fue ducado.',
+      'Madoz le contaba en 1849 62 casas y una escuela con 26 niños y niñas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navales_(Salamanca)']]
+  },
+  'Pedrosillo de los Aires': {
+    cur: [
+      'Nació con la repoblación de Alfonso IX de León, a principios del siglo XIII, y perteneció al alfoz de Salvatierra.',
+      'Su término tiene nueve núcleos, y cuatro de ellos (Herreros de Salvatierra, Las Cuestas, Valdejerruz y Villar de Salvatierra) están despoblados.',
+      'Madoz decía en 1849 que su clima era frío y que lo cruzaba un arroyo llamado Mendigos.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_los_Aires']]
+  },
+  Tordillos: {
+    cur: [
+      'En la Edad Media se llamaba Tordiellos y dependía de Alba de Tormes.',
+      'Un verraco vetón, hoy desaparecido, demuestra que el lugar ya estaba poblado antes de los romanos.',
+      'Lo cruza el río Margañán, con su puente. En el páramo de Tordillos hay un yacimiento de la Edad del Bronce.'
+    ],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Tordillos'],
+      ['Wikipedia: Aldeaseca de la Frontera', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera']
+    ]
+  },
+  'Las Veguillas': {
+    cur: [
+      'Su pedanía de Llén es la más antigua: en la Edad Media se llamaba Layn Malo. Las Veguillas nació después, en el siglo XIV.',
+      'En su término hubo un pueblo, Argança, repoblado con gente del Bierzo.',
+      'El Cristo de Cabrera es una talla románica sacada de un tronco. Unamuno lo llamó «Cristo campesino», y su romería es el 18 de junio.'
+    ],
+    mon: {
+      n: 'Ermita del Santo Cristo de Cabrera',
+      tipo: 'iglesia',
+      epoca: 'Talla románica, quizá del siglo XI',
+      datos: [['Romería', '18 de junio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Las_Veguillas']]
+  },
+  'San Pedro de Rozados': {
+    cur: [
+      'En la Edad Media era Sant Pedro de Roçados, del cuarto de Peña del Rey.',
+      'Cerca de las Siete Carreras apareció una inscripción que cuenta una reparación de la Vía de la Plata en tiempos de Nerón.',
+      'Un mapa de Nicolas Sanson de 1666 ya dibuja sus «Siete Carreras». Su iglesia de San Pedro tiene espadaña de dos filas de arcos.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      datos: [['Fiestas', 'San Blas (3 de febrero), Corpus y verano']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pedro_de_Rozados']]
+  },
+  'Parada de Arriba': {
+    cur: [
+      'En 1265 aparece como Parada de Suso, que quiere decir «de arriba». Pertenecía al cuarto de Baños.',
+      'Tantos ganaderos vendían en Salamanca la leche de sus vacas que se le conocía como «Parada de los lecheros».',
+      'Por eso su escudo, aprobado en 2016, lleva una lechera de plata.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Parada_de_Arriba']]
+  },
+  'Aldehuela de la Bóveda': {
+    cur: [
+      'En la Edad Media se llamaba Bovadiella de Castro y pertenecía al cuarto de Baños.',
+      'Madoz contaba en 1845 que su gran iglesia de la Asunción apenas se usaba por estar en terreno pantanoso, y que hacía de parroquia una pequeña ermita del centro.',
+      'El punto más alto del término es el cerro de Las Palicias, de 873 metros. Su patrona es la Virgen del Rosario, el 7 de octubre.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldehuela_de_la_B%C3%B3veda']]
+  },
+  Beleña: {
+    cur: [
+      'En la Edad Media se llamaba Belena; ya en el siglo XV tenía el nombre de hoy. Pertenecía al cuarto de Allende el Río, de Alba.',
+      'Madoz cuenta que su iglesia de San Antonio se levantó de nueva planta en 1838.',
+      'Celebra San Antonio de Padua el 13 de junio, con romería y teatro.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'San Antonio, 13 de junio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bele%C3%B1a_(Salamanca)']]
+  },
+  'Florida de Liébana': {
+    cur: [
+      'En la Edad Media se llamaba Muelas. Fue «la Florida» y desde 1641 Florida de Liébana.',
+      'Sus vecinos abastecían de frutas y hortalizas a Salamanca desde la ribera del Tormes.',
+      'Los datos más antiguos hablan de una iglesia del siglo XII en lo alto de un teso; sus restos de hoy, con el cementerio, son de los siglos XVII al XIX.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Florida_de_Li%C3%A9bana']]
+  },
+  'Aldeaseca de la Frontera': {
+    cur: [
+      'El «de la Frontera» le viene de estar en la vieja raya entre los reinos de León y Castilla, del lado leonés.',
+      'En el páramo de Tordillos, dentro de su término, hay un yacimiento de la Edad del Bronce con vasijas, útiles de metal y una rueda de molino romana.',
+      'Por San Isidro, el 15 de mayo, los quintos ponen el Mayo.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      estilo: 'Románico-mudéjar',
+      datos: [
+        ['Torre', 'Siglo XVI'],
+        ['Púlpito', 'Siglo XV']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera']]
+  },
+  'El Campo de Peñaranda': {
+    cur: [
+      'En la Edad Media se llamaba solo El Campo. Tomó el apellido de Peñaranda para no confundirse con El Campo de Ledesma.',
+      'Su iglesia es de ladrillo por fuera y tiene tres naves con columnas renacentistas; parece que la hizo Martín Navarro entre 1560 y 1570.',
+      'Sus dos pedanías, Aldeayuste y Riolobos, están despobladas.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      epoca: '1560-1570',
+      estilo: 'Renacimiento',
+      datos: [['Torre', 'Juan Burgueño, hacia 1594']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Campo_de_Pe%C3%B1aranda']]
+  },
+  'Aldeanueva de Figueroa': {
+    cur: [
+      'Se llamaba Aldeanueva del Arçobispo, porque era señorío del arzobispo de Santiago.',
+      'Nació en el siglo XIV alrededor de una atalaya que defendía la frontera del reino de León frente a Castilla. Al norte quedan las ruinas del castillo de Lagunas Rubias.',
+      'Su iglesia de Santiago se levantó sobre la atalaya y lleva los escudos de los Zúñiga y Figueroa, Fonseca y Acevedo.'
+    ],
+    mon: {
+      n: 'Iglesia de Santiago Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Torre del siglo XIV, reformada en el XVI',
+      datos: [['Castillo', 'Lagunas Rubias, en ruinas']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeanueva_de_Figueroa']]
+  },
+  'Espino de la Orbada': {
+    cur: [
+      'En la Edad Media se llamaba Spino de Lorvada, del cuarto de Armuña.',
+      'En 1911 su alcalde, Nicolás del Teso, impulsó desde aquí la Liga de Agricultores y Ganaderos de Salamanca.',
+      'Lo cruza el río Guareña, con un puente medieval.'
+    ],
+    mon: {
+      n: 'Puente medieval',
+      tipo: 'puente',
+      epoca: 'Edad Media',
+      datos: [['Iglesia', 'Santiago Apóstol']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Espino_de_la_Orbada']]
+  },
+  'Parada de Rubiales': {
+    cur: [
+      'El primer documento que la nombra es del 17 de enero de 1268.',
+      'Rubiales era un pueblo vecino de gentes de Galicia que se despobló en el siglo XVI; su término pasó a Parada.',
+      'Tiene más de 150 bodegas antiguas y un parque, La Alameda, de más de cinco hectáreas dentro del pueblo.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      estilo: 'Románico-mudéjar, con ampliación barroca (1675-1681)',
+      datos: [
+        ['Torre', '1575'],
+        ['Fiesta', 'San Quirico, 16 de junio']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Parada_de_Rubiales']]
+  },
+  Cipérez: {
+    cur: [
+      'En el siglo XIII se llamaba Cipedres. Se ha propuesto que venga de «Ziti Petriz» y que sus primeros pobladores llegaran de la zona de Nájera.',
+      'Llegó a 1421 habitantes en 1950. Tenía mercado de ganado los martes.',
+      'Es conocido por sus obleas artesanas.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro Apóstol',
+      tipo: 'iglesia',
+      datos: [['Ermita', 'Humilladero, con el Cristo del Amparo']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cip%C3%A9rez']]
+  },
+  'Escurial de la Sierra': {
+    cur: [
+      'Perteneció al cuarto de Peña del Rey, de la jurisdicción de Salamanca.',
+      'Madoz le contaba 603 habitantes a mediados del siglo XIX y hablaba de una fuente de agua ferruginosa.',
+      'El domingo de Pascua celebra el Día del Hornazo, y su patrona, Santa Marina, el 18 de julio.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Escurial_de_la_Sierra']]
+  },
+  Vecinos: {
+    cur: [
+      'En la Edad Media se llamaba, nada menos, Malos Vezinos.',
+      'Pertenecía al cuarto de Corvacera, que tomaba el nombre de una de sus pedanías de hoy, Corbacera.',
+      'Su patrón es San Juan, el 24 de junio, como su iglesia.'
+    ],
+    mon: {
+      n: 'Iglesia de San Juan Bautista',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'San Juan, 24 de junio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vecinos_(Salamanca)']]
+  },
+  Morasverdes: {
+    cur: [
+      'Cuando se hizo villa, hacia 1662, pasó a llamarse Salvatierra de Francia. Madoz todavía recogía los dos nombres en 1845.',
+      'A mediados del siglo XIX tenía 30 molinos harineros junto a su río.',
+      'Su puente de piedra sobre el río Morasverdes mide 80 metros de largo.'
+    ],
+    mon: {
+      n: 'Iglesia de San Bartolomé',
+      tipo: 'iglesia',
+      datos: [
+        ['Retablo', 'Barroco, finales del siglo XVIII'],
+        ['Pila bautismal', '1582']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Morasverdes']]
+  },
+  Santiz: {
+    cur: [
+      'Su nombre vendría del latín Sanctus Thyrsus, San Tirso. El fuero de Ledesma de 1161 ya lo cita.',
+      'Perteneció a la diócesis de Zamora hasta 1959.',
+      'El alcornoque gordo de La Calahorra tiene unos 600 años. Una leyenda del pueblo explica el nombre del Teso Santo con una farsa del cura y el sacristán.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      epoca: 'Último tercio del siglo XII',
+      estilo: 'Románico',
+      datos: [['Portada', 'Piedra de Villamayor']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santiz']]
+  },
+  'Cabeza del Caballo': {
+    cur: [
+      'Muy cerca cae el Pozo de los Humos, una cascada de unos 50 metros entre Pereña y Masueco.',
+      'En Las Espundias el río de las Uces esconde su cauce entre las rocas. El molino de Lucas, restaurado, se alcanza por el Puente Palo.',
+      'Su juego tradicional es el tiro al palancón.'
+    ],
+    mon: {
+      n: 'Puente Robleo',
+      tipo: 'puente',
+      estilo: 'Granito sin argamasa',
+      datos: [['Fiestas', 'Virgen del Rosario, primer domingo de octubre']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabeza_del_Caballo']]
+  },
+  Morille: {
+    cur: [
+      'En la Edad Media se llamaba Moriel y pertenecía al cuarto de Peña del Rey.',
+      'En los años cincuenta se abrieron sus minas, la «Mina Alegría», que cerraron en los ochenta.',
+      'Tiene un cementerio de arte, un museo del comercio y el centro de estudios de la Vía de la Plata y del viaje.'
+    ],
+    mon: {
+      n: 'Cementerio de arte',
+      tipo: 'cementerio',
+      datos: [['Iglesia', 'El Salvador']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Morille']]
+  },
+  'Villagonzalo de Tormes': {
+    cur: [
+      'Nació en el siglo XIV con el nombre de Aldea de Ayuso.',
+      'En su término está el aeropuerto de Salamanca-Matacán.',
+      'En 1857 su término creció al unírsele Carpio Bernardo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villagonzalo_de_Tormes']]
+  },
+  'Villar de Peralonso': {
+    cur: [
+      'Se llamaba Villar de Pero Alonso: «villar» es pueblo en leonés y Pero Alonso, probablemente, quien dirigió la repoblación.',
+      'En Sahelicejos hay un dolmen que conserva su cámara funeraria.',
+      'Tuvo una mina de uranio desde los años cincuenta hasta los setenta, y durante buena parte del siglo XX fue un centro alfarero.'
+    ],
+    mon: {
+      n: 'Dolmen de Sahelicejos',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      datos: [['Iglesia', 'La Asunción']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Peralonso']]
+  },
+  Forfoleda: {
+    cur: [
+      'En la Edad Media se llamaba Forfolera y pertenecía al cuarto de Armuña.',
+      'Está dentro de la denominación de origen Tierra del Vino de Zamora, y todavía tiene bodegas familiares excavadas en la roca.',
+      'Los capiteles de su iglesia tienen leones con una sola cabeza, una arpía y un basilisco con dos águilas.'
+    ],
+    mon: {
+      n: 'Iglesia de Santo Tomás',
+      tipo: 'iglesia',
+      epoca: 'Siglo XII',
+      estilo: 'Románico',
+      datos: [['Fiestas', 'Santa Isabel, primer fin de semana de julio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Forfoleda']]
+  },
+  Sanchotello: {
+    cur: [
+      'Los censos del siglo XIX lo escribían Sancho Tello.',
+      'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
+      'El 31 de mayo se bendicen los campos en la Peña de los Frailes. Madoz escribió en 1849 que no había en él «nada que merezca describirse».'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      datos: [['Fiestas', 'La Asunción (15 de agosto) y Cristo del Humilladero (14 de septiembre)']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sanchotello']]
+  },
+  'Alba de Yeltes': {
+    cur: [
+      'En el siglo XV se llamaba Aldeadalva.',
+      'Felipe IV dio a Luis Nieto de Silva el título de conde de Alba de Yeltes, y el pueblo pasó a ser cabeza de condado.',
+      'Celebra a los Santos Ángeles Custodios el 2 de octubre.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      epoca: 'Portada de finales del siglo XV',
+      datos: [['Pila bautismal', 'Granito, quizá del siglo XVI']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Alba_de_Yeltes']]
+  },
+  'Sieteiglesias de Tormes': {
+    cur: [
+      'En la Edad Media se llamaba Siet Ecclesias; en el siglo XV ya era Sieteiglesias.',
+      'Pertenecía al cuarto de Allende el Río, de la jurisdicción de Alba de Tormes.',
+      'Madoz habla en 1849 de un priorato de los jerónimos de Alba y de una laguna cercana a la que achacaban enfermedades.'
+    ],
+    mon: {
+      n: 'Iglesia de San Gervasio y San Protasio',
+      tipo: 'iglesia',
+      datos: [['Pedanía', 'Pedro Martín']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sieteiglesias_de_Tormes']]
+  },
+  'San Muñoz': {
+    cur: [
+      'Su nombre viene de Sancho Muñoz, acortado con el tiempo.',
+      'El 17 de noviembre de 1812 hubo un combate junto al río Huebra entre los aliados y los franceses. Sus jóvenes se llaman a sí mismos «Hijos del Huebra».',
+      'Su torre del reloj, en la plaza, es de 1897. El Cristo de la Buena Muerte, de finales del siglo XVI, podría ser de Juan de Juni o de su taller.'
+    ],
+    mon: {
+      n: 'Torre del Reloj',
+      tipo: 'torre',
+      epoca: '1897',
+      datos: [['Iglesia', 'San Juan Bautista, en el Teso del Calvario']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Mu%C3%B1oz']]
+  },
+  'Casillas de Flores': {
+    cur: [
+      'Alfonso VI de León la fundó a finales del siglo XI con categoría de villa.',
+      'Cuando Portugal se quedó el Riba Côa en 1297, el pueblo pasó a ser frontera. Forcalhos, ya en Portugal, está a 8 kilómetros.',
+      'En los años sesenta se explotaron minas de uranio y estaño cerca del pueblo, y la población se duplicó.'
+    ],
+    mon: {
+      n: 'Dolmen de la Casa del Moro',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      datos: [['Fiestas', 'Santa Cruz (3 de mayo) y San Mauro (15 de agosto)']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Casillas_de_Flores']]
+  },
+  Tardáguila: {
+    cur: [
+      'Se llamaba Oterdaguila (1265) u Otero del Águila (1240): el otero del águila.',
+      'Según la tradición, los Reyes Católicos regalaron en 1503 la alquería de Espino-Arcillo al Gran Capitán.',
+      'Vecinos de Tardáguila y Arcediano encontraron la imagen de Santa Engracia en la raya entre los dos pueblos, y los de Tardáguila se la llevaron con sus bueyes.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      estilo: 'De origen románico',
+      datos: [['Patrón', 'San Pedro ad Víncula, 1 de agosto']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tard%C3%A1guila']]
+  },
+  Valdecarros: {
+    cur: [
+      'Pertenecía al cuarto de Cantalberque, de la jurisdicción de Alba de Tormes.',
+      'Madoz le contaba en 1849 95 casas «de mediana construcción».',
+      'Su patrón es San Vicente Mártir, el 22 de enero; su escudo y su bandera se aprobaron en 2012.'
+    ],
+    mon: {
+      n: 'Iglesia de San Vicente Mártir',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'San Vicente, 22 de enero']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdecarros_(Salamanca)']]
+  },
+  'Horcajo Medianero': {
+    cur: [
+      'Su «Medianero» le viene de estar en la vieja frontera entre los reinos de León y Castilla. En el siglo XIII se escribía Forcajo.',
+      'Perteneció al alfoz de Alba de Tormes.',
+      'Madoz le contaba en 1847 525 habitantes, 142 casas y una escuela con 54 niños, y citaba la ermita de Nuestra Señora de Valdegimena.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Horcajo_Medianero']]
+  },
+  Torresmenudas: {
+    cur: [
+      'El fuero que Fernando II de León dio a Ledesma en 1161 ya la nombra como Torres Menudas.',
+      'En el Teso del Cuerno, en la raya con Forfoleda, hubo un poblado de la Edad del Bronce.',
+      'El Lunes de Aguas sacan en procesión a la Virgen de la Paz y por la tarde comen el hornazo en el monte. Dicen que se llama así porque ese día solía llover mucho.'
+    ],
+    mon: {
+      n: 'Iglesia de San Román',
+      tipo: 'iglesia',
+      epoca: 'Portada del siglo XII; torre del XVII',
+      estilo: 'Románico',
+      datos: [['Protección', 'Bien de Interés Cultural']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Torresmenudas']]
+  },
+  'Anaya de Alba': {
+    cur: [
+      'Ya se llamaba Anaya en el siglo XIII. El nombre podría venir del árabe an-nahya, «agua estancada».',
+      'Madoz lo describía en 1845 en una llanura pantanosa, con un solo pozo para todo el pueblo; en verano tenían que pedir agua a los vecinos.',
+      'El 14 de septiembre el Santo Cristo del Ámparo sale de su ermita del cementerio hasta la iglesia. Aquí nació el poeta Adares (1923-2001).'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Anaya_de_Alba']]
+  },
+  'Bóveda del Río Almar': {
+    cur: [
+      'Un documento de Alfonso VI del 30 de diciembre de 1107 ya la cita como «Bovatam, in rivulum de Almar».',
+      'Hasta 1833 perteneció a la Comunidad de Villa y Tierra de Ávila y a su obispado.',
+      'Su patrona es la Virgen de las Angustias, el 15 de septiembre.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de las Angustias',
+      tipo: 'iglesia',
+      datos: [['Fiesta', '15 de septiembre']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/B%C3%B3veda_del_R%C3%ADo_Almar']]
+  },
+  'Valdefuentes de Sangusín': {
+    cur: [
+      'En la Edad Media el río Sangusín se llamaba Salgosin, que vendría de «abundante en sauces».',
+      'Se conserva una estatua-menhir de hacia 2300-1900 a. C., hoy en el Museo de Salamanca.',
+      'Su iglesia gótica tiene una torre de 25 metros con una escalera de caracol de 53 pasos.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      estilo: 'Gótico',
+      datos: [['Patrona', 'Virgen del Carrascal, en su ermita']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdefuentes_de_Sangus%C3%ADn']]
+  },
+  Pitiegua: {
+    cur: [
+      'El yacimiento de Nava Grande demuestra que ya había gente aquí en época romana.',
+      'Wellington se alojó en Pitiegua y escribió cartas desde allí el 7 y el 8 de noviembre de 1812.',
+      'Su apeadero de tren empezó a funcionar en 1877, con la línea de Salamanca a Medina del Campo.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      epoca: 'Siglos XII y XIII, muy reformada',
+      estilo: 'Mudéjar',
+      datos: [['Fiestas', 'San Miguel (29 de septiembre) y San Sebastián (20 de enero)']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pitiegua']]
+  },
+  'Peralejos de Abajo': {
+    cur: [
+      'Se llamaba Perreleios o Perrelegio, por lo pedregoso del terreno; en 1169 ya sale en un documento de Fernando II.',
+      'Fue señorío de la Orden de Santiago desde el siglo XII hasta 1873.',
+      'Fue un pueblo alfarero hasta los años setenta. Por San Blas, el 3 de febrero, se bendicen las gargantillas, que protegen la garganta.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peralejos_de_Abajo']]
+  },
+  Armenteros: {
+    cur: [
+      'Su nombre vendría de su fundador, un tal Godumer Armentero.',
+      'Perteneció a la Comunidad de Villa y Tierra de Ávila, y a su diócesis hasta 1959.',
+      'En la finca de Pero Fuertes hubo un monasterio visigodo o tardorromano. Su caño de Íñigo Blasco, de granito, es de 1903.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora del Rosario',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'Primer domingo de octubre']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Armenteros']]
+  },
+  'Monterrubio de la Sierra': {
+    cur: [
+      'En la Edad Media se llamaba Monte Ruvio y pertenecía al cuarto de Peña del Rey.',
+      'Madoz cuenta en 1848 que su parroquia estaba dedicada a Santo Tomás; hoy es la de San Miguel Arcángel.',
+      'Su patrón es San Juan Bautista.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_la_Sierra']]
+  },
+  'El Pino de Tormes': {
+    cur: [
+      'En la Edad Media se llamaba solo El Pino y pertenecía al cuarto de Baños.',
+      'Su otro núcleo es Zaratán.',
+      'Madoz lo describía en 1849 con 34 casas, el cementerio en lo alto del pueblo y un arroyo llamado Alameda.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pino_de_Tormes']]
+  },
+  'Campillo de Azaba': {
+    cur: [
+      'Madoz lo llamaba en 1846 «Campillo de Ciudad Rodrigo o de Azaba», y decía que lo combatían todos los vientos.',
+      'En su término está el despoblado medieval de Martinfernando; el pueblo de hoy es de la Edad Moderna.',
+      'Celebra San Antonio del 12 al 14 de junio y San Sebastián el 20 de enero.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Campillo_de_Azaba']]
+  },
+  'San Pedro del Valle': {
+    cur: [
+      'Nació en el siglo XIV con el nombre de El Balle.',
+      'Tiene una fuente románica.',
+      'En su pedanía de Carrascal de Velambélez está la iglesia de Nuestra Señora del Castillo.'
+    ],
+    mon: {
+      n: 'Fuente románica',
+      tipo: 'roca',
+      estilo: 'Románico',
+      datos: [['Iglesia', 'San Pedro Apóstol']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pedro_del_Valle']]
+  },
+  'Vega de Tirados': {
+    cur: [
+      'En la Edad Media aparecen por separado Vega y Tyrados.',
+      'En Tirados de la Vega quedan las ruinas de la iglesia románica de San Miguel, abandonada a finales del siglo XIX.',
+      'En su iglesia se guarda el Cristo de las Aguas, su patrón.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      datos: [['Patrón', 'Cristo de las Aguas']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vega_de_Tirados']]
+  },
+  'Villaseco de los Gamitos': {
+    cur: [
+      'Se llamaba Villarseco: «villar» es pueblo en leonés. Perdió la erre y después ganó el «de los Gamitos».',
+      'Desde el siglo XII perteneció al alfoz de Ledesma.',
+      'Conserva fragua, lavaderos, molinos de agua y el dolmen de Muélledes o Casa del Moro.'
+    ],
+    mon: {
+      n: 'Dolmen de Muélledes',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      datos: [['Iglesia', 'San Vicente']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villaseco_de_los_Gamitos']]
+  },
+  Alconada: {
+    cur: [
+      'En 1244 se escribía Archonata. Vendría de «arcón», un mojón de lindes; lo de «halcón» es etimología popular.',
+      'Estuvo ligada a la casa de Alba en la Edad Media y la Moderna.',
+      'Su iglesia tiene un retablo del siglo XVIII y pinturas del XVI. Celebra el 29 de junio y San Bartolo, el 24 de agosto.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Alconada']]
+  },
+  'Calzada de Don Diego': {
+    cur: [
+      'En la Edad Media se llamaba Caniellas de Calçada y pertenecía al cuarto de Baños.',
+      'Su pedanía de El Tejado era en el siglo XIII El Tellado, y allí está el castillo de El Tejado.',
+      'Madoz cuenta en 1846 que tenía una posada y una ermita de Nuestra Señora de Belén.'
+    ],
+    mon: {
+      n: 'Castillo de El Tejado',
+      tipo: 'torre',
+      datos: [['Iglesia', 'Santo Domingo de Guzmán']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calzada_de_Don_Diego']]
+  },
+  'Pedrosillo de Alba': {
+    cur: [
+      'En la Edad Media se llamaba Peidrosielo.',
+      'Tras un saqueo castellano en 1196, Alfonso IX de León ayudó a recuperarlo; de entonces data el comienzo de su iglesia.',
+      'A principios del siglo XX muchos vecinos emigraron a California y a las acerías de Youngstown, en Ohio.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Ábside del siglo XIII',
+      estilo: 'Románico-mudéjar',
+      datos: [['Pila bautismal', 'Siglo XII']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_Alba']]
+  },
+  Guadramiro: {
+    cur: [
+      'Su nombre uniría el árabe wadi, río, con Ramiro II de León, que lo reconquistó tras la batalla de Simancas (939).',
+      'Fue cabeza del señorío de Guadramiro. Diego de Torres Villarroel ambientó aquí una de sus obras.',
+      'Su torre del siglo XIV es, según la Wikipedia, el único edificio de la provincia con pináculos con pomas.'
+    ],
+    mon: {
+      n: 'Torre de Guadramiro',
+      tipo: 'torre',
+      epoca: 'Siglo XIV',
+      datos: [
+        ['Altura', '23 metros'],
+        ['Protección', 'Bien de Interés Cultural']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Guadramiro']]
+  },
+  'Encina de San Silvestre': {
+    cur: [
+      'Dependió del condado de Ledesma hasta el siglo XIX.',
+      'Según algunos autores, aquí nació en 1468 el músico y poeta Juan del Encina, que habría tomado su nombre del pueblo.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel',
+      tipo: 'iglesia',
+      datos: [['Comarca', 'Tierra de Ledesma']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encina_de_San_Silvestre']]
+  },
+  'Pajares de la Laguna': {
+    cur: [
+      'En la Edad Media se llamaba Pallares y pertenecía al cuarto de Armuña.',
+      'El «de la Laguna» se le añadió en 1916, por una laguna que tuvo hasta mediados del siglo XX.',
+      'Su iglesia románica se hundió en 1943; la de hoy se inauguró el 26 de mayo de 1946 en el mismo solar.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pajares_de_la_Laguna']]
+  },
+  'Horcajo de Montemayor': {
+    cur: [
+      'Está en la horca que forman el arroyo Valtornero y el río Sangusín. Lo de Montemayor viene del concejo al que perteneció desde 1227.',
+      'Junto al Sangusín tiene puente, molino rehabilitado y unas tumbas que podrían ser visigodas.',
+      'Uno de sus rincones se llama el Recó de la Poca Sangre. Celebra San Pedro el 29 de junio.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Horcajo_de_Montemayor']]
+  },
+  Cordovilla: {
+    cur: [
+      'En el siglo XIII se llamaba Cordoviella y pertenecía al cuarto de Villoria.',
+      'En la madrugada del 24 al 25 de julio, los mozos dejan ramas de chopo en las ventanas de las solteras, que les responden con embutido, vino y pastas.',
+      'Madoz cuenta en 1847 que la casa del ayuntamiento servía también de cárcel.'
+    ],
+    mon: {
+      n: 'Iglesia de Santiago',
+      tipo: 'iglesia',
+      datos: [['Fiesta', 'Santiago, 25 de julio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cordovilla_(Salamanca)']]
+  },
+  'Membribe de la Sierra': {
+    cur: [
+      'En la Edad Media se llamaba Benvibre, lo que hace pensar que lo repoblaron gentes de Bembibre, en el Bierzo.',
+      'En Navagallega quedan las ruinas del castillo de Santa Cruz, del siglo X, que mandó levantar Ramiro II de León.',
+      'Navagallega se unió a Membribe hacia 1850. Su iglesia de las Nieves es tardorrománica.'
+    ],
+    mon: {
+      n: 'Castillo de Santa Cruz',
+      tipo: 'torre',
+      epoca: 'Siglo X',
+      datos: [['Protección', 'Bien de Interés Cultural']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Membribe_de_la_Sierra']]
+  },
+  'Sardón de los Frailes': {
+    cur: [
+      'El «de los Frailes» le viene de su señorío: desde el siglo XIV fue de los dominicos de San Esteban de Salamanca, hasta el siglo XIX.',
+      'Perteneció al alfoz de Ledesma.',
+      'Madoz lo describía en 1849 con unas 40 casas en dos barrios y una ermita de Santa Ana.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro',
+      tipo: 'iglesia',
+      epoca: 'Portada medieval',
+      datos: [['Señorío', 'Dominicos de San Esteban']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sard%C3%B3n_de_los_Frailes']]
+  },
+  'Tejeda y Segoyuela': {
+    cur: [
+      'Tejeda vendría de «bosque de tejos»; Segoyuela, del celta: segos, «victoria», y briga, «ciudad».',
+      'Hacia 1450 Fernando de Texeda vació Navarredonda y se llevó a sus vecinos a Tejeda. Cuando el corregidor de Salamanca llamó a concejo, no apareció ningún hombre.',
+      'El corregidor mandó derribar la horca del señor; la tradición la sitúa en el Teso de la Horca.'
+    ],
+    mon: {
+      n: 'Castillo de Tejeda',
+      tipo: 'torre',
+      epoca: '1453',
+      datos: [['Convento', 'San Antonio, de 1561']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tejeda_y_Segoyuela']]
+  },
+  'La Encina': {
+    cur: [
+      'En el siglo XII pertenecía al cabildo de la catedral de Ciudad Rodrigo; en el XVII se hizo villa.',
+      'Apareció una inscripción romana con el nombre «TONCATIVS».',
+      'Por San Antón, el 17 de enero, enciende una iluminaria. Tiene un mirador sobre los riscos del Águeda.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Encina_(Salamanca)']]
+  },
+  Fresnedoso: {
+    cur: [
+      'Según la tradición, el granito de sus canteras se llevó a Salamanca para adoquinar la Plaza Mayor.',
+      'Su campanario está a unos 20 metros de la iglesia, que a su vez queda a 300 metros del pueblo.',
+      'El Ventorro de Fresnedoso fue parada de correos y caballerizas en la Vía de la Plata.'
+    ],
+    mon: {
+      n: 'Iglesia de San Antonio Abad',
+      tipo: 'iglesia',
+      datos: [['Fiestas', '17 de enero y 14 de septiembre']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fresnedoso']]
+  },
+  Moríñigo: {
+    cur: [
+      'En la Edad Media se llamaba Moronegro y pertenecía al cuarto de Villoria.',
+      'En su término está el despoblado de Santidad.',
+      'Celebra San Antonio de Padua el 13 de junio.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro ad Víncula',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI',
+      datos: [['Ermita', 'Santo Cristo de la Misericordia']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Mor%C3%AD%C3%B1igo']]
+  },
+  Aldeacipreste: {
+    cur: [
+      'Nació con la repoblación de Alfonso IX hacia 1227, dentro del concejo de Montemayor del Río.',
+      'Su escudo lleva una becerra morucha y una cabeza de perro con un pan en la boca.',
+      'Por San Roque, el 16 de agosto, los devotos pujan por llevar un varal de las andas del santo al entrar en la iglesia.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeacipreste']]
+  },
+  'El Milano': {
+    cur: [
+      'Su escudo, de 2007, lleva un milano negro volando.',
+      'Está en La Ramajería, en la comarca de Vitigudino.',
+      'El domingo de Pascua se come el hornazo en La Peña Gorda. Celebra San Antonio el 13 y el 14 de junio.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Milano']]
+  },
+  'Olmedo de Camaces': {
+    cur: [
+      'Su nombre viene de los olmos que tuvo y del campo de Camaces, alrededor del río.',
+      'Un tornado derribó el único olmo de la plaza, el que daba nombre al pueblo, tras unos 250 años.',
+      'Los reyes de León dieron El Abadengo a la Orden del Temple. Su escudo lleva el olmo, la bandera de San Jorge y el puente viejo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Olmedo_de_Camaces']]
+  },
+  'Añover de Tormes': {
+    cur: [
+      'El 18 de noviembre de 1609 Felipe III creó el condado de Añover de Tormes.',
+      'El primer conde fue Juan Niño de Guevara, hermano del inquisidor general Fernando Niño de Guevara.',
+      'Su patrona es Santa Elena.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/A%C3%B1over_de_Tormes']]
+  },
+  Fuenteliante: {
+    cur: [
+      'En el siglo XV se llamaba Fuentelifante.',
+      'El pueblo se quedó vacío y en 1784 lo repoblaron veinte familias de Olmedo de Camaces, Bañobárez y antiguos renteros.',
+      'Madoz le contaba en 1847 tres molinos harineros y unas 1700 cabezas de ganado lanar fino.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteliante']]
+  },
+  'Carrascal del Obispo': {
+    cur: [
+      'Se llamaba Aldea del Obispo. El apellido le viene de que Alfonso VII lo donó al obispo de Salamanca el 3 de enero de 1136.',
+      'En el siglo XV ya era Carrascal del Obispo. Perteneció al cuarto de Corvacera.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Carrascal_del_Obispo']]
+  },
+  'La Orbada': {
+    cur: [
+      'En la Edad Media se llamaba Lorvada y pertenecía al cuarto de Armuña.',
+      'Su patrón es San Miguel Arcángel y su patrona, Nuestra Señora de la Encarnación.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Orbada']]
+  },
+  'Fresno Alhándiga': {
+    cur: [
+      'En su término se libró en 939 la batalla de Alhandega, que ganó Ramiro II de León.',
+      'El nombre de Fresno no aparece hasta el siglo XIV, cuando se repobló el despoblado de Alhandega.',
+      'Madoz cuenta en 1847 que en su arroyo había truchas y anguilas. Celebra la Santa Cruz el 3 y el 4 de mayo.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      datos: [['Ermita', 'San Isidro']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fresno_Alh%C3%A1ndiga']]
+  },
+  Zamayón: {
+    cur: [
+      'Su nombre vendría de «cima», a través de Cimayón, por el pequeño cerro donde se asienta.',
+      'En 1136 Alfonso VII lo dio al obispado de Salamanca; después fue de la encomienda de la Orden de San Juan.',
+      'Madoz describe en 1850 la casa palacio de la antigua encomienda y la ermita de San Miguel, que había sido su parroquia.'
+    ],
+    mon: {
+      n: 'Iglesia de la Asunción',
+      tipo: 'iglesia',
+      datos: [['Ermita', 'San Miguel']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Zamay%C3%B3n']]
+  },
+  'Narros de Matalayegua': {
+    cur: [
+      'En el siglo XIV aparece como Naharros.',
+      'Madoz cuenta en 1849 que por el pueblo pasaba la calzada de Ciudad Rodrigo a Alba de Tormes.',
+      'Su término creció en 1857 con Cortos de la Sierra y Peralejos de Solís, y en 1877 con Íñigo.'
+    ],
+    mon: {
+      n: 'Iglesia de la Purificación',
+      tipo: 'iglesia',
+      datos: [['Pedanías', 'Ocho núcleos y dos despoblados']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Narros_de_Matalayegua']]
+  },
+  'Robliza de Cojos': {
+    cur: [
+      'En la Edad Media eran Roveriza (Robliza), Coxes de Iohan Thome (Cojos) y Munno Donno (San Fernando).',
+      'En septiembre de 1936, en el Campo del Hospicio de la finca de San Fernando, el general Franco fue nombrado jefe del Estado.',
+      'Madoz lo describía en 1849 con unas 50 casas y una escuela con 30 niños.'
+    ],
+    mon: {
+      n: 'Iglesia de Santo Domingo de Guzmán',
+      tipo: 'iglesia',
+      datos: [['Pedanías', 'Cojos de Robliza y San Fernando']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Robliza_de_Cojos']]
+  },
+  Valdelageve: {
+    cur: [
+      'Nació con la repoblación de Alfonso IX hacia 1227, dentro del concejo de Montemayor del Río.',
+      'Está en el límite sur de la provincia, junto a Extremadura. En 1849 producía vino, aceite, centeno y lino.',
+      'Las fiestas de los Mártires eran el 20 de enero; ahora se celebran en agosto para que puedan venir los emigrados.'
+    ],
+    mon: {
+      n: 'Iglesia de San Fabián y San Sebastián',
+      tipo: 'iglesia',
+      datos: [['Fiestas', 'Los Mártires, en agosto']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelageve']]
   }
 };

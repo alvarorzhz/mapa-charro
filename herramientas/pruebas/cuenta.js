@@ -44,7 +44,7 @@ prueba(
   'Guardado en la cuenta (simulada)',
   async p => {
     await llegaA(() => texto(p, '#sv'), 'Guardado en tu cuenta', 'conecta');
-    await p.fill('#q', 'vega');
+    await p.fill('#q', 'la vega');
     await p.press('#q', 'Enter');
     await p.click('.bt button[data-s=v]');
     await llegaA(
