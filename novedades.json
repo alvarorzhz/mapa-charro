@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.46.2",
+    "fecha": "2026-12-15",
+    "titulo": "Fotos para veintidós pueblos más",
+    "usuario": [
+      "22 de los pueblos que llegaron en la 2.45.0 ya tienen foto: el castillo de Villares de Yeltes, el puente de Resbala en Saldeana, la ermita de Pedrosillo el Ralo, la iglesia amarilla de La Maya y muchas más."
+    ],
+    "tecnico": [
+      "img/pueblo-<id>.jpg: 22 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Autor y licencia salen del wikitexto (action=raw), porque la API de Commons respondía 429. Sin foto clara: Cristóbal, Buenamadre, Pelayos y Cabezabellosa de la Calzada; las demás de la 2.45.0 llegarán en otra versión."
+    ]
+  },
+  {
     "version": "2.46.1",
     "fecha": "2026-12-15",
     "titulo": "Fotos para la segunda tanda de pueblos",
@@ -111,20 +122,6 @@
     "tecnico": [
       "util.js: distanciaEdicion (con tope y letras cruzadas), erratasPermitidas y erratasEntre, con su prueba en pruebas-logica.js; buscador.js: aproximados y erratasCandidato sustituyen a distancia/parecido y muestran hasta 8 parecidos.",
       "mapa-vista.js: apartarRotulos al final de recolocarSegunZoom (mide en pantalla; FLOTAN_SOBRE_EL_MAPA); provincia.js: SITIOS_ESCUDO para los escudos; util.js: alturaLibreAviso esquiva la cartela. Pruebas en pruebas/mapa.js y pruebas/fichas.js."
-    ]
-  },
-  {
-    "version": "2.41.0",
-    "fecha": "2026-12-11",
-    "titulo": "Vista previa al mantener pulsado y más vítor",
-    "usuario": [
-      "Mantén pulsado un barrio o un pueblo en el mapa (también en el de la provincia) y sale una tarjetita con su foto, una curiosidad y si ya has estado, sin abrir la ficha. Tócala para ver la ficha entera; toca fuera para quitarla. En el ordenador, con el botón derecho.",
-      "El vítor sale en más sitios: se pinta al lado del «¡Vítor!» al marcar «He estado», queda como sello rojo junto al nombre de la ficha de los sitios donde ya has estado y te espera en «Tu Salamanca» mientras no hayas marcado nada.",
-      "El botón charro celebra también el reto del día hecho (con tu racha) y queda prendido en cada categoría de logros que completes."
-    ],
-    "tecnico": [
-      "vista-previa.js (nuevo, después de pueblos.js): activarPulsacionLarga escucha pointerdown/move/up y contextmenu sin tocar activarGestos; traga el clic de después de soltar. datosVistaPreviaZona/Pueblo, con su prueba en pruebas-logica.js y pruebas de navegador en pruebas/mapa.js y pruebas/provincia.js.",
-      "util.js: dibujoVitor (TRAZOS_VITOR, los del arranque) y el aviso de «¡Vítor!» lo lleva; ficha.js: pintarSelloVitor; juego.js: botón charro pequeño al terminar el reto del día; logros.js: .boton-charro-prendido en las categorías completas."
     ]
   }
 ]

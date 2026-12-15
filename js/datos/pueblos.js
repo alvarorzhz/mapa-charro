@@ -3611,6 +3611,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelageve']]
   },
   'Aldehuela de Yeltes': {
+    // https://commons.wikimedia.org/wiki/File:Aldehuela_de_yeltes.jpg
+    foto: [
+      'img/pueblo-aldehuela-de-yeltes.jpg',
+      'Iglesia de la Purísima. Foto: Fran Fernández · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media se llamaba Aldeyuela, de donde viene su nombre de hoy. Quedó en la diócesis de Ciudad Rodrigo, creada por Fernando II de León en el siglo XII.',
       'Tiene dos humedales muy valiosos por los que pasan aves migratorias: la Laguna del Cristo y la Charca de la Cervera.',
@@ -3625,6 +3630,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldehuela_de_Yeltes']]
   },
   'La Maya': {
+    // https://commons.wikimedia.org/wiki/File:La_Maya-Salamanca_02.JPG
+    foto: [
+      'img/pueblo-la-maya.jpg',
+      'Iglesia de Santiago. Foto: Adolfobrigido · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Nació en el siglo XIV con el nombre de Amaya, dentro del cuarto de Allende el Río de la tierra de Alba de Tormes.',
       'Madoz le contaba en 1848 treinta vecinos y 97 almas. Sus patronos son Santiago y San Blas.',
@@ -3641,6 +3651,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Crist%C3%B3bal_(Salamanca)']]
   },
   'Sepulcro-Hilario': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Ad_Vincula,_Sepulcro-Hilario_02.jpg
+    foto: [
+      'img/pueblo-sepulcro-hilario.jpg',
+      'Iglesia de San Pedro ad Vincula. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Según la tradición se llamaba Colmenar Viejo, hasta que apareció un sepulcro que una inscripción atribuía a un obispo Hilario. El nombre ya figura en 1480, aunque no está probado que ese obispo existiera.',
       'Del barro colorado de Las Barrizas salían tejas y ladrillos, y mezclado con paja daba a la lata de los cencerros un tono dorado y más dureza.',
@@ -3657,6 +3672,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sepulcro-Hilario']]
   },
   Abusejo: {
+    // https://commons.wikimedia.org/wiki/File:Abusejo_-_praza_maior.jpg
+    foto: ['img/pueblo-abusejo.jpg', 'Plaza Mayor. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Aparece por primera vez, como «Aguseio», en un documento de Fernando II de León del 14 de enero de 1174.',
       'Su fiesta mayor es el primer domingo de mayo, por San José; la segunda, por San Sebastián, el último fin de semana de enero.',
@@ -3665,6 +3682,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Abusejo']]
   },
   'Pedrosillo el Ralo': {
+    // https://commons.wikimedia.org/wiki/File:Ermita_de_Nuestra_Se%C3%B1ora_de_Gracia.jpg
+    foto: [
+      'img/pueblo-pedrosillo-el-ralo.jpg',
+      'Ermita de Nuestra Señora de Gracia. Foto: Jorge Carro · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       '«Ralo» vendría de que sus casas antiguas estaban más separadas de lo normal. En 1240 un documento de la diócesis lo llama Perosillo Raro.',
       'El garbanzo pequeño se llama «pedrosillano» en otras regiones por este pueblo, que era donde más se cultivaba.',
@@ -3683,6 +3705,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_el_Ralo']]
   },
   Aldearrodrigo: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Aldearrodrigo.jpg
+    foto: [
+      'img/pueblo-aldearrodrigo.jpg',
+      'Iglesia de San Miguel Arcángel. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Un documento de Alfonso VII del 3 de enero de 1136 lo llama «Aldeam de domno Rodríguez»: el nombre vendría de un repoblador llamado Rodrigo.',
       'En 1185 los obispos de Salamanca y Zamora firmaron una concordia sobre la «Aldea de don Rodrigo», que se quedó en la diócesis salmantina.',
@@ -3698,6 +3725,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrodrigo']]
   },
   Endrinal: {
+    // https://commons.wikimedia.org/wiki/File:Endrinal_01.jpg
+    foto: ['img/pueblo-endrinal.jpg', 'Endrinal. Foto: 19Tarrestnom65 · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Un mapa de 1700 lo llama «Landrina» y otro de 1800, «El Andrinal».',
       'Sus fiestas van del 24 de junio a la primera semana de julio, con romería y capeas; el patrón es San Pedro.',
@@ -3715,6 +3744,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Endrinal_(municipio)']]
   },
   'Palacios del Arzobispo': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Palacios_del_Arzobispo.jpg
+    foto: [
+      'img/pueblo-palacios-del-arzobispo.jpg',
+      'Iglesia parroquial. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Según la tradición, el arzobispo del nombre es el de Santiago de Compostela: Alfonso VII le habría dado estas tierras en 1140, y una carta del papa de 1178 muestra a esa sede como dueña de la villa.',
       'A principios del siglo XVII ya era de Salamanca, y tenía cinco ermitas bien conservadas.',
@@ -3723,6 +3757,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palacios_del_Arzobispo']]
   },
   Éjeme: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_%C3%89jeme.jpg
+    foto: [
+      'img/pueblo-ejeme.jpg',
+      'Iglesia de Nuestra Señora del Rosario. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En el siglo XIII se llamaba Fexem, y en el XV, Fexeme. Era del cuarto de Cantalberque, en la tierra de Alba de Tormes.',
       'A sus vecinos se les llama ejemeños, ejemenses y también cigueños. El patrón es San Agustín.',
@@ -3731,6 +3770,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/%C3%89jeme']]
   },
   'Serradilla del Llano': {
+    // https://commons.wikimedia.org/wiki/File:SerradillaDelLlano.jpg
+    foto: [
+      'img/pueblo-serradilla-del-llano.jpg',
+      'Serradilla del Llano. Foto: Ziegler175 · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Cuando Fernando II de León creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Llano.',
       'Su patrona es Santa Catalina, el 25 de noviembre, pero la fiesta más concurrida es la del Cristo, el 6 de agosto.',
@@ -3739,6 +3783,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Llano']]
   },
   Bogajo: {
+    // https://commons.wikimedia.org/wiki/File:Espada%C3%B1a_de_la_Iglesia_Parroquial_de_Bogajo.jpg
+    foto: ['img/pueblo-bogajo.jpg', 'Espadaña de la iglesia. Foto: Mscs · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Aparece por primera vez en la bula con la que Alejandro III erigió la diócesis de Ciudad Rodrigo, en 1175.',
       'El tren de La Fuente de San Esteban a Barca de Alba, abierto en 1887, paró en Bogajo hasta que se cerró la línea en 1985.',
@@ -3747,6 +3793,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bogajo']]
   },
   Peromingo: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Santo_Domingo_de_Guzm%C3%A1n_en_Peromingo.jpg
+    foto: [
+      'img/pueblo-peromingo.jpg',
+      'Iglesia de Santo Domingo de Guzmán. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
       'Desde 1425 votaba en Cortes con Salamanca, porque Béjar había perdido su voto.',
@@ -3755,6 +3806,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peromingo']]
   },
   'Dios le Guarde': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Pur%C3%ADsima,_Dios_le_Guarde_01.jpg
+    foto: [
+      'img/pueblo-dios-le-guarde.jpg',
+      'Iglesia de la Purísima. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En el siglo XII, cuando se creó la diócesis de Ciudad Rodrigo, ya se llamaba Diosloguarde.',
       'En su término el río Morasverdes desemboca en el Yeltes, y casi todas sus calles están en cuesta.',
@@ -3771,6 +3827,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Madro%C3%B1al_(Salamanca)']]
   },
   'Carpio de Azaba': {
+    // https://commons.wikimedia.org/wiki/File:Carpio_de_Azaba_plaza.jpg
+    foto: ['img/pueblo-carpio-de-azaba.jpg', 'La plaza. Foto: Tuispi · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'En 1962 ganó el premio de honor del II Concurso de Embellecimiento de Pueblos.',
       'Su municipio reúne siete núcleos: Carpio, Aldeanueva de Azaba, la Aldehuela, Fonseca, Hincapié, Manzano y Palacios.',
@@ -3804,6 +3862,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villalba_de_los_Llanos']]
   },
   'Villares de Yeltes': {
+    // https://commons.wikimedia.org/wiki/File:Castillo_de_Villares_de_Yeltes.jpg
+    foto: ['img/pueblo-villares-de-yeltes.jpg', 'El castillo. Foto: Mscs · CC BY-SA 4.0 · Wikimedia Commons'],
     cur: [
       'Tiene un menhir fálico de la Edad de los Metales, uno de los pocos de su clase en la provincia.',
       'Su escudo lleva dos bordones de peregrino y veneras, porque por aquí pasaba un ramal del Camino de Santiago.',
@@ -3822,6 +3882,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villares_de_Yeltes']]
   },
   'La Mata de Ledesma': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_La_Mata_de_Ledesma.jpg
+    foto: [
+      'img/pueblo-la-mata-de-ledesma.jpg',
+      'Iglesia de San Miguel Arcángel. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En la Edad Media aparece como La Mata, Porcariza y Sexu. Desde el siglo XII fue de la tierra de Ledesma.',
       'En El Guijo hay diez túmulos megalíticos del Calcolítico, y el dolmen de El Mesón, en Porqueriza, está casi intacto.',
@@ -3836,6 +3901,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Mata_de_Ledesma']]
   },
   'Tabera de Abajo': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_San_Juan_Bautista_en_Tabera_de_Abajo.jpg
+    foto: [
+      'img/pueblo-tabera-de-abajo.jpg',
+      'Iglesia de San Juan Bautista. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Tras la repoblación medieval se llamaba Tavan de Moriel, y en el censo de 1842 aparece como Tavera de Abajo.',
       'Su término reúne más de una docena de núcleos, como Carreros, Padierno, Tabera de Arriba o Tellosancho, y varios despoblados.',
@@ -3844,6 +3914,8 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tabera_de_Abajo']]
   },
   Saldeana: {
+    // https://commons.wikimedia.org/wiki/File:Puente_Resbala.jpg
+    foto: ['img/pueblo-saldeana.jpg', 'Puente de Resbala. Foto: Barahir · CC BY-SA 3.0 · Wikimedia Commons'],
     cur: [
       'Según la leyenda, los romanos alzaron sobre el castro un templo a Diana, «Saltus Dianae», de donde vendría el nombre.',
       'Está dentro del parque natural de Arribes del Duero. Su mirador del Fraile y la Monja se llama así por dos rocas con esas formas.',
@@ -3862,6 +3934,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Saldeana']]
   },
   'Villar de Argañán': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Villar_de_Arga%C3%B1%C3%A1n.jpg
+    foto: [
+      'img/pueblo-villar-de-arganan.jpg',
+      'Iglesia parroquial. Foto: Tuispi · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Hasta los años cincuenta del siglo XX se llamó Villar de Puerco. «Villar» es «pueblo» en leonés, y «de Argañán», por el campo en el que está.',
       'En el dolmen de Hurtada aparecieron objetos de adorno: aquí ya vivía gente en la Prehistoria.',
@@ -3870,6 +3947,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Arga%C3%B1%C3%A1n']]
   },
   'La Alberguería de Argañán': {
+    // https://commons.wikimedia.org/wiki/File:Plaza_de_La_Albergueria_de_Arga%C3%B1an.jpg
+    foto: [
+      'img/pueblo-la-albergueria-de-arganan.jpg',
+      'La plaza. Foto: Julio Codesal · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Quedó en la frontera cuando León perdió el Riba-Côa por el Tratado de Alcañices, en 1297.',
       'Por Santa Ana, el 26 de julio, se ofrecen roscones que luego se subastan, y al día siguiente, Santa Ana Chica, hay vaquillas.',
@@ -3887,6 +3969,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alberguer%C3%ADa_de_Arga%C3%B1%C3%A1n']]
   },
   'Santa María de Sando': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_de_Sando_en_su_vista_frontal.jpg
+    foto: [
+      'img/pueblo-santa-maria-de-sando.jpg',
+      'Iglesia de la Asunción. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'En 1339 Lope de Estúñiga dio parte de su término a los agustinos, que lo conservaron hasta el siglo XIX.',
       'Fue de la tierra de Ledesma. A sus vecinos se les llama santamarigüeños.',
@@ -3895,6 +3982,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santa_Mar%C3%ADa_de_Sando']]
   },
   'Aldeanueva de la Sierra': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Ap%C3%B3stol,_Aldeanueva_de_la_Sierra.jpg
+    foto: [
+      'img/pueblo-aldeanueva-de-la-sierra.jpg',
+      'Iglesia de San Pedro Apóstol. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Se cree que nació con la repoblación de Alfonso IX de León, a principios del siglo XIII, dentro del concejo de Miranda del Castañar.',
       'Está en Las Quilamas, en la sierra de Francia, a 981 metros de altitud. A sus vecinos se les llama colambreros.',
