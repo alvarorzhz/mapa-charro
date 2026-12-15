@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.39.1",
+    "fecha": "2026-12-03",
+    "titulo": "Más seguro al juntar tu progreso",
+    "usuario": [
+      "Más pruebas para que, al entrar en tu cuenta con progreso en el navegador, se junte todo sin perder nada.",
+      "El número entre paréntesis junto a la versión, al pie, ahora es un código corto (identifica exactamente cada publicación)."
+    ],
+    "tecnico": [
+      "pruebas-logica.js: 7 pruebas nuevas de juntarProgresos, juntarHistoriales y aLaNube/desdeLaNube (carga guardado.js).",
+      "Huellas al publicar: en el repositorio, ?v= vacíos, metas de versión vacías, imports sin huella y sw.js con VERSION '' y ARCHIVOS []. version.js exporta sellar() y sella solo una copia (node herramientas/version.js <carpeta>); GitHub Actions sella _site antes de subirlo a Pages. pruebas.js sirve la web sellada en memoria; comprobar-datos falla si se sube sellada. Versión interna = huella de 8 cifras de la versión y la lista de sw.js. Las novedades viejas las archiva novedades.js.",
+      "Artifact de Claude: publicarlo desde una copia sellada (docs/notas/publicar.md)."
+    ]
+  },
+  {
     "version": "2.39.0",
     "fecha": "2026-12-01",
     "titulo": "Más botón charro",
