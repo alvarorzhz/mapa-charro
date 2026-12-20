@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.42.0",
+    "fecha": "2026-12-12",
+    "titulo": "Buscador que perdona erratas y rótulos que no se pisan",
+    "usuario": [
+      "El buscador perdona las erratas: si escribes «ciudad rodirgo», «univrsidad» o «garido norte», te propone lo que más se parece. Como antes, da igual poner tildes o mayúsculas («penaranda» encuentra Peñaranda).",
+      "Los nombres del mapa ya no se pisan entre sí ni quedan debajo del botón «Lista», los botones del zoom o la leyenda: si un nombre no cabe, se queda su punto hasta que acercas el mapa. Los escudos de las carreteras de la provincia tampoco se montan unos encima de otros, y el aviso de «Listo: funciona sin conexión» ya no tapa la leyenda."
+    ],
+    "tecnico": [
+      "util.js: distanciaEdicion (con tope y letras cruzadas), erratasPermitidas y erratasEntre, con su prueba en pruebas-logica.js; buscador.js: aproximados y erratasCandidato sustituyen a distancia/parecido y muestran hasta 8 parecidos.",
+      "mapa-vista.js: apartarRotulos al final de recolocarSegunZoom (mide en pantalla; FLOTAN_SOBRE_EL_MAPA); provincia.js: SITIOS_ESCUDO para los escudos; util.js: alturaLibreAviso esquiva la cartela. Pruebas en pruebas/mapa.js y pruebas/fichas.js."
+    ]
+  },
+  {
     "version": "2.41.0",
     "fecha": "2026-12-11",
     "titulo": "Vista previa al mantener pulsado y más vítor",

@@ -290,7 +290,15 @@ export const CURIOSIDADES = {
     // Fuente: https://lacronicadesalamanca.com/330201-san-bernardo-el-barrio-de-los-mil-anos/
     'Hasta 1979 se llamó Salas Pombo, por el gobernador civil que impulsó sus viviendas. Los pisos eran tan pequeños que, como recuerda un vecino, «solo los padres tenían cama»: los niños dormían en literas.',
     // Fuente: https://www.lagacetadesalamanca.es/salamanca/el-origen-del-barrio-de-san-bernardo-del-calvario-a-la-estacion-de-autobuses-CM6925523
-    'La estación de autobuses, inaugurada el 22 de diciembre de 1975, ocupa el solar de El Calvario, el campo de fútbol que se bendijo en 1923 y que fue durante 47 años el de la UD Salamanca.'
+    'La estación de autobuses, inaugurada el 22 de diciembre de 1975, ocupa el solar de El Calvario, el campo de fútbol que se bendijo en 1923 y que fue durante 47 años el de la UD Salamanca.',
+    // Fuente: https://www.salamancaenelayer.com/2026/03/la-metamorfosis-del-barrio-salas-pombo.html
+    'La primera piedra de las casas de Salas Pombo se puso el 2 de diciembre de 1947, tras meses de obras paradas por falta de hierro, ladrillo y cemento. En diciembre de 1950 se entregaron las llaves de 194 viviendas.',
+    // Fuente: https://www.salamancaenelayer.com/2026/03/la-metamorfosis-del-barrio-salas-pombo.html
+    'En 1952 las Oblatas de Cristo Sacerdote levantaron su convento, y en 1954 llegaron los Maristas con su colegio, en la actual avenida de los Maristas.',
+    // Fuente: https://arquitecturaviva.com/obras/iglesia-parroquial-de-san-juan-de-mata-salamanca
+    'La parroquia de San Juan de Mata, de los trinitarios, es del año 2000. Dentro, un pilar de piedra sube hasta el techo y lleva la luz hasta la urna con las reliquias del santo, que están en Salamanca desde 1966.',
+    // Fuente: https://lacronicadesalamanca.com/303318-urbanizando-el-barrio-de-san-bernardo/
+    'Muchas calles siguieron sin urbanizar hasta los años ochenta. Las obras de 1981 las pagaron el MOPU y la Diputación, y los vecinos solo pusieron el 20 % del coste.'
   ],
   hospitales: [
     'Aquí están el Hospital Clínico y el Campus Miguel de Unamuno, con las facultades de Derecho, Economía y Medicina.',
@@ -311,7 +319,13 @@ export const CURIOSIDADES = {
     'Tuvo el cine del señor Ulpiano y un teatro en el local de la señora Victorina.',
     // Fuente: https://www.lagacetadesalamanca.es/salamanca/historia-pizarrales-barrio-obrero-hizo-necesidad-virtud-20240310185851-nt.html
     'Las casas se levantaban sin permiso, en horas libres y días de fiesta: como recoge un estudio de Miguel Borrego, «las obras se hacían de noche y las multas se ponían de día». Entre 1910 y 1930 pasó de 53 a 1.427 vecinos.',
-    'Para traer el agua, en los años sesenta, unos mil vecinos abrieron por turnos una zanja de 2.200 metros desde el depósito de la Chinchibarra, y cada uno puso 1.000 pesetas. El depósito del teso de los Cañones se inauguró el 6 de octubre de 1963 con una verbena.'
+    'Para traer el agua, en los años sesenta, unos mil vecinos abrieron por turnos una zanja de 2.200 metros desde el depósito de la Chinchibarra, y cada uno puso 1.000 pesetas. El depósito del teso de los Cañones se inauguró el 6 de octubre de 1963 con una verbena.',
+    // Fuente: https://salamancartvaldia.es/noticia/2019-07-06-el-barrio-de-los-pizarrales-en-los-anos-50-55517
+    'La espadaña de su iglesia vieja, de 1916, no es de aquí: antes fue de la ermita de la Misericordia.',
+    // Fuente: https://www.elespanol.com/castilla-y-leon/region/salamanca/20211231/pizarrales-barrio-surgio-suburbio-emigrantes-convertirse-obrero/638436195_0.html
+    'Siempre fue barrio obrero. Aquí nació el Grupo Cultural Instructivo de Obreros Republicanos, y por eso la represión tras la Guerra Civil fue más dura: el barrio se llenó de viudas y huérfanos.',
+    // Fuente: https://lacronicadesalamanca.com/261240-mi-barrio-pizarrales/
+    'En 1979 el nuevo depósito del teso de los Cañones podía guardar 23.000 m³, pero el agua no llegaba hasta él. La asociación de vecinos Munibar pedía bloques de solo tres o cuatro pisos y un parque en la huerta de Garcinuño.'
   ],
   blanco: [
     'Su nombre viene de sus primeras casas de una planta, blancas como la nieve.',
@@ -336,7 +350,11 @@ export const CURIOSIDADES = {
     // Fuente: https://www.diocesisdesalamanca.com/noticias/25-aniversario-de-la-parroquia-nuestra-senora-de-lourdes/
     'Su iglesia, en la calle Riaño, es la única de la diócesis dedicada a la Virgen de Lourdes. Es octogonal, y bajo su primera piedra, de 1997, se enterró una urna con monedas y los periódicos del día.',
     // Fuente: https://www.elespanol.com/castilla-y-leon/region/salamanca/20211119/barrio-capuchinos-salamanca-piedra-dorada-expansion-urbana/627687731_0.html
-    'Fue campo de juego de los niños de Blanco y Pizarrales, y hoy acoge el instituto García Bernalt, que se quedó pequeño en El Rollo.'
+    'Fue campo de juego de los niños de Blanco y Pizarrales, y hoy acoge el instituto García Bernalt, que se quedó pequeño en El Rollo.',
+    // Fuente: https://www.elespanol.com/castilla-y-leon/region/salamanca/20180624/capuchinos-barrio-piedra-dorada/317469283_0.html
+    'Su gran espacio abierto es la plaza de Burgos. Casi no tiene tiendas, más allá de las de diario: el hipermercado está al lado.',
+    // Fuente: https://www.elespanol.com/castilla-y-leon/region/salamanca/20180624/capuchinos-barrio-piedra-dorada/317469283_0.html
+    'Tras los vecinos llegaron el centro de salud, el centro de Aspace para personas con parálisis cerebral, la residencia Boni Mediero para enfermos de alzhéimer y el centro de tratamiento postal de Correos.'
   ],
   platina: [
     // Fuente: https://www.lagacetadesalamanca.es/salamanca/el-agua-salmantina-filtrada-por-la-piedra-de-villamayor-que-fue-la-mejor-de-espana-KA2367378
@@ -482,7 +500,11 @@ export const CURIOSIDADES = {
     // Fuente: https://es.wikipedia.org/wiki/Aldeatejada
     'La riada de San Policarpo de 1626, la que hundió arcos del Puente Romano, también llegó aquí: dañó la iglesia y se llevó tres casas.',
     // Fuente: https://www.lagacetadesalamanca.es/provincia/aldeatejada-cierra-fiestas-santa-barbara-bailes-paleos-20241201155654-ga.html
-    'Su patrona es Santa Bárbara: a primeros de diciembre la sacan en procesión y los jóvenes bailan paleos al son de la gaita y el tamboril; después hay caldo para todos en la sede de la asociación Santa Bárbara.'
+    'Su patrona es Santa Bárbara: a primeros de diciembre la sacan en procesión y los jóvenes bailan paleos al son de la gaita y el tamboril; después hay caldo para todos en la sede de la asociación Santa Bárbara.',
+    // Fuente: https://salamancadiario.com/20250222/arranca-el-taller-de-costura-para-seguir-elaborando-los-trajes-de-epoca-de-las-visperas-nupciales
+    'Cada año recrea en las Vísperas Nupciales la estancia de Felipe II y María Manuela de Portugal antes de su boda de 1543. Un taller de más de veinte personas cose a mano los trajes de época: ya hay un centenar, y se suman unos 25 cada año.',
+    // Fuente: https://www.agronewscastillayleon.com/la-feria-de-la-miel-de-la-localidad-salmantina-de-aldeatejada-reune-60-expositores-los-proximos-29-y
+    'También tiene su Feria de la Miel, a finales de noviembre. En 2014, en su quinta edición, reunió 60 puestos, algunos de Portugal, con catas de morcilla con miel, cerveza con miel e hidromiel.'
   ],
   doninos: [
     'A comienzos del siglo XVII tenía menos de seis vecinos; en 1842, 140. Hoy supera los 2.200 (2.273 en el padrón de 2025).',
