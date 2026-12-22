@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.42.1",
+    "fecha": "2026-12-13",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "Santo Tomás: el templo que fue bastión en la guerra de los bandos, sus 700 marcas de cantero, la Virgen de las dos cerezas y su vuelta al culto anglicano en 2023.",
+      "Sancti-Spíritus: quién labró su portada y su retablo, y cómo el convento acabó siendo cárcel y se derribó en 1965.",
+      "Úrsulas: el Torreón y sus gárgolas, los cuatro linajes que podían entrar y el claustro de 1790.",
+      "San Cristóbal: la restauración premiada por Europa Nostra, la torre que se cayó y sus capiteles de leones."
+    ],
+    "tecnico": [
+      "contenido.js: 11 curiosidades nuevas con su fuente en santotomas, sancti, ursulas y sancristobal; la fecha de restauración de San Cristóbal pasa a la frase con fuente (1985–1994).",
+      "zonas.js: la frase de San Cristóbal ya no habla de una «torre románica» que se derrumbó; tarjeta regenerada."
+    ]
+  },
+  {
     "version": "2.42.0",
     "fecha": "2026-12-12",
     "titulo": "Buscador que perdona erratas y rótulos que no se pisan",
