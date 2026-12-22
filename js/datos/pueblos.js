@@ -4685,5 +4685,696 @@ export const PUEBLOS = {
       'Entonces su iglesia era de Nuestra Señora del Castillo y los vecinos bebían de una fuente de agua «de mala calidad por su crudeza». Hoy la parroquia es la de Nuestra Señora del Rosario.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Poveda_de_las_Cintas']]
+  },
+  'Ahigal de Villarino': {
+    cur: [
+      'Ahigal viene del leonés «la figal», la higuera: en 1265 se escribía Figal, y desde el siglo XVII, La Higal.',
+      'Madoz contaba a mediados del siglo XIX que tenía dos barrios y un palacio de los antiguos condes de Ledesma.',
+      'Entonces pasaban de mil sus ovejas churras, y en su término había «mucha caza» de liebres, perdices, lobos y raposas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ahigal_de_Villarino']]
+  },
+  'Aldeaseca de Alba': {
+    cur: [
+      'El 2 de febrero celebra San Blas, y en la iglesia se bendicen las gargantas.',
+      'Aquí nació en 1907 Amadora Gómez Alonso, la Madre Amadora, fundadora de las Celadoras del Reinado del Corazón de Jesús.',
+      'Hace honor a su nombre: Madoz contaba que en el centro del pueblo solo había un pozo «de mala y escasa agua». Su fiesta grande es San Andrés, el 30 de noviembre.'
+    ],
+    mon: {
+      n: 'Iglesia de San Andrés',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI',
+      estilo: 'Sobre un templo románico-mudéjar anterior',
+      datos: [
+        ['Retablo', 'rococó'],
+        ['Remate', 'espadaña']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeaseca_de_Alba']]
+  },
+  Barceo: {
+    cur: [
+      'Es uno de los pocos pueblos de la provincia que se gobiernan en concejo abierto, con los vecinos reunidos en asamblea.',
+      'En la Edad Media se llamaba Barteo, y su pedanía de Barceíno, Bartillino. El diminutivo indica que quienes la repoblaron venían de otras zonas del reino de León.',
+      'Fue de la Orden de Santiago y dependió de su obispado de León hasta 1873, cuando pasó a la diócesis de Ciudad Rodrigo.',
+      'Sus casas de granito labrado son un buen ejemplo de la arquitectura de La Ramajería.'
+    ],
+    mon: { n: 'Museo Etnográfico de Barceo', tipo: 'museo' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barceo']]
+  },
+  Brincones: {
+    cur: [
+      'A su párroco lo llamaban «el obispillo de Brincones», porque de él dependían catorce vicarías.',
+      'Cada vicario cobraba cien ducados del cura de Brincones, que a cambio se quedaba los diezmos de todas las vicarías, según Madoz.',
+      'Por el pueblo pasaba la calzada de Aldeadávila de la Ribera a Ledesma y Salamanca.'
+    ],
+    mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Brincones']]
+  },
+  'Canillas de Abajo': {
+    cur: [
+      'En la Edad Media se llamaba Caniellas de Pero Nunno.',
+      'Sus pedanías ya existían entonces con otros nombres: Quejigal era Quexigal, y Sagos era Sabugo.',
+      'Conserva el palacio del marqués de Canillas. El pueblo está a 814 metros, junto al río Seco, y la autovía A-62 cruza su término.'
+    ],
+    mon: { n: 'Palacio del marqués de Canillas', tipo: 'palacio' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Canillas_de_Abajo']]
+  },
+  Cantalpino: {
+    cur: [
+      'En un testamento de 1264 aparece como Candelpino. El «Cant-» de Cantalpino, Cantalapiedra y Cantaracillo vendría de «campo», quizá campo de batalla: los tres están en la antigua frontera de León y Castilla.',
+      'Aquí nació sor Eusebia Palomino, la monja salesiana que beatificó Juan Pablo II.',
+      'En 1950 llegó a tener 2.490 habitantes; hoy ronda los 800.'
+    ],
+    mon: {
+      n: 'Iglesia de San Pedro Apóstol',
+      tipo: 'iglesia',
+      epoca: 'Naves y torre del siglo XVI, cabecera del XVIII',
+      estilo: 'Renacentista y barroca',
+      datos: [
+        ['Portada de la torre', 'plateresca'],
+        ['Protección', 'Bien de Interés Cultural']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Cantalpino'],
+      [
+        'Turismo de Castilla y León',
+        'https://www.turismocastillayleon.com/en/heritage-culture/churches-chapels/parish-church-san-pedro-apostol-cantalpino'
+      ],
+      ['Tus Casas Rurales', 'https://www.tuscasasrurales.com/que-ver-en-cantalpino-5564.htm'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  Castraz: {
+    cur: [
+      'En su pedanía de Sepúlveda de Yeltes está la ermita de la Virgen de la Vega, que se tiene por templaria.',
+      'Pedraza de Yeltes, hoy despoblado, conserva una torre y una ermita.',
+      'En 1887 vivían aquí 385 personas; hoy son poco más de treinta.'
+    ],
+    mon: { n: 'Torre de Pedraza de Yeltes', tipo: 'torre' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Castraz'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  'Cilleros de la Bastida': {
+    cur: [
+      'De aquí es Agustín Sánchez Vidal, ensayista, guionista y novelista.',
+      'Su fiesta de San Juan, el 24 de junio, se pasó al 24 de agosto para que pudiera venir más gente. También celebra Santa Lucía, el 13 de diciembre.',
+      'Madoz contaba que el Yeltes se cruzaba aquí por dos puentecitos de madera por los que solo podían pasar personas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cilleros_de_la_Bastida']]
+  },
+  'Doñinos de Ledesma': {
+    cur: [
+      'Hay dos dólmenes en su término: uno en la ribera de la Gudina, en Zafrón, y el de Carrasco Zapata, en Tozas.',
+      'Su pedanía de Zafrón se fundó en el siglo X, en tiempos de Ramiro II de León.',
+      'Conserva una fuente medieval, y celebra San Blas el 3 de febrero.'
+    ],
+    mon: {
+      n: 'Dolmen de Carrasco Zapata',
+      tipo: 'roca',
+      epoca: 'Megalítico',
+      datos: [['Dónde', 'en Tozas']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Do%C3%B1inos_de_Ledesma']]
+  },
+  'El Maíllo': {
+    cur: [
+      'Su plato más raro es «el limón»: limones, naranjas, chorizo, huevo cocido, ajo y, si se quiere, sardinas en lata, con una salsa de yema y vino. Lo típico de diario son las patatas meneás.',
+      'De su pasado se sabe poco, porque el archivo municipal ardió en la década de 1930.',
+      'Madoz lo llamaba Mahillo, y contaba que por casi todas sus calles pasaban arroyuelos de agua.'
+    ],
+    mon: { n: 'Iglesia de Santa María Magdalena', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Ma%C3%ADllo']]
+  },
+  'El Manzano': {
+    cur: [
+      'La espadaña de su iglesia tiene una rareza: está construida al revés.',
+      'A su «fuente romana» le viene el nombre del parecido: es de principios del siglo XIX y servía sobre todo de lavadero.',
+      'El primer sábado de octubre es su Fiesta Mayor, la del Rosario: las madrinas, vestidas de charras, sacan a la Virgen en procesión y luego se pujan los bollos maimones.'
+    ],
+    mon: {
+      n: 'Iglesia de San Julián Mártir',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI',
+      estilo: 'De sillería',
+      datos: [
+        ['Dentro', 'frescos y artesonado'],
+        ['Fuera', 'un vía crucis esculpido en piedra']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Manzano_(Espa%C3%B1a)']]
+  },
+  'El Payo': {
+    cur: [
+      'Por San Juan, los quintos levantan en la plaza una viga de 23 metros, a fuerza de sogas.',
+      'En la Edad Media se llamaba Payo de Valencia, y fue señorío de la familia de los Águila.',
+      'Madoz contaba que era una sola calle en cuesta, con la iglesia en lo más alto.',
+      'En 1950 pasaba de 2.000 habitantes; hoy ronda los 300.'
+    ],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Payo'],
+      ['Festivales de España', 'https://www.festivalesdeespana.com/festival/fiestas-de-san-juan-el-payo'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  'El Sahugo': {
+    cur: [
+      'Antes se llamaba simplemente Saugo, y así lo escribía todavía Madoz a mediados del siglo XIX.',
+      'Alrededor del pueblo había, según Madoz, varias fuentes de «excelentes aguas», y unas cuantas casas quedaban al otro lado del arroyo Mayas.',
+      'En 1887 pasó de mil habitantes; hoy no llega a 200. De su término es también Posadillas.'
+    ],
+    mon: { n: 'Iglesia de San Pedro Apóstol', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Sahugo'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  'Encinas de Arriba': {
+    cur: [
+      'Ejeme está a menos de dos kilómetros, pero en la otra orilla del Tormes: por carretera hay más de quince.',
+      'En la Edad Media se llamaba Ezinas. Su escudo lleva tres encinas.',
+      'En tiempos de Madoz no había puente: el Tormes se cruzaba por un vado cuando traía poca agua, y se pescaban truchas, tencas, barbos y anguilas.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinas_de_Arriba']]
+  },
+  Espadaña: {
+    cur: [
+      'En la Edad Media se escribía Spadana.',
+      'Son tres pueblos en uno: Espadaña, Pedernal y Becerril.',
+      'En 1887 el municipio tenía 410 habitantes; hoy, poco más de treinta.'
+    ],
+    mon: { n: 'Iglesia de Santa Ana', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Espada%C3%B1a_(Salamanca)'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  Garcirrey: {
+    cur: [
+      'Antes era García Rey: el nombre apuntaría a que lo fundó García I de León, que reinó del 910 al 914.',
+      'Fue cabeza de una de las «rodas» en que se repartía la tierra de Ledesma.',
+      'Su término reúne nueve lugares, uno de ellos despoblado, con nombres como Alcornocal, Berrocalejo o Casasola de la Encomienda.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Garcirrey']]
+  },
+  'Gejuelo del Barro': {
+    cur: [
+      'En la dehesa de Muélledes está el dolmen de la Casa del Moro, del cuarto milenio antes de Cristo y casi intacto.',
+      'En el siglo XIII se llamaba Sexolo, y en el XV, Xexuelo.',
+      'Madoz lo describía en un llano cercado de peñas y monte, con 26 casas y una iglesia de Santa Bárbara.'
+    ],
+    mon: {
+      n: 'Dolmen de la Casa del Moro',
+      tipo: 'roca',
+      epoca: 'Cuarto milenio antes de Cristo',
+      datos: [['Dónde', 'en la dehesa de Muélledes']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gejuelo_del_Barro']]
+  },
+  'Herguijuela de Ciudad Rodrigo': {
+    cur: [
+      'Herguijuela viene del latín «ecclesiola», iglesita. Podría recordar una pequeña iglesia de época visigoda.',
+      'Un arroyo parte el pueblo en dos laderas, y por su término pasan el Águeda y el Agadones.',
+      'De su municipio es también Cespedosa de Agadones.'
+    ],
+    mon: { n: 'Iglesia de Nuestra Señora de las Nieves', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_de_Ciudad_Rodrigo']]
+  },
+  'Herguijuela del Campo': {
+    cur: [
+      'Hasta la década de 1920 se llamó Herguijuela de la Sierpe, por el pueblo vecino.',
+      'Su nombre medieval era El Erguixuela, del latín «ecclesiola», iglesita. Y «campo» quería decir terreno sin árboles.',
+      'En tiempos de Madoz la mayor parte de sus tierras eran del marqués de Cerralbo.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_del_Campo']]
+  },
+  Iruelos: {
+    cur: [
+      'En el siglo XII, cuando entró en la tierra de Ledesma, se llamaba Oriolos.',
+      'Madoz contaba que todas sus casas formaban una sola calle, ancha y sin empedrar.',
+      'Fuera del pueblo está la ermita de la Santísima Trinidad, que la gente llamaba «Mesón Nuevo», junto a la calzada de Ledesma.'
+    ],
+    mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Iruelos']]
+  },
+  'Ituero de Azaba': {
+    cur: [
+      'En la Edad Media se llamaba Fituero.',
+      'Su escudo lleva una tiara de papa sobre una pila bautismal: su iglesia es de San Silvestre, que fue papa.',
+      'Todo el término era, según Madoz, un encinar con algún roble, y junto a la rivera de Azaba había huertos de toda clase de legumbres.'
+    ],
+    mon: { n: 'Iglesia de San Silvestre', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ituero_de_Azaba']]
+  },
+  'La Bastida': {
+    cur: [
+      'Es de los pueblos más pequeños de la provincia: 22 habitantes en 2025.',
+      'Por él pasa el Yeltes recién nacido, que en tiempos de Madoz regaba la mitad de sus tierras.',
+      'Sus vecinos hacían y vendían cisco, y en el monte había jabalíes, ciervos y corzos.'
+    ],
+    mon: { n: 'Iglesia de San Francisco de Asís', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Bastida_(Salamanca)'],
+      ['INE, Padrón municipal', 'https://www.ine.es/jaxiT3/Tabla.htm?t=2891']
+    ]
+  },
+  'La Bouza': {
+    cur: [
+      'La repoblaron gallegos de Orense, y hasta principios del siglo XX se habló aquí un dialecto gallego-portugués.',
+      'Su nombre significa «bosque denso» en leonés y en gallego.',
+      'Alfonso IX de León se la dio al monasterio de Santa María de Aguiar. Con el Tratado de Alcañices, en 1297, el monasterio quedó en Portugal y el pueblo, en la frontera.'
+    ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Bouza']]
+  },
+  'La Cabeza de Béjar': {
+    cur: [
+      'Se llama «La Cabeza» porque aquí empezaban la tierra de Béjar y Castilla: al otro lado del arroyo de la Mula ya era el reino de León.',
+      'Ese arroyo, un regatillo, ya aparece como frontera en un documento de Alfonso VIII de 1193.',
+      'En uno de sus cerros había, según Madoz, infinidad de piedrecitas transparentes y otras mayores con cristal de roca.',
+      'A mediados del siglo XIX muchos hombres eran arrieros de aceite y grano, y las mujeres hilaban lana para las fábricas de Béjar.'
+    ],
+    mon: { n: 'Iglesia de la Purísima Concepción', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Cabeza_de_B%C3%A9jar']]
+  },
+  'La Calzada de Béjar': {
+    cur: [
+      'Debe su nombre a la Vía de la Plata, y tiene un fortín romano.',
+      'La calzada lo partía en dos obispados: a un lado, La Calzada era de Coria; al otro, la calle de las Casas de la Calzada era de Plasencia.',
+      'El 14 de septiembre, de noche, los vecinos pasean al Cristo en procesión y cantan ante las casas que lo piden.'
+    ],
+    mon: { n: 'Fortín romano', tipo: 'torre', epoca: 'Época romana' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Calzada_de_B%C3%A9jar']]
+  },
+  'La Hoya': {
+    cur: [
+      'Es el municipio más alto de la provincia: el pueblo está a 1.242 metros.',
+      'Desde aquí sube la carretera a la estación de esquí de La Covatilla.',
+      'Con el agua que baja de la sierra se regaban prados de «yerbas muy finas», contaba Madoz, que ponía su clima como «muy frío».'
+    ],
+    mon: { n: 'Iglesia del Espíritu Santo', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Hoya_(Salamanca)']]
+  },
+  'La Redonda': {
+    cur: [
+      'Cerca del pueblo está la Peña del Perdón, con una leyenda sobre un pecado perdonado.',
+      'Hacia Sobradillo queda el dolmen de los Pedazos de La Mata.',
+      'Fue de los templarios hasta que se disolvió la orden, y después del obispo de Ciudad Rodrigo, hasta el siglo XIX.'
+    ],
+    mon: { n: 'Iglesia de San Martín', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Redonda']]
+  },
+  'La Sierpe': {
+    cur: [
+      'Era una dehesa que sus vecinos llevaban en renta de padres a hijos, y acabaron comprándola.',
+      'En 1939 la dueña quiso desahuciarlos. Ganaron el pleito en Sequeros y en Salamanca, y el 16 de diciembre de 1940 firmaron la escritura.',
+      'La repartieron en 96 partes entre 19 renteros, y con los gastos les costó cerca de un millón y medio de pesetas.'
+    ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Sierpe_(Salamanca)']]
+  },
+  Lagunilla: {
+    cur: [
+      'Tuvo palacio de verano de los obispos de Coria, de 1686: hasta aquí llegaba su diócesis.',
+      'En 1922 pasó por aquí Alfonso XIII camino de Las Hurdes.',
+      'Su hospital de Santo Domingo, de 1696, cuidó a muchos soldados heridos en la guerra de la Independencia.',
+      'Hasta 1572 se representaban autos sacramentales en la iglesia, en el atrio y en el cementerio.',
+      'Una letrilla puesta en boca de los moros recuerda un tesoro en el valle: «¡Ay, Hornacín, Hornacín, si supieran los cristianos el oro que queda en ti!».'
+    ],
+    mon: {
+      n: 'Palacio Episcopal',
+      tipo: 'palacio',
+      epoca: '1686',
+      datos: [['También', 'ermita del Cristo de los Afligidos, de 1697']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Lagunilla_(Salamanca)']]
+  },
+  'Las Casas del Conde': {
+    cur: [
+      'Su primer nombre fue Las Casas del Sapo; después, Villanueva de las Casas.',
+      'En 1757 el rey lo hizo villa y le dio montes de El Cabaco. El pleito que siguió ocupa 1.720 páginas, y en 1763 lo ganó El Cabaco.',
+      'Un arroyo separa sus dos barrios, el Viejo y el Nuevo, unidos por un puente.',
+      'Aquí maduran hasta naranjos y limoneros. Por el camino «Asentadero-Bosque de los Espejos», que pasa por el pueblo, hay olivos tallados.'
+    ],
+    mon: {
+      n: 'Iglesia de Santa Catalina',
+      tipo: 'iglesia',
+      datos: [['Cerca', 'un vía crucis de granito que acaba en tres cruces']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Las_Casas_del_Conde']]
+  },
+  Molinillo: {
+    cur: [
+      'Está en un espolón a más de 200 metros por encima del Sangusín, que por aquí se junta con el Alagón.',
+      'Un visitador del obispado escribió a principios del siglo XVII que casi se mata al llegar, porque «rodó la mula conmigo».',
+      'El mismo visitador cuenta que un cura al que desterraron por ladrón se llevó «de rabia» la tabla con las misas que debían los vecinos.',
+      'Hasta 2007 tuvo una bodega cooperativa con vino muy apreciado en la comarca.'
+    ],
+    mon: { n: 'Iglesia de San Bartolomé', tipo: 'iglesia', datos: [['Fiesta', '24 de agosto']] },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Molinillo']]
+  },
+  'Monforte de la Sierra': {
+    cur: [
+      'De aquí era Tomás González Hernández (1780-1833), que reorganizó el Archivo de Simancas después de la guerra de la Independencia.',
+      'Por su término pasa el Camino del Agua, una ruta de unos 9 kilómetros desde Mogarraz con esculturas en el bosque, como «Serena», una ninfa entre los árboles.',
+      'Madoz contaba que casi todo el pueblo era una sola calle, con casas de dos y tres pisos.'
+    ],
+    mon: {
+      n: 'Iglesia de San Miguel Arcángel',
+      tipo: 'iglesia',
+      datos: [
+        ['Torre', 'de sillería'],
+        ['Dónde', 'en lo más alto del pueblo']
+      ]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monforte_de_la_Sierra']]
+  },
+  'Navalmoral de Béjar': {
+    cur: [
+      'Tiene su día de la tortilla: los vecinos suben a la peña de La Corbera y comparten las que hacen con patatas de sus huertas.',
+      'Hasta el siglo XX se llamó solo Navalmoral.',
+      'En tiempos de Madoz su cura atendía también una parte de Béjar, el arrabal.'
+    ],
+    mon: { n: 'Iglesia de San Bartolomé Apóstol', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Navalmoral_de_B%C3%A9jar'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  Navamorales: {
+    cur: [
+      'Aquí el río Corneja desemboca en el Tormes.',
+      'Conserva un dolmen del Neolítico, y han aparecido monedas romanas en su término.',
+      'Fue de Ávila hasta finales del siglo XVI, cuando pasó con los duques de Alba a Salamanca.',
+      'Los quintos corrían los gallos a caballo; en los últimos años los cambiaron por cintas de tela.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Natividad',
+      tipo: 'iglesia',
+      epoca: 'Primera fase acabada hacia 1506',
+      datos: [['Dentro', 'las tallas de Santa Justa y Santa Rufina']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navamorales']]
+  },
+  'Navarredonda de la Rinconada': {
+    cur: [
+      'A sus vecinos los llaman «caleros»: el pueblo está en la zona de Las Quilamas conocida como La Calería.',
+      'En la Edad Media era del arciprestazgo de la Valdobla.',
+      'Celebra sus fiestas el 1 de junio y el 30 de noviembre.'
+    ],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Navarredonda_de_la_Rinconada'],
+      ['Escapada Rural', 'https://www.escapadarural.com/que-hacer/navarredonda-de-la-rinconada']
+    ]
+  },
+  Pastores: {
+    cur: [
+      'En 2026, con 56 vecinos, programó para sus fiestas de verano un concierto gratis de Leticia Sabater en la Plaza Mayor.',
+      'Su fiesta es San Pedro de Alcántara, el 19 de octubre, con misa solemne y merienda en el centro social.',
+      'En su término está el despoblado de Cuadrados.'
+    ],
+    mon: { n: 'Iglesia de San Pedro de Alcántara', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pastores_(Salamanca)'],
+      [
+        'SALAMANCArtv: Leticia Sabater en Pastores',
+        'https://salamancartvaldia.es/noticia/2026-07-31-leticia-sabater-entre-las-propuestas-musicales-de-las-fiestas-de-verano-de-pastores-395044'
+      ],
+      [
+        'SALAMANCArtv: San Pedro de Alcántara',
+        'https://salamancartvaldia.es/noticia/2026-10-19-los-vecinos-de-pastores-comparten-la-fiesta-de-san-pedro-de-alcantara-399369'
+      ]
+    ]
+  },
+  'Pedraza de Alba': {
+    cur: [
+      'Lo habrían repoblado gentes de Pedraza, la villa de Segovia, que le dieron su nombre.',
+      'Madoz le contaba 130 habitantes; en 1950 llegó a 833, y hoy tiene algo más de 200.',
+      'En su término está el despoblado de Gómez Velasco, que ya entonces dependía de su párroco.'
+    ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pedraza_de_Alba'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  'Peralejos de Arriba': {
+    cur: [
+      'En el siglo XIII se llamaba Perreleios de Suso: «suso» quería decir arriba.',
+      'El nombre de hoy ya aparece en un inventario del archivo de la catedral de Salamanca de 1616.',
+      'Celebra San Mateo el 21 de septiembre, y tiene una ermita de Nuestra Señora de los Villares.'
+    ],
+    mon: { n: 'Ermita de Nuestra Señora de los Villares', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peralejos_de_Arriba']]
+  },
+  Peñaparda: {
+    cur: [
+      'Su pandero es cuadrado y se toca con una porra, como la del tamborilero.',
+      'Tiene bailes propios: el ajecháu, el salteáu y el corríu brincáu, y el ofretoriu, que se bailaba a la Virgen del Rosario el primer domingo de octubre.',
+      'Aquí se conserva el habla de El Rebollar, una variedad del leonés.',
+      'En tiempos de Madoz se cosechaba «bastante lino». Hoy un museo enseña todo el proceso, de la planta a la madeja.'
+    ],
+    mon: { n: 'Museo Etnográfico del Lino', tipo: 'museo', datos: [['Visita', 'gratuita, con cita previa']] },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1aparda'],
+      [
+        'Turismo de Castilla y León',
+        'https://www.turismocastillayleon.com/es/patrimonio-cultura/museo-etnografico-lino'
+      ]
+    ]
+  },
+  'Pozos de Hinojo': {
+    cur: [
+      'En la Edad Media se llamaba Pozos de Fenoio: «fenoio» es hinojo en leonés.',
+      'Su escudo es un jeroglífico: dos brocales de pozo y una mata de hinojo.',
+      'Por el sur de su término baja el Huebra, que después se junta con el Yeltes.'
+    ],
+    mon: { n: 'Iglesia de San Juan Evangelista', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pozos_de_Hinojo']]
+  },
+  'Puebla de Azaba': {
+    cur: [
+      'En la Edad Media se llamaba solo Puebla.',
+      'En agosto hay encierros, como en los pueblos vecinos de Ituero y El Bodón.',
+      'En su pedanía de Castillejo de Azaba, las fiestas de agosto acaban con un ofertorio de roscones a la Virgen de Fátima, con música y bailes charros.'
+    ],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Azaba'],
+      [
+        'SALAMANCArtv: Castillejo de Azaba',
+        'https://salamancartvaldia.es/noticia/2023-08-13-castillejo-de-azaba-honra-a-la-virgen-de-fatima-con-ofertorio-de-roscones-incluido-328131'
+      ],
+      [
+        'El Español: fiestas de toros en la provincia',
+        'https://www.elespanol.com/castilla-y-leon/region/salamanca/20230618/toro-eleva-temperatura-calendario-festivo-provincia-salamanca/771922837_0.html'
+      ]
+    ]
+  },
+  'Puebla de San Medel': {
+    cur: [
+      'Un miliario de la Vía de la Plata hizo de escalón en la puerta de la iglesia de San Medel, y después, de apoyo de la escalera del campanario.',
+      'Marcaba la milla 145 y es de los años 250 o 251, del emperador Decio. Hoy está otra vez junto a la calzada, y en la iglesia queda una réplica.',
+      'En la Edad Media el pueblo se llamaba solo San Medel. Celebra San Pedro el primer fin de semana de julio.'
+    ],
+    mon: {
+      n: 'Miliario de la milla 145',
+      tipo: 'roca',
+      epoca: 'Años 250–251',
+      datos: [
+        ['Material', 'granito'],
+        ['En San Medel', 'una réplica']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_San_Medel'],
+      [
+        'Junta de Castilla y León: miliario 28',
+        'https://www.jcyl.es/jcyl/patrimoniocultural/miliarios/assets/28_iglesia-de-san-medel.pdf'
+      ]
+    ]
+  },
+  'Puerto Seguro': {
+    cur: [
+      'Hasta 1916 se llamó Barba de Puerco. El nombre nuevo es el título del diputado que consiguió el cambio, el marqués de Puerto Seguro.',
+      'La noche del 19 al 20 de marzo de 1810 los franceses quisieron tomar por sorpresa su puente sobre el Águeda, y los fusileros ingleses los rechazaron.',
+      'Pleiteó con San Felices y Ahigal contra la casa de Alba por el Noveno, y los tres pueblos ganaron. Lo recuerdan cada 11 de mayo.',
+      'Hasta aquí llega una calzada desde San Felices, y hubo aduana con Portugal.'
+    ],
+    mon: {
+      n: 'Puente de los Franceses',
+      tipo: 'puente',
+      epoca: 'De origen romano, rehecho en la Edad Media',
+      datos: [
+        ['Sobre', 'el río Águeda'],
+        ['Reconstruido', 'varias veces, la última en 1906']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Puerto_Seguro'],
+      [
+        'History of War: Barba del Puerco, 1810',
+        'https://www.historyofwar.org/articles/skirmish_barba_del_puerco.html'
+      ]
+    ]
+  },
+  'San Cristóbal de la Cuesta': {
+    cur: [
+      'En 1136 Alfonso VII se lo dio al obispado de Salamanca.',
+      'Es de los pocos pueblos que crecen: nunca había tenido tantos vecinos como ahora, más de 1.100.',
+      'El domingo de Pentecostés celebra la Virgen de la Encina. Su imagen está en la iglesia desde que se hundió su ermita.',
+      'Dejó de ser municipio y se unió a Castellanos de Moriscos, pero recuperó su ayuntamiento antes del censo de 1991.'
+    ],
+    mon: {
+      n: 'Iglesia de San Cristóbal',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI, reformada en 1750',
+      datos: [
+        ['Portada', 'de Agustín de Vargas'],
+        ['Retablo', 'de Juan Sánchez, 1755']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/San_Crist%C3%B3bal_de_la_Cuesta'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  'San Miguel del Robledo': {
+    cur: [
+      'Hasta 1982 se llamó Arroyomuerto, y mucha gente lo sigue llamando así.',
+      'Madoz creía que el nombre venía del riachuelo junto al que está el pueblo.',
+      'Sus vecinos dejaron el pueblo antiguo, alrededor de la ermita, para bajar junto al río.'
+    ],
+    mon: { n: 'Iglesia de San Miguel', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Miguel_del_Robledo']]
+  },
+  'Sanchón de la Sagrada': {
+    cur: [
+      'En la Edad Media se llamaba Velasco Sanchón.',
+      'Un arroyo movía aquí un molino harinero, y por su término pasaba la calzada de Tamames a Salamanca, según Madoz.',
+      'Su cura atendía también la iglesia de La Sagrada, el pueblo vecino que le da apellido.'
+    ],
+    mon: { n: 'Iglesia de San Miguel', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sanch%C3%B3n_de_la_Sagrada']]
+  },
+  'Tremedal de Tormes': {
+    cur: [
+      'Junto a su iglesia se encontró el «Guerrero de Tremedal», una estatua-menhir de la Edad del Bronce que está en el Museo de Salamanca.',
+      'Es una figura humana de granito de 1,81 metros, con collar, cinturón, armas y costillas marcadas. Le falta la cabeza.',
+      'Se cuenta que antes estuvo junto a una fuente de aguas termales.'
+    ],
+    mon: {
+      n: 'Guerrero de Tremedal',
+      tipo: 'roca',
+      epoca: 'Edad del Bronce',
+      estilo: 'Estatua-menhir de granito',
+      datos: [
+        ['Altura', '1,81 m'],
+        ['Hoy', 'en el Museo de Salamanca']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Tremedal_de_Tormes'],
+      [
+        'Zephyrus 49, Universidad de Salamanca',
+        'https://revistas.usal.es/index.php/0514-7336/article/download/5153/5191/'
+      ]
+    ]
+  },
+  Valdelacasa: {
+    cur: [
+      'Nació en la raya de León y Castilla, por donde pasa la Vía de la Plata.',
+      'La repoblaron gentes de Ávila, y en 1209 entró en la tierra de Béjar.',
+      'De sus 200 casas, contaba Madoz, 120 eran habitables y las demás servían para guardar pasto y ganado.',
+      'Su escudo lleva una torre y la cadena de los Zúñiga, señores de Béjar.'
+    ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Misericordia',
+      tipo: 'iglesia',
+      datos: [['También', 'ermita de San Antonio']]
+    },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelacasa']]
+  },
+  Valdemierque: {
+    cur: [
+      'En la Edad Media se llamaba Val de Mielec, y en el siglo XV, Valdemielque.',
+      'Desde 2007 corre cada agosto sus 10 kilómetros, en las fiestas de San Roque.',
+      'Está en la calzada que subía del puerto de Béjar a Alba de Tormes. En su término quedan los despoblados de Velaviejo y Abusejo de Arriba.'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdemierque']]
+  },
+  'Ventosa del Río Almar': {
+    cur: [
+      'Se llama así por el viento que le da, y Almar vendría de «alamar», alameda.',
+      'Su escudo, de 2014, lleva un monte con cuevas, un olmo y la torre de la iglesia.',
+      'En la Edad Media era del cuarto de Rialmar, en la tierra de Alba de Tormes.'
+    ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ventosa_del_R%C3%ADo_Almar']]
+  },
+  Villaflores: {
+    cur: [
+      'En la Edad Media se llamaba Velacos.',
+      'Tiene tres despoblados en su término: Mazores Nuevo, Mazores Viejo y Morquera.',
+      'En 1960 pasaba de mil habitantes; hoy tiene unos 250.'
+    ],
+    mon: { n: 'Iglesia de San Martín', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villaflores_(Salamanca)'],
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+    ]
+  },
+  Villarmuerto: {
+    cur: [
+      'No hay ningún muerto detrás que se sepa: en el siglo XIII ya era Villarmorto, y «villar» quiere decir pueblo en leonés.',
+      'Tres arroyos cruzan su término, y uno de ellos pasa por el pueblo.',
+      'Su cosecha era sobre todo de centeno, según Madoz; lo demás se compraba en los mercados de Ledesma y Vitigudino.'
+    ],
+    mon: { n: 'Iglesia de San Cipriano', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villarmuerto']]
+  },
+  Villasdardo: {
+    cur: [
+      'En el siglo XIII se llamaba Villares Sordo, y en el XV, Villares Dardo.',
+      'En el siglo XVI fue señorío de Fernán Álvarez Abarca, médico del rey.',
+      'Conserva sus «antanas», que así se llaman aquí las fuentes antiguas.'
+    ],
+    mon: { n: 'Iglesia de la Purísima Concepción', tipo: 'iglesia' },
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villasdardo']]
+  },
+  Zamarra: {
+    cur: [
+      'En su término está Lerilla, una ciudad prerromana, romana y visigoda levantada sobre un promontorio de roca.',
+      'La defendían murallas, fosos y el propio barranco, como a otros castros salmantinos.',
+      'Allí han aparecido pizarras visigodas con grabados. De su municipio es también Villarejo.'
+    ],
+    mon: {
+      n: 'Castro de Lerilla',
+      tipo: 'roca',
+      epoca: 'Prerromano, romano y visigodo',
+      datos: [['Defensa', 'murallas y fosos']]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Zamarra'],
+      ['Turismo de Castilla y León', 'https://www.turismocastillayleon.com/es/patrimonio-cultura/lerilla']
+    ]
+  },
+  Zarapicos: {
+    cur: [
+      'Ya aparece como Çarapicos en 1161, en el fuero que Fernando II dio a Ledesma.',
+      'En su monte está el Campo de Golf de Salamanca, de 18 hoyos, de 1990.',
+      'Por Santiago, a finales de julio, hay «lavado de caras» al amanecer, baile del arroz y baile de la escoba con chocolate.'
+    ],
+    mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Zarapicos'],
+      [
+        'Festivales de España',
+        'https://www.festivalesdeespana.com/festival/fiestas-de-santiago-y-santa-ana-zarapicos'
+      ],
+      ['GolfPass', 'https://www.golfpass.com/courses/23222-salamanca-golf-country-club-zarapicos-course/']
+    ]
   }
 };
