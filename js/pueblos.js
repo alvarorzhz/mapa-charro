@@ -61,13 +61,15 @@ function abrirPueblo(m) {
         crear('div', 'epo', crear('b', '', mon.n), linea ? crear('span', '', linea) : null)
       )
     );
-    caja.appendChild(
-      crear(
-        'div',
-        'datos',
-        ...mon.datos.map(([e, v]) => crear('div', 'dato', crear('small', '', e), crear('b', '', v)))
-      )
-    );
+    // «datos» es opcional
+    if (mon.datos)
+      caja.appendChild(
+        crear(
+          'div',
+          'datos',
+          ...mon.datos.map(([e, v]) => crear('div', 'dato', crear('small', '', e), crear('b', '', v)))
+        )
+      );
   }
   $('#hc').hidden = false;
   pintarParrafos($('#cu'), f.cur);

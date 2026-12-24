@@ -684,3 +684,18 @@ prueba(
   },
   { rutas: mapLibreFalso }
 );
+
+prueba('Se abren todas las fichas de los pueblos', async p => {
+  const mal = await p.evaluate(() => {
+    const fallos = [];
+    for (const m of PROVINCIA.m.filter(m => PUEBLOS[m.n]))
+      try {
+        abrirPueblo(m);
+        if ($('#nm').textContent != m.n || !$('#cu').textContent) fallos.push(m.n);
+      } catch (e) {
+        fallos.push(m.n + ': ' + e.message);
+      }
+    return fallos;
+  });
+  igual(mal, [], 'fichas que fallan');
+});
