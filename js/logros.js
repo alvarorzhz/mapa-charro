@@ -639,7 +639,7 @@ function pintarLogros() {
     cifra = crear('b', '', String(hechos));
   conseguidos.append(medalla, crear('span', '', cifra, '/' + logros.length + ' logros'));
   if (logrosPintados != null && hechos > logrosPintados) {
-    animarUnaVez(cifra, 'sube');
+    rodarCifras(cifra, logrosPintados, hechos); // cuentakilometros.js
     animarUnaVez(medalla, 'latido');
   }
   logrosPintados = hechos;

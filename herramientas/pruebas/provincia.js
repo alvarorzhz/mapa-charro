@@ -718,3 +718,30 @@ prueba('Provincia: al marcar un pueblo, la tinta lo llena', async p => {
   await hastaQue(async () => !(await p.$('#pm .tinta')), 'y se quita al acabar');
   cierto(await p.$('#pm .pmm.v'), 'el pueblo queda marcado');
 });
+
+prueba('De la capital a la provincia: el minimapa sale de la ciudad y se abre entero', async p => {
+  // Se apunta lo más cerca que ha estado: desde fuera se puede llegar tarde a mirarlo
+  await p.evaluate(() => {
+    window.masCerca = Infinity;
+    const mirar = () => {
+      if (vistaProvincia) window.masCerca = Math.min(window.masCerca, vistaProvincia.vista.w);
+      requestAnimationFrame(mirar);
+    };
+    mirar();
+  });
+  await pulsarPestana(p, '#vprov');
+  cierto((await p.evaluate(() => window.masCerca)) < 100, 'empieza cerca');
+  cierto((await p.evaluate(() => vistaProvincia.vista.w)) > 140, 'acaba viéndose entera');
+  await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
+  await pulsarPestana(p, '#vmap');
+  igual(await p.evaluate(() => estadoApp.pestana), 'map', 'y vuelve');
+  await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
+});
+prueba('Dehesa: hay corros en el mapa de la provincia', async p => {
+  await pulsarPestana(p, '#vprov');
+  await hastaQue(() => p.evaluate(() => !!corrosDehesa), 'pintados');
+  cierto(
+    await p.evaluate(() => corrosDehesa.every(c => c.x > 0 && c.x < 141 && c.y > 0 && c.y < 107)),
+    'dentro de la provincia'
+  );
+});

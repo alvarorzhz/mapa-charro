@@ -29,7 +29,12 @@ const LOGICA = [
   'js/rana.js',
   'js/ruta-animada.js',
   'js/luz-dia.js',
-  'js/clima.js'
+  'js/clima.js',
+  'js/cuentakilometros.js',
+  'js/vuelo-provincia.js',
+  'js/dehesa.js',
+  'js/campanas.js',
+  'js/cielo.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -53,6 +58,7 @@ function cargarApp() {
     setTimeout,
     clearTimeout,
     setInterval() {},
+    URLSearchParams,
     performance,
     ResizeObserver: cualquiera(),
     IntersectionObserver: cualquiera()
@@ -796,6 +802,75 @@ prueba('Tinta: al acabar cubre la zona entera', app => {
       puntos = [...mancha.matchAll(/[MQ ]?(-?[\d.]+) (-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
     cierto(puntos.length > 40 && puntos.every(q => Math.hypot(q[0] - 50, q[1] - 50) > 19.8), 'llega a todo');
   }
+});
+prueba('Cuentakilómetros: cada cifra gira lo suyo', app => {
+  const girosDeCifras = app('girosDeCifras');
+  igual(girosDeCifras(3, 4), [{ tira: '34', pasos: 1 }], 'una');
+  igual(
+    girosDeCifras(9, 10),
+    [
+      { tira: '01', pasos: 1 },
+      { tira: '90', pasos: 1 }
+    ],
+    'al pasar de 9 a 10 entra la decena'
+  );
+  igual(girosDeCifras(20, 21)[0], { tira: '2', pasos: 0 }, 'la que no cambia no gira');
+});
+prueba('Vuelo a la provincia: sale de un encuadre y llega al otro sin perder la ciudad', app => {
+  const encuadreDeVuelo = app('encuadreDeVuelo'),
+    desde = { x: 80, y: 30, w: 20 },
+    hasta = { x: 0, y: 0, w: 140 };
+  igual(encuadreDeVuelo(desde, hasta, 0), desde, 'al salir');
+  const fin = encuadreDeVuelo(desde, hasta, 1);
+  cierto(
+    ['x', 'y', 'w'].every(k => Math.abs(fin[k] - hasta[k]) < 1e-9),
+    'al llegar'
+  );
+  for (let t = 0; t <= 1; t += 0.1) {
+    const v = encuadreDeVuelo(desde, hasta, t);
+    cierto(v.x <= 90 && v.x + v.w >= 90, 'la ciudad, siempre a la vista');
+  }
+  cierto(Number.isFinite(encuadreDeVuelo(hasta, hasta, 0.5).x), 'sin cambiar de tamaño');
+});
+prueba('Dehesa: los animales van y vuelven, y los corros no se enciman', app => {
+  const [pasoDeAnimal, corrosQueCaben] = [app('pasoDeAnimal'), app('corrosQueCaben')];
+  igual(pasoDeAnimal(1500, 0), { x: 0, mira: 1, anda: false, baja: 1 }, 'comiendo');
+  const yendo = pasoDeAnimal(15000 * 0.4, 0);
+  cierto(
+    yendo.anda && yendo.x > 0 && yendo.x < 1 && yendo.mira == 1 && !yendo.baja,
+    'va, con la cabeza alta'
+  );
+  cierto(pasoDeAnimal(15000 * 0.9, 0).mira == -1, 'y vuelve');
+  igual(
+    corrosQueCaben([
+      { x: 0, y: 0 },
+      { x: 20, y: 0 },
+      { x: 60, y: 0 }
+    ]).map(c => c.x),
+    [0, 60],
+    'el del medio no cabe'
+  );
+});
+prueba('Campanas: tantos toques como la hora de Salamanca, y las palomas se van', app => {
+  const [toques, falta] = [app('toquesDeLaHora'), app('faltaParaLaHora')];
+  igual(toques(new Date('2026-12-24T11:00:00Z')), 12, 'mediodía');
+  igual(toques(new Date('2026-07-01T11:00:00Z')), 1, 'la una, con horario de verano');
+  igual(toques(new Date('2026-12-24T23:00:00Z')), 12, 'medianoche');
+  igual(falta(new Date('2026-12-24T11:59:00Z')), 60000, 'falta un minuto');
+  const [sitioPaloma, p] = [app('sitioPaloma'), app('crearPaloma')([0.1, 0.9, 0.5, 0])];
+  igual([sitioPaloma(p, 0), sitioPaloma(p, 60000)], [null, null], 'ni antes ni después');
+  const lejos = ms => Math.hypot(sitioPaloma(p, ms).x, sitioPaloma(p, ms).y);
+  cierto(lejos(300) < 40 && lejos(6500) > 90, 'se alejan de la torre');
+});
+prueba('Cielo de Salamanca: las 14 caben en el dibujo, con el este a la izquierda', app => {
+  const dibujo = app('constelacionesEnElDibujo')();
+  igual(dibujo.length, 14, 'todas');
+  cierto(
+    dibujo.every(({ puntos }) => puntos.every(([x, y]) => x > 5 && x < 315 && y > 5 && y < 227)),
+    'dentro'
+  );
+  const x = n => dibujo.find(o => o.c.n == n).puntos[0][0];
+  cierto(x('Leo') > x('Virgo') && x('Virgo') > x('Sagitario'), 'de derecha a izquierda');
 });
 prueba('Rana: en una de cada cinco fotos, y cada día en otras', app => {
   const ranaEnFoto = app('ranaEnFoto'),

@@ -42,12 +42,14 @@ const datos = [
   'noche',
   'relieve',
   'vuelos-3d',
-  'edificios-monumentos'
+  'edificios-monumentos',
+  'dehesa',
+  'cielo'
 ];
 const codigo =
   sinExport(datos.map(d => leer('js/datos/' + d + '.js')).join('\n;\n')) +
   '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, FIESTAS_LOCALES, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
-  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS })';
+  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS, DEHESA, CONSTELACIONES_CIELO })';
 const D = vm.runInNewContext(codigo, {});
 
 const WEB_PUBLICA = 'https://alvarorzhz.github.io/mapa-charro/';
@@ -433,6 +435,25 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
     comprobar((v.fuente || []).every(enlaceValido) && v.fuente.length, `Vuelo 3D ${v.id}: sin fuente`);
   });
   // Edificios de los monumentos (los genera herramientas/edificios-monumentos.js)
+  // Dehesa del mapa de la provincia (dehesa.js) y constelaciones del Cielo de Salamanca (cielo.js)
+  const municipios = new Set(D.PROVINCIA.m.map(m => m.n));
+  D.DEHESA.forEach(({ p, animal, fuente }) => {
+    comprobar(municipios.has(p), `Dehesa: «${p}» no es un municipio de PROVINCIA`);
+    comprobar([null, 'toro', 'cerdo'].includes(animal), `Dehesa: «${p}»: animal «${animal}» desconocido`);
+    comprobar(/^https:\/\//.test((fuente || [])[1]), `Dehesa: «${p}» sin fuente`);
+  });
+  comprobar(D.CONSTELACIONES_CIELO.length == 14, 'Cielo de Salamanca: se conservan 14 constelaciones');
+  D.CONSTELACIONES_CIELO.forEach(({ n, clase, estrellas, lineas }) => {
+    comprobar(['zodiaco', 'norte', 'sur'].includes(clase), `Cielo: «${n}»: clase «${clase}» desconocida`);
+    comprobar(
+      estrellas.every(([a, d, m]) => a >= 0 && a < 360 && Math.abs(d) <= 90 && m < 7),
+      `Cielo: «${n}»: estrella fuera del cielo`
+    );
+    comprobar(
+      lineas.every(l => l.length > 1 && l.every(i => estrellas[i])),
+      `Cielo: «${n}»: línea a una estrella que no está`
+    );
+  });
   const idsMon = new Set(D.MONUMENTOS.map(m => m.id));
   D.EDIFICIOS_MONUMENTOS.forEach(e => {
     comprobar(idsMon.has(e.m), `Edificio de monumento: «${e.m}» no está en MONUMENTOS`);

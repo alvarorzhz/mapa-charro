@@ -195,6 +195,9 @@
   --luz-noche: #14204a;
   --farola: #ffd27a;
   --farola-foco: #fff3cf;
+  --cielo-boveda: #16264f;
+  --cielo-linea: #c9a24a;
+  --cielo-estrella: #ffe9b0;
   --rana: #6f9a3c;
   --rana-borde: #2f4a17;
   --rana-ojo: #f6e7a8;
@@ -5634,27 +5637,38 @@ html.con-ventana body {
 #rt.on .picto {
   stroke: currentColor;
 }
-/* Marcador: al subir, la cifra entra desde abajo en rojo vítor, la medalla late y la barra lleva un brillo */
-#cn .cifra,
+/* Marcador: al subir, las cifras ruedan como un cuentakilómetros (cuentakilometros.js), la medalla late y la barra
+   lleva un brillo */
+.cifra,
 .lgr b {
   display: inline-block;
 }
-.cifra.sube,
-.lgr b.sube {
-  animation: cifra-sube 0.55s var(--rebote);
+.rodando {
+  position: relative;
+  -webkit-text-fill-color: transparent;
 }
-@keyframes cifra-sube {
-  0% {
-    translate: 0 0.6em;
-    opacity: 0;
-    color: var(--vitor-texto);
-  }
-  60% {
-    color: var(--vitor-texto);
-  }
-  100% {
-    translate: none;
-    opacity: 1;
+.rodillos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  -webkit-text-fill-color: var(--vitor-texto);
+}
+.rodillo {
+  --pasos: 0;
+  flex: 1;
+  text-align: center;
+}
+.rodillo::before {
+  content: attr(data-tira);
+  display: block;
+  white-space: pre;
+  animation: rodillo-gira 0.9s cubic-bezier(0.3, 0.1, 0.2, 1.12) both;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+@keyframes rodillo-gira {
+  to {
+    translate: 0 calc(var(--pasos) * -1lh);
   }
 }
 .lgr .medalla.latido {
@@ -7549,5 +7563,111 @@ body.tiempo .tinta {
 @media (prefers-reduced-motion: reduce) {
   .rana-boton .rana {
     animation: none;
+  }
+}
+/* De la capital a la provincia, como un vuelo (vuelo-provincia.js). En el móvil los dos mapas son el mismo hueco de
+   la pantalla: el de antes se aleja (o se acerca) hacia donde está la ciudad y el nuevo aparece debajo */
+.vuelo-provincia .mw,
+.vuelo-provincia .pmw {
+  view-transition-name: vuelo-mapa;
+}
+.vuelo-provincia::view-transition-group(vuelo-mapa) {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: clip;
+  border-radius: var(--radio-tarjeta);
+}
+.vuelo-provincia::view-transition-old(vuelo-mapa),
+.vuelo-provincia::view-transition-new(vuelo-mapa) {
+  transform-origin: var(--vuelo-origen, 50% 50%);
+  mix-blend-mode: normal;
+}
+.vuelo-sube::view-transition-old(vuelo-mapa) {
+  z-index: var(--capa-mapa-detalle);
+  animation: 0.75s cubic-bezier(0.4, 0, 0.6, 1) both ciudad-se-aleja;
+}
+.vuelo-sube::view-transition-new(vuelo-mapa),
+.vuelo-baja::view-transition-old(vuelo-mapa) {
+  animation: none;
+}
+.vuelo-baja::view-transition-new(vuelo-mapa) {
+  z-index: var(--capa-mapa-detalle);
+  animation: 0.8s cubic-bezier(0.2, 0.6, 0.3, 1) both ciudad-se-acerca;
+}
+@keyframes ciudad-se-aleja {
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+}
+@keyframes ciudad-se-acerca {
+  from {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+/* El Cielo de Salamanca, en la ficha de la Universidad (cielo.js) */
+.cielo {
+  margin: 14px 0 6px;
+}
+.cielo h3 {
+  margin: 0 0 6px;
+}
+.cielo svg {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio-tarjeta);
+  background: var(--cielo-boveda);
+}
+.cielo .constelacion {
+  cursor: pointer;
+}
+.cielo .toque {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14px;
+  pointer-events: stroke;
+}
+.cielo .linea {
+  fill: none;
+  stroke: var(--cielo-linea);
+  stroke-width: 0.9px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s ease-out;
+}
+.cielo circle {
+  fill: var(--cielo-estrella);
+  opacity: 0.28;
+  transition: opacity 0.5s;
+}
+.cielo .encendida .linea {
+  stroke-dashoffset: 0;
+}
+.cielo .encendida circle {
+  opacity: 1;
+}
+.cielo .elegida .linea {
+  stroke: var(--cielo-estrella);
+  stroke-width: 1.8px;
+}
+.cielo .rotulo-cielo {
+  margin: 6px 0;
+  min-height: 1.5em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cielo .linea,
+  .cielo circle {
+    transition: none;
   }
 }

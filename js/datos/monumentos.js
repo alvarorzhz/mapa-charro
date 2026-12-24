@@ -70,12 +70,18 @@ export const MONUMENTOS = [
     ],
     curiosidades: [
       'Busca la rana sobre una calavera de la fachada: la tradición dice que quien la encuentra sin ayuda tendrá suerte en los exámenes.',
-      'Sus estatutos de 1254 crearon el cargo de bibliotecario: fue la primera universidad de Europa con biblioteca pública.'
+      'Sus estatutos de 1254 crearon el cargo de bibliotecario: fue la primera universidad de Europa con biblioteca pública.',
+      'El Cielo de Salamanca lo pintó Fernando Gallego a finales del siglo XV en la bóveda de la antigua biblioteca. Queda más o menos un tercio, con 14 constelaciones, el Sol y Mercurio, y hoy se ve en las Escuelas Menores.'
     ],
     foto: 'univ',
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Universidad_de_Salamanca'],
-      ['La Maleta Inquieta', 'https://lamaletainquieta.com/leyendas-salamanca/']
+      ['La Maleta Inquieta', 'https://lamaletainquieta.com/leyendas-salamanca/'],
+      [
+        'Guillermo Sánchez León (USAL)',
+        'https://diarium.usal.es/guillermo/2019/05/the-sky-of-salamanca-el-cielo-de-salamanca/'
+      ],
+      ['Carlos Tejero Prieto', 'https://arxiv.org/abs/2202.10442']
     ]
   },
   {

@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.52.0",
+    "fecha": "2026-12-24",
+    "titulo": "Campanas, toros y un cielo pintado",
+    "usuario": [
+      "A las horas en punto, las torres repican en el mapa y sueltan palomas.",
+      "En el mapa de la provincia pastan toros y cerdos ibéricos entre las encinas.",
+      "Al pasar de la capital a la provincia, la cámara se eleva y la ciudad se aleja, como en un vuelo.",
+      "El Cielo de Salamanca se enciende, constelación a constelación, en la ficha de la Universidad. Toca una para ver cuál es.",
+      "Al sumar un sitio, las cifras del marcador ruedan como las de un cuentakilómetros."
+    ],
+    "tecnico": [
+      "js/campanas.js, js/dehesa.js, js/vuelo-provincia.js, js/cielo.js y js/cuentakilometros.js; datos en js/datos/dehesa.js (con fuente por municipio) y js/datos/cielo.js (estrellas de d3-celestial).",
+      "Las campanas y la dehesa van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para ver la hora cuando sea: ?campanas=1.",
+      "El minimapa de la provincia expone vista, volar y aLienzo."
+    ]
+  },
+  {
     "version": "2.51.0",
     "fecha": "2026-12-24",
     "titulo": "La luz, la lluvia y una rana",
@@ -117,17 +134,6 @@
     ],
     "tecnico": [
       "img/pueblo-<id>.jpg: 34 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Bajadas por las páginas HTML de Commons y miniaturas de upload.wikimedia.org, porque la API da 429. Sin foto: Cantaracillo y Tenebrón (solo GFDL), Valsalabroso (falló la descarga) y Pizarral (no hay foto en su artículo)."
-    ]
-  },
-  {
-    "version": "2.46.0",
-    "fecha": "2026-12-15",
-    "titulo": "Treinta y ocho pueblos más",
-    "usuario": [
-      "38 pueblos nuevos con ficha (ya son 294): La Vídola, cuyos vecinos compraron el pueblo entero en 1923; La Peña y su Peña Gorda de 41 metros; San Pelayo de Guareña y su iglesia en gradas como un anfiteatro; Villar de Gallimazo, que se come las uvas en agosto; Valdehijaderos, tierra de campeones de calva; Navacarros, con parte de La Covatilla, y muchos más."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 38 fichas nuevas (cur, mon cuando hay monumento con datos, fuente es.wikipedia). Sin ficha por falta de fuentes: Navarredonda de la Rinconada y Puebla de Azaba. Sin fotos todavía: la API de Commons está dando 429 casi siempre."
     ]
   }
 ]
