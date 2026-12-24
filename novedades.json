@@ -1,6 +1,6 @@
 [
   {
-    "version": "2.52.2",
+    "version": "2.52.3",
     "fecha": "2026-12-24",
     "titulo": "La provincia, más ligera",
     "usuario": [
@@ -11,6 +11,21 @@
       "El minimapa se dibuja con un 25 % de margen por cada lado (MARGEN_MINIMAPA, .pmf) y, en los gestos y en el vuelo, se mueve con una transformación CSS (moverPintado): solo se redibuja al salirse del margen, si la escala cambia más de un 18 % o al terminar.",
       "Los movimientos se juntan en uno por fotograma, con el recuadro medido una vez por gesto; el lienzo vivo se pinta en ese mismo fotograma.",
       "De cerca, sin drop-shadow en los municipios ni en los escudos (#pm.cerca)."
+    ]
+  },
+  {
+    "version": "2.52.2",
+    "fecha": "2026-12-24",
+    "titulo": "Cada barrio, con su borde",
+    "usuario": [
+      "De noche, los límites entre barrios se ven claros, también entre los que ya has pisado.",
+      "Las farolas y la niebla del mapa son más suaves.",
+      "La foto de cada ficha aparece en su sitio, sin venir volando desde el mapa."
+    ],
+    "tecnico": [
+      "ponerVelosLuz se inserta antes de #lim (los velos y las farolas tapaban los límites) y #m lleva la clase de-noche, que pinta .lim en claro con halo oscuro en los dos temas.",
+      "Farolas con menos halo y foco, niebla con opacidad 0.28 (antes 0.5) y .lim.linde de 1.4 px.",
+      "Fuera volarFoto, huecoFotoVolando y puntoEnPantalla: queda entrarUnaAUna y el fundido de #ph."
     ]
   },
   {
@@ -130,20 +145,6 @@
     "tecnico": [
       "js/datos/pueblos.js: 55 fichas nuevas (294 → 349), cada una con su fuente.",
       "img/pueblo-<id>.jpg: 138 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario), revisadas una a una. Autor y licencia salen del wikitexto (action=raw). Sin foto clara: Barceo, Ventosa del Río Almar, Alba de Yeltes (autor desconocido) y Aldeaseca de Alba."
-    ]
-  },
-  {
-    "version": "2.46.3",
-    "fecha": "2026-12-20",
-    "titulo": "Más curiosidades",
-    "usuario": [
-      "San Bernardo: la primera piedra de Salas Pombo en 1947, el convento de las Oblatas y los Maristas, y la iglesia de San Juan de Mata con sus reliquias.",
-      "Pizarrales: la espadaña de su iglesia vieja, su pasado obrero y el depósito de 1979 al que no llegaba el agua.",
-      "Capuchinos: la plaza de Burgos y lo que llegó tras los vecinos.",
-      "Aldeatejada: las Vísperas Nupciales de Felipe II y su Feria de la Miel."
-    ],
-    "tecnico": [
-      "js/datos/contenido.js: 11 curiosidades nuevas en sanbernardo (+4), pizarrales (+3), capuchinos (+2) y aldeatejada (+2), cada una con su // Fuente (salamancaenelayer, Arquitectura Viva, La Crónica, SALAMANCArtv, El Español, Salamanca Diario, Agronews). Parroquia de San Juan de Mata situada en San Bernardo con Nominatim."
     ]
   }
 ]

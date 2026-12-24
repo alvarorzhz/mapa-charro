@@ -267,7 +267,7 @@ function abrirMonumento(id, parada) {
   resaltarVia(null);
   centrarMapaEn(m.x, m.y, Math.min(vistaMapa.w, 70));
   mostrarFicha();
-  animarEntradaFicha(() => puntoEnPantalla(mapaSvg, m.x, m.y)); // ficha-entrada.js
+  entrarUnaAUna(); // ficha-entrada.js
   enlaceFicha(comoParada ? hashParada(parada) : 'monumento/' + id, m.n);
 }
 

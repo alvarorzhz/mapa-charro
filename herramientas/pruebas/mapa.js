@@ -484,8 +484,19 @@ prueba(
     igual(await opacidad(p, 'luz-noche'), 1, 'con el velo de la noche');
     igual(await opacidad(p, 'luz-dorada'), 0, 'sin luz dorada');
     cierto((await p.$eval('.farolas .foco', e => e.getAttribute('d'))).split('M').length > 20, 'hay farolas');
+    const colorLinde = () => p.$eval('.lim.linde', e => getComputedStyle(e).stroke);
+    cierto(
+      await p.evaluate(
+        () =>
+          document.querySelector('.luz-dia').compareDocumentPosition(document.querySelector('.lim.linde')) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+      'los límites entre barrios van encima del velo y de las farolas'
+    );
+    igual(await colorLinde(), 'rgb(240, 226, 184)', 'y en claro');
     await p.evaluate(() => abrirTiempo(5));
     cierto(!(await p.isVisible('.luz-dia')), 'en «Salamanca en el tiempo» no sale');
+    cierto((await colorLinde()) != 'rgb(240, 226, 184)', 'y los límites, como de día');
     await p.evaluate(() => {
       cerrarFicha();
       ponerMapaVivo(false);

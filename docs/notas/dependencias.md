@@ -28,7 +28,7 @@ Reglas para ampliar la app:
 | 9 | `mapa-vista.js` | `util.js` | `estado.js`, `mapa.js`, `mapa-fondo.js`, `mapa-vias.js`, `tinta.js`, `monumentos.js`, `ubicacion.js`, `mapa-real.js`, `tiempo.js`, `desaparecida.js`, `tiempo-edificios.js`, `noche.js`, `mapa-vivo.js`, `luz-dia.js` | 20 |
 | 10 | `tinta.js` | — | `util.js` | 3 |
 | 11 | `ficha.js` | `util.js` | `medicion.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `mapa.js`, `mapa-vias.js`, `mapa-vista.js`, `ficha-entrada.js`, `rana.js`, `monumentos.js`, `ruta.js`, `logros.js`, `palabras.js`, `vistas.js`, `ubicacion.js`, `provincia.js`, `pueblos.js`, `cultura.js`, `juego.js`, `tiempo.js`, `desaparecida.js`, `enlaces.js`, `tamboril.js` | 30 |
-| 12 | `ficha-entrada.js` | — | `util.js`, `provincia.js` | 4 |
+| 12 | `ficha-entrada.js` | — | `util.js` | 4 |
 | 13 | `cielo.js` | — | `util.js`, `datos-globales.js` | 2 |
 | 14 | `rana.js` | `util.js` | — | 2 |
 | 15 | `monumentos.js` | `util.js`, `datos-globales.js` | `estado.js`, `mapa-vias.js`, `mapa-vista.js`, `ficha.js`, `ficha-entrada.js`, `cielo.js`, `ruta-contexto.js`, `ruta.js`, `logros.js`, `cultura.js`, `detalles.js`, `hora-dorada.js`, `tiempo.js`, `desaparecida.js`, `noche.js`, `enlaces.js` | 22 |
@@ -44,7 +44,7 @@ Reglas para ampliar la app:
 | 25 | `ubicacion.js` | `util.js` | `datos-globales.js`, `estado.js`, `mapa.js`, `mapa-vista.js`, `ficha.js`, `vistas.js`, `provincia.js` | 11 |
 | 26 | `mapa-real.js` | `util.js`, `estado.js`, `ubicacion.js` | — | 3 |
 | 27 | `mapa-3d.js` | `util.js`, `ubicacion.js` | `datos-globales.js`, `estado.js`, `ficha.js`, `monumentos.js`, `ruta-provincia.js`, `mapa-real.js`, `provincia.js`, `pueblos.js` | 2 |
-| 28 | `provincia.js` | — | `util.js`, `medicion.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `mapa.js`, `mapa-vista.js`, `tinta.js`, `ficha.js`, `cuentakilometros.js`, `logros.js`, `vuelo-provincia.js`, `vistas.js`, `ubicacion.js`, `mapa-3d.js`, `pueblos.js`, `vista-previa.js`, `cultura.js`, `enlaces.js`, `tamboril.js`, `mapa-vivo.js` | 16 |
+| 28 | `provincia.js` | — | `util.js`, `medicion.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `mapa.js`, `mapa-vista.js`, `tinta.js`, `ficha.js`, `cuentakilometros.js`, `logros.js`, `vuelo-provincia.js`, `vistas.js`, `ubicacion.js`, `mapa-3d.js`, `pueblos.js`, `vista-previa.js`, `cultura.js`, `enlaces.js`, `tamboril.js`, `mapa-vivo.js` | 15 |
 | 29 | `pueblos.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `mapa-vias.js`, `ficha.js`, `ficha-entrada.js`, `monumentos.js`, `ruta.js`, `ruta-provincia.js`, `logros.js`, `vistas.js`, `ubicacion.js`, `provincia.js`, `cultura.js`, `tiempo.js`, `enlaces.js` | 12 |
 | 30 | `vista-previa.js` | `util.js` | `datos-globales.js`, `estado.js`, `ficha.js`, `provincia.js`, `pueblos.js`, `cultura.js`, `juego.js` | 1 |
 | 31 | `perfil.js` | — | `util.js`, `datos-globales.js`, `estado.js`, `guardado.js`, `monumentos.js`, `ruta.js`, `logros.js`, `detalles.js`, `cuenta.js` | 5 |

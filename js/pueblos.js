@@ -126,11 +126,7 @@ function abrirPueblo(m) {
   modoBotonesFicha('zona');
   pintarBotonesFicha();
   mostrarFicha();
-  // Sale del minimapa o, si es de los de alrededor y está el mapa de la capital, de su zona (ficha-entrada.js)
-  animarEntradaFicha(() => {
-    const z = m.z && buscarZona(m.z);
-    return municipioEnPantalla(m) || (z ? puntoEnPantalla(mapaSvg, z.x, z.y) : null);
-  });
+  entrarUnaAUna(); // ficha-entrada.js
   enlaceFicha('pueblo/' + slug(m.n), m.n);
 }
 
