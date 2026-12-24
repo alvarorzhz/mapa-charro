@@ -609,6 +609,13 @@ prueba(
     igual(await p.evaluate(() => leerRanas().n), 1, 'y se apunta');
     await hastaQue(async () => !(await p.$('.rana-saltando')), 'el salto acaba y se recoge');
     igual(await p.evaluate(() => estadoApp.progreso.f), 0, 'no es la rana del mapa');
+    // Con la foto casi fuera por arriba también salta
+    const pasos = await p.evaluate(() => {
+      saltarRana({ left: 40, top: 4, width: 58 });
+      const [salto] = document.querySelector('.rana-saltando').getAnimations();
+      return salto.effect.getKeyframes().map(k => k.transform);
+    });
+    cierto(pasos.length > 10 && pasos.every(t => t && !t.includes('NaN')), 'el salto tiene todos sus pasos');
   },
   { hash: '?rana=1' }
 );

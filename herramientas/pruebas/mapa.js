@@ -521,6 +521,20 @@ prueba(
       p.pedidoClima.includes('latitude=40.965&longitude=-5.664'),
       'se pide el del centro, no el de la persona'
     );
+    const lluvias = () =>
+      p.evaluate(() => {
+        let n = 0;
+        const original = PINTAR_CLIMA.lluvia;
+        PINTAR_CLIMA.lluvia = () => n++;
+        pintarLienzoVivo(lienzoCapital);
+        PINTAR_CLIMA.lluvia = original;
+        return n;
+      });
+    igual(await lluvias(), 1, 'se pinta en el lienzo');
+    await p.evaluate(() => abrirTiempo(4));
+    cierto(!(await p.isVisible('.clima-ahora')), 'en «Salamanca en el tiempo», sin cartelito');
+    igual(await lluvias(), 0, 'y sin la lluvia de hoy');
+    await p.evaluate(() => cerrarFicha());
     await p.click('#zc');
     cierto((await texto(p, '#clima-panel')).includes('Open-Meteo'), 'y las capas dicen de dónde sale');
     await p.click('#mvb');
@@ -544,6 +558,19 @@ prueba(
     igual(await p.evaluate(() => clima), null, 'lo de hace horas no vale');
   },
   { rutas: responderClima(0) }
+);
+
+prueba(
+  'El tiempo: la niebla es clara hasta el borde, sin cercos grises',
+  async p => {
+    await hastaQue(() => p.isVisible('.clima-ahora'), 'hay niebla');
+    const [r, g, b, a] = await p.evaluate(() => [
+      ...leerColoresClima(performance.now()).banco.getContext('2d').getImageData(108, 64, 1, 1).data
+    ]);
+    cierto(a > 20 && a < 160, 'cerca del borde es difusa');
+    cierto(Math.min(r, g, b) > 200, `y del color de la niebla: ${[r, g, b]}`);
+  },
+  { hash: '?tiempo=niebla' }
 );
 
 // --- Barrio conquistado (tinta.js) ----------------------------------------------------

@@ -149,8 +149,9 @@ function pintarDehesa(l, ahora, vista, aLienzo) {
     f = Math.min(1.9, Math.max(0.8, Math.sqrt(enteros))),
     { ctx } = l;
   corrosQueCaben(
-    corrosDehesa.map(c => ({ x: (c.x - vista.x) * s, y: (c.y - vista.y) * s, animal: c.animal }))
-  ).forEach(({ x, y, animal }, i) => {
+    // i, el suyo de siempre: si dependiera de cuántos caben, los animales saltarían de sitio al acercar el mapa
+    corrosDehesa.map((c, i) => ({ x: (c.x - vista.x) * s, y: (c.y - vista.y) * s, animal: c.animal, i }))
+  ).forEach(({ x, y, animal, i }) => {
     if (x < -50 || y < -50 || x > l.ancho + 50 || y > l.alto + 50) return;
     ctx.save();
     ctx.translate(x, y);

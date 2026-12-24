@@ -85,7 +85,7 @@ function saltarRana(caja) {
   const rana = crear('div', 'rana-saltando', dibujoRana(true)),
     lado = caja.left + caja.width / 2 < innerWidth / 2 ? 1 : -1,
     lejos = Math.min(230, innerWidth * 0.45) * lado,
-    alto = Math.min(230, caja.top - 20),
+    alto = Math.max(20, Math.min(230, caja.top - 20)), // con la foto casi fuera, un salto corto
     PASOS = 16;
   Object.assign(rana.style, { left: caja.left + 'px', top: caja.top + 'px', width: caja.width + 'px' });
   document.body.append(rana);

@@ -95,8 +95,8 @@ function bloqueCielo() {
     elegir(null);
   } else {
     const vigia = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
+      entradas => {
+        if (!entradas.some(e => e.isIntersecting)) return;
         vigia.disconnect();
         encender(0);
       },

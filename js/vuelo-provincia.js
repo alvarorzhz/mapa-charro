@@ -29,6 +29,8 @@ function origenDelVuelo({ aLienzo, vista }) {
   return dentro((x - vista.x) / vista.w, ancho) + ' ' + dentro((y - vista.y) / vista.h, alto);
 }
 
+let vueloActual = null; // la transición del último vuelo
+const CLASES_VUELO = ['vuelo-provincia', 'vuelo-sube', 'vuelo-baja'];
 // Lo llaman los botones «Capital» y «Provincia» (vistas.js)
 function volarA(pestana) {
   const sube = pestana == 'prov',
@@ -39,6 +41,7 @@ function volarA(pestana) {
   if (yaEsta || enJuego || movimientoReducido()) return conTransicion(() => cambiarPestana(pestana));
   const enMovil = !esEscritorio() && !!document.startViewTransition && estadoApp.pestana != 'list';
   if (enMovil) {
+    raiz.classList.remove(...CLASES_VUELO);
     raiz.classList.add('vuelo-provincia', sube ? 'vuelo-sube' : 'vuelo-baja');
     if (!sube) raiz.style.setProperty('--vuelo-origen', origenDelVuelo(vistaProvincia));
   }
@@ -52,6 +55,8 @@ function volarA(pestana) {
   };
   conTransicion(cambio);
   if (!enMovil) return;
-  const quitar = () => raiz.classList.remove('vuelo-provincia', 'vuelo-sube', 'vuelo-baja');
-  transicionActual.finished.then(quitar, quitar);
+  // Si se vuelve a pulsar a medio vuelo, este acaba al empezar el otro: las clases ya son del otro
+  const este = (vueloActual = transicionActual),
+    quitar = () => vueloActual == este && raiz.classList.remove(...CLASES_VUELO);
+  este.finished.then(quitar, quitar);
 }
