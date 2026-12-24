@@ -24,7 +24,12 @@ const LOGICA = [
   'js/boton-charro.js',
   'js/vista-previa.js',
   'js/pueblos.js',
-  'js/mapa-vivo.js'
+  'js/mapa-vivo.js',
+  'js/tinta.js',
+  'js/rana.js',
+  'js/ruta-animada.js',
+  'js/luz-dia.js',
+  'js/clima.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -47,6 +52,7 @@ function cargarApp() {
     addEventListener() {},
     setTimeout,
     clearTimeout,
+    setInterval() {},
     performance,
     ResizeObserver: cualquiera(),
     IntersectionObserver: cualquiera()
@@ -716,6 +722,90 @@ prueba('Mapa vivo: las cigüeñas cruzan de lado a lado y miran hacia donde van'
     const { alas } = posicionCiguena(ida, 1, t);
     cierto(alas >= 0.44 && alas <= 1, 'las alas, entre batidas y abiertas');
   }
+});
+
+// --- Luz del día y tiempo que hace (luz-dia.js, clima.js) -------------------------
+prueba('Luz del día: dorada con el sol bajo, oscura de noche y con farolas', app => {
+  const luzDelDia = app('luzDelDia');
+  igual(luzDelDia(40), { dorado: 0, noche: 0, farolas: false }, 'a mediodía, nada');
+  igual(luzDelDia(1), { dorado: 1, noche: 0, farolas: false }, 'al ponerse, dorada');
+  igual(luzDelDia(-14), { dorado: 0, noche: 1, farolas: true }, 'de noche, oscura y con farolas');
+  const { dorado, noche } = luzDelDia(-4);
+  cierto(dorado > 0 && dorado < 1 && noche > 0 && noche < 1, 'en el crepúsculo, un poco de cada');
+});
+prueba('Luz del día: las farolas van seguidas por la calle y no se repiten', app => {
+  const sitiosFarolas = app('sitiosFarolas'),
+    calle = [
+      [0, 0],
+      [4, 0],
+      [10, 0]
+    ];
+  igual(
+    sitiosFarolas([calle], 2).map(q => q[0]),
+    [0, 2, 4, 6, 8],
+    'cada 2, también al pasar de un tramo a otro'
+  );
+  igual(sitiosFarolas([calle, calle], 2).length, 5, 'dos caminos por la misma calle, una vez');
+});
+prueba('El tiempo: se entiende lo que responde Open-Meteo y lo demás se descarta', app => {
+  const leerClima = app('leerClima'),
+    clima = (weather_code, wind_direction_10m) =>
+      leerClima({ weather_code, temperature_2m: -0.3, wind_speed_10m: 20, wind_direction_10m });
+  igual(clima(63, 270), { texto: 'lluvia', tipo: 'lluvia', fuerza: 0.75, grados: 0, inclina: 0.5 }, 'lluvia');
+  cierto(clima(63, 90).inclina < 0, 'con viento del este, cae hacia la izquierda');
+  igual(clima(45, 0).tipo, 'niebla', 'niebla');
+  igual(clima(2, 0).tipo, '', 'con nubes no se dibuja nada');
+  igual(
+    [undefined, {}, { weather_code: 1234, temperature_2m: 3 }, { weather_code: 61 }].map(leerClima),
+    [null, null, null, null],
+    'raro'
+  );
+});
+
+// --- Rutas que se dibujan, tinta y rana (ruta-animada.js, tinta.js, rana.js) ----------
+prueba('Rutas animadas: cada tramo a su tiempo, con descanso en las paradas', app => {
+  const [planDeRuta, momentoDeRuta] = [app('planDeRuta'), app('momentoDeRuta')],
+    plan = planDeRuta([100, 300], 4000);
+  igual(plan.tramos[0], { desde: 0, hasta: 1000 }, 'el corto, la cuarta parte');
+  igual(momentoDeRuta(plan, 500), { tramo: 0, k: 0.5 }, 'a mitad del primero');
+  igual(momentoDeRuta(plan, 1100), { tramo: 0, k: 1 }, 'descansando en la parada');
+  igual(momentoDeRuta(plan, plan.dura + 5000), { tramo: 1, k: 1 }, 'al final');
+});
+prueba('Rutas animadas: el camino se corta por donde va el caminante', app => {
+  const [medirCamino, cortarCamino] = [app('medirCamino'), app('cortarCamino')],
+    c = medirCamino([
+      [0, 0],
+      [10, 0],
+      [10, 10],
+      [10, 10]
+    ]);
+  igual(cortarCamino(c, 0.75).en, [10, 5], 'tres cuartas partes');
+  igual(cortarCamino(c, 0.25).P.length, 2, 'solo los puntos andados');
+  igual(cortarCamino(c, 1).en, [10, 10], 'entero');
+  igual(cortarCamino(c, 0).en, [0, 0], 'y al empezar');
+});
+prueba('Tinta: al acabar cubre la zona entera', app => {
+  const trazoTinta = app('trazoTinta');
+  for (const fases of [
+    [0, 0, 0],
+    [1, 2, 3],
+    [4, 0.5, 5]
+  ]) {
+    // Los puntos de control de la mancha (sin las gotas)
+    const mancha = trazoTinta([50, 50], 20, 1, fases).split('Z')[0],
+      puntos = [...mancha.matchAll(/[MQ ]?(-?[\d.]+) (-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
+    cierto(puntos.length > 40 && puntos.every(q => Math.hypot(q[0] - 50, q[1] - 50) > 19.8), 'llega a todo');
+  }
+});
+prueba('Rana: en una de cada cinco fotos, y cada día en otras', app => {
+  const ranaEnFoto = app('ranaEnFoto'),
+    fotos = Array.from({ length: 1000 }, (_, i) => `img/foto-${i}.jpg`),
+    con = dia => fotos.filter(f => ranaEnFoto(f, dia));
+  const hoy = con('2026-12-24'),
+    manana = con('2026-12-25');
+  cierto(hoy.length > 140 && hoy.length < 260, 'unas 200 de 1000: ' + hoy.length);
+  igual(con('2026-12-24'), hoy, 'el mismo día, las mismas');
+  cierto(manana.filter(f => hoy.includes(f)).length < 90, 'al día siguiente, otras');
 });
 
 // --- Ejecución ----------------------------------------------------------------

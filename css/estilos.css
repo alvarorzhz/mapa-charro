@@ -188,6 +188,19 @@
   --error-borde: #a8221c;
   --agua-luz: #fdf6e3;
   --nieve: #ffffff;
+  --lluvia: #2f5670;
+  --lluvia-noche: #a9cbe0;
+  --niebla: #f3eee2;
+  --luz-dorada: #ff9a2e;
+  --luz-noche: #14204a;
+  --farola: #ffd27a;
+  --farola-foco: #fff3cf;
+  --rana: #6f9a3c;
+  --rana-borde: #2f4a17;
+  --rana-ojo: #f6e7a8;
+  --muneco: #2b1d10;
+  --muneco-cara: #e9b98c;
+  --muneco-baston: #7a5226;
   --tiempo-nueva: #e3a72f;
   --tiempo-ya: #c48f55;
   --tiempo-nueva-texto: #2b1d08;
@@ -7310,4 +7323,231 @@ body.tiempo .z {
   transition:
     fill 0.7s ease,
     fill-opacity 0.7s ease;
+}
+/* Luz del día (luz-dia.js): velos debajo de los nombres y las marcas, y las farolas de la capital */
+.luz-dia {
+  pointer-events: none;
+}
+.luz-dorada,
+.luz-noche {
+  opacity: 0;
+  transition: opacity 2.6s ease;
+}
+.luz-dorada {
+  fill: var(--luz-dorada);
+  fill-opacity: 0.34;
+}
+.luz-noche {
+  fill: var(--luz-noche);
+  fill-opacity: 0.48;
+}
+.farolas path {
+  fill: none;
+  stroke-linecap: round;
+}
+.farolas .halo {
+  stroke: var(--farola);
+  stroke-opacity: 0.26;
+  stroke-width: calc(var(--foco, 2px) * 4);
+}
+.farolas .foco {
+  stroke: var(--farola-foco);
+  stroke-width: var(--foco, 2px);
+}
+.farolas .tanda,
+.plaza-encendida {
+  opacity: 0;
+}
+.farolas stop {
+  stop-color: var(--farola);
+}
+.farolas.encendidas .tanda {
+  opacity: 1;
+  transition: opacity 0.7s ease calc(0.9s + var(--i) * 0.28s);
+}
+.farolas.encendidas .plaza-encendida {
+  opacity: 1;
+  transition: opacity 1.2s ease 0.5s;
+}
+body.tiempo .luz-dia,
+.con-velas .luz-dia {
+  display: none;
+}
+/* El tiempo que hace en Salamanca (clima.js) */
+.clima-ahora {
+  position: absolute;
+  left: 8px;
+  top: 52px;
+  z-index: var(--capa-mapa-detalle);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 3px 10px 3px 7px;
+  font-size: var(--letra-pequena);
+  line-height: 1.4;
+  border-radius: var(--radio-pastilla);
+  background: color-mix(in srgb, var(--tarjeta) 88%, transparent);
+  pointer-events: none;
+}
+.clima-ahora[hidden] {
+  display: none;
+}
+.clima-panel {
+  margin: 8px 0 0;
+  font-size: var(--letra-pequena);
+}
+/* Barrio conquistado (tinta.js) */
+.tinta {
+  pointer-events: none;
+}
+.tinta-mancha {
+  fill: var(--vitor);
+  stroke: var(--tinta);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.mw.fondo-real .tinta-mancha {
+  fill-opacity: 0.42;
+}
+body.con-ruta .tinta-mancha {
+  fill-opacity: 0.35;
+}
+body.tiempo .tinta {
+  display: none;
+}
+/* Quien recorre las rutas: el caminante y el coche (ruta-animada.js) */
+.caminante,
+.coche-ruta {
+  pointer-events: none;
+}
+.caminante .sombra,
+.coche-ruta .sombra {
+  fill: var(--noche-velo);
+  opacity: 0.3;
+}
+.caminante path,
+.caminante circle,
+.coche-ruta path,
+.coche-ruta circle {
+  stroke: var(--sobre-color);
+  stroke-width: 1.1;
+  paint-order: stroke;
+}
+.caminante .pierna,
+.caminante .baston {
+  fill: none;
+  stroke: var(--muneco);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.caminante .baston {
+  stroke: var(--muneco-baston);
+  stroke-width: 1.5;
+}
+.caminante .chaqueta,
+.caminante .sombrero {
+  fill: var(--muneco);
+}
+.caminante .faja,
+.coche-ruta .carroceria {
+  fill: var(--vitor);
+}
+.caminante .faja {
+  stroke: none;
+}
+.caminante .cara {
+  fill: var(--muneco-cara);
+}
+.coche-ruta .luna {
+  fill: var(--sobre-color);
+  stroke: none;
+}
+.coche-ruta .rueda {
+  fill: var(--muneco);
+}
+.rtn > *,
+.rpn > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* La rana de las fotos (rana.js): asoma por el borde de abajo, y el recuadro la recorta */
+.rana-hueco {
+  position: relative;
+  height: 0;
+}
+#ph[hidden] + .rana-hueco {
+  display: none;
+}
+.rana-boton,
+.rana-boton:hover {
+  position: absolute;
+  bottom: 0;
+  width: 58px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+.rana {
+  display: block;
+  width: 100%;
+}
+.rana-boton .rana {
+  transform: translateY(12px);
+  animation: rana-asoma 4.2s var(--muelle) backwards;
+}
+.rana-cuerpo {
+  fill: var(--rana);
+  stroke: var(--rana-borde);
+  stroke-width: 2;
+}
+.rana-ojo {
+  fill: var(--rana-ojo);
+}
+.rana-pupila {
+  fill: var(--rana-borde);
+}
+.rana-boca,
+.rana-pata {
+  fill: none;
+  stroke: var(--rana-borde);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.rana-saltando .rana-pata {
+  stroke: var(--rana);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.rana-saltando {
+  position: fixed;
+  z-index: var(--capa-flotante);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+/* Primero solo los ojos, se esconde, y luego la cabeza */
+@keyframes rana-asoma {
+  0%,
+  8% {
+    transform: translateY(48px);
+  }
+  24%,
+  46% {
+    transform: translateY(29px);
+  }
+  60%,
+  70% {
+    transform: translateY(48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rana-boton .rana {
+    animation: none;
+  }
 }

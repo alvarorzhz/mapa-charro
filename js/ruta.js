@@ -74,6 +74,7 @@ function colocarRuta(u) {
 }
 
 function activarRuta(si, k = rutaElegida) {
+  pararRutaAnimada(); // ruta-animada.js
   rutaActiva = si;
   rutaElegida = k;
   capaRuta.style.display = si ? '' : 'none';
@@ -93,14 +94,16 @@ function encuadrarRuta(r = rutaActual()) {
     xs = ps.map(p => p[0]),
     ys = ps.map(p => p[1]),
     AR = proporcionMapa(),
+    // En el móvil la ficha tapa la parte de abajo del mapa: la ruta tiene que caber en lo que queda a la vista
+    aLaVista = esEscritorio() || !tamMapa.h ? 1 : Math.min(1, mapaVisiblePx() / tamMapa.h),
     ancho = Math.max(
       ANCHO_MINIMO * 1.2,
-      Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) / AR) * 1.35
+      Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...ys) - Math.min(...ys)) / AR / aLaVista) * 1.35
     );
   vistaMapa.w = ancho;
   vistaMapa.h = ancho * AR;
   vistaMapa.x = (Math.min(...xs) + Math.max(...xs)) / 2 - vistaMapa.w / 2;
-  vistaMapa.y = (Math.min(...ys) + Math.max(...ys)) / 2 - vistaMapa.h / 2;
+  vistaMapa.y = (Math.min(...ys) + Math.max(...ys)) / 2 - (vistaMapa.h * aLaVista) / 2;
 }
 
 // Deja la ficha lista para un contenido propio (ni zona ni monumento)
@@ -389,6 +392,7 @@ function abrirRuta(k = rutaElegida) {
   encuadrarRuta(r);
   seguirRuta(r.id);
   mostrarFicha();
+  animarRutaAPie(); // ruta-animada.js
   enlaceFicha(hashRuta(r), r.nombre);
 }
 
@@ -396,8 +400,9 @@ function abrirRuta(k = rutaElegida) {
 function abrirParada(i, k = rutaElegida) {
   activarRuta(true, k);
   const d = datosParada(rutaActual().paradas[i]);
-  if (d.monumento) return abrirMonumento(d.id, i);
-  abrirSitio(d, i);
+  if (d.monumento) abrirMonumento(d.id, i);
+  else abrirSitio(d, i);
+  animarRutaAPie(i); // llega andando desde la anterior
 }
 
 // Ficha de un sitio propio de una ruta (un mural, un bar…)

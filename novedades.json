@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.51.0",
+    "fecha": "2026-12-24",
+    "titulo": "La luz, la lluvia y una rana",
+    "usuario": [
+      "El mapa tiene la luz de cada hora: se dora al atardecer y, de noche, se encienden las farolas desde la Plaza Mayor.",
+      "Si llueve, nieva o hay niebla en Salamanca, también en el mapa de la capital.",
+      "Las rutas se dibujan solas: un caminante recorre las de la ciudad, y un coche, las de la provincia.",
+      "Al marcar «He estado», el rojo se extiende por el barrio o el pueblo como tinta.",
+      "Busca la rana: algunos días asoma en las fotos. Si la tocas, salta."
+    ],
+    "tecnico": [
+      "js/luz-dia.js (velos SVG y farolas según la altura del sol), js/clima.js (Open-Meteo, con las coordenadas fijas del centro; CSP y privacidad.html al día), js/ruta-animada.js, js/tinta.js y js/rana.js.",
+      "La luz y el tiempo van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para verlo cualquier día: ?luz=, ?tiempo= y ?rana=1.",
+      "encuadrarRuta deja la ruta entera por encima de la ficha en el móvil."
+    ]
+  },
+  {
     "version": "2.50.0",
     "fecha": "2026-12-24",
     "titulo": "El mapa cobra vida",
@@ -111,18 +128,6 @@
     ],
     "tecnico": [
       "js/datos/pueblos.js: 38 fichas nuevas (cur, mon cuando hay monumento con datos, fuente es.wikipedia). Sin ficha por falta de fuentes: Navarredonda de la Rinconada y Puebla de Azaba. Sin fotos todavía: la API de Commons está dando 429 casi siempre."
-    ]
-  },
-  {
-    "version": "2.45.0",
-    "fecha": "2026-12-15",
-    "titulo": "Treinta y nueve pueblos más",
-    "usuario": [
-      "39 pueblos nuevos con ficha (ya son 256): El Tejado, donde nació el hombre más viejo del mundo en 2013 y está el cerro del Berrueco; Pedrosillo el Ralo, que da nombre al garbanzo pedrosillano; Sepulcro-Hilario y el barro que doraba los cencerros; Villares de Yeltes y su castillo con menhir; Saldeana y el mirador del Fraile y la Monja; Pinedas y su callejita en túnel, y muchos más."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 39 fichas nuevas (cur, mon cuando hay monumento con datos, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión (la API de Commons responde 429 casi siempre).",
-      "Zamarra se queda sin ficha: su artículo no da para tres curiosidades. Se dejó fuera la leyenda de «La Migá» de Abusejo por ser solo una anécdota sin contexto."
     ]
   }
 ]

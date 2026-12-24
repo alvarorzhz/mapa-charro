@@ -1,6 +1,16 @@
 // Pruebas · Mapa de la capital: carga, gestos, zoom, avenidas, calles reales de fondo, capas, filtros y «Estoy aquí».
 // Se pasan desde herramientas/pruebas.js (PRUEBAS_ZONA=mapa pasa solo estas).
-const { prueba, igual, cierto, texto, fichaAbierta, mapLibreFalso, llegaA, hastaQue } = require('./comun');
+const {
+  prueba,
+  igual,
+  cierto,
+  texto,
+  fichaAbierta,
+  mapLibreFalso,
+  llegaA,
+  hastaQue,
+  sinTransiciones
+} = require('./comun');
 
 prueba('Carga el mapa', async p => {
   igual(
@@ -464,3 +474,97 @@ prueba(
     }
   }
 );
+
+// --- Luz del día y tiempo que hace (luz-dia.js, clima.js) -------------------------
+const opacidad = (p, clase) => p.$eval('#m .' + clase, e => +e.style.opacity);
+prueba(
+  'Luz del día: de noche el mapa se oscurece y se encienden las farolas',
+  async p => {
+    await hastaQue(() => p.$('.farolas.encendidas'), 'farolas encendidas');
+    igual(await opacidad(p, 'luz-noche'), 1, 'con el velo de la noche');
+    igual(await opacidad(p, 'luz-dorada'), 0, 'sin luz dorada');
+    cierto((await p.$eval('.farolas .foco', e => e.getAttribute('d'))).split('M').length > 20, 'hay farolas');
+    await p.evaluate(() => abrirTiempo(5));
+    cierto(!(await p.isVisible('.luz-dia')), 'en «Salamanca en el tiempo» no sale');
+    await p.evaluate(() => {
+      cerrarFicha();
+      ponerMapaVivo(false);
+    });
+    igual(await opacidad(p, 'luz-noche'), 0, 'sin mapa vivo, el mapa de siempre');
+    cierto(!(await p.$('.farolas.encendidas')), 'y las farolas, apagadas');
+  },
+  { hash: '?luz=noche' }
+);
+prueba('Luz del día: de día no hay velo ni se dibujan las farolas', async p => {
+  await hastaQue(() => p.evaluate(() => luzPuesta), 'puesta');
+  igual([await opacidad(p, 'luz-noche'), await opacidad(p, 'luz-dorada')], [0, 0], 'sin velos');
+  cierto(!(await p.$('.farolas path')), 'sin farolas');
+});
+
+const responderClima = codigo => p =>
+  p.route(/^https:\/\/api\.open-meteo\.com\//, r => {
+    p.pedidoClima = r.request().url();
+    r.fulfill({
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({
+        current: { weather_code: codigo, temperature_2m: 8.4, wind_speed_10m: 10, wind_direction_10m: 250 }
+      })
+    });
+  });
+prueba(
+  'El tiempo: si llueve en Salamanca, llueve en el mapa',
+  async p => {
+    await hastaQue(() => p.isVisible('.clima-ahora'), 'sale el cartelito');
+    igual(await texto(p, '.clima-ahora'), 'Llueve · 8°', 'con los grados');
+    cierto(
+      p.pedidoClima.includes('latitude=40.965&longitude=-5.664'),
+      'se pide el del centro, no el de la persona'
+    );
+    await p.click('#zc');
+    cierto((await texto(p, '#clima-panel')).includes('Open-Meteo'), 'y las capas dicen de dónde sale');
+    await p.click('#mvb');
+    cierto(!(await p.isVisible('.clima-ahora')), 'con el mapa vivo apagado, no');
+  },
+  { rutas: responderClima(63) }
+);
+prueba(
+  'El tiempo: con el cielo despejado no se dibuja nada, y sin conexión tampoco',
+  async p => {
+    await hastaQue(() => p.evaluate(() => clima && clima.texto == 'despejado'), 'llega');
+    cierto(!(await p.isVisible('.clima-ahora')), 'sin cartelito');
+    await p.evaluate(() => {
+      localStorage.setItem(
+        CLAVE_CLIMA,
+        JSON.stringify({ t: Date.now() - CLIMA_CADUCA - 1, actual: { weather_code: 63, temperature_2m: 5 } })
+      );
+      climaPedido = Date.now();
+      return pedirClima();
+    });
+    igual(await p.evaluate(() => clima), null, 'lo de hace horas no vale');
+  },
+  { rutas: responderClima(0) }
+);
+
+// --- Barrio conquistado (tinta.js) ----------------------------------------------------
+prueba('Barrio conquistado: la tinta se extiende por la zona y luego queda su color', async p => {
+  await p.evaluate(() => {
+    abrirFicha('centro');
+    marcarZona('centro', 'v');
+  });
+  cierto(await p.$('.tinta .tinta-mancha'), 'sale la mancha');
+  await hastaQue(async () => !(await p.$('.tinta')), 'y al acabar se quita');
+  igual(await p.evaluate(() => buscarZona('centro').e.getAttribute('style') || ''), '', 'sin estilos a mano');
+  await sinTransiciones(p);
+  igual(
+    await p.evaluate(() => getComputedStyle(buscarZona('centro').e).fill),
+    'rgb(168, 34, 28)',
+    'la zona, en rojo vítor'
+  );
+  // Quitar la marca a medias la para
+  await p.evaluate(() => {
+    marcarZona('univ', 'v');
+    marcarZona('univ', 'v');
+  });
+  await hastaQue(async () => !(await p.$('.tinta')), 'sin mancha si se quita la marca');
+});

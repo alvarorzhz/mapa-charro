@@ -629,6 +629,11 @@ function actualizarProvincia() {
   const capitalPisada = zonas.some(z => z.g < 5 && estadoApp.progreso.z[z.id] == 'v');
   vistaProvincia.caminos.forEach((p, m) => {
     const marca = marcaDeMunicipio(m, capitalPisada);
+    // El elegido, al marcarlo, se llena de tinta (tinta.js)
+    if (marca == 'v' && m == puebloSeleccionado && !p.classList.contains('v')) {
+      const c = p.getBBox();
+      extenderTinta(p, [c.x + c.width / 2, c.y + c.height / 2], () => estadoMunicipio(m) == 'v');
+    }
     p.setAttribute('class', 'pmm' + (marca ? ' ' + marca : '') + (m == puebloSeleccionado ? ' sel' : ''));
   });
   const pueblosPisados = pueblos.filter(m => estadoMunicipio(m) == 'v').length,

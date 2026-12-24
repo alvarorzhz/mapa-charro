@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.45.0",
+    "fecha": "2026-12-15",
+    "titulo": "Treinta y nueve pueblos más",
+    "usuario": [
+      "39 pueblos nuevos con ficha (ya son 256): El Tejado, donde nació el hombre más viejo del mundo en 2013 y está el cerro del Berrueco; Pedrosillo el Ralo, que da nombre al garbanzo pedrosillano; Sepulcro-Hilario y el barro que doraba los cencerros; Villares de Yeltes y su castillo con menhir; Saldeana y el mirador del Fraile y la Monja; Pinedas y su callejita en túnel, y muchos más."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 39 fichas nuevas (cur, mon cuando hay monumento con datos, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión (la API de Commons responde 429 casi siempre).",
+      "Zamarra se queda sin ficha: su artículo no da para tres curiosidades. Se dejó fuera la leyenda de «La Migá» de Abusejo por ser solo una anécdota sin contexto."
+    ]
+  },
+  {
     "version": "2.44.0",
     "fecha": "2026-12-15",
     "titulo": "Setenta y siete pueblos más",

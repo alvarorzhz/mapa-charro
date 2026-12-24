@@ -1,7 +1,8 @@
 // Mapa vivo: el Tormes corre, de vez en cuando cruzan cigüeñas y, en invierno, nieva en las sierras de la
 // provincia. Se pinta en un lienzo (canvas) transparente encima de cada mapa, que no recibe toques, para no
 // redibujar el SVG en cada fotograma. Se apaga en el panel de capas («Mapa vivo», charro-mapa-vivo = '0'), no se
-// anima con «menos movimiento» y descansa si el mapa no está a la vista o nadie toca nada en un rato.
+// anima con «menos movimiento» y descansa si el mapa no está a la vista o nadie toca nada en un rato. Con el mismo
+// interruptor van la luz del día (luz-dia.js) y el tiempo que hace (clima.js), que se pinta en el lienzo de la capital.
 
 const CLAVE_MAPA_VIVO = 'charro-mapa-vivo';
 const MAPA_VIVO_POR_SEGUNDO = 30, // fotogramas
@@ -214,6 +215,8 @@ function animarMinimapa(svg, encima, vista, aLienzo) {
       };
     });
   }
+  ponerVelosLuz(svg, encima); // luz-dia.js
+  pintarLuz();
   crearLienzoVivo(svg, (l, ahora) => {
     const { ctx } = l,
       s = l.ancho / vista.w,
@@ -295,6 +298,7 @@ function pintarLienzoVivo(l, ahora = performance.now()) {
   l.ctx.clearRect(0, 0, l.ancho, l.alto);
   if (!mapaVivoActivo()) return;
   l.pintar(l, ahora);
+  if (l == lienzoCapital && typeof pintarClima == 'function') pintarClima(l, ahora); // clima.js, que carga después
   pintarVuelo(l, ahora);
 }
 
@@ -343,6 +347,8 @@ function ponerMapaVivo(encender) {
     l.proximo = performance.now() + PRIMER_VUELO;
     pintarLienzoVivo(l);
   });
+  pintarLuz(); // luz-dia.js
+  pedirClima(); // clima.js: lo pone o lo quita
   arrancarMapaVivo();
 }
 marcarInterruptor($('#mvb'), mapaVivo.encendido);

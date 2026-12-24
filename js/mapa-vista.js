@@ -16,6 +16,7 @@ function animarVitor(z) {
     // algunos navegadores bloquean la vibración (dentro de marcos, sin gesto…): no hace falta
   }
   if (movimientoReducido() || !z.e) return;
+  extenderTinta(z.e, [z.x, z.y], () => estadoApp.progreso.z[z.id] == 'v'); // tinta.js
   const u = ultimaEscala || vistaMapa.w / (tamMapa.w || 380),
     g = crearSvg('g', { transform: escalaFija(z.x, z.y, u), class: 'vitor' }, capaVitor);
   crearSvg('circle', { r: 10, class: 'vitor-onda' }, g);
@@ -190,6 +191,7 @@ function recolocarSegunZoom(siempre) {
   if (typeof colocarDesaparecidos == 'function') colocarDesaparecidos(u); // desaparecida.js: fantasmas
   if (typeof colocarEdificios == 'function') colocarEdificios(u); // tiempo-edificios.js: monumentos de cada época
   if (typeof colocarVelas == 'function') colocarVelas(u); // noche.js: velas de las leyendas
+  if (typeof colocarFarolas == 'function') colocarFarolas(u); // luz-dia.js
   // marcaPosicion se declara en ubicacion.js, que carga después: aquí puede no existir aún
   if (typeof marcaPosicion != 'undefined' && marcaPosicion)
     marcaPosicion.m.setAttribute('transform', escalaFija(marcaPosicion.x, marcaPosicion.y, u));
@@ -205,7 +207,7 @@ function recolocarSegunZoom(siempre) {
 //   los escudos de las carreteras y entre sí (los vecinos prueban antes a moverse un poco arriba o abajo),
 //   y los vecinos también se esconden si no caben enteros.
 // Lo que se esconde vuelve al acercar, alejar o mover el mapa.
-const FLOTAN_SOBRE_EL_MAPA = '#vlist, .zb, .leyenda-mini, .rosa-vientos, .credito-fondo-real';
+const FLOTAN_SOBRE_EL_MAPA = '#vlist, .zb, .clima-ahora, .leyenda-mini, .rosa-vientos, .credito-fondo-real';
 const HOLGURA_ROTULOS = 2, // px de aire entre dos rótulos
   RODEO_ROTULOS = 12; // px que se mueve el nombre de un vecino arriba o abajo para no chocar (hasta dos veces)
 let cajasRotulos = []; // [x0, y0, x1, y1] de cada rótulo y pictograma a la vista, en unidades del mapa

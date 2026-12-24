@@ -564,3 +564,51 @@ prueba('Ficha: la foto sale del mapa y las curiosidades entran una a una', async
   });
   await hastaQue(() => p.evaluate(() => !document.querySelector('.foto-volando')), 'sin copia al cerrar');
 });
+
+// --- Rutas que se dibujan (ruta-animada.js) ---------------------------------------
+prueba('Ruta a pie: el camino se dibuja solo con el caminante, y al acabar queda entero', async p => {
+  const caminos = () =>
+    p.evaluate(() =>
+      dibujosRutas[rutaElegida].trazos.map(t => t.trazo.style.display + t.trazo.getAttribute('d'))
+    );
+  await p.evaluate(() => activarRuta(true, 0));
+  const enteros = await caminos();
+  await p.evaluate(() => abrirRuta(0));
+  cierto(await p.$('#caminante .caminante'), 'sale el caminante');
+  cierto(
+    (await caminos()).every(c => c.startsWith('none')),
+    'con el camino por dibujar'
+  );
+  await hastaQue(async () => !(await caminos())[0].startsWith('none'), 'que se va trazando');
+  await p.evaluate(() => pararRutaAnimada());
+  igual(await caminos(), enteros, 'al parar queda entero');
+  cierto(!(await p.$('.caminante')), 'y sin caminante');
+  // De una parada a la siguiente, llega andando con la ruta ya dibujada
+  await p.evaluate(() => abrirParada(2));
+  cierto(await p.$('.caminante'), 'llega andando');
+  igual(await caminos(), enteros, 'con el camino entero');
+  await hastaQue(async () => !(await p.$('.caminante')), 'y se va');
+});
+prueba('Ruta en coche: el coche recorre el mapa de la ficha y no estorba al cambiar de ficha', async p => {
+  await p.evaluate(() => abrirRutaProvincia(0));
+  cierto(await p.$('.mapa-ruta-prov .coche-ruta'), 'sale el coche');
+  await p.evaluate(() => abrirFicha('centro'));
+  await hastaQue(() => p.evaluate(() => !rutaEnMarcha), 'al abrir otra ficha, se para');
+});
+
+// --- La rana de las fotos (rana.js) -------------------------------------------------
+prueba(
+  'Rana: asoma en la foto, salta al tocarla y se cuenta',
+  async p => {
+    await p.evaluate(() => localStorage.removeItem('charro-rana'));
+    await p.evaluate(() => abrirFicha('centro'));
+    await p.waitForSelector('.rana-boton', { state: 'attached' });
+    await p.$eval('.rana-boton', b => b.click());
+    cierto(!(await p.$('.rana-boton')), 'ya no asoma');
+    cierto((await texto(p, '#ts')).includes('¡Croac!'), 'croa');
+    igual(await p.evaluate(() => leerRanas().n), 1, 'y se apunta');
+    await hastaQue(async () => !(await p.$('.rana-saltando')), 'el salto acaba y se recoge');
+    igual(await p.evaluate(() => estadoApp.progreso.f), 0, 'no es la rana del mapa');
+  },
+  { hash: '?rana=1' }
+);

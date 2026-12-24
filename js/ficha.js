@@ -23,6 +23,7 @@ function pintarFoto(id) {
 // foto: [ruta, pie de foto con autor y licencia] (o nada)
 function pintarFotoDe(foto) {
   $('#ph').hidden = $('#pc').hidden = !foto;
+  asomarRana(foto); // rana.js
   if (!foto) return;
   const img = $('#ph');
   // Entra con un fundido al cargar; si es la misma foto que ya estaba, no parpadea
