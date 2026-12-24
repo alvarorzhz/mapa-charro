@@ -244,7 +244,8 @@ function pintarClima(l, ahora) {
     superficie = Math.min(1.6, (l.ancho * l.alto) / (380 * 456)),
     cuantas = Math.round(Math.min(lista.length, lista.length * clima.fuerza * superficie));
   l.ctx.save();
-  l.ctx.globalAlpha = visible * { lluvia: 0.75, nieve: 0.95, niebla: 0.5 }[clima.tipo];
+  // La niebla, tenue: por debajo se tienen que distinguir los barrios
+  l.ctx.globalAlpha = visible * { lluvia: 0.75, nieve: 0.95, niebla: 0.28 }[clima.tipo];
   PINTAR_CLIMA[clima.tipo](l, ahora, cuantas, clima.fuerza, clima.inclina, leerColoresClima(ahora));
   l.ctx.restore();
 }

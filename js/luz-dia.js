@@ -61,7 +61,7 @@ function sitiosFarolas(lineas, separacion = ENTRE_FAROLAS) {
   });
   return farolas;
 }
-const capaLuzCapital = ponerVelosLuz(mapaSvg, $('#rl')),
+const capaLuzCapital = ponerVelosLuz(mapaSvg, $('#lim')),
   capaFarolas = crearSvg('g', { class: 'farolas' }, capaLuzCapital),
   plazaMayor = () => buscarMonumento('plazamayor');
 let brilloPlaza = null; // las farolas se dibujan la primera vez que hacen falta
@@ -124,6 +124,7 @@ function pintarLuz() {
     v.noche.style.opacity = luz.noche.toFixed(3);
   });
   capaFarolas.classList.toggle('encendidas', luz.farolas);
+  mapaSvg.classList.toggle('de-noche', luz.farolas); // los límites entre barrios, en claro (estilos.css)
 }
 setTimeout(() => {
   luzPuesta = true;
