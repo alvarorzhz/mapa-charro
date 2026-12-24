@@ -720,11 +720,18 @@ prueba('Provincia: al marcar un pueblo, la tinta lo llena', async p => {
 });
 
 prueba('De la capital a la provincia: el minimapa sale de la ciudad y se abre entero', async p => {
-  await p.click('#vprov');
-  await hastaQue(() => p.evaluate(() => !!vistaProvincia), 'construida');
-  const ancho = () => p.evaluate(() => vistaProvincia.vista.w);
-  cierto((await ancho()) < 135, 'empieza cerca');
-  await hastaQue(async () => (await ancho()) > 140, 'acaba viéndose entera');
+  // Se apunta lo más cerca que ha estado: desde fuera se puede llegar tarde a mirarlo
+  await p.evaluate(() => {
+    window.masCerca = Infinity;
+    const mirar = () => {
+      if (vistaProvincia) window.masCerca = Math.min(window.masCerca, vistaProvincia.vista.w);
+      requestAnimationFrame(mirar);
+    };
+    mirar();
+  });
+  await pulsarPestana(p, '#vprov');
+  cierto((await p.evaluate(() => window.masCerca)) < 100, 'empieza cerca');
+  cierto((await p.evaluate(() => vistaProvincia.vista.w)) > 140, 'acaba viéndose entera');
   await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
   await pulsarPestana(p, '#vmap');
   igual(await p.evaluate(() => estadoApp.pestana), 'map', 'y vuelve');

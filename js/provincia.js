@@ -382,7 +382,10 @@ function construirMinimapa(contenedor) {
   ajustar();
   // Ir de un encuadre a otro (vuelo-provincia.js); si se toca el mapa por el camino, se queda ahí
   let vuelo = 0;
-  const pararVuelo = () => cancelAnimationFrame(vuelo);
+  const pararVuelo = () => {
+    cancelAnimationFrame(vuelo);
+    vuelo = 0;
+  };
   ['pointerdown', 'wheel'].forEach(que =>
     caja.addEventListener(que, pararVuelo, { capture: true, passive: true })
   );
@@ -393,7 +396,7 @@ function construirMinimapa(contenedor) {
         const t = Math.min(1, Math.max(0, ahora - inicio) / ms);
         Object.assign(vista, encuadreDeVuelo(desde, hasta, t));
         ajustar();
-        if (t < 1) vuelo = requestAnimationFrame(paso);
+        vuelo = t < 1 ? requestAnimationFrame(paso) : 0;
       };
     paso(inicio);
   };
@@ -416,7 +419,7 @@ function construirMinimapa(contenedor) {
     vista.y = cy - vista.h / 2;
     ajustar();
   };
-  return { caminos, encuadrar, resaltar, posicion, vista, volar, aLienzo };
+  return { caminos, encuadrar, resaltar, posicion, vista, volar, volando: () => !!vuelo, aLienzo };
 }
 
 // Lista desplegable por comarcas, con cada municipio y sus pedanías

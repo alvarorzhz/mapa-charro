@@ -56,6 +56,12 @@ const fichaAbierta = p => p.$eval('#sh', e => e.classList.contains('o'));
 const pulsarPestana = async (p, s) => {
   await p.click(s);
   await p.evaluate(() => transicionActual && transicionActual.updateCallbackDone);
+  // Al ir a la provincia el minimapa llega volando (vuelo-provincia.js): hasta que para, nada está en su sitio
+  if (s == '#vprov')
+    await hastaQue(
+      () => p.evaluate(() => !vistaProvincia || !vistaProvincia.volando()),
+      'el minimapa, quieto'
+    );
 };
 
 // MapLibre falso (sin red): apunta el encuadre que le pide la app y cuántas veces se pide. El del mapa en 3D
