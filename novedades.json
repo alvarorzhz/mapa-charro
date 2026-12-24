@@ -1,5 +1,23 @@
 [
   {
+    "version": "2.52.1",
+    "fecha": "2026-12-24",
+    "titulo": "Todo en su sitio",
+    "usuario": [
+      "En «Salamanca en el tiempo» ya no salen la lluvia ni las campanas de hoy.",
+      "La niebla del mapa se ve limpia, sin manchas grises.",
+      "En la provincia, los toros y los cerdos ya no dan saltos al acercar el mapa.",
+      "Si cambias muy rápido entre Capital y Provincia, el vuelo ya no se corta.",
+      "La rana salta siempre, también con la foto casi fuera de la pantalla."
+    ],
+    "tecnico": [
+      "Estabilización de lo publicado el 24 de diciembre (2.47.1 a 2.52.0), sin funciones nuevas.",
+      "pintarLienzoVivo no llama a pintarClima ni a pintarCampanas con body.tiempo; el banco de niebla se colorea con source-in; pintarDehesa usa el índice fijo de cada corro.",
+      "volarA quita sus clases solo si no hay otro vuelo en marcha, conTransicion recoge el rechazo de ready y saltarRana no calcula raíces de números negativos.",
+      "Los IntersectionObserver del mapa vivo y del Cielo miran todas las entradas que llegan juntas."
+    ]
+  },
+  {
     "version": "2.52.0",
     "fecha": "2026-12-24",
     "titulo": "Campanas, toros y un cielo pintado",
@@ -123,17 +141,6 @@
     ],
     "tecnico": [
       "img/pueblo-<id>.jpg: 22 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Autor y licencia salen del wikitexto (action=raw), porque la API de Commons respondía 429. Sin foto clara: Cristóbal, Buenamadre, Pelayos y Cabezabellosa de la Calzada; las demás de la 2.45.0 llegarán en otra versión."
-    ]
-  },
-  {
-    "version": "2.46.1",
-    "fecha": "2026-12-15",
-    "titulo": "Fotos para la segunda tanda de pueblos",
-    "usuario": [
-      "34 de los 38 pueblos que llegaron en la 2.46.0 ya tienen foto: Navacarros con la sierra de Béjar nevada, la iglesia mudéjar de Peñarandilla, el ábside de Coca de Alba, La Peña con su peña y muchas más."
-    ],
-    "tecnico": [
-      "img/pueblo-<id>.jpg: 34 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Bajadas por las páginas HTML de Commons y miniaturas de upload.wikimedia.org, porque la API da 429. Sin foto: Cantaracillo y Tenebrón (solo GFDL), Valsalabroso (falló la descarga) y Pizarral (no hay foto en su artículo)."
     ]
   }
 ]

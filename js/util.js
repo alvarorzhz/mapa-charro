@@ -179,6 +179,7 @@ let transicionActual = null;
 const conTransicion = cambio => {
   if (!document.startViewTransition || movimientoReducido()) return cambio();
   transicionActual = document.startViewTransition(cambio);
+  transicionActual.ready.catch(() => {}); // si otro cambio la corta, el navegador la salta: no es un error
 };
 
 // Alto/ancho del mapa en pantalla

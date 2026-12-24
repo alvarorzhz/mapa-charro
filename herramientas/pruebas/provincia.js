@@ -737,6 +737,29 @@ prueba('De la capital a la provincia: el minimapa sale de la ciudad y se abre en
   igual(await p.evaluate(() => estadoApp.pestana), 'map', 'y vuelve');
   await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
 });
+prueba('De la capital a la provincia: pulsar otra vez a medio vuelo no corta el segundo', async p => {
+  if (p.viewportSize().width >= 900) return; // en escritorio no hay cambio de pantalla
+  await pulsarPestana(p, '#vprov');
+  await hastaQue(
+    () => p.evaluate(() => !document.documentElement.className.includes('vuelo')),
+    'en la provincia'
+  );
+  const clases = await p.evaluate(async () => {
+    window.cortadas = [];
+    addEventListener('unhandledrejection', e => window.cortadas.push(String(e.reason)));
+    $('#vmap').click();
+    await transicionActual.ready;
+    const primera = transicionActual;
+    $('#vprov').click();
+    await primera.finished;
+    await transicionActual.ready;
+    return document.documentElement.className;
+  });
+  igual(clases.trim(), 'vuelo-provincia vuelo-sube', 'el segundo vuelo sigue con lo suyo');
+  await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
+  igual(await p.evaluate(() => estadoApp.pestana), 'prov', 'y acaba donde se pidió');
+  igual(await p.evaluate(() => window.cortadas), [], 'sin errores sueltos');
+});
 prueba('Dehesa: hay corros en el mapa de la provincia', async p => {
   await pulsarPestana(p, '#vprov');
   await hastaQue(() => p.evaluate(() => !!corrosDehesa), 'pintados');
@@ -744,4 +767,20 @@ prueba('Dehesa: hay corros en el mapa de la provincia', async p => {
     await p.evaluate(() => corrosDehesa.every(c => c.x > 0 && c.x < 141 && c.y > 0 && c.y < 107)),
     'dentro de la provincia'
   );
+  // Cada corro va a su paso, quepan los que quepan: si no, al acercar el mapa los animales saltarían de sitio
+  const [fases, suyas] = await p.evaluate(() => {
+    const original = pasoDeAnimal,
+      l = mapaVivo.lienzos.find(q => q.svg.id == 'pm'),
+      vistas = [];
+    window.pasoDeAnimal = (ahora, fase) => (vistas.push(fase.toFixed(2)), original(ahora, fase));
+    pintarDehesa(l, 0, vistaProvincia.vista, vistaProvincia.aLienzo);
+    window.pasoDeAnimal = original;
+    const s = l.ancho / vistaProvincia.vista.w,
+      caben = corrosQueCaben(corrosDehesa.map((c, i) => ({ x: c.x * s, y: c.y * s, animal: c.animal, i })));
+    return [
+      vistas,
+      caben.filter(c => c.animal).flatMap(c => ANIMALES_CORRO.map(a => (a.fase + c.i * 0.19).toFixed(2)))
+    ];
+  });
+  igual(fases, suyas, 'cada uno con su paso');
 });

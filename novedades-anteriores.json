@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.46.1",
+    "fecha": "2026-12-15",
+    "titulo": "Fotos para la segunda tanda de pueblos",
+    "usuario": [
+      "34 de los 38 pueblos que llegaron en la 2.46.0 ya tienen foto: Navacarros con la sierra de Béjar nevada, la iglesia mudéjar de Peñarandilla, el ábside de Coca de Alba, La Peña con su peña y muchas más."
+    ],
+    "tecnico": [
+      "img/pueblo-<id>.jpg: 34 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Bajadas por las páginas HTML de Commons y miniaturas de upload.wikimedia.org, porque la API da 429. Sin foto: Cantaracillo y Tenebrón (solo GFDL), Valsalabroso (falló la descarga) y Pizarral (no hay foto en su artículo)."
+    ]
+  },
+  {
     "version": "2.46.0",
     "fecha": "2026-12-15",
     "titulo": "Treinta y ocho pueblos más",

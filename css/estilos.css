@@ -7404,6 +7404,7 @@ body.tiempo .luz-dia,
   background: color-mix(in srgb, var(--tarjeta) 88%, transparent);
   pointer-events: none;
 }
+body.tiempo .clima-ahora,
 .clima-ahora[hidden] {
   display: none;
 }

@@ -283,8 +283,8 @@ function crearLienzoVivo(svg, pintar) {
     pintarLienzoVivo(l);
     arrancarMapaVivo();
   }).observe(svg);
-  new IntersectionObserver(([e]) => {
-    l.aLaVista = e.isIntersecting;
+  new IntersectionObserver(entradas => {
+    l.aLaVista = entradas[entradas.length - 1].isIntersecting; // si llegan varias juntas, vale la última
     arrancarMapaVivo();
   }).observe(svg);
   return l;
@@ -299,8 +299,11 @@ function pintarLienzoVivo(l, ahora = performance.now()) {
   l.ctx.clearRect(0, 0, l.ancho, l.alto);
   if (!mapaVivoActivo()) return;
   l.pintar(l, ahora);
-  if (l == lienzoCapital && typeof pintarClima == 'function') pintarClima(l, ahora); // clima.js, que carga después
-  if (l == lienzoCapital && typeof pintarCampanas == 'function') pintarCampanas(l, ahora); // campanas.js
+  // El tiempo y las campanas son de hoy: en «Salamanca en el tiempo» no salen
+  if (l == lienzoCapital && !document.body.classList.contains('tiempo')) {
+    if (typeof pintarClima == 'function') pintarClima(l, ahora); // clima.js, que carga después
+    if (typeof pintarCampanas == 'function') pintarCampanas(l, ahora); // campanas.js
+  }
   pintarVuelo(l, ahora);
 }
 

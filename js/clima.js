@@ -156,9 +156,13 @@ function leerColoresClima(ahora) {
       ctx = banco.getContext('2d');
     banco.width = banco.height = 128;
     const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-    g.addColorStop(0, niebla);
-    g.addColorStop(1, 'transparent');
+    // Primero la forma y luego el color: un degradado de la niebla a «transparent» pasa por el gris
+    g.addColorStop(0, 'rgb(0 0 0 / 1)');
+    g.addColorStop(1, 'rgb(0 0 0 / 0)');
     ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = niebla;
     ctx.fillRect(0, 0, 128, 128);
     coloresClima.banco = banco;
   }
