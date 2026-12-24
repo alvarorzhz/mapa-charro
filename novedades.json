@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.52.2",
+    "fecha": "2026-12-24",
+    "titulo": "Cada barrio, con su borde",
+    "usuario": [
+      "De noche, los límites entre barrios se ven claros, también entre los que ya has pisado.",
+      "Las farolas y la niebla del mapa son más suaves.",
+      "La foto de cada ficha aparece en su sitio, sin venir volando desde el mapa."
+    ],
+    "tecnico": [
+      "ponerVelosLuz se inserta antes de #lim (los velos y las farolas tapaban los límites) y #m lleva la clase de-noche, que pinta .lim en claro con halo oscuro en los dos temas.",
+      "Farolas con menos halo y foco, niebla con opacidad 0.28 (antes 0.5) y .lim.linde de 1.4 px.",
+      "Fuera volarFoto, huecoFotoVolando y puntoEnPantalla: queda entrarUnaAUna y el fundido de #ph."
+    ]
+  },
+  {
     "version": "2.52.1",
     "fecha": "2026-12-24",
     "titulo": "Todo en su sitio",
@@ -130,17 +145,6 @@
     ],
     "tecnico": [
       "js/datos/contenido.js: 11 curiosidades nuevas en sanbernardo (+4), pizarrales (+3), capuchinos (+2) y aldeatejada (+2), cada una con su // Fuente (salamancaenelayer, Arquitectura Viva, La Crónica, SALAMANCArtv, El Español, Salamanca Diario, Agronews). Parroquia de San Juan de Mata situada en San Bernardo con Nominatim."
-    ]
-  },
-  {
-    "version": "2.46.2",
-    "fecha": "2026-12-15",
-    "titulo": "Fotos para veintidós pueblos más",
-    "usuario": [
-      "22 de los pueblos que llegaron en la 2.45.0 ya tienen foto: el castillo de Villares de Yeltes, el puente de Resbala en Saldeana, la ermita de Pedrosillo el Ralo, la iglesia amarilla de La Maya y muchas más."
-    ],
-    "tecnico": [
-      "img/pueblo-<id>.jpg: 22 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Autor y licencia salen del wikitexto (action=raw), porque la API de Commons respondía 429. Sin foto clara: Cristóbal, Buenamadre, Pelayos y Cabezabellosa de la Calzada; las demás de la 2.45.0 llegarán en otra versión."
     ]
   }
 ]

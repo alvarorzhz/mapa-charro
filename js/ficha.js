@@ -378,7 +378,7 @@ function abrirFicha(id) {
   }
   pintarBotonesFicha();
   mostrarFicha();
-  animarEntradaFicha(() => (id == 'resto' ? null : puntoEnPantalla(mapaSvg, z.x, z.y))); // ficha-entrada.js
+  entrarUnaAUna(); // ficha-entrada.js
   enlaceFicha(id, z.n);
 }
 
