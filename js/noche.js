@@ -40,6 +40,7 @@ LEYENDAS_NOCHE.forEach(l => {
 function pintarVelas() {
   const ver = !!leyendaNocheAbierta || listaNocheAbierta;
   capaNoche.style.display = ver ? '' : 'none';
+  mapaSvg.classList.toggle('con-velas', ver); // sin la luz del día (luz-dia.js): ya lleva su velo
   if (!ver) return;
   capaNoche.classList.toggle('de-dia', !estadoNoche().noche);
   LEYENDAS_NOCHE.forEach(l => {

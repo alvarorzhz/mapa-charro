@@ -707,3 +707,14 @@ prueba('Provincia: nieve en las sierras solo en invierno', async p => {
   cierto((await p.$$('#pm .nieve path')).length > 5, 'en enero, las cumbres en blanco');
   igual((await p.$$('.pmw .lienzo-vivo')).length, 1, 'con su lienzo para los copos y las cigüeñas');
 });
+
+prueba('Provincia: al marcar un pueblo, la tinta lo llena', async p => {
+  await p.evaluate(() => {
+    cambiarPestana('prov');
+    seleccionarPueblo(PROVINCIA.m.find(m => m.n == 'Ledesma'));
+    document.querySelector('#psb .q').click();
+  });
+  cierto(await p.$('#pm .tinta'), 'sale la mancha');
+  await hastaQue(async () => !(await p.$('#pm .tinta')), 'y se quita al acabar');
+  cierto(await p.$('#pm .pmm.v'), 'el pueblo queda marcado');
+});

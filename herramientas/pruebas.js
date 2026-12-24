@@ -114,6 +114,13 @@ async function pasarPrueba(navegador, url, [ancho, alto], { fn, opciones }) {
     });
   // Un día especial (fiestas.js) pondría su aviso arriba: apagados salvo en su prueba
   if (!opciones.conFiestas) await p.addInitScript(() => localStorage.setItem('charro-fiestas', '0'));
+  // La luz del mapa depende de la hora (luz-dia.js), la rana del día (rana.js) y el tiempo, de otra web (clima.js):
+  // de día, sin rana y sin respuesta, salvo en sus pruebas
+  await p.addInitScript(() => {
+    localStorage.setItem('charro-luz', 'dia');
+    localStorage.setItem('charro-rana', '0');
+  });
+  await p.route('https://api.open-meteo.com/**', r => r.abort());
   if (opciones.antes) await p.addInitScript(opciones.antes);
   if (opciones.rutas) await opciones.rutas(p);
   try {

@@ -78,11 +78,18 @@ function mapaRutaProvincia(r, sel = -1) {
     crearSvg('g', { class: 'pmv', 'aria-hidden': 'true' }, sv),
     aLienzoProvincia
   )(escala * 0.85);
+  sv.dibujo = { lineas: [], numeros: [], escala }; // para animarRutaEnCoche (ruta-animada.js)
   tramos.forEach((t, i) => {
     const d = linea(t.p),
       actual = sel >= 0 && (i == sel || i == sel + 1);
-    crearSvg('path', { d, class: 'rpb', 'vector-effect': 'non-scaling-stroke' }, sv);
-    crearSvg('path', { d, class: 'rpr' + (actual ? ' act' : ''), 'vector-effect': 'non-scaling-stroke' }, sv);
+    sv.dibujo.lineas.push([
+      crearSvg('path', { d, class: 'rpb', 'vector-effect': 'non-scaling-stroke' }, sv),
+      crearSvg(
+        'path',
+        { d, class: 'rpr' + (actual ? ' act' : ''), 'vector-effect': 'non-scaling-stroke' },
+        sv
+      )
+    ]);
   });
   const [sx, sy] = aLienzoProvincia([SALIDA_PROVINCIA.la, SALIDA_PROVINCIA.lo]);
   const salida = crearSvg('g', { class: 'rps', transform: `translate(${sx} ${sy}) scale(${escala})` }, sv);
@@ -114,6 +121,7 @@ function mapaRutaProvincia(r, sel = -1) {
       ? grupo[0] + 1 + '–' + (grupo[grupo.length - 1] + 1)
       : grupo[0] + 1;
     crearSvg('title', {}, g).textContent = grupo.map(i => r.paradas[i].n).join(', ');
+    grupo.forEach(i => (sv.dibujo.numeros[i] = g));
     // Pulsar abre la parada (en un grupo, la elegida si está dentro; si no, la primera)
     g.onclick = () => abrirParadaProvincia(grupo.includes(sel) ? sel : grupo[0], RUTAS_PROVINCIA.indexOf(r));
   });
@@ -138,7 +146,7 @@ function abrirRutaProvincia(k = rutaProvinciaAbierta) {
       ].filter(([, valor]) => valor)
     )
   );
-  caja.appendChild(mapaRutaProvincia(r));
+  const mapa = caja.appendChild(mapaRutaProvincia(r));
   if (r.epoca)
     caja.appendChild(crear('p', 'mu', 'Mejor época: ' + r.epoca.replace(/^./, c => c.toLowerCase())));
   const lista = crear('ol', 'paradas');
@@ -172,6 +180,7 @@ function abrirRutaProvincia(k = rutaProvinciaAbierta) {
   seguirRuta(r.id);
   estadoApp.fichaAlta = true; // lleva su propio mapa: el de la capital no hace falta
   mostrarFicha();
+  animarRutaEnCoche(r, mapa); // ruta-animada.js
   enlaceFicha(hashRutaProvincia(r), r.nombre);
 }
 
@@ -191,7 +200,7 @@ function abrirParadaProvincia(i, k = rutaProvinciaAbierta) {
   );
   caja.appendChild(crear('p', 'curio', p.ver));
   if (p.consejo) caja.appendChild(crear('p', 'consejo', crear('b', '', 'Consejo: '), p.consejo));
-  caja.appendChild(mapaRutaProvincia(r, i));
+  const mapa = caja.appendChild(mapaRutaProvincia(r, i));
   // Anterior / siguiente, con lo que se tarda en coche hasta la siguiente
   const nav = crear('div', 'navruta');
   if (i > 0) {
@@ -251,5 +260,6 @@ function abrirParadaProvincia(i, k = rutaProvinciaAbierta) {
   estadoApp.visitaAbierta = { tipo: 'ru', ruta: r.id, id: p.id, n: p.n }; // «He estado aquí», para los logros
   modoBotonesFicha('visita');
   mostrarFicha();
+  animarRutaEnCoche(r, mapa, i); // llega desde la anterior
   enlaceFicha(hashRutaProvincia(r, i), p.n);
 }
