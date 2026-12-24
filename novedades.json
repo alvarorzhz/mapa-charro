@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.47.1",
+    "fecha": "2026-12-24",
+    "titulo": "Fichas que no se abrían",
+    "usuario": [
+      "Arreglado: 29 pueblos de la última tanda, como El Maíllo, Villaflores, La Calzada de Béjar o Zarapicos, no abrían su ficha al pulsarlos."
+    ],
+    "tecnico": [
+      "js/pueblos.js: `mon.datos` es opcional; sin él, abrirPueblo fallaba.",
+      "Prueba nueva en herramientas/pruebas/provincia.js: abre las 349 fichas."
+    ]
+  },
+  {
     "version": "2.47.0",
     "fecha": "2026-12-22",
     "titulo": "55 pueblos nuevos y 138 fotos",
@@ -109,18 +121,6 @@
       "js/datos/palabras.js: 14 palabras de las fuentes ya citadas (gaceta, tiatula2022, salamancahoy); los ids nuevos no chocan con los de antes.",
       "js/datos/contenido.js: 2 leyendas en univ (Casa de las Conchas en Wikipedia; Cristo de las Batallas en La Gaceta, dic. 2026) y 3 curiosidades en sanesteban (Wikipedia).",
       "Se dejaron fuera a propósito sucesos de violencia (crimen de Matilla de 1880, maquis de Los Santos en 1946, disparos de Palaciosrubios en 1931) y datos con fechas que se contradicen."
-    ]
-  },
-  {
-    "version": "2.42.2",
-    "fecha": "2026-12-13",
-    "titulo": "Documentación al día",
-    "usuario": [
-      "Por dentro: la descripción del proyecto se ha puesto al día con todo lo que tiene ya la app (mapa en 3D, Salamanca en el tiempo, botón charro, vista previa, buscador con erratas…). No cambia nada de lo que ves."
-    ],
-    "tecnico": [
-      "README.md: «Qué tiene», estructura de archivos, generadores y fuentes al día con la 2.42.1 (3D, tiempo y desaparecida, noche, hora dorada, censos, visitas, audio, arranque, z/).",
-      "CLAUDE.md: el mapa de «Dónde está cada cosa» nombra los archivos que faltaban (fiestas, vista-previa, ruta-contexto, noche, tamboril, censos, visitas, perfil-rutas, edificios-monumentos) y la lista de datos voluminosos suma censos.js, edificios-monumentos.js y las carpetas generadas."
     ]
   }
 ]

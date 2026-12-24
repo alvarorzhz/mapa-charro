@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.42.2",
+    "fecha": "2026-12-13",
+    "titulo": "Documentación al día",
+    "usuario": [
+      "Por dentro: la descripción del proyecto se ha puesto al día con todo lo que tiene ya la app (mapa en 3D, Salamanca en el tiempo, botón charro, vista previa, buscador con erratas…). No cambia nada de lo que ves."
+    ],
+    "tecnico": [
+      "README.md: «Qué tiene», estructura de archivos, generadores y fuentes al día con la 2.42.1 (3D, tiempo y desaparecida, noche, hora dorada, censos, visitas, audio, arranque, z/).",
+      "CLAUDE.md: el mapa de «Dónde está cada cosa» nombra los archivos que faltaban (fiestas, vista-previa, ruta-contexto, noche, tamboril, censos, visitas, perfil-rutas, edificios-monumentos) y la lista de datos voluminosos suma censos.js, edificios-monumentos.js y las carpetas generadas."
+    ]
+  },
+  {
     "version": "2.42.1",
     "fecha": "2026-12-13",
     "titulo": "Más curiosidades",
