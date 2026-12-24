@@ -408,3 +408,59 @@ prueba('Filtros combinables del mapa', async p => {
   igual(await atenuadas(), 0, '«Quitar filtros» lo deja como estaba');
   cierto(!(await p.$eval('#zc', e => e.classList.contains('filtrado'))), 'y el aviso se quita');
 });
+
+// --- Mapa vivo (mapa-vivo.js) ---------------------------------------------------
+prueba('Mapa vivo: el río se mueve, se apaga en las capas y se recuerda', async p => {
+  const pintado = () =>
+    p.evaluate(() => {
+      const { lienzo, ctx } = lienzoCapital;
+      return ctx.getImageData(0, 0, lienzo.width, lienzo.height).data.some(v => v);
+    });
+  await hastaQue(() => p.evaluate(() => mapaVivo.fotogramas > 3), 'los fotogramas van pasando');
+  cierto(await pintado(), 'hay agua en el lienzo');
+  const [mapa, lienzo] = await p.evaluate(() =>
+    [mapaSvg, lienzoCapital.lienzo].map(e => {
+      const r = e.getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map(Math.round);
+    })
+  );
+  igual(lienzo, mapa, 'el lienzo está justo encima del mapa');
+  igual(
+    await p.$eval('.lienzo-vivo', e => getComputedStyle(e).pointerEvents),
+    'none',
+    'y no se queda con los toques'
+  );
+  await p.click('#zc');
+  await p.click('#mvb');
+  igual(await p.getAttribute('#mvb', 'aria-pressed'), 'false', 'el interruptor lo apaga');
+  cierto(!(await pintado()), 'y el lienzo queda limpio');
+  igual(await p.evaluate(() => localStorage.getItem('charro-mapa-vivo')), '0', 'se recuerda');
+});
+
+prueba('Mapa vivo: al mover el mapa, el río va con él', async p => {
+  await p.evaluate(() => {
+    vistaMapa.x += 20;
+    ajustarVista();
+  });
+  igual(
+    await p.evaluate(() => vistaRio.x),
+    await p.evaluate(() => vistaPintada.x),
+    'mismo encuadre que el mapa'
+  );
+});
+
+prueba(
+  'Mapa vivo: con «menos movimiento» no se anima nada',
+  async p => {
+    await p.waitForTimeout(300);
+    igual(await p.evaluate(() => mapaVivo.fotogramas), 0, 'ni un fotograma');
+    cierto(await p.$eval('#mvb', e => e.hidden), 'y no hay nada que apagar');
+  },
+  {
+    antes: () => {
+      const original = window.matchMedia.bind(window);
+      window.matchMedia = q =>
+        q.includes('prefers-reduced-motion') ? { matches: true, addEventListener() {} } : original(q);
+    }
+  }
+);

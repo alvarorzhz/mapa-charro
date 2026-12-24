@@ -15,8 +15,9 @@ DESAPARECIDOS.forEach(d => {
   [d.x, d.y] = proyectar(d.la, d.lo);
   d.g = crearSvg('g', { class: 'desap', role: 'button', 'aria-label': d.n }, capaDesaparecidos);
   crearSvg('title', {}, d.g).textContent = d.n + (d.aproximada ? ' (sitio aproximado)' : '');
-  crearSvg('rect', { x: -11, y: -11, width: 22, height: 22, rx: 5 }, d.g);
-  dibujarPictograma(d.tipo, d.g, 0.72);
+  d.cuerpo = crearSvg('g', { class: 'edif-cuerpo' }, d.g); // lo que se levanta y se derrumba (tiempo-edificios.js)
+  crearSvg('rect', { x: -11, y: -11, width: 22, height: 22, rx: 5 }, d.cuerpo);
+  dibujarPictograma(d.tipo, d.cuerpo, 0.72);
   d.g.onclick = () => {
     if (gestosMapa.arrastre <= UMBRAL_TOQUE) abrirDesaparecido(d.id);
   };
@@ -193,8 +194,8 @@ function apartadoDesaparecidosEtapa(i) {
       'p',
       'mu',
       sePierden.length || enPie.length
-        ? 'En el mapa, lo que sigue en pie va en sepia y lo que ya se ha perdido, en fantasma.'
-        : 'En esta etapa aún no se ha levantado nada de lo que la ciudad perdería.'
+        ? 'En el mapa, lo que aún estaba en pie va en sepia y lo que ya se ha perdido, en fantasma. Con borde rojo, los monumentos de cada época que siguen hoy.'
+        : 'En esta etapa aún no se ha levantado nada de lo que la ciudad perdería. En el mapa, con borde rojo, los monumentos de cada época que siguen hoy.'
     )
   );
   const todo = crear('button', 'enlace', 'Ver todo lo desaparecido');

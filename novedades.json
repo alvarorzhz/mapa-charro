@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.50.0",
+    "fecha": "2026-12-24",
+    "titulo": "El mapa cobra vida",
+    "usuario": [
+      "Mapa vivo: el Tormes corre, de vez en cuando cruzan cigüeñas y, en invierno, nieva en las sierras del mapa de la provincia. Si prefieres el mapa quieto, se apaga en el botón de capas.",
+      "Al abrir una ficha, la foto sale de su sitio en el mapa y crece hasta su hueco, y las curiosidades van entrando una a una.",
+      "«Salamanca en el tiempo»: al cambiar de época, los monumentos se levantan, lo que la ciudad perdió se derrumba y la muralla se dibuja alrededor."
+    ],
+    "tecnico": [
+      "js/mapa-vivo.js: un canvas transparente sobre cada mapa (30 fotogramas por segundo; para si no se ve o tras un minuto sin tocar nada). js/datos/nieve.js, cumbres del MDT25 con herramientas/nieve.js; el lector de PNG pasa a herramientas/png.js.",
+      "js/ficha-entrada.js (volarFoto, entrarUnaAUna) y js/tiempo-edificios.js (capa #edif con los monumentos de RELACIONES_ETAPA y animarCambioDeEtapa).",
+      "Con «menos movimiento» no se anima nada de esto."
+    ]
+  },
+  {
     "version": "2.49.0",
     "fecha": "2026-12-24",
     "titulo": "Los pueblos pequeños, con más que contar",
@@ -108,18 +123,6 @@
     "tecnico": [
       "js/datos/pueblos.js: 39 fichas nuevas (cur, mon cuando hay monumento con datos, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión (la API de Commons responde 429 casi siempre).",
       "Zamarra se queda sin ficha: su artículo no da para tres curiosidades. Se dejó fuera la leyenda de «La Migá» de Abusejo por ser solo una anécdota sin contexto."
-    ]
-  },
-  {
-    "version": "2.44.0",
-    "fecha": "2026-12-15",
-    "titulo": "Setenta y siete pueblos más",
-    "usuario": [
-      "77 pueblos nuevos con ficha (ya son 217): Vecinos, que en la Edad Media se llamaba Malos Vezinos; Parada de Arriba, el pueblo de los lecheros; Guadramiro y su torre con pomas; Tejeda y Segoyuela, el castillo del señor que vació un pueblo; Cordovilla y su ronda de ramas de chopo; Fresnedoso, cuyo granito empedró la Plaza Mayor; Pitiegua, donde durmió Wellington, y muchos más."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 77 fichas nuevas (cur, mon cuando hay monumento, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión.",
-      "Se dejaron fuera a propósito sucesos de violencia (choque de trenes de 1965 en Aldehuela de la Bóveda, crimen de 1936 en La Orbada) y datos dudosos (la plaza de toros «del siglo I» de Calvarrasa de Arriba)."
     ]
   }
 ]

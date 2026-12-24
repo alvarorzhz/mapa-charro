@@ -380,6 +380,8 @@ function construirMinimapa(contenedor) {
     puedeMover: () => vista.w < W // con la provincia entera a la vista no hay nada que arrastrar
   });
   ajustar();
+  // En invierno, nieve en las sierras; y cigüeñas (mapa-vivo.js, carga después)
+  if (typeof animarMinimapa == 'function') animarMinimapa(sv, capaComarcas, vista, aLienzo);
   // Mantener pulsado un municipio: su vista previa (vista-previa.js, carga después)
   if (typeof activarVistaPreviaProvincia == 'function') activarVistaPreviaProvincia(sv, caminos);
 

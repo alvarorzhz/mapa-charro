@@ -186,6 +186,8 @@
   --error-fondo: #fff4f2;
   --error-texto: #8f1c17;
   --error-borde: #a8221c;
+  --agua-luz: #fdf6e3;
+  --nieve: #ffffff;
   --tiempo-nueva: #e3a72f;
   --tiempo-ya: #c48f55;
   --tiempo-nueva-texto: #2b1d08;
@@ -7246,4 +7248,66 @@ label,
     opacity: 0;
     transform: scale(0.9);
   }
+}
+/* Mapa vivo (mapa-vivo.js): un lienzo encima de cada mapa con el agua del Tormes, las cigüeñas y los copos */
+.lienzo-vivo {
+  position: absolute;
+  pointer-events: none;
+}
+#pm .nieve {
+  pointer-events: none;
+  fill: var(--nieve);
+  stroke: var(--rio);
+  stroke-opacity: 0.45;
+  stroke-width: 0.8px;
+}
+#pm .nieve path {
+  vector-effect: non-scaling-stroke;
+}
+/* La foto que sale del mapa y crece hasta la ficha (ficha-entrada.js) */
+.foto-volando {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--capa-flotante);
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+#ph.volando {
+  opacity: 0;
+  transition: none;
+}
+/* Salamanca en el tiempo: los monumentos que se levantan en cada época y el polvo de las obras (tiempo-edificios.js) */
+.edif {
+  cursor: pointer;
+}
+.edif rect {
+  fill: var(--desap-viva);
+  stroke: var(--vitor);
+  stroke-width: 2;
+}
+.edif path {
+  fill: none;
+  stroke: var(--tiempo-nueva-texto);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edif-cuerpo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.edif-polvo {
+  pointer-events: none;
+}
+.edif-polvo circle {
+  fill: var(--muralla);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+body.tiempo .z {
+  transition:
+    fill 0.7s ease,
+    fill-opacity 0.7s ease;
 }

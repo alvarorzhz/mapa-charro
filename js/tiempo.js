@@ -73,6 +73,7 @@ function colocarTiempo(u) {
 
 // --- Pintar una etapa ----------------------------------------------------------
 function pintarEtapa(i) {
+  const antes = etapaTiempo;
   etapaTiempo = i;
   hitoTiempo = -1;
   lugarHito = null;
@@ -92,6 +93,11 @@ function pintarEtapa(i) {
   capaMuralla.classList.toggle('derribada', i >= MURALLA.derribada);
   colocarTiempo(ultimaEscala || vistaMapa.w / (tamMapa.w || 380));
   if (typeof pintarDesaparecidos == 'function') pintarDesaparecidos(); // desaparecida.js: en pie o fantasmas
+  if (typeof animarCambioDeEtapa == 'function') {
+    // tiempo-edificios.js: los monumentos de cada época y cómo se levanta o cae todo
+    colocarEdificios(ultimaEscala || vistaMapa.w / (tamMapa.w || 380));
+    animarCambioDeEtapa(antes, i);
+  }
   pintarPanelTiempo(i);
   // Cada etapa tiene su enlace (#tiempo/<clave + 1>); al cambiar de etapa se sustituye, sin llenar el historial
   if ($('#sh').classList.contains('o') && hashActual().split('/')[0] == 'tiempo') {
@@ -448,6 +454,7 @@ function salirTiempo() {
     delete z.e.dataset.ep;
     [z.tx, z.tx2].forEach(t => t && t.classList.remove('ep-no'));
   });
+  if (typeof olvidarEdificios == 'function') olvidarEdificios(); // tiempo-edificios.js
   $('#tm').classList.remove('on');
   $('#tm').setAttribute('aria-pressed', 'false');
   if (typeof pintarDesaparecidos == 'function') pintarDesaparecidos();

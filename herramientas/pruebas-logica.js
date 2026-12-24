@@ -23,7 +23,8 @@ const LOGICA = [
   'js/mi-salamanca-calculos.js',
   'js/boton-charro.js',
   'js/vista-previa.js',
-  'js/pueblos.js'
+  'js/pueblos.js',
+  'js/mapa-vivo.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -45,7 +46,10 @@ function cargarApp() {
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     addEventListener() {},
     setTimeout,
-    clearTimeout
+    clearTimeout,
+    performance,
+    ResizeObserver: cualquiera(),
+    IntersectionObserver: cualquiera()
   });
   for (const f of fs.readdirSync(path.join(RAIZ, 'js/datos')).sort())
     vm.runInContext(sinExport(fs.readFileSync(path.join(RAIZ, 'js/datos', f), 'utf8')), ctx, { filename: f });
@@ -686,6 +690,32 @@ prueba('Orden de scripts: el de index.html vale y uno cambiado de sitio se detec
   );
   // Lo que va dentro de «if (typeof X …)» no cuenta: mapa.js mira si mapa-fondo.js ya está
   cierto(!calcular(html).problemas.some(p => p.includes('limiteSeleccion')), 'typeof protege');
+});
+
+// --- Mapa vivo (mapa-vivo.js) ---------------------------------------------------
+prueba('Mapa vivo: nieva del solsticio de diciembre al equinoccio de marzo', app => {
+  const esInvierno = app('esInvierno');
+  igual(
+    ['2026-12-20', '2026-12-23', '2027-01-15', '2027-03-15', '2027-03-23', '2027-08-01'].map(d =>
+      esInvierno(new Date(d + 'T12:00:00Z'))
+    ),
+    [false, true, true, true, false, false],
+    'días de invierno'
+  );
+});
+prueba('Mapa vivo: las cigüeñas cruzan de lado a lado y miran hacia donde van', app => {
+  const [crearVuelo, posicionCiguena] = [app('crearVuelo'), app('posicionCiguena')];
+  const ida = crearVuelo(400, 500, 1000, [0.1, 0.5, 0.5, 0.5, 0.99]),
+    vuelta = crearVuelo(400, 500, 1000, [0.9, 0.5, 0.5, 0.5, 0]);
+  igual([ida.cuantas, vuelta.cuantas], [3, 1], 'de una a tres');
+  cierto(posicionCiguena(ida, 0, 1000).x < 0, 'sale de fuera del mapa');
+  cierto(posicionCiguena(ida, 0, 1000 + ida.dura).x > 400, 'y acaba fuera por el otro lado');
+  cierto(Math.cos(posicionCiguena(ida, 0, 5000).rumbo) > 0, 'hacia la derecha');
+  cierto(Math.cos(posicionCiguena(vuelta, 0, 5000).rumbo) < 0, 'hacia la izquierda');
+  for (let t = 1000; t < 9000; t += 100) {
+    const { alas } = posicionCiguena(ida, 1, t);
+    cierto(alas >= 0.44 && alas <= 1, 'las alas, entre batidas y abiertas');
+  }
 });
 
 // --- Ejecución ----------------------------------------------------------------
