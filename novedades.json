@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.49.0",
+    "fecha": "2026-12-24",
+    "titulo": "Los pueblos pequeños, con más que contar",
+    "usuario": [
+      "155 curiosidades nuevas en 104 pueblos que tenían la ficha corta: el as de oros que elige mayordomo en Navales, «La Horca» de los quintos de Valdecarros, la pelota de golf del escudo de Zarapicos, el «caballo cagón» de Puebla de Yeltes y muchas más.",
+      "13 pueblos estrenan monumento en su ficha, como el verraco de Larrodrigo, el castillo de Buenamadre o la iglesia vieja de Aldehuela de la Bóveda.",
+      "Las curiosidades nuevas salen de noticias recientes, y cada ficha enlaza las suyas en las fuentes."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 104 fichas ampliadas (1384 → 1539 curiosidades, 263 → 276 con monumento). Fuentes: La Gaceta de Salamanca y Salamanca24horas, con la fecha de la noticia, y la Junta. Quedan 25 fichas con tres curiosidades o menos, sin fuentes que añadan nada."
+    ]
+  },
+  {
     "version": "2.48.0",
     "fecha": "2026-12-24",
     "titulo": "Las fichas de los pueblos, más a fondo",
@@ -107,17 +120,6 @@
     "tecnico": [
       "js/datos/pueblos.js: 77 fichas nuevas (cur, mon cuando hay monumento, fuente), todas con su artículo de Wikipedia; las fotos llegarán en otra versión.",
       "Se dejaron fuera a propósito sucesos de violencia (choque de trenes de 1965 en Aldehuela de la Bóveda, crimen de 1936 en La Orbada) y datos dudosos (la plaza de toros «del siglo I» de Calvarrasa de Arriba)."
-    ]
-  },
-  {
-    "version": "2.43.1",
-    "fecha": "2026-12-14",
-    "titulo": "Fotos para los pueblos nuevos",
-    "usuario": [
-      "27 de los 30 pueblos que llegaron en la 2.43.0 ya tienen foto: la torre de El Cubo de Don Sancho, el castillo de Galinduste, el parque del granito de Los Santos, el cuadro de la carga de Garcihernández y muchas más."
-    ],
-    "tecnico": [
-      "img/pueblo-<id>.jpg: 27 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Sin foto clara todavía: Aldearrubia y Palaciosrubios (categoría vacía) y Cantagallo (la única foto parece de otro Cantagallo)."
     ]
   }
 ]

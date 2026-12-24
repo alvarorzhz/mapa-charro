@@ -819,7 +819,8 @@ export const PUEBLOS = {
     cur: [
       'Su estación abrió en 1886 y desde 1887 fue nudo ferroviario: de aquí salía la línea a Barca de Alba, camino de Oporto, cerrada en 1985.',
       'El Surexpreso, el tren París–Lisboa, paraba aquí: hacía el viaje por Salamanca, sin pasar por Madrid.',
-      'El actor Santiago Ramos, Goya al mejor actor por Como un relámpago (1996), nació en 1949 en Boadilla, una de sus pedanías.'
+      'El actor Santiago Ramos, Goya al mejor actor por Como un relámpago (1996), nació en 1949 en Boadilla, una de sus pedanías.',
+      'La línea férrea que iba de aquí a La Fregeneda es Bien de Interés Cultural desde el año 2000. En septiembre de 2024 se derribó el muelle de la estación, y las asociaciones de patrimonio lo denunciaron.'
     ],
     mon: {
       n: 'Iglesia parroquial de San Esteban',
@@ -843,6 +844,14 @@ export const PUEBLOS = {
       [
         'La Gaceta de Salamanca (4/2/2026)',
         'https://www.lagacetadesalamanca.es/provincia/derrumbe-iglesia-fuente-san-esteban-causa-lluvias-20260204140522-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (17/11/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/asociacion-todavi-cumple-anos-pide-puesta-valor-20261117124717-nt.html'
+      ],
+      [
+        'Salamanca24horas (7/9/2024)',
+        'https://www.salamanca24horas.com/provincia/ciudad-rodrigo/sorpresa-fuente-san-esteban-derribo'
       ]
     ],
     comer: [
@@ -862,7 +871,9 @@ export const PUEBLOS = {
     cur: [
       'El 22 de julio de 1812, en sus cerros, Wellington venció a Marmont: unas 12.500 bajas francesas, prisioneros incluidos, frente a 5.220 aliadas.',
       'Los británicos y portugueses la llaman batalla de Salamanca. Tras ella Wellington entró en Madrid el 12 de agosto de 1812.',
-      'Galdós cerró con «La batalla de los Arapiles» (1875) la primera serie de los Episodios Nacionales.'
+      'Galdós cerró con «La batalla de los Arapiles» (1875) la primera serie de los Episodios Nacionales.',
+      'En la batalla murió el general británico Le Marchant. En noviembre de 2026 vinieron sus descendientes a recordarlo.',
+      'En las paredes del pueblo hay murales de grafiti, y su autor, Daniel Martín, ha dado aquí un taller.'
     ],
     mon: {
       n: 'Aula de Interpretación de la Batalla de Arapiles',
@@ -879,6 +890,14 @@ export const PUEBLOS = {
       [
         'Turismo de Castilla y León',
         'https://www.turismocastillayleon.com/es/patrimonio-cultura/aula-interpretacion-batalla-arapiles'
+      ],
+      [
+        'La Gaceta de Salamanca (14/11/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/marchant-vuelve-arapiles-20261114203542-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (5/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/grafitero-daniel-martin-ensena-arte-arapiles-20261205202206-nt.html'
       ]
     ]
   },
@@ -1006,7 +1025,9 @@ export const PUEBLOS = {
     cur: [
       'En la urbanización El Encinar vive cerca del 85 % del municipio: pasó de unos 750 habitantes en 1986 a unos 3.500 en 2006.',
       'En los años noventa llamaban a El Encinar «la cuna de Salamanca» por los muchos niños que nacían allí.',
-      'En la batalla de los Arapiles hubo tropas francesas en lo que hoy es El Encinar y Los Cisnes; cerca queda un paraje llamado «Cementerio de los franceses».'
+      'En la batalla de los Arapiles hubo tropas francesas en lo que hoy es El Encinar y Los Cisnes; cerca queda un paraje llamado «Cementerio de los franceses».',
+      'La biblioteca Sinfo Casero, en El Encinar, ganó en 2026 un premio María Moliner.',
+      'Junto a la biblioteca de El Encinar hay un «jardín violeta», abierto en 2020 en memoria de las víctimas de la violencia de género.'
     ],
     mon: {
       n: 'Dolmen de Piedras Hitas',
@@ -1016,7 +1037,17 @@ export const PUEBLOS = {
         ['Paraje', 'La Torrecilla']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Terradillos']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Terradillos'],
+      [
+        'La Gaceta de Salamanca (25/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/biblioteca-sinfo-casero-encinar-recibe-premio-maria-20260925173621-nt.html'
+      ],
+      [
+        'Salamanca24horas (30/11/2020)',
+        'https://www.salamanca24horas.com/provincia/alba-de-tormes/terradillos-cuenta-jardin-violeta-honor'
+      ]
+    ]
   },
   Almendra: {
     cur: [
@@ -1380,20 +1411,38 @@ export const PUEBLOS = {
     cur: [
       'En las fachadas de algunas casas se ven fósiles marinos de más de 400 millones de años, del Ordovícico: rastros de trilobites (cruzianas) y galerías de gusanos.',
       'El Museo de los Mares Antiguos enseña fósiles de distintas épocas.',
-      'Su escudo lleva dos truchas bajo un sombrero de obispo, porque fue de la jurisdicción y el obispado de Ciudad Rodrigo.'
+      'Su escudo lleva dos truchas bajo un sombrero de obispo, porque fue de la jurisdicción y el obispado de Ciudad Rodrigo.',
+      'Las Eras, donde se trillaba el cereal, son Bien de Interés Cultural. Son una treintena de círculos empedrados con lajas que bajan por la ladera como una cascada, documentados desde el siglo XVIII.',
+      'En la ruta del vaho, la senda antigua que unía el pueblo con Las Hurdes, hay un centenar de castaños centenarios.'
     ],
     mon: {
       n: 'Museo de los Mares Antiguos',
       tipo: 'museo',
       datos: [['Fósiles', 'de más de 400 millones de años']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monsagro']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Monsagro'],
+      [
+        'Salamanca24horas (4/4/2025)',
+        'https://www.salamanca24horas.com/provincia/la-sierra/monsagro-seran-bic-unico-castilla'
+      ],
+      [
+        'Salamanca24horas (11/12/2025)',
+        'https://www.salamanca24horas.com/provincia/la-sierra/monsagro-son-interes-cultural'
+      ],
+      [
+        'La Gaceta de Salamanca (15/5/2026)',
+        'https://www.lagacetadesalamanca.es/salamanca/raul-tapia-centenar-castanos-centenarios-tramo-concentracion-20260515220121-nt.html'
+      ]
+    ]
   },
   'Calzada de Valdunciel': {
     cur: [
       'Su nombre, «Calçada», viene de la Vía de la Plata, que pasa por el pueblo: junto al arroyo Valdunciel, a unos 14 km de Salamanca, queda un miliario partido.',
       'El pilón de la Fuente Buena, de origen romano, aprovecha una estela de granito de época imperial con una mujer recostada que sostiene un vaso.',
-      'Los «pontones» que servían para cruzar el arroyo de la Vega serían, según algunos autores, trozos de miliarios romanos sin inscripción.'
+      'Los «pontones» que servían para cruzar el arroyo de la Vega serían, según algunos autores, trozos de miliarios romanos sin inscripción.',
+      'De aquí es Tomás Castañeda, el campanero que desde 2011 toca a mano las campanas de la Plaza Mayor de Salamanca.',
+      'Los retablos de San Antonio y de la Virgen del Rosario de su iglesia se restauraron en 2018. El primero lo pagaron la parroquia y los donativos; el segundo, el Ayuntamiento.'
     ],
     mon: {
       n: 'Iglesia de Santa Elena',
@@ -1404,7 +1453,17 @@ export const PUEBLOS = {
         ['Antes', 'restos de una iglesia románica del XII']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calzada_de_Valdunciel']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Calzada_de_Valdunciel'],
+      [
+        'La Gaceta de Salamanca (8/9/2026)',
+        'https://www.lagacetadesalamanca.es/salamanca/tomas-castaneda-campanero-parece-facil-costado-aprender-20260907064500-nt.html'
+      ],
+      [
+        'Salamanca24horas (8/8/2018)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/retablos-laterales-iglesia-calzada-valdunciel'
+      ]
+    ]
   },
   'Salvatierra de Tormes': {
     cur: [
@@ -1645,10 +1704,22 @@ export const PUEBLOS = {
     cur: [
       'Es el único pueblo de la provincia con los nombres de las calles en dos lenguas: leonés y castellano.',
       'Cuando Fernando II de León creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba «Robreda».',
-      'A mediados del siglo XIX, según Madoz, tenía 1.388 habitantes. Su escudo lleva cinco piñas verdes y cinco bellotas de oro.'
+      'A mediados del siglo XIX, según Madoz, tenía 1.388 habitantes. Su escudo lleva cinco piñas verdes y cinco bellotas de oro.',
+      'La ermita del «Santu Cristu» es de 1522, el año en que murió Nebrija.',
+      'El habla de la zona es la palra de El Rebollar. En ella se rodó «Pastoris» (2026), de Pablo Moreno, la primera película hecha en palra.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Robleda_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Robleda_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (2/12/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/ermita-cristo-acogio-robleda-buscando-nebrija-20251202200418-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (17/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/primera-pelicula-rodada-habla-palra-preestreno-dia-20260717150042-nt.html'
+      ]
+    ]
   },
   Martiago: {
     // https://commons.wikimedia.org/wiki/File:Martiago,_plaza_Constitucional.jpg
@@ -1656,10 +1727,32 @@ export const PUEBLOS = {
     cur: [
       'Según el filólogo Antonio Llorente Maldonado, es el único nombre de lugar de la provincia que lleva con seguridad el sufijo celtorromano «-ago».',
       'En 1950, en unas obras de la iglesia, apareció una piedra votiva romana.',
-      'En 1848, según Madoz, tenía 180 casas, 793 habitantes y tres molinos harineros.'
+      'En 1848, según Madoz, tenía 180 casas, 793 habitantes y tres molinos harineros.',
+      'Más de cincuenta fachadas llevan una palabra del habla del pueblo, elegida por el vecino de la casa. «Sitial», por ejemplo, es un asiento sin respaldo para estar junto a la lumbre.',
+      'En las fiestas del Cristo de los Remedios, en septiembre, los quintos levantan la cucaña, un pino pulido de 18 metros. Antes se trepaba hasta arriba para ganar un jamón.',
+      'El Puente Gatos, de un solo arco sobre el río Burguillos, se cree medieval. En 2026 entró en la Lista Roja del Patrimonio.',
+      'En el límite con Robledillo de Gata quedan restos de «El Fortín», una torre de vigilancia de pizarra que sirvió también en la guerra de la Independencia.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martiago']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Martiago'],
+      [
+        'La Gaceta de Salamanca (14/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-salmantino-adorna-calles-palabras-tipicas-sitial-20260413100335-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (11/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/cucana-martiago-empire-state-comarca-20260911205504-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (24/3/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/puente-gatos-martiago-entra-lista-roja-patrimonio-20260324101530-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (6/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/fortin-martiago-entra-lista-roja-patrimonio-ante-20260805061500-nt.html'
+      ]
+    ]
   },
   Garcibuey: {
     // https://commons.wikimedia.org/wiki/File:Garcibuey.jpg
@@ -2205,10 +2298,17 @@ export const PUEBLOS = {
     cur: [
       'En su pedanía de Picones está el castro del Picón de la Mora, de la Segunda Edad del Hierro.',
       'En el siglo XIII se escribía «Erzinasola». En 1185 se cerró el pleito con Zamora y pasó para siempre a la diócesis de Salamanca.',
-      'En 1901, 104 vecinos compraron todo el término a los señores de Guadramiro por 475 000 pesetas.'
+      'En 1901, 104 vecinos compraron todo el término a los señores de Guadramiro por 475 000 pesetas.',
+      'Tiene el nombre de municipio más largo de la provincia: 30 caracteres, contando los espacios.'
     ],
     mon: { n: 'Castro del Picón de la Mora', tipo: 'roca', epoca: 'Segunda Edad del Hierro' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinasola_de_los_Comendadores']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Encinasola_de_los_Comendadores'],
+      [
+        'La Gaceta de Salamanca (21/5/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-nombre-largo-provincia-salamanca-20240521170048-nt.html'
+      ]
+    ]
   },
   'Zorita de la Frontera': {
     // https://commons.wikimedia.org/wiki/File:Zorita_de_la_Frontera_02.jpg
@@ -2219,7 +2319,10 @@ export const PUEBLOS = {
     cur: [
       'Su apellido viene de los siglos XII y XIII, cuando estaba en la frontera entre León y Castilla. «Zorita» podría venir del árabe y significar «paloma azul».',
       'En la Edad Media se escribía «Çurita», y en un mapa de 1700 aparece como «Corita».',
-      'Su escudo, aprobado en 2008, lleva un león rojo y un pino de oro arrancado.'
+      'Su escudo, aprobado en 2008, lleva un león rojo y un pino de oro arrancado.',
+      'La torre escalonada de su iglesia es del siglo XVI, con reformas de 1762, y se rehabilitó en 2026.',
+      'Su ermita mudéjar tiene unos 500 años. En noviembre de 2024 se le cayó parte del techo.',
+      'En la Casa de la Libertad, abierta en 2022, el artista Jaime del Val hace arte e investigación y organiza jornadas de puertas abiertas.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -2231,7 +2334,21 @@ export const PUEBLOS = {
         ['Retablo mayor', 'churrigueresco']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Zorita_de_la_Frontera']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Zorita_de_la_Frontera'],
+      [
+        'La Gaceta de Salamanca (10/9/2026)',
+        'https://www.lagacetadesalamanca.es/tu-gaceta/ecos/zorita-frontera-bonito-20260910094151-nt.html'
+      ],
+      [
+        'Salamanca24horas (25/11/2024)',
+        'https://www.salamanca24horas.com/provincia/penaranda-las-villas/cae-techo-ermita-zorita-frontera'
+      ],
+      [
+        'La Gaceta de Salamanca (25/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/casa-libertad-acoge-proyectos-internacionales-vanguardia-cultural-20260925085443-nt.html'
+      ]
+    ]
   },
   Montejo: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Apóstol_en_Montejo_(Salamanca).jpg
@@ -2311,9 +2428,21 @@ export const PUEBLOS = {
     cur: [
       'Su apellido viene de Ávila: tras la repoblación del siglo XII quedó ligado a esa tierra.',
       'En el siglo XV, cuando la Tierra de Béjar pasó a León, quedó como el pedazo de Castilla más al oeste, rodeado de tierras leonesas por tres de sus cuatro lados.',
-      'Tiene un aula de energías renovables con su propia estación meteorológica.'
+      'Tiene un aula de energías renovables con su propia estación meteorológica.',
+      'La víspera de San Antonio, el 12 de junio, se encendía la «velá», una hoguera. En 2026 volvió, pero con velas en la plaza, por el riesgo de incendios.',
+      'Su historia está contada en «Guijo de Ávila en el pasado», un libro de la Diputación que explica cómo se separó del señorío del obispo en Bonilla.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Guijo_de_%C3%81vila']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Guijo_de_%C3%81vila'],
+      [
+        'La Gaceta de Salamanca (9/6/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/vela-san-antonio-adaptada-nuevos-tiempos-20260609192647-nt.html'
+      ],
+      [
+        'Salamanca24horas (22/7/2021)',
+        'https://www.salamanca24horas.com/provincia/historia-memoria-guijo-avila-vistahermosa'
+      ]
+    ]
   },
   'Valverde de Valdelacasa': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_Santiago_El_Mayor_en_Valverde_de_Valdelacasa_lateral.jpg
@@ -2324,9 +2453,16 @@ export const PUEBLOS = {
     cur: [
       'Fue pueblo de frontera: el límite entre León y Castilla iba por la Vía de la Plata.',
       'En 1209 entró en la Comunidad de Villa y Tierra de Béjar, y en 1396 pasó con ella a los Zúñiga.',
-      'Tiene un monumento al peregrino, por el Camino de Santiago de la Vía de la Plata.'
+      'Tiene un monumento al peregrino, por el Camino de Santiago de la Vía de la Plata.',
+      'En la Bendita Cruz de Mayo se sale en procesión con cruces adornadas con flores. Desde el mirador del valle del Sangusín se bendicen los cuatro puntos cardinales.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valverde_de_Valdelacasa']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valverde_de_Valdelacasa'],
+      [
+        'La Gaceta de Salamanca (4/5/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/valverde-valdelacasa-cumple-tradicion-celebra-bendita-cruz-20250504210859-ga.html'
+      ]
+    ]
   },
   'Mancera de Abajo': {
     // https://commons.wikimedia.org/wiki/File:Mancera_de_Abajo.jpg
@@ -2356,10 +2492,17 @@ export const PUEBLOS = {
     cur: [
       'Su nombre podría venir de los muchos ciervos que había cuando se fundó, entre los siglos XII y XIII.',
       'A mediados del siglo XIX tenía 957 vecinos y 240 casas, según Madoz.',
-      'Su patrón es San Agustín, con fiesta el 28 de agosto.'
+      'Su patrón es San Agustín, con fiesta el 28 de agosto.',
+      'Ha apostado por el almendro ecológico: en 2022 acogió unas jornadas técnicas para llevar este cultivo a la Raya.'
     ],
     mon: { n: 'Iglesia de San Agustín', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Ciervo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Ciervo'],
+      [
+        'Salamanca24horas (20/5/2022)',
+        'https://www.salamanca24horas.com/provincia/ciudad-rodrigo/almendro-debate-villar-ciervo-sabado'
+      ]
+    ]
   },
   Larrodrigo: {
     // https://commons.wikimedia.org/wiki/File:Larrodrigo_02.jpg
@@ -2370,9 +2513,17 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Pela Rodrigo, en el XV Felarrodrigo y en el censo de 1842 La Rodrigo.',
       'Por él pasaba la calzada de Alba de Tormes a Valladolid.',
-      'Su escudo junta un verraco, una encina y una cruz de la Orden de San Juan.'
+      'Su escudo junta un verraco, una encina y una cruz de la Orden de San Juan.',
+      'En la plaza hay un verraco vetón de granito, probablemente del siglo VI antes de Cristo.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Larrodrigo']]
+    mon: { n: 'Verraco de Larrodrigo', tipo: 'roca', epoca: 'Probablemente del siglo VI antes de Cristo' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Larrodrigo'],
+      [
+        'La Gaceta de Salamanca (15/11/2026)',
+        'https://www.lagacetadesalamanca.es/tu-gaceta/ecos/la-gaceta-larrodrigo-bonito-20261115103958-nt.html'
+      ]
+    ]
   },
   'Tarazona de Guareña': {
     // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Tarazona_de_Guareña.jpg
@@ -2383,9 +2534,16 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se escribía «Taraçona»: quizá la poblaron gentes de Tarazona, en Aragón.',
       'Tomó el apellido del río Guareña el 2 de julio de 1916.',
-      'Por San Miguel, el 29 de septiembre, hay encierros por el campo, con jinetes que llevan los toros hasta la plaza, y peñas que invitan a los forasteros.'
+      'Por San Miguel, el 29 de septiembre, hay encierros por el campo, con jinetes que llevan los toros hasta la plaza, y peñas que invitan a los forasteros.',
+      'Las peñas abren las fiestas de San Miguel. En 2026 la Resacoxis cumplió veinte años.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tarazona_de_Guare%C3%B1a']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Tarazona_de_Guare%C3%B1a'],
+      [
+        'La Gaceta de Salamanca (26/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/anos-recuerdos-estrenan-fiestas-san-miguel-tarazona-20260926074343-ga.html'
+      ]
+    ]
   },
   Huerta: {
     // https://commons.wikimedia.org/wiki/File:Huerta,_vista_población.jpg
@@ -2410,10 +2568,26 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Monte Ruvio. El «de Armuña» se le añadió para no confundirlo con otros Monterrubio, como el de la Sierra.',
       'Por su cercanía a Salamanca, su población se ha multiplicado por diez desde 1991. En 1848 Madoz le contaba 126 vecinos y unas 48 casas.',
-      'Además de la iglesia de San Miguel, tiene la ermita de Nuestra Señora del Viso.'
+      'Además de la iglesia de San Miguel, tiene la ermita de Nuestra Señora del Viso.',
+      'A la ermita del Viso la llaman «el balcón de La Armuña»: en días claros se ve hasta la sierra de Candelario. Su Virgen es la patrona de toda la comarca.',
+      'La Panera, un edificio de 1900, se está rehabilitando como espacio cultural.'
     ],
     mon: { n: 'Iglesia de San Miguel', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_Armu%C3%B1a']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_Armu%C3%B1a'],
+      [
+        'La Gaceta de Salamanca (9/10/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/monterrubio-pueblo-mirar-arriba-escenario-20261009140700-nt.html'
+      ],
+      [
+        'Salamanca24horas (18/3/2025)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/ermita-viso-monterrubio-armuna-amanece'
+      ],
+      [
+        'La Gaceta de Salamanca (25/10/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/arranca-transformacion-panera-monterrubio-tras-veintiun-anos-20261025190221-nt.html'
+      ]
+    ]
   },
   'Calvarrasa de Abajo': {
     // https://commons.wikimedia.org/wiki/File:Calvarrasa_de_Abajo,_Ayuntamiento.jpg
@@ -2424,7 +2598,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Calvarrasa Danaya.',
       'El 7 de junio de 2012 inauguró, detrás de la iglesia, una plaza dedicada al programa de televisión «Sálvame».',
-      'Su término reúne los núcleos de Amatos, El Salinar, Los Arenales y Valdecarretas, y el despoblado de La Cabezuela.'
+      'Su término reúne los núcleos de Amatos, El Salinar, Los Arenales y Valdecarretas, y el despoblado de La Cabezuela.',
+      'En agosto las peñas desfilan por las calles, a cuál más original. En 2026 fue el desfile número XXI.',
+      'Su campo de fútbol lleva el nombre de Vicente del Bosque.'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -2433,7 +2609,17 @@ export const PUEBLOS = {
       estilo: 'Románico',
       datos: [['Núcleos', 'Amatos, El Salinar, Los Arenales y Valdecarretas']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Calvarrasa_de_Abajo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Calvarrasa_de_Abajo'],
+      [
+        'La Gaceta de Salamanca (6/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/originalidad-color-diversion-calvarrasa-abajo-20260806222124-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (7/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/habilidad-risas-calvarrasa-abajo-20260807225238-ga.html'
+      ]
+    ]
   },
   Aldealengua: {
     // https://commons.wikimedia.org/wiki/File:Aldealengua,_Ayuntamiento.jpg
@@ -2444,7 +2630,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Aldealuenga, que en leonés vendría a ser «aldea lejana» o «aldea larga». Perteneció al cuarto de Villoria.',
       'El Tormes le sirve de límite, y en sus orillas se rema y se nada.',
-      'Preparaba salas para los peregrinos, que salían del pueblo por el llamado Camino de Santiaguillo. Sus fiestas son San Juan, el 23 y el 24 de junio.'
+      'Preparaba salas para los peregrinos, que salían del pueblo por el llamado Camino de Santiaguillo. Sus fiestas son San Juan, el 23 y el 24 de junio.',
+      'El último domingo de mayo es la romería de la Virgen de Pedrarias. La organizan las mujeres, que adornan la carroza y visten a la Virgen.'
     ],
     mon: {
       n: 'Iglesia de Santiago Apóstol',
@@ -2453,7 +2640,13 @@ export const PUEBLOS = {
       estilo: 'Románico-mudéjar',
       datos: [['Fiestas', 'San Juan, 23 y 24 de junio']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldealengua']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldealengua'],
+      [
+        'La Gaceta de Salamanca (31/5/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/localidad-mantiene-viva-romeria-virgen-pedrarias-gracias-20260531165436-nt.html'
+      ]
+    ]
   },
   Villoruela: {
     // https://commons.wikimedia.org/wiki/File:Villoruela,_Convento_Monasterio_de_Santa_Maria_La_Alta.jpg
@@ -2661,10 +2854,22 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media perteneció al cuarto de Peña del Rey de la tierra de Salamanca.',
       'Nuevo Francos lo levantó en 1963 el Instituto Nacional de Colonización para regar con el canal de Villagonzalo.',
-      'Tiene dos iglesias: la de San Benito en Machacón y la de San Cipriano en Francos Viejo.'
+      'Tiene dos iglesias: la de San Benito en Machacón y la de San Cipriano en Francos Viejo.',
+      'En 2024 salió en el informativo de Antena 3 como uno de los pueblos con el nombre «más divertido» de España.',
+      'Aquí nació, en el siglo XIX, el sacerdote Moisés Sánchez Barrado, amigo de Unamuno y de Antonio Machado. En 2026 se publicó su biografía.'
     ],
     mon: { n: 'Iglesia de San Benito', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Machac%C3%B3n']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Machac%C3%B3n'],
+      [
+        'Salamanca24horas (7/4/2024)',
+        'https://www.salamanca24horas.com/provincia/machacon-municipio-salamanca-protagonista-informativo'
+      ],
+      [
+        'La Gaceta de Salamanca (2/10/2026)',
+        'https://www.lagacetadesalamanca.es/salamanca/tio-paso-canutas-guerra-civil-nunca-colgo-20261001110756-nt.html'
+      ]
+    ]
   },
   Garcihernández: {
     // https://commons.wikimedia.org/wiki/File:Northen_%E2%80%93_Battle_of_Garc%C3%ADa_Hern%C3%A1ndez.JPG
@@ -2717,9 +2922,16 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Barvadiello y pertenecía al cuarto de Baños.',
       'Gejo de Doña Mencía y Valverde de Valmuza son trozos de su término separados del resto.',
-      'La estación de Barbadillo y Calzada, que lleva su nombre, está en realidad en Calzada de Don Diego.'
+      'La estación de Barbadillo y Calzada, que lleva su nombre, está en realidad en Calzada de Don Diego.',
+      'En una pared del Ayuntamiento hay un mural de una mujer cosiendo. Lo pintó Daniel Martín como homenaje a la mujer rural.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barbadillo_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Barbadillo_(Salamanca)'],
+      [
+        'Salamanca24horas (29/1/2023)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/barbadillo-estrena-primer-mural-imagen'
+      ]
+    ]
   },
   'El Cubo de Don Sancho': {
     // https://commons.wikimedia.org/wiki/File:Cubo_de_El_Cubo_de_Don_Sancho.jpg
@@ -2815,10 +3027,17 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media pertenecía al cuarto de Armuña de la tierra de Salamanca. Su término tiene dos núcleos, Valverdón y Zorita.',
       'Además de San Juan, el 24 de junio, celebra la «Fiesta Nueva» el 15 de junio.',
-      'Aquí nació en 1931 el poeta, ensayista y traductor Luis Frayle Delgado.'
+      'Aquí nació en 1931 el poeta, ensayista y traductor Luis Frayle Delgado.',
+      'En diciembre monta un belén viviente con más de ochenta vecinos y dieciséis puestos. La ropa de los figurantes se hace a medida durante el año.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valverd%C3%B3n']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valverd%C3%B3n'],
+      [
+        'La Gaceta de Salamanca (19/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/ilusion-une-pueblo-ano-20261219222630-ga.html'
+      ]
+    ]
   },
   'Serradilla del Arroyo': {
     // https://commons.wikimedia.org/wiki/File:El_valle_de_Serradilla_del_Arroyo.jpg
@@ -2829,9 +3048,25 @@ export const PUEBLOS = {
     cur: [
       'Cuando Fernando II creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Arroyo.',
       'Su escudo lleva cinco flores de lino y una lanzadera de tejer.',
-      'Parte de su término está en el parque natural de Las Batuecas-Sierra de Francia. Celebra San Blas, San Lorenzo y el Cristo de los Afligidos, el 14 de septiembre.'
+      'Parte de su término está en el parque natural de Las Batuecas-Sierra de Francia. Celebra San Blas, San Lorenzo y el Cristo de los Afligidos, el 14 de septiembre.',
+      'El Viernes Santo, un centenar de vecinos representa la Pasión por las calles, con catorce estaciones hasta el Teso Santo. Es Fiesta de Interés Turístico Regional desde 2025.',
+      'En diciembre hace su matanza tradicional, y al cerdo lo llaman Lolo. El de 2026 era Lolo II, y ese mismo día se presentaba a Lolo III.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Arroyo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Arroyo'],
+      [
+        'La Gaceta de Salamanca (2/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/dos-horas-intensa-pasion-serradilla-arroyo-cita-20260401142817-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (3/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/multitudinaria-pasion-serradilla-arroyo-20260403170002-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (12/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/140-kilos-sabor-serradilla-arroyo-20261212191634-ga.html'
+      ]
+    ]
   },
   Palaciosrubios: {
     cur: [
@@ -2912,7 +3147,10 @@ export const PUEBLOS = {
     cur: [
       'La tradición dice que su Cristo de las Batallas estuvo en la batalla de las Navas de Tolosa, en 1212.',
       'Por su término pasa el límite con Extremadura, en el pico Peña Negra, de 1.634 metros.',
-      'Por San Gregorio, el 9 de mayo, el Ayuntamiento invita a bizcochos y vino.'
+      'Por San Gregorio, el 9 de mayo, el Ayuntamiento invita a bizcochos y vino.',
+      'En su escudo no hay ningún gallo: lleva tres cantos de plata, una mata de lino y un erizo de castaña.',
+      'Por Todos los Santos se hace la calbotada: castañas asadas y chocolate.',
+      'Tiene un centro de interpretación de la Ruta de la Plata a su paso por la sierra de Béjar, abierto en 2026.'
     ],
     mon: {
       n: 'Ermita del Cristo de las Batallas',
@@ -2921,7 +3159,21 @@ export const PUEBLOS = {
       estilo: 'Ermita',
       datos: [['Iglesia', 'Nuestra Señora del Rosario, siglo XVI']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantagallo_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Cantagallo_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (14/5/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/pelota-golf-pez-marino-fresas-secretos-esconden-20250512112751-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (1/11/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/cantagallo-saborea-otono-calbotada-chocolate-20261101213610-ga.html'
+      ],
+      [
+        'Salamanca24horas (13/1/2026)',
+        'https://www.salamanca24horas.com/provincia/bejar/cantagallo-cuenta-nuevo-edificio-conocer'
+      ]
+    ]
   },
   Boada: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n_y_Torre_del_Reloj_en_Boada.jpg
@@ -2932,10 +3184,22 @@ export const PUEBLOS = {
     cur: [
       'En 1905 sus autoridades escribieron al presidente de Argentina para proponerle trasladar allí el pueblo entero, porque la venta de los bienes comunales había dejado sin tierras a casi todos los vecinos.',
       'Cuando los llamaron antipatriotas, respondieron que «el patriotismo consiste en comer y en dar de comer a sus hijos». En 1906 el Estado creó en Boada un campo de demostración de cultivo.',
-      'Madoz lo describía en 1846 sobre una pequeña altura en medio de un llano, con una laguna de «muy buenas tencas».'
+      'Madoz lo describía en 1846 sobre una pequeña altura en medio de un llano, con una laguna de «muy buenas tencas».',
+      'Su estación de tren cerró el 1 de enero de 1985. Es Bien de Interés Cultural, y el Ayuntamiento quiere convertirla en un espacio turístico.',
+      'En julio de 2026 acogió el primer Desafío Charro: quince pueblos y cerca de mil personas compitiendo en pruebas de habilidad y tradición.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Boada_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Boada_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (8/4/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/boada-rescatara-estacion-tren-transformarla-espacio-turistico-20250408145049-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (18/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/desafio-charro-muestra-fuerza-pueblos-20260718173412-ga.html'
+      ]
+    ]
   },
   'Calvarrasa de Arriba': {
     // https://commons.wikimedia.org/wiki/File:Calvarrasa_de_Arriba,_vista_población.jpg
@@ -2967,22 +3231,36 @@ export const PUEBLOS = {
     cur: [
       'El fuero que Fernando II de León dio a Ledesma en 1161 ya la cita como «Val de la Ossa».',
       'Los reyes de León la cedieron a la Orden de San Juan, dentro de la encomienda de Zamayón. Por eso su escudo lleva la cruz de Malta y la dehesa se llama Valencia de la Encomienda.',
-      'Tiene un gran alcornocal, el de Valdelosa. Celebra San Sebastián el 20 de enero y San Roque del 15 al 18 de agosto.'
+      'Tiene un gran alcornocal, el de Valdelosa. Celebra San Sebastián el 20 de enero y San Roque del 15 al 18 de agosto.',
+      'El corcho llegó a dar entre el 35 y el 40 % de los ingresos del municipio, según contaba su alcalde en 2020. Entonces quedaban aquí tres empresas dedicadas a él.'
     ],
     mon: {
       n: 'Iglesia de San Sebastián',
       tipo: 'iglesia',
       datos: [['Naturaleza', 'Alcornocal de Valdelosa']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelosa']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valdelosa'],
+      [
+        'Salamanca24horas (19/8/2020)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/valdelosa-apuesta-corcho-parque-solar'
+      ]
+    ]
   },
   Buenavista: {
     cur: [
       'Hasta 1910 se llamaba Pocilgas. En la Edad Media era Bozigas, y en el siglo XV, Poçilgas.',
       'Hoy el núcleo más poblado del término no es Buenavista, sino Cuatro Calzadas, que creció en el siglo XXI con sus urbanizaciones.',
-      'Celebra Santa Isabel el 2 de julio, con romería y campeonato de calva.'
+      'Celebra Santa Isabel el 2 de julio, con romería y campeonato de calva.',
+      'Va al revés que muchos pueblos: de 80 vecinos en 1996 pasó a 351 en 2018.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Buenavista_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Buenavista_(Salamanca)'],
+      [
+        'Salamanca24horas (13/1/2019)',
+        'https://www.salamanca24horas.com/provincia/alba-de-tormes/buenavista-oasis-azote-despoblacion-provincia'
+      ]
+    ]
   },
   'San Morales': {
     // https://commons.wikimedia.org/wiki/File:San_Morales,_Ayuntamiento_de_San_Morales.jpg
@@ -3014,14 +3292,26 @@ export const PUEBLOS = {
     cur: [
       'Los reyes leoneses la repoblaron con el nombre de Forniellos, del que salió Hornillos. Después fue Arabayona, y en los años noventa tomó su nombre de hoy.',
       'Se la considera uno de los lugares más importantes de producción de patatas.',
-      'La romería del Santísimo Cristo de Hornillos, el último fin de semana de octubre, dura cinco días.'
+      'La romería del Santísimo Cristo de Hornillos, el último fin de semana de octubre, dura cinco días.',
+      'En agosto celebra la Fiesta de la Patata, que en 2026 cumplió 38 ediciones, y una feria en la que los niños venden patatas a granel.',
+      'Bajo la parte más alta del pueblo hay bodegas excavadas a pico y pala. Además de vino, guardaban las patatas para la siembra.'
     ],
     mon: {
       n: 'Ermita del Santo Cristo de Hornillos',
       tipo: 'iglesia',
       datos: [['Iglesia', 'Nuestra Señora de la Zarza']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Arabayona_de_M%C3%B3gica']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Arabayona_de_M%C3%B3gica'],
+      [
+        'La Gaceta de Salamanca (21/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/gran-cita-patata-arabayona-20260820050000-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (13/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-salmantino-bodegas-hablan-silenciosamente-pasado-vitivinicola-20261212160457-nt.html'
+      ]
+    ]
   },
   Rollán: {
     // https://commons.wikimedia.org/wiki/File:Vista_de_Rollán.jpg
@@ -3046,9 +3336,21 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Nabares, y pertenecía al cuarto de Cantalberque de la jurisdicción de Alba.',
       'En 1430 pasó al señorío de Alba, que después fue ducado.',
-      'Madoz le contaba en 1849 62 casas y una escuela con 26 niños y niñas.'
+      'Madoz le contaba en 1849 62 casas y una escuela con 26 niños y niñas.',
+      'El Domingo de Ramos, la cofradía de la Vera Cruz reparte sus cargos con la baraja: a quien le toca el as de oros es el mayordomo. Luego cada cofrade recibe una hogaza y una pinta de vino.',
+      'En 2025 el as de oros eligió por primera vez a una mujer como mayordoma.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navales_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Navales_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (23/3/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-salmantino-elige-enterradores-oros-20240323104019-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (13/4/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/confusion-emocion-elegir-primera-mujer-mayordoma-navales-20250413210027-ga.html'
+      ]
+    ]
   },
   'Pedrosillo de los Aires': {
     // https://commons.wikimedia.org/wiki/File:Castillejo_01.jpg
@@ -3059,9 +3361,25 @@ export const PUEBLOS = {
     cur: [
       'Nació con la repoblación de Alfonso IX de León, a principios del siglo XIII, y perteneció al alfoz de Salvatierra.',
       'Su término tiene nueve núcleos, y cuatro de ellos (Herreros de Salvatierra, Las Cuestas, Valdejerruz y Villar de Salvatierra) están despoblados.',
-      'Madoz decía en 1849 que su clima era frío y que lo cruzaba un arroyo llamado Mendigos.'
+      'Madoz decía en 1849 que su clima era frío y que lo cruzaba un arroyo llamado Mendigos.',
+      'Sale a menudo entre los sitios más fríos de España: 10,5 grados bajo cero en enero de 2025.',
+      'Su escudo, de 2024, lleva un miliario romano, dos azadas cruzadas y dos ondas por el río Alhándiga y el arroyo de los Mendigos.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_los_Aires']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_los_Aires'],
+      [
+        'La Gaceta de Salamanca (16/1/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/frio-polar-llega-municipios-salmantinos-gente-sale-20250115061500-nt.html'
+      ],
+      [
+        'Salamanca24horas (24/3/2021)',
+        'https://www.salamanca24horas.com/provincia/pedrosillo-aires-lugares-frios-espana'
+      ],
+      [
+        'Salamanca24horas (30/12/2024)',
+        'https://www.salamanca24horas.com/provincia/guijuelo/pedrosillo-aires-aprueba-nuevo-escudo'
+      ]
+    ]
   },
   Tordillos: {
     // https://commons.wikimedia.org/wiki/File:Tordillos_02.jpg
@@ -3069,11 +3387,17 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Tordiellos y dependía de Alba de Tormes.',
       'Un verraco vetón, hoy desaparecido, demuestra que el lugar ya estaba poblado antes de los romanos.',
-      'Lo cruza el río Margañán, con su puente. En el páramo de Tordillos hay un yacimiento de la Edad del Bronce.'
+      'Lo cruza el río Margañán, con su puente. En el páramo de Tordillos hay un yacimiento de la Edad del Bronce.',
+      'Aquí nació Teresa de Layz. Ella y su marido dieron en 1571 los terrenos para el convento que Santa Teresa fundó en Alba de Tormes, y la santa lo contó en el «Libro de las Fundaciones».'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Tordillos'],
-      ['Wikipedia: Aldeaseca de la Frontera', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera']
+      ['Wikipedia: Aldeaseca de la Frontera', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera'],
+      [
+        'La Gaceta de Salamanca (6/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/tordillos-revive-profundas-raices-teresianas-representacion-juan-20260906154835-ga.html'
+      ]
     ]
   },
   'Las Veguillas': {
@@ -3139,9 +3463,22 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Bovadiella de Castro y pertenecía al cuarto de Baños.',
       'Madoz contaba en 1845 que su gran iglesia de la Asunción apenas se usaba por estar en terreno pantanoso, y que hacía de parroquia una pequeña ermita del centro.',
-      'El punto más alto del término es el cerro de Las Palicias, de 873 metros. Su patrona es la Virgen del Rosario, el 7 de octubre.'
+      'El punto más alto del término es el cerro de Las Palicias, de 873 metros. Su patrona es la Virgen del Rosario, el 7 de octubre.',
+      'A las afueras están las ruinas de la iglesia vieja, de granito y del siglo XVI, que perdió tejados y retablos en un incendio. Está en la Lista Roja del Patrimonio.',
+      'En la finca de Castro Enríquez vive «Moro», un toro morucho criado a mano y manso.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldehuela_de_la_B%C3%B3veda']]
+    mon: { n: 'Iglesia vieja', tipo: 'iglesia', epoca: 'Siglo XVI' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldehuela_de_la_B%C3%B3veda'],
+      [
+        'Salamanca24horas (3/8/2022)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/iglesia-vieja-aldehuela-boveda-entra'
+      ],
+      [
+        'La Gaceta de Salamanca (3/9/2026)',
+        'https://www.lagacetadesalamanca.es/campo/moro-toro-jardin-casa-20260903222709-nt.html'
+      ]
+    ]
   },
   Beleña: {
     // https://commons.wikimedia.org/wiki/File:Vista_panorámica_de_Beleña,_desde_la_subida_al_cementerio.jpg
@@ -3152,14 +3489,21 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Belena; ya en el siglo XV tenía el nombre de hoy. Pertenecía al cuarto de Allende el Río, de Alba.',
       'Madoz cuenta que su iglesia de San Antonio se levantó de nueva planta en 1838.',
-      'Celebra San Antonio de Padua el 13 de junio, con romería y teatro.'
+      'Celebra San Antonio de Padua el 13 de junio, con romería y teatro.',
+      'En Navidad hay una ruta de quince belenes al aire libre, hechos por los vecinos con materiales reciclados.'
     ],
     mon: {
       n: 'Iglesia de San Miguel',
       tipo: 'iglesia',
       datos: [['Fiesta', 'San Antonio, 13 de junio']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bele%C3%B1a_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Bele%C3%B1a_(Salamanca)'],
+      [
+        'Salamanca24horas (12/12/2026)',
+        'https://www.salamanca24horas.com/provincia/quince-belenes-reciclados-convierten-belena-museo-navideno-aire-libre'
+      ]
+    ]
   },
   'Florida de Liébana': {
     // https://commons.wikimedia.org/wiki/File:Restos_de_la_antigua_Iglesia_de_Florida_de_Liébana.jpg
@@ -3170,9 +3514,16 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Muelas. Fue «la Florida» y desde 1641 Florida de Liébana.',
       'Sus vecinos abastecían de frutas y hortalizas a Salamanca desde la ribera del Tormes.',
-      'Los datos más antiguos hablan de una iglesia del siglo XII en lo alto de un teso; sus restos de hoy, con el cementerio, son de los siglos XVII al XIX.'
+      'Los datos más antiguos hablan de una iglesia del siglo XII en lo alto de un teso; sus restos de hoy, con el cementerio, son de los siglos XVII al XIX.',
+      'Su Coro Arte Música nació en 2004 como coro femenino. En 2017 cantó en Montpellier.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Florida_de_Li%C3%A9bana']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Florida_de_Li%C3%A9bana'],
+      [
+        'Salamanca24horas (10/10/2017)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/coro-florida-liebana-participara-conciertos'
+      ]
+    ]
   },
   'Aldeaseca de la Frontera': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_Aldeaseca_de_la_Frontera.JPG
@@ -3183,7 +3534,8 @@ export const PUEBLOS = {
     cur: [
       'El «de la Frontera» le viene de estar en la vieja raya entre los reinos de León y Castilla, del lado leonés.',
       'En el páramo de Tordillos, dentro de su término, hay un yacimiento de la Edad del Bronce con vasijas, útiles de metal y una rueda de molino romana.',
-      'Por San Isidro, el 15 de mayo, los quintos ponen el Mayo.'
+      'Por San Isidro, el 15 de mayo, los quintos ponen el Mayo.',
+      'Su iglesia de la Asunción es mudéjar. En las fiestas de agosto, además de bailar jotas a la patrona, se juegan partidos de pelota a mano.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3194,7 +3546,13 @@ export const PUEBLOS = {
         ['Púlpito', 'Siglo XV']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeaseca_de_la_Frontera'],
+      [
+        'La Gaceta de Salamanca (15/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/devocion-alegria-aldeaseca-20260815222747-ga.html'
+      ]
+    ]
   },
   'El Campo de Peñaranda': {
     // https://commons.wikimedia.org/wiki/File:Panorámica_de_El_Campo_de_Peñaranda.jpg
@@ -3227,7 +3585,10 @@ export const PUEBLOS = {
     cur: [
       'Se llamaba Aldeanueva del Arçobispo, porque era señorío del arzobispo de Santiago.',
       'Nació en el siglo XIV alrededor de una atalaya que defendía la frontera del reino de León frente a Castilla. Al norte quedan las ruinas del castillo de Lagunas Rubias.',
-      'Su iglesia de Santiago se levantó sobre la atalaya y lleva los escudos de los Zúñiga y Figueroa, Fonseca y Acevedo.'
+      'Su iglesia de Santiago se levantó sobre la atalaya y lleva los escudos de los Zúñiga y Figueroa, Fonseca y Acevedo.',
+      'Tiene tres senderos señalizados: el del Mirador del Castillejo, el de Lagunas Rubias y el castillo, y el de la Fuente de la Reguera, que se puede hacer en silla de ruedas.',
+      'En agosto se llena con un mercadillo gastronómico solidario: 3.500 raciones para casi mil personas en 2026.',
+      'En 2019, 24 vecinos prestaron 440 fotos antiguas de sus familias para el archivo de la Diputación.'
     ],
     mon: {
       n: 'Iglesia de Santiago Apóstol',
@@ -3235,7 +3596,21 @@ export const PUEBLOS = {
       epoca: 'Torre del siglo XIV, reformada en el XVI',
       datos: [['Castillo', 'Lagunas Rubias, en ruinas']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeanueva_de_Figueroa']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeanueva_de_Figueroa'],
+      [
+        'La Gaceta de Salamanca (27/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/proyecto-columpio-armuna-20260922050000-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (19/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/municipio-armunes-convierte-gastronomia-gesto-solidario-20260819220017-ga.html'
+      ],
+      [
+        'Salamanca24horas (21/7/2019)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/aldeanueva-figueroa-exhibe-memoria-grafica'
+      ]
+    ]
   },
   'Espino de la Orbada': {
     // https://commons.wikimedia.org/wiki/File:Puente_meideval_en_Espino_de_la_Orbada.jpg
@@ -3246,7 +3621,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Spino de Lorvada, del cuarto de Armuña.',
       'En 1911 su alcalde, Nicolás del Teso, impulsó desde aquí la Liga de Agricultores y Ganaderos de Salamanca.',
-      'Lo cruza el río Guareña, con un puente medieval.'
+      'Lo cruza el río Guareña, con un puente medieval.',
+      'Aquí se celebró una de las primeras ediciones de Lenteja Metálica, el festival de rock que cada año cambia de pueblo por La Armuña.'
     ],
     mon: {
       n: 'Puente medieval',
@@ -3254,7 +3630,13 @@ export const PUEBLOS = {
       epoca: 'Edad Media',
       datos: [['Iglesia', 'Santiago Apóstol']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Espino_de_la_Orbada']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Espino_de_la_Orbada'],
+      [
+        'La Gaceta de Salamanca (22/5/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/localidad-transformara-eras-escenario-festival-rock-20260522125453-nt.html'
+      ]
+    ]
   },
   'Parada de Rubiales': {
     // https://commons.wikimedia.org/wiki/File:Calle_de_las_bodegas_en_Parada_de_Rubiales.jpg
@@ -3421,10 +3803,17 @@ export const PUEBLOS = {
     cur: [
       'Nació en el siglo XIV con el nombre de Aldea de Ayuso.',
       'En su término está el aeropuerto de Salamanca-Matacán.',
-      'En 1857 su término creció al unírsele Carpio Bernardo.'
+      'En 1857 su término creció al unírsele Carpio Bernardo.',
+      'En junio, su pedanía de Carpio Bernardo celebra una fiesta medieval por el caballero Bernardo del Carpio, con cetrería y lectura de romances al caer la noche.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Visitación', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villagonzalo_de_Tormes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villagonzalo_de_Tormes'],
+      [
+        'La Gaceta de Salamanca (3/6/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/programa-actos-pequena-localidad-cuenta-restos-castillo-20260603183932-nt.html'
+      ]
+    ]
   },
   'Villar de Peralonso': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Villar_de_Peralonso_1.jpg
@@ -3499,7 +3888,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XV se llamaba Aldeadalva.',
       'Felipe IV dio a Luis Nieto de Silva el título de conde de Alba de Yeltes, y el pueblo pasó a ser cabeza de condado.',
-      'Celebra a los Santos Ángeles Custodios el 2 de octubre.'
+      'Celebra a los Santos Ángeles Custodios el 2 de octubre.',
+      'Dos primos del pueblo crían «minibueyes», becerros mansos de pocos meses con los que hacen encierros para niños.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3507,7 +3897,13 @@ export const PUEBLOS = {
       epoca: 'Portada de finales del siglo XV',
       datos: [['Pila bautismal', 'Granito, quizá del siglo XVI']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Alba_de_Yeltes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Alba_de_Yeltes'],
+      [
+        'La Gaceta de Salamanca (12/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/minibueyes-puesto-moda-20260911125659-nt.html'
+      ]
+    ]
   },
   'Sieteiglesias de Tormes': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Sieteiglesias_de_Tormes.jpg
@@ -3518,14 +3914,26 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Siet Ecclesias; en el siglo XV ya era Sieteiglesias.',
       'Pertenecía al cuarto de Allende el Río, de la jurisdicción de Alba de Tormes.',
-      'Madoz habla en 1849 de un priorato de los jerónimos de Alba y de una laguna cercana a la que achacaban enfermedades.'
+      'Madoz habla en 1849 de un priorato de los jerónimos de Alba y de una laguna cercana a la que achacaban enfermedades.',
+      'Por San Gervasio y San Protasio, en junio, se reparten cerezas: más de 60 kilos en 2026. Recuerda a los mozos de la Sierra, que venían a trabajar al campo y las traían de regalo.',
+      'En esas mismas fiestas hay un mercado romano, con vecinos vestidos de Baco, Diana o Júpiter.'
     ],
     mon: {
       n: 'Iglesia de San Gervasio y San Protasio',
       tipo: 'iglesia',
       datos: [['Pedanía', 'Pedro Martín']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sieteiglesias_de_Tormes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Sieteiglesias_de_Tormes'],
+      [
+        'La Gaceta de Salamanca (19/6/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-repartido-kilos-cerezas-dia-grande-fiestas-20260619183023-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (21/6/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/dioses-romanos-invaden-sieteiglesias-tormes-20260621200603-ga.html'
+      ]
+    ]
   },
   'San Muñoz': {
     // https://commons.wikimedia.org/wiki/File:Vista_de_la_Iglesia_Parroquial_de_San_Muñoz_al_atardecer.jpg
@@ -3597,14 +4005,25 @@ export const PUEBLOS = {
     cur: [
       'Pertenecía al cuarto de Cantalberque, de la jurisdicción de Alba de Tormes.',
       'Madoz le contaba en 1849 95 casas «de mediana construcción».',
-      'Su patrón es San Vicente Mártir, el 22 de enero; su escudo y su bandera se aprobaron en 2012.'
+      'Su patrón es San Vicente Mártir, el 22 de enero; su escudo y su bandera se aprobaron en 2012.',
+      'El 28 de diciembre los quintos hacen «La Horca»: un reo y un verdugo llegan a la plaza en burro, y en el juicio se repasa en verso lo que ha pasado en el pueblo durante el año.'
     ],
     mon: {
       n: 'Iglesia de San Vicente Mártir',
       tipo: 'iglesia',
       datos: [['Fiesta', 'San Vicente, 22 de enero']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdecarros_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valdecarros_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (28/12/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/celebrado-horca-valdecarros-tradicion-unica-castilla-leon-20241228204731-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (27/12/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/siglo-tradicion-valdecarros-20251227175540-nt.html'
+      ]
+    ]
   },
   'Horcajo Medianero': {
     // https://commons.wikimedia.org/wiki/File:Horcajo_Medianero-torreón.jpg
@@ -3671,14 +4090,26 @@ export const PUEBLOS = {
     cur: [
       'Un documento de Alfonso VI del 30 de diciembre de 1107 ya la cita como «Bovatam, in rivulum de Almar».',
       'Hasta 1833 perteneció a la Comunidad de Villa y Tierra de Ávila y a su obispado.',
-      'Su patrona es la Virgen de las Angustias, el 15 de septiembre.'
+      'Su patrona es la Virgen de las Angustias, el 15 de septiembre.',
+      'En septiembre de 2026 reunió a las artesanas y productoras de la zona en el primer encuentro «Raíces Creadoras».',
+      'Los vecinos conservan la costumbre de hacer jabón en casa. Con una foto de ese trabajo se presentaron a un concurso de pueblos.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de las Angustias',
       tipo: 'iglesia',
       datos: [['Fiesta', '15 de septiembre']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/B%C3%B3veda_del_R%C3%ADo_Almar']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/B%C3%B3veda_del_R%C3%ADo_Almar'],
+      [
+        'La Gaceta de Salamanca (18/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/boveda-rio-almar-acoge-encuentro-artesanas-productoras-20260918092708-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (24/8/2026)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/concurso-pueblo-boveda-rio-almar-herencia-espuma-20260822060000-nt.html'
+      ]
+    ]
   },
   'Valdefuentes de Sangusín': {
     // https://commons.wikimedia.org/wiki/File:Valdefuentes_de_Sangusín_-_vista_xeral.jpg
@@ -3716,7 +4147,8 @@ export const PUEBLOS = {
     cur: [
       'El yacimiento de Nava Grande demuestra que ya había gente aquí en época romana.',
       'Wellington se alojó en Pitiegua y escribió cartas desde allí el 7 y el 8 de noviembre de 1812.',
-      'Su apeadero de tren empezó a funcionar en 1877, con la línea de Salamanca a Medina del Campo.'
+      'Su apeadero de tren empezó a funcionar en 1877, con la línea de Salamanca a Medina del Campo.',
+      'En la «Laguna de las Tencas», donde está el yacimiento de Nava Grande, aparecieron cerámicas y tejas romanas. La iglesia de San Miguel tiene origen mudéjar.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -3725,7 +4157,13 @@ export const PUEBLOS = {
       estilo: 'Mudéjar',
       datos: [['Fiestas', 'San Miguel (29 de septiembre) y San Sebastián (20 de enero)']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pitiegua']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pitiegua'],
+      [
+        'Salamanca24horas (7/9/2020)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/localidad-armunesa-pitiegua-elegida-municipio'
+      ]
+    ]
   },
   'Peralejos de Abajo': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Peralejos_de_Abajo.jpg
@@ -3769,9 +4207,17 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Monte Ruvio y pertenecía al cuarto de Peña del Rey.',
       'Madoz cuenta en 1848 que su parroquia estaba dedicada a Santo Tomás; hoy es la de San Miguel Arcángel.',
-      'Su patrón es San Juan Bautista.'
+      'Su patrón es San Juan Bautista.',
+      'En la iglesia se puede ver un «Descendimiento» de casi tres metros, obra de Guillermo Otero, que lo pintó en 2024 para terminar la carrera de Bellas Artes.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_la_Sierra']]
+    mon: { n: 'Iglesia de San Miguel Arcángel', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_la_Sierra'],
+      [
+        'La Gaceta de Salamanca (13/5/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/iglesia-monterrubio-sierra-acoge-obra-descendimiento-guillermo-20260513190952-nt.html'
+      ]
+    ]
   },
   'El Pino de Tormes': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_San_Lorenzo.jpg
@@ -3782,10 +4228,17 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba solo El Pino y pertenecía al cuarto de Baños.',
       'Su otro núcleo es Zaratán.',
-      'Madoz lo describía en 1849 con 34 casas, el cementerio en lo alto del pueblo y un arroyo llamado Alameda.'
+      'Madoz lo describía en 1849 con 34 casas, el cementerio en lo alto del pueblo y un arroyo llamado Alameda.',
+      'Se quedó sin pino en noviembre de 2023: la borrasca Ciarán derribó el que había frente a la iglesia, de unos 15 metros.'
     ],
     mon: { n: 'Iglesia de San Lorenzo', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pino_de_Tormes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pino_de_Tormes'],
+      [
+        'La Gaceta de Salamanca (2/11/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/viento-derriba-pino-frente-iglesia-pino-tormes-20231102092103-nt.html'
+      ]
+    ]
   },
   'Campillo de Azaba': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Sebastián,_Campillo_de_Azaba.jpg
@@ -3811,7 +4264,8 @@ export const PUEBLOS = {
     cur: [
       'Nació en el siglo XIV con el nombre de El Balle.',
       'Tiene una fuente románica.',
-      'En su pedanía de Carrascal de Velambélez está la iglesia de Nuestra Señora del Castillo.'
+      'En su pedanía de Carrascal de Velambélez está la iglesia de Nuestra Señora del Castillo.',
+      'Por San Pedro, los niños se sientan en el suelo y los pendones, los estandartes y las andas les pasan por encima de la cabeza. Es para protegerlos todo el año.'
     ],
     mon: {
       n: 'Fuente románica',
@@ -3819,7 +4273,13 @@ export const PUEBLOS = {
       estilo: 'Románico',
       datos: [['Iglesia', 'San Pedro Apóstol']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pedro_del_Valle']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pedro_del_Valle'],
+      [
+        'La Gaceta de Salamanca (29/6/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/tradiciones-pie-letra-san-pedro-valle-20250629210327-ga.html'
+      ]
+    ]
   },
   'Vega de Tirados': {
     // https://commons.wikimedia.org/wiki/File:Fuente_en_Vega_de_Tirados.jpg
@@ -3830,14 +4290,31 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media aparecen por separado Vega y Tyrados.',
       'En Tirados de la Vega quedan las ruinas de la iglesia románica de San Miguel, abandonada a finales del siglo XIX.',
-      'En su iglesia se guarda el Cristo de las Aguas, su patrón.'
+      'En su iglesia se guarda el Cristo de las Aguas, su patrón.',
+      'El ayuntamiento es de 1876 y se hizo para casi todo: también fue archivo, cárcel y escuela para 75 niños.',
+      'Por las calles hay murales pintados por alumnos de Bellas Artes, del certamen VegArte, que empezó en 2018.',
+      'En 2026 el obispado cedió por 50 años al Ayuntamiento la iglesia arruinada de San Miguel, para que pueda salvarla.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
       tipo: 'iglesia',
       datos: [['Patrón', 'Cristo de las Aguas']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vega_de_Tirados']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Vega_de_Tirados'],
+      [
+        'La Gaceta de Salamanca (2/3/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/buscamos-recuperar-sentimientos-identidad-pertenencia-vecinos-20260301063000-nt.html'
+      ],
+      [
+        'Salamanca24horas (27/1/2018)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/vega-tirados-presenta-primer-certamen'
+      ],
+      [
+        'La Gaceta de Salamanca (9/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/tirados-vega-acuerda-cesion-iglesia-20261209200442-nt.html'
+      ]
+    ]
   },
   'Villaseco de los Gamitos': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Villaseco_de_los_Gamitos.jpg
@@ -3951,14 +4428,26 @@ export const PUEBLOS = {
     ],
     cur: [
       'Dependió del condado de Ledesma hasta el siglo XIX.',
-      'Según algunos autores, aquí nació en 1468 el músico y poeta Juan del Encina, que habría tomado su nombre del pueblo.'
+      'Según algunos autores, aquí nació en 1468 el músico y poeta Juan del Encina, que habría tomado su nombre del pueblo.',
+      'La ermita de la Virgen de la Peña del Castillo está en un cerro que ya estuvo habitado en la antigüedad. Tiene un atrio de columnas de granito y, al lado, una plaza de toros entre peñas. La romería es el primer fin de semana de septiembre.',
+      'Tan suyo sienten a Juan del Encina que el escudo lleva una pluma, un pergamino y un tintero.'
     ],
     mon: {
       n: 'Iglesia de San Miguel',
       tipo: 'iglesia',
       datos: [['Comarca', 'Tierra de Ledesma']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encina_de_San_Silvestre']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Encina_de_San_Silvestre'],
+      [
+        'Junta de Castilla y León: ermita de la Peña del Castillo',
+        'https://jcyl.es/jcyl/patrimoniocultural/TERPAT/SantuariosErmitasHumilladeros/index_htm_files/15-Pena%20del%20Castillo,%20Encina.pdf'
+      ],
+      [
+        'La Gaceta de Salamanca (10/11/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/sentido-homenaje-juan-encina-encina-san-silvestre-20241110121036-ga.html'
+      ]
+    ]
   },
   'Pajares de la Laguna': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Pajares_de_La_Laguna.jpg
@@ -3969,7 +4458,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Pallares y pertenecía al cuarto de Armuña.',
       'El «de la Laguna» se le añadió en 1916, por una laguna que tuvo hasta mediados del siglo XX.',
-      'Su iglesia románica se hundió en 1943; la de hoy se inauguró el 26 de mayo de 1946 en el mismo solar.'
+      'Su iglesia románica se hundió en 1943; la de hoy se inauguró el 26 de mayo de 1946 en el mismo solar.',
+      'En agosto sale en procesión el Cristo de la Piedad, del siglo XVII, y los vecinos lo esperan a la puerta de casa para hacerle sus «mandas», casi siempre por la salud. La costumbre pasa de los tres siglos.'
     ],
     mon: {
       n: 'Iglesia parroquial',
@@ -3977,7 +4467,13 @@ export const PUEBLOS = {
       epoca: '1946',
       datos: [['Arquitecto', 'Francisco Gil y González']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pajares_de_la_Laguna']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pajares_de_la_Laguna'],
+      [
+        'La Gaceta de Salamanca (22/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/pajares-laguna-honra-tradiciones-centenarias-20260822214404-ga.html'
+      ]
+    ]
   },
   'Horcajo de Montemayor': {
     // https://commons.wikimedia.org/wiki/File:Puente_Sangusín_Horcajo.jpg
@@ -4045,7 +4541,9 @@ export const PUEBLOS = {
     cur: [
       'El «de los Frailes» le viene de su señorío: desde el siglo XIV fue de los dominicos de San Esteban de Salamanca, hasta el siglo XIX.',
       'Perteneció al alfoz de Ledesma.',
-      'Madoz lo describía en 1849 con unas 40 casas en dos barrios y una ermita de Santa Ana.'
+      'Madoz lo describía en 1849 con unas 40 casas en dos barrios y una ermita de Santa Ana.',
+      'Desde 2018, una marcha recorre las orillas del embalse de Almendra, entre peñas a las que el agua lleva medio siglo dando forma.',
+      'Aunque es muy pequeño, tiene piscina climatizada y pabellón de deportes.'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -4053,7 +4551,17 @@ export const PUEBLOS = {
       epoca: 'Portada medieval',
       datos: [['Señorío', 'Dominicos de San Esteban']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sard%C3%B3n_de_los_Frailes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Sard%C3%B3n_de_los_Frailes'],
+      [
+        'Salamanca24horas (9/4/2018)',
+        'https://www.salamanca24horas.com/provincia/vitigudino-arribes-abadengo/sardon-frailes-suma-marchas-secretos'
+      ],
+      [
+        'Salamanca24horas (31/1/2018)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/sardon-frailes-abre-turismo-deportivo'
+      ]
+    ]
   },
   'Tejeda y Segoyuela': {
     // https://commons.wikimedia.org/wiki/File:Castillo_de_Tejeda_01_by-dpc.jpg
@@ -4113,7 +4621,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Moronegro y pertenecía al cuarto de Villoria.',
       'En su término está el despoblado de Santidad.',
-      'Celebra San Antonio de Padua el 13 de junio.'
+      'Celebra San Antonio de Padua el 13 de junio.',
+      'Por las calles hay carteles con frases para pararse a pensar.'
     ],
     mon: {
       n: 'Iglesia de San Pedro ad Víncula',
@@ -4121,7 +4630,13 @@ export const PUEBLOS = {
       epoca: 'Siglo XVI',
       datos: [['Ermita', 'Santo Cristo de la Misericordia']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Mor%C3%AD%C3%B1igo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Mor%C3%AD%C3%B1igo'],
+      [
+        'La Gaceta de Salamanca (1/10/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/lucha-constante-dar-vida-pueblo-20260928050000-nt.html'
+      ]
+    ]
   },
   Aldeacipreste: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Asunción_en_Aldeacipreste.jpg
@@ -4160,9 +4675,17 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene de los olmos que tuvo y del campo de Camaces, alrededor del río.',
       'Un tornado derribó el único olmo de la plaza, el que daba nombre al pueblo, tras unos 250 años.',
-      'Los reyes de León dieron El Abadengo a la Orden del Temple. Su escudo lleva el olmo, la bandera de San Jorge y el puente viejo.'
+      'Los reyes de León dieron El Abadengo a la Orden del Temple. Su escudo lleva el olmo, la bandera de San Jorge y el puente viejo.',
+      'El retablo mayor de su iglesia, del siglo XVIII, tiene grietas. En 2025 las Cortes de Castilla y León aprobaron pedir que se restaure.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Olmedo_de_Camaces']]
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Olmedo_de_Camaces'],
+      [
+        'La Gaceta de Salamanca (21/3/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/aprobada-restauracion-retablo-olmedo-camaces-20250321201750-nt.html'
+      ]
+    ]
   },
   'Añover de Tormes': {
     // https://commons.wikimedia.org/wiki/File:Vista_general_de_Añover_de_Tormes.jpg
@@ -4175,6 +4698,7 @@ export const PUEBLOS = {
       'El primer conde fue Juan Niño de Guevara, hermano del inquisidor general Fernando Niño de Guevara.',
       'Su patrona es Santa Elena.'
     ],
+    mon: { n: 'Iglesia de la Santa Cruz', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/A%C3%B1over_de_Tormes']]
   },
   Fuenteliante: {
@@ -4186,10 +4710,17 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XV se llamaba Fuentelifante.',
       'El pueblo se quedó vacío y en 1784 lo repoblaron veinte familias de Olmedo de Camaces, Bañobárez y antiguos renteros.',
-      'Madoz le contaba en 1847 tres molinos harineros y unas 1700 cabezas de ganado lanar fino.'
+      'Madoz le contaba en 1847 tres molinos harineros y unas 1700 cabezas de ganado lanar fino.',
+      'Hacia 2023 nació un niño en el pueblo. Era el primero en más de 25 años.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteliante']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteliante'],
+      [
+        'La Gaceta de Salamanca (16/1/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/siglo-xiv-curioso-pueblo-salamanca-vislumbra-regreso-20240116104034-nt.html'
+      ]
+    ]
   },
   'Carrascal del Obispo': {
     // https://commons.wikimedia.org/wiki/File:091004_1429_6724_Sa_Carrascal_T91.jpg
@@ -4199,9 +4730,16 @@ export const PUEBLOS = {
     ],
     cur: [
       'Se llamaba Aldea del Obispo. El apellido le viene de que Alfonso VII lo donó al obispo de Salamanca el 3 de enero de 1136.',
-      'En el siglo XV ya era Carrascal del Obispo. Perteneció al cuarto de Corvacera.'
+      'En el siglo XV ya era Carrascal del Obispo. Perteneció al cuarto de Corvacera.',
+      'Dos de sus plazas recuerdan a vecinos queridos: el médico Luis Fernando Mateos y Manuel Díaz, párroco durante más de cincuenta años.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Carrascal_del_Obispo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Carrascal_del_Obispo'],
+      [
+        'Salamanca24horas (22/8/2021)',
+        'https://www.salamanca24horas.com/provincia/carrascal-obispo-renombra-plazas-honor'
+      ]
+    ]
   },
   'La Orbada': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_La_Orbada_campanario.jpg
@@ -4224,14 +4762,21 @@ export const PUEBLOS = {
     cur: [
       'En su término se libró en 939 la batalla de Alhandega, que ganó Ramiro II de León.',
       'El nombre de Fresno no aparece hasta el siglo XIV, cuando se repobló el despoblado de Alhandega.',
-      'Madoz cuenta en 1847 que en su arroyo había truchas y anguilas. Celebra la Santa Cruz el 3 y el 4 de mayo.'
+      'Madoz cuenta en 1847 que en su arroyo había truchas y anguilas. Celebra la Santa Cruz el 3 y el 4 de mayo.',
+      'En diciembre hace una matanza tradicional que se sostiene con voluntarios. En 2025 comieron 280 personas.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
       tipo: 'iglesia',
       datos: [['Ermita', 'San Isidro']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fresno_Alh%C3%A1ndiga']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Fresno_Alh%C3%A1ndiga'],
+      [
+        'La Gaceta de Salamanca (6/12/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/fresno-alhandiga-homenajea-voluntarios-matanza-tradicional-20251206175008-ga.html'
+      ]
+    ]
   },
   Zamayón: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Zamayón.jpg
@@ -4335,9 +4880,21 @@ export const PUEBLOS = {
     cur: [
       'Nació en el siglo XIV con el nombre de Amaya, dentro del cuarto de Allende el Río de la tierra de Alba de Tormes.',
       'Madoz le contaba en 1848 treinta vecinos y 97 almas. Sus patronos son Santiago y San Blas.',
-      'Lo cruzan la autovía de la Ruta de la Plata y la N-630, y es zona de paso de grullas.'
+      'Lo cruzan la autovía de la Ruta de la Plata y la N-630, y es zona de paso de grullas.',
+      'En el gran apagón de abril de 2025, su gasolinera de la A-66 fue de las pocas que siguieron sirviendo, gracias a un generador. Hubo colas de hasta seis kilómetros.',
+      'En la procesión de San Blas, en febrero, abre paso un pendón centenario.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Maya_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Maya_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (28/4/2026)',
+        'https://www.lagacetadesalamanca.es/salamanca/gasolinera-salmantina-hizo-historia-gran-apagon-intervenir-20260427064500-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (3/2/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/maya-despide-fiestas-san-blas-citas-religiosas-20250203185315-ga.html'
+      ]
+    ]
   },
   Cristóbal: {
     cur: [
@@ -4462,10 +5019,18 @@ export const PUEBLOS = {
     cur: [
       'Según la tradición, el arzobispo del nombre es el de Santiago de Compostela: Alfonso VII le habría dado estas tierras en 1140, y una carta del papa de 1178 muestra a esa sede como dueña de la villa.',
       'A principios del siglo XVII ya era de Salamanca, y tenía cinco ermitas bien conservadas.',
-      'Celebra San Juan el 24 de junio y, en agosto, las fiestas de la asociación cultural La Morera.'
+      'Celebra San Juan el 24 de junio y, en agosto, las fiestas de la asociación cultural La Morera.',
+      'Un sendero de setas de 16,5 kilómetros une el pueblo con Santiz por el mayor alcornocal de Castilla y León. En Palacios hay siete paneles sobre los hongos.',
+      'Además de la iglesia, que es barroca, conserva un palacio renacentista.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palacios_del_Arzobispo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Palacios_del_Arzobispo'],
+      [
+        'Salamanca24horas (14/6/2023)',
+        'https://www.salamanca24horas.com/provincia/palacios-arzobispo-santiz-sendero-micologico'
+      ]
+    ]
   },
   Éjeme: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_%C3%89jeme.jpg
@@ -4490,9 +5055,16 @@ export const PUEBLOS = {
     cur: [
       'Cuando Fernando II de León creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba Sierra del Llano.',
       'Su patrona es Santa Catalina, el 25 de noviembre, pero la fiesta más concurrida es la del Cristo, el 6 de agosto.',
-      'Tiene vistas a la sierra de Gata y lo riega el río Agadón. Al municipio pertenece también Porteros.'
+      'Tiene vistas a la sierra de Gata y lo riega el río Agadón. Al municipio pertenece también Porteros.',
+      'En 2023 ocho personas en paro arreglaron varias parcelas del pueblo y las convirtieron en «jardines para la reflexión».'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Llano']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Serradilla_del_Llano'],
+      [
+        'La Gaceta de Salamanca (25/7/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/jardines-reflexion-serradilla-llano-20230725191649-ga.html'
+      ]
+    ]
   },
   Bogajo: {
     // https://commons.wikimedia.org/wiki/File:Espada%C3%B1a_de_la_Iglesia_Parroquial_de_Bogajo.jpg
@@ -4516,10 +5088,22 @@ export const PUEBLOS = {
     cur: [
       'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
       'Desde 1425 votaba en Cortes con Salamanca, porque Béjar había perdido su voto.',
-      'Madoz le contaba en 1849 65 casas, 293 habitantes y una escuela con cincuenta niños. Su iglesia es de Santo Domingo de Guzmán.'
+      'Madoz le contaba en 1849 65 casas, 293 habitantes y una escuela con cincuenta niños. Su iglesia es de Santo Domingo de Guzmán.',
+      'Por San Antón, en enero, el santo sale con música de tamboril y se bendicen los animales en la plaza.',
+      'Aquí nació la pintora Pilar Hernández, que fue también maestra en la Escuela de Arte de San Eloy.'
     ],
     mon: { n: 'Iglesia de Santo Domingo', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peromingo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Peromingo'],
+      [
+        'La Gaceta de Salamanca (17/1/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/misa-bendicion-animales-peromingo-20260117193158-ga.html'
+      ],
+      [
+        'Salamanca24horas (5/4/2019)',
+        'https://www.salamanca24horas.com/provincia/peromingo-sevilla-traves-exposicion-antologica'
+      ]
+    ]
   },
   'Dios le Guarde': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Pur%C3%ADsima,_Dios_le_Guarde_01.jpg
@@ -4544,9 +5128,25 @@ export const PUEBLOS = {
     cur: [
       'Desde 1213 formó parte del alfoz de Miranda del Castañar, creado por Alfonso IX de León en la sierra de Francia.',
       'Madoz le contaba en 1848 32 casas y 131 almas. A unos doscientos pasos del pueblo, una fuente abundante daba origen al arroyo del Coso.',
-      'Su término mide poco más de kilómetro y medio cuadrado, de los más pequeños de la provincia.'
+      'Su término mide poco más de kilómetro y medio cuadrado, de los más pequeños de la provincia.',
+      'Vive de la cereza: por Santiago y Santa Ana celebra su feria, y desde 2024 una cereza gigante de hierro recibe a los visitantes en un espacio que explica cómo se cultiva.',
+      'Por él pasa la senda de los «Mil Colores», 10 kilómetros en círculo con Cepeda y Herguijuela de la Sierra entre castaños, robles y madroños.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Madro%C3%B1al_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Madro%C3%B1al_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (20/8/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/madronal-estrena-espacio-interpretativo-sobre-cereza-20240820155110-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (29/7/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/recursos-tradiciones-naturaleza-madronal-20230729191428-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (10/11/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/senda-mil-colores-une-tres-pueblos-corazon-20231109063000-nt.html'
+      ]
+    ]
   },
   'Carpio de Azaba': {
     // https://commons.wikimedia.org/wiki/File:Carpio_de_Azaba_plaza.jpg
@@ -4554,18 +5154,43 @@ export const PUEBLOS = {
     cur: [
       'En 1962 ganó el premio de honor del II Concurso de Embellecimiento de Pueblos.',
       'Su municipio reúne siete núcleos: Carpio, Aldeanueva de Azaba, la Aldehuela, Fonseca, Hincapié, Manzano y Palacios.',
-      'Su patrón es San Isidro Labrador, el 15 de mayo. Madoz le contaba en 1846 186 habitantes.'
+      'Su patrón es San Isidro Labrador, el 15 de mayo. Madoz le contaba en 1846 186 habitantes.',
+      'En 2025 acogió en sus antiguas escuelas las jornadas «Dehesas con Futuro», sobre cómo cuidar el encinar.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Concepción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Carpio_de_Azaba']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Carpio_de_Azaba'],
+      [
+        'Salamanca24horas (22/11/2025)',
+        'https://www.salamanca24horas.com/provincia/ciudad-rodrigo/carpio-azaba-acoge-iii-jornadas'
+      ]
+    ]
   },
   Buenamadre: {
     cur: [
       'Su nombre viene de «Bonam Matrem», como figura en la donación de Fernando II de León de enero de 1167, la primera vez que se nombra.',
       'Con aquella donación el rey se lo dio en señorío al alcaide de Salamanca, Miguel Sexmiro.',
-      'En tiempos de Madoz, su ermita de la Virgen de los Remedios tenía fiesta el primer lunes después de Pascua. Al municipio pertenecen Los Campos y Aldeávila de Revilla.'
+      'En tiempos de Madoz, su ermita de la Virgen de los Remedios tenía fiesta el primer lunes después de Pascua. Al municipio pertenecen Los Campos y Aldeávila de Revilla.',
+      'La leyenda dice que la buena madre fue una mujer que defendió a sus tres hijas de los asaltantes. En la iglesia hay un escudo con tres corazones.',
+      'Junto al pueblo quedan las ruinas de su castillo, que es Bien de Interés Cultural. En 1545 el cabildo de la catedral de Salamanca, que era su dueño, ya tuvo que mandar arreglarlo.',
+      'El Lunes de Aguas mucha gente va a comer el hornazo a la ermita de los Remedios, que tiene hasta plaza de toros.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Buenamadre']]
+    mon: { n: 'Castillo de Buenamadre', tipo: 'torre' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Buenamadre'],
+      [
+        'La Gaceta de Salamanca (6/6/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-salmantino-debe-nombre-madre-salvo-vida-20240606112426-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (7/1/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/castillo-buenamadre-languidece-falta-accion-20250107183046-nt.html'
+      ],
+      [
+        'Salamanca24horas (25/4/2022)',
+        'https://www.salamanca24horas.com/provincia/virgen-remedios-buenamadre-luce-tradicional'
+      ]
+    ]
   },
   'Villalba de los Llanos': {
     // https://commons.wikimedia.org/wiki/File:091003_1858_6649_ViL_Iglesia_T91.jpg
@@ -4684,10 +5309,17 @@ export const PUEBLOS = {
     cur: [
       'Hasta los años cincuenta del siglo XX se llamó Villar de Puerco. «Villar» es «pueblo» en leonés, y «de Argañán», por el campo en el que está.',
       'En el dolmen de Hurtada aparecieron objetos de adorno: aquí ya vivía gente en la Prehistoria.',
-      'Además de Villar, el municipio tiene los núcleos de Hurtada, Martillán y Sexmiro.'
+      'Además de Villar, el municipio tiene los núcleos de Hurtada, Martillán y Sexmiro.',
+      'De aquí era Agustina Vicente, nacida en 1917, que en 2024 cumplió 107 años y fue la «abuela» de la provincia.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Arga%C3%B1%C3%A1n']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Arga%C3%B1%C3%A1n'],
+      [
+        'La Gaceta de Salamanca (8/12/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/agustina-vicente-alcanza-107-anos-santa-marta-20241208123843-nt.html'
+      ]
+    ]
   },
   'La Alberguería de Argañán': {
     // https://commons.wikimedia.org/wiki/File:Plaza_de_La_Albergueria_de_Arga%C3%B1an.jpg
@@ -4721,10 +5353,21 @@ export const PUEBLOS = {
     cur: [
       'En 1339 Lope de Estúñiga dio parte de su término a los agustinos, que lo conservaron hasta el siglo XIX.',
       'Fue de la tierra de Ledesma. A sus vecinos se les llama santamarigüeños.',
-      'Su patrón es el Cristo de las Batallas. Madoz le contaba en 1849 215 habitantes, 60 casas y una escuela con veinte niños.'
+      'Su patrón es el Cristo de las Batallas. Madoz le contaba en 1849 215 habitantes, 60 casas y una escuela con veinte niños.',
+      'En 2026 los vecinos se vistieron de campesinos, nobles y mercaderes para representar la boda de Isabel y Fernando. La foto ganó el premio del público del concurso «Así somos en mi pueblo», con 749 votos.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santa_Mar%C3%ADa_de_Sando']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Santa_Mar%C3%ADa_de_Sando'],
+      [
+        'La Gaceta de Salamanca (31/8/2026)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/concurso-pueblo-santa-maria-sando-vuelve-medievo-20260830060300-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (22/9/2026)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/santa-maria-sando-alza-premio-publico-xvi-20260922111858-nt.html'
+      ]
+    ]
   },
   'Aldeanueva de la Sierra': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Ap%C3%B3stol,_Aldeanueva_de_la_Sierra.jpg
@@ -4773,10 +5416,17 @@ export const PUEBLOS = {
     cur: [
       'En 1136 Alfonso VII de León se lo dio al obispado de Salamanca.',
       'Está en la Tierra de Ledesma, a 776 metros de altitud. Su iglesia está dedicada a San Félix.',
-      'Madoz le contaba en 1845 103 habitantes, unas treinta casas y 261 fanegas de tierra de cultivo.'
+      'Madoz le contaba en 1845 103 habitantes, unas treinta casas y 261 fanegas de tierra de cultivo.',
+      'Su historia está en «Raíces vivas de El Arco», de Manuel Castaño Pardo, publicado por la Diputación.'
     ],
     mon: { n: 'Iglesia de San Félix', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Arco_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Arco_(Salamanca)'],
+      [
+        'Salamanca24horas (14/7/2021)',
+        'https://www.salamanca24horas.com/provincia/obras-centradas-historia-arco-valderrodrigo'
+      ]
+    ]
   },
   'El Tejado': {
     // https://commons.wikimedia.org/wiki/File:BerruecoI.JPG
@@ -4849,10 +5499,17 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII ya se llamaba así. Madoz le contaba en 1849 226 almas y una iglesia de San Pedro.',
       'La N-630 y la autovía de la Ruta de la Plata cruzan su término por la presa del embalse de Santa Teresa.',
-      'Al municipio pertenecen Santa Teresa, Derrengada-Valhondos, Cañal y Velayos, y despoblados como Torre Clemente de Abajo y de Arriba.'
+      'Al municipio pertenecen Santa Teresa, Derrengada-Valhondos, Cañal y Velayos, y despoblados como Torre Clemente de Abajo y de Arriba.',
+      'Una escultura de Santa Teresa mira al pantano desde lo alto de una peña. Está ahí desde los años sesenta y es el mirador del pueblo.'
     ],
     mon: { n: 'Iglesia de San Pedro', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelayos']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pelayos'],
+      [
+        'La Gaceta de Salamanca (22/10/2026)',
+        'https://www.lagacetadesalamanca.es/tu-gaceta/ecos/pelayos-pueblo-bonito-20261022081244-nt.html'
+      ]
+    ]
   },
   'Chagarcía Medianero': {
     // https://commons.wikimedia.org/wiki/File:Chagarcía_Medianero_vista_panorámica.jpg
@@ -4863,9 +5520,21 @@ export const PUEBLOS = {
     cur: [
       '«Medianero» porque estaba en la raya entre León y Castilla, en el lado leonés de la tierra de Alba de Tormes.',
       'En los censos de 1842 y 1857 aparece con el nombre de Cubo de Don Sancho.',
-      'Está a 1031 metros de altitud. Madoz le contaba en 1847 185 habitantes, 49 casas y una escuela con 29 niños. Al municipio pertenece también Juarros.'
+      'Está a 1031 metros de altitud. Madoz le contaba en 1847 185 habitantes, 49 casas y una escuela con 29 niños. Al municipio pertenece también Juarros.',
+      'Una de sus calles principales lleva el nombre de Raúl Díaz de Dios, músico de folclore charro, por lo que ha hecho por el pueblo.',
+      'En 2023 prohibió pasar por sus caminos a los camiones de más de 12 toneladas, para plantar cara a una mina.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Chagarc%C3%ADa_Medianero']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Chagarc%C3%ADa_Medianero'],
+      [
+        'Salamanca24horas (8/10/2018)',
+        'https://www.salamanca24horas.com/provincia/alba-de-tormes/chagarcia-medianero-inaugura-calle-dedicada'
+      ],
+      [
+        'La Gaceta de Salamanca (15/5/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/sorprendente-iniciativa-mina-pueblo-salmantina-20230515110956-nt.html'
+      ]
+    ]
   },
   'Sanchón de la Ribera': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Cristóbal_en_Sanchón_de_la_Ribera_portada.jpg
@@ -4964,7 +5633,8 @@ export const PUEBLOS = {
     cur: [
       'Toma el nombre de su dueño y poblador, el arcediano Rozalino o Rozalín, de origen gallego, hacia 1120. Después fue señorío del obispo de Salamanca.',
       'Una leyenda local cuenta que el emperador Adriano, muerto de sed en un verano armuñés, descubrió aquí el botijo gracias a un labrador.',
-      'Su Cruz del Humilladero es de 1783 y tiene buenas vistas de La Armuña. Por Santiago celebra sus fiestas grandes, y por San Miguel, las «fiestas chicas».'
+      'Su Cruz del Humilladero es de 1783 y tiene buenas vistas de La Armuña. Por Santiago celebra sus fiestas grandes, y por San Miguel, las «fiestas chicas».',
+      'En 2024 era el municipio con más renta por persona de la provincia, según el INE: 18.460 euros, frente a los 14.405 de la capital.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -4976,7 +5646,13 @@ export const PUEBLOS = {
         ['Capilla mayor', 'trompas aveneradas de Pedro de Lanestosa']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Arcediano_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Arcediano_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (29/10/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/pintoresco-pueblo-puede-presumir-rico-salamanca-20241029181052-nt.html'
+      ]
+    ]
   },
   'Berrocal de Salvatierra': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n.jpg
@@ -4987,7 +5663,8 @@ export const PUEBLOS = {
     cur: [
       'En su término nace el río Alhándiga, donde se juntan los arroyos de Navalcuerno y Valdelosanchos.',
       'Madoz lo describía partido en dos barrios, uno en ladera y otro en llano, con un puente de madera «bastante seguro» sobre el arroyo.',
-      'Su iglesia de la Asunción, del siglo XVIII, está en lo alto de la Peña Abunacada. El 2 de julio, día de la Visitación, se juntan vecinos y forasteros de los pueblos de al lado.'
+      'Su iglesia de la Asunción, del siglo XVIII, está en lo alto de la Peña Abunacada. El 2 de julio, día de la Visitación, se juntan vecinos y forasteros de los pueblos de al lado.',
+      'En agosto los vecinos salen en bici todos juntos hasta Pizarral. En 2026 la vuelta cumplió treinta años.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -4995,7 +5672,13 @@ export const PUEBLOS = {
       epoca: 'Siglo XVIII',
       datos: [['Situación', 'en lo alto de la Peña Abunacada']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Salvatierra']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Salvatierra'],
+      [
+        'La Gaceta de Salamanca (12/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/vuelta-ciclista-berrocal-salvatierra-celebra-treinta-anos-20260812185441-ga.html'
+      ]
+    ]
   },
   Cantaracillo: {
     cur: [
@@ -5079,9 +5762,16 @@ export const PUEBLOS = {
     cur: [
       'Lo repoblaron los reyes de León entre finales del siglo XII y principios del XIII, dentro del alfoz de Monleón. El municipio incluye también Mata de Arriba.',
       'Madoz lo describía en la ladera de un pequeño cerro, con clima «muy frío» y tres arroyuelos que regaban las tierras antes de bajar al Alagón.',
-      'Celebra la Virgen del Rosario el 8 de septiembre, con vaquillas y comidas de hermandad, y San Sebastián el 20 de enero.'
+      'Celebra la Virgen del Rosario el 8 de septiembre, con vaquillas y comidas de hermandad, y San Sebastián el 20 de enero.',
+      'La plaza de toros de las fiestas la montan los vecinos entre todos.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Tornadizo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Tornadizo'],
+      [
+        'La Gaceta de Salamanca (15/9/2026)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/concurso-pueblo-tornadizo-unido-poner-punto-plaza-20260914050000-nt.html'
+      ]
+    ]
   },
   'Gallegos de Solmirón': {
     // https://commons.wikimedia.org/wiki/File:Nevada_en_Gallego_de_Solmir%C3%B3n_en_marzo_de_2018.jpg
@@ -5092,10 +5782,22 @@ export const PUEBLOS = {
     cur: [
       '«Gallegos» porque lo repoblaron gentes de Galicia, y «Solmirón» por estar al pie de la sierra del Mirón.',
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta principios del siglo XV; desde 1425 votaba en Cortes con Salamanca.',
-      'A mediados del siglo XIX tenía 739 habitantes y dos ermitas, la del Ecce Homo y la de Nuestra Señora de Gracia. Aquí nació el biblista Evaristo Martín Nieto.'
+      'A mediados del siglo XIX tenía 739 habitantes y dos ermitas, la del Ecce Homo y la de Nuestra Señora de Gracia. Aquí nació el biblista Evaristo Martín Nieto.',
+      'En las fiestas de septiembre, los quintos corren las cintas en burro mientras les llueven huevos y harina. Después van de casa en casa a merendar.',
+      'Su patrona, la Virgen de Gracia Carrero, tiene la fiesta el 8 de septiembre: la imagen se lleva al pueblo la víspera y luego vuelve a su ermita.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gallegos_de_Solmir%C3%B3n']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Gallegos_de_Solmir%C3%B3n'],
+      [
+        'La Gaceta de Salamanca (5/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/quintos-gallegos-solmiron-faltan-carrera-cintas-20260905193703-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (15/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/virgen-gracia-carrero-regresa-ermita-20260815232433-ga.html'
+      ]
+    ]
   },
   'La Alamedilla': {
     // https://commons.wikimedia.org/wiki/File:La_Alamedilla,_entrada.jpg
@@ -5106,9 +5808,16 @@ export const PUEBLOS = {
     cur: [
       'Nació por la frontera: el reino de León perdió frente a Portugal la comarca del Riba-Coa en 1297, y la raya quedó al lado. Su escudo lleva una atalaya y las tres columnas de Ciudad Rodrigo.',
       'En 1811, en plena guerra de la Independencia, acampó aquí la 7.ª división del ejército anglo-portugués.',
-      'Fue un pueblo bilingüe donde se hablaba portugués. Su «fala» se parece a la del valle de Jálama, en Cáceres, y se tiene por un portugués con rasgos leoneses.'
+      'Fue un pueblo bilingüe donde se hablaba portugués. Su «fala» se parece a la del valle de Jálama, en Cáceres, y se tiene por un portugués con rasgos leoneses.',
+      'En 2025 había justo el mismo número de hombres que de mujeres, algo que solo pasaba en siete municipios de la provincia.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alamedilla']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alamedilla'],
+      [
+        'La Gaceta de Salamanca (3/12/2025)',
+        'https://www.lagacetadesalamanca.es/salamanca/tres-pueblos-salmantinos-dos-hombres-censados-mujer-20251202192324-nt.html'
+      ]
+    ]
   },
   'La Atalaya': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Miguel,_La_Atalaya_01.jpg
@@ -5119,9 +5828,16 @@ export const PUEBLOS = {
     cur: [
       'Tras la repoblación quedó en el Campo de Agadones, dentro de la diócesis de Ciudad Rodrigo que creó Fernando II de León en el siglo XII.',
       'Su escudo lleva una atalaya, un alcornoque al que le falta parte del corcho, una mata de jara en flor y un cardador de lino.',
-      'Conserva muchas casas de pizarra a la vieja usanza. Su patrón, San Miguel, se celebra el 8 de mayo, y desde 1991 la juventud organiza otra fiesta a mediados de agosto.'
+      'Conserva muchas casas de pizarra a la vieja usanza. Su patrón, San Miguel, se celebra el 8 de mayo, y desde 1991 la juventud organiza otra fiesta a mediados de agosto.',
+      'Desde 2026 tiene una piscina natural en el río Agadón, a tres kilómetros y medio del pueblo, con merendero.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Atalaya_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Atalaya_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (31/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/escapada-refrescante-estreno-atalaya-20260730155431-ga.html'
+      ]
+    ]
   },
   'La Peña': {
     // https://commons.wikimedia.org/wiki/File:Vista_de_La_Pe%C3%B1a,_Castilla_y_Le%C3%B3n_(Espa%C3%B1a).jpg
@@ -5153,9 +5869,22 @@ export const PUEBLOS = {
     cur: [
       'Nació con la repoblación de los reyes de León y perteneció al arciprestazgo de la Valdobla, en la tierra de Salamanca.',
       'Por Santiago, el 25 de julio, celebra su fiesta grande con una comida en la que se junta casi todo el pueblo.',
-      'Por las Candelas, el 2 de febrero, se presenta el ramo en la iglesia.'
+      'Por las Candelas, el 2 de febrero, se presenta el ramo en la iglesia.',
+      'Su iglesia es la de Santiago Apóstol. En 2024 un nido enorme estaba hundiendo el tejado junto al campanario.',
+      'Las fiestas de Santiago acaban con una paella para unas 300 personas.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Rinconada_de_la_Sierra']]
+    mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Rinconada_de_la_Sierra'],
+      [
+        'La Gaceta de Salamanca (16/11/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/llamada-socorro-salvar-iglesia-pueblo-20241115061500-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (26/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/300-paellas-despiden-fiestas-rinconada-sierra-20260726170424-ga.html'
+      ]
+    ]
   },
   'La Tala': {
     // https://commons.wikimedia.org/wiki/File:La_Tala_panor%C3%A1mica.jpg
@@ -5163,9 +5892,16 @@ export const PUEBLOS = {
     cur: [
       'Nació con la repoblación de Alfonso IX a principios del siglo XIII, dentro del alfoz de Salvatierra; hoy el embalse de Santa Teresa la separa de esa comarca.',
       'Una parte de su término, alrededor del despoblado de Horcajo, fue de la Comunidad de Villa y Tierra de Ávila y de su obispado.',
-      'Madoz la situaba en el límite con Ávila, con monte de encina, buenos manantiales y la calzada que subía a Alba de Tormes.'
+      'Madoz la situaba en el límite con Ávila, con monte de encina, buenos manantiales y la calzada que subía a Alba de Tormes.',
+      'En la Navidad de 2024 puso en la plaza Mayor un «árbol de los deseos», con los de los vecinos escritos en bolas de madera.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Tala']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Tala'],
+      [
+        'La Gaceta de Salamanca (14/12/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/tala-ilumina-navidad-arbol-deseos-20241214183857-ga.html'
+      ]
+    ]
   },
   'La Vídola': {
     // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_La_V%C3%ADdola.JPG
@@ -5196,9 +5932,22 @@ export const PUEBLOS = {
     cur: [
       'Es de los pueblos más jóvenes de la zona: se fundó en el siglo XV, en el cuarto de Rialmar de la tierra de Alba de Tormes.',
       'Según Madoz, está en una altura junto a un riachuelo que nace en la sierra de Salrota y deja a un lado la villa y al otro Santiago de la Puebla.',
-      'Tenía una fuente «muy cargada de partículas nitrosas», buena para «extirpar ciertas dolencias». Su iglesia está dedicada a San Cristóbal.'
+      'Tenía una fuente «muy cargada de partículas nitrosas», buena para «extirpar ciertas dolencias». Su iglesia está dedicada a San Cristóbal.',
+      'Un mural de Daniel Martín en la plaza Nueva pinta el camino del Molino, uno de los rincones del pueblo.',
+      'En 2022 recuperó la Cruz de Mayo, que se había perdido por falta de mayordomos. Se lleva en andas una gran cruz.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Malpartida']]
+    mon: { n: 'Iglesia de San Cristóbal', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Malpartida'],
+      [
+        'La Gaceta de Salamanca (4/8/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/malpartida-disfruta-plaza-nueva-renovada-decorada-20230804110237-nt.html'
+      ],
+      [
+        'Salamanca24horas (3/5/2022)',
+        'https://www.salamanca24horas.com/provincia/penaranda-las-villas/asociacion-berrocal-malpartida-recupera-fiesta'
+      ]
+    ]
   },
   Martinamor: {
     // https://commons.wikimedia.org/wiki/File:Parque_e_Iglesia_en_Martinamor_I.jpg
@@ -5209,10 +5958,26 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se escribía Martín Amor y pertenecía al cuarto de Allende el Río de la tierra de Alba de Tormes.',
       'Sus pedanías de Revilla y Matamala ya existían en el siglo XIII, cuando la primera se llamaba Ribileya.',
-      'El pueblo está a 956 metros, en un altiplano que sube hasta los 1.009 del cerro Corral. Lo cruza la N-630 por su kilómetro 360.'
+      'El pueblo está a 956 metros, en un altiplano que sube hasta los 1.009 del cerro Corral. Lo cruza la N-630 por su kilómetro 360.',
+      'En 2025 recuperó la romería a San Pelayo, a unos cuatro kilómetros, y puso la primera piedra para levantar de nuevo su ermita en ruinas.',
+      'Tiene una plaza dedicada al cantaor Rafael Farina, a la que se llevan claveles en las fiestas de San Bartolomé, en agosto.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martinamor']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Martinamor'],
+      [
+        'La Gaceta de Salamanca (30/8/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/union-esperanza-primera-piedra-recuperar-antigua-ermita-20250830181311-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (27/6/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/localidad-recuperado-romeria-tres-siglos-antiguedad-20260627185723-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (24/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/claveles-honor-san-bartolome-despedir-fiestas-martinamor-20260824175937-ga.html'
+      ]
+    ]
   },
   Moronta: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Mar%C3%ADa_Magdalena_en_Moronta_lateral.jpg
@@ -5261,7 +6026,8 @@ export const PUEBLOS = {
     cur: [
       'Parte de la estación de esquí de La Covatilla está en su término, que sube hasta los 2.364 metros del Canchal Negro.',
       'Su iglesia fue parroquia de cuatro pueblos, Palomares, Vallejera, La Hoya y Navacarros, y aún se ven las puertas por las que entraban los vecinos de cada uno.',
-      'El «Libro Becerro» de la parroquia, empezado en 1729 por el cura Miguel Sánchez Castaño, cuenta la vida del pueblo hasta 1889. En el camino a Vallejera queda un puente romano.'
+      'El «Libro Becerro» de la parroquia, empezado en 1729 por el cura Miguel Sánchez Castaño, cuenta la vida del pueblo hasta 1889. En el camino a Vallejera queda un puente romano.',
+      'En julio se corre la Garduña Trail, con 28 kilómetros y 1.325 metros de subida. En 2026 se apuntaron 600 corredores.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -5273,7 +6039,13 @@ export const PUEBLOS = {
         ['Ermita', 'El Humilladero, de 1645']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navacarros']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Navacarros'],
+      [
+        'La Gaceta de Salamanca (13/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/navacarros-acoge-sabado-segunda-edicion-garduna-trail-20260713171517-nt.html'
+      ]
+    ]
   },
   'Negrilla de Palencia': {
     // https://commons.wikimedia.org/wiki/File:Negrilla_de_Palencia,_Plaza_Mayor.jpg
@@ -5284,9 +6056,17 @@ export const PUEBLOS = {
     cur: [
       'Aparece como Nigriela en un documento de Fernando II del 29 de julio de 1173; en el siglo XIII ya se decía Negrilla.',
       'El «de Palencia» se lo añadieron por estar junto a Palencia de Negrilla, que a su vez toma el apellido de ella.',
-      'Fue del cuarto de Armuña de la tierra de Salamanca y después señorío del obispo salmantino. Su iglesia es la de San Bartolomé.'
+      'Fue del cuarto de Armuña de la tierra de Salamanca y después señorío del obispo salmantino. Su iglesia es la de San Bartolomé.',
+      'En la iglesia hay una Dolorosa de hacia 1600 con la madera dañada. En 2026 los vecinos vendían lotería y pinchos para pagar su restauración.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Negrilla_de_Palencia']]
+    mon: { n: 'Iglesia de San Bartolomé', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Negrilla_de_Palencia'],
+      [
+        'La Gaceta de Salamanca (30/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/mision-vecinal-pueblo-salamanca-restaurar-dolorosa-siglo-20260829133546-nt.html'
+      ]
+    ]
   },
   Peñacaballera: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Pe%C3%B1acaballera_(Salamanca)_edited.jpg
@@ -5349,9 +6129,16 @@ export const PUEBLOS = {
     cur: [
       'Su nombre lo dice todo: el terreno es de pizarra, y de pizarra son sus fuentes y los puentecillos sobre el arroyo y el regato que cruzan el pueblo.',
       'Aparece escrito como «Piçarral» en 1629. Su caserío de Torozos quizá recuerde a los repobladores venidos de los Montes de Torozos, entre Palencia y Valladolid.',
-      'Su escudo lleva un muro de pizarra, un rosario y una vaca negra. En 2020 estrenó su primera plaza pública, junto al Ayuntamiento.'
+      'Su escudo lleva un muro de pizarra, un rosario y una vaca negra. En 2020 estrenó su primera plaza pública, junto al Ayuntamiento.',
+      'En 2019 recuperó, tras 65 años, la fiesta de Santa Bárbara: en diciembre sale la santa en procesión al caer el sol y se enciende una hoguera.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pizarral']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pizarral'],
+      [
+        'La Gaceta de Salamanca (12/12/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/pizarral-celebra-fiesta-invierno-honor-santa-barbara-20261212203940-ga.html'
+      ]
+    ]
   },
   'Puebla de Yeltes': {
     // https://commons.wikimedia.org/wiki/File:Ermita_del_Santo_Cristo_del_Humilladero,_Puebla_de_Yeltes_01.jpg
@@ -5362,7 +6149,9 @@ export const PUEBLOS = {
     cur: [
       'Lo cruza el río Yeltes y otro más pequeño, el Altejos, al que llaman el Chico. Sobre este queda un puente de dos ojos, de pizarra y argamasa, de finales del siglo XII o principios del XIII.',
       'Por el Yeltes pasaba una calzada romana; de su puente quedan restos, y se usó hasta que en 1898 se levantó el Puente Nuevo, de cinco ojos.',
-      'Su escudo lleva una rueda de molino y una rueda de carro sobre ondas de agua. Celebra a San Gil el 1 de septiembre.'
+      'Su escudo lleva una rueda de molino y una rueda de carro sobre ondas de agua. Celebra a San Gil el 1 de septiembre.',
+      'El techo de madera del presbiterio de su iglesia es renacentista y se restauró en 2021. Tiene tallados personajes de la época, con sus vestidos, tocados y peinados.',
+      'En San Gil se juega al «caballo cagón»: se divide el suelo en cuadros y se apuesta dónde hará el caballo sus necesidades.'
     ],
     mon: {
       n: 'Iglesia de la Degollación de San Juan Bautista',
@@ -5370,7 +6159,17 @@ export const PUEBLOS = {
       estilo: 'Con artesonado mudéjar',
       datos: [['Lo mejor', 'el artesonado que rodea el ábside']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Yeltes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Yeltes'],
+      [
+        'Salamanca24horas (16/9/2021)',
+        'https://www.salamanca24horas.com/provincia/ciudad-rodrigo/iglesia-puebla-yeltes-luce-nuevo'
+      ],
+      [
+        'La Gaceta de Salamanca (27/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/puebla-yeltes-rebosa-vida-san-gil-20260826050000-nt.html'
+      ]
+    ]
   },
   Salmoral: {
     // https://commons.wikimedia.org/wiki/File:Salmoral_22.jpg
@@ -5455,7 +6254,9 @@ export const PUEBLOS = {
     cur: [
       'Es «Val de Ahijaderos»: un ahijadero es, según la RAE, un prado salmantino que se reserva para que críen las ovejas.',
       'El pueblo creció a lo largo de la Cañada Real Soriana Occidental, camino de los pastos de Extremadura. Sobre el arroyo de San Marcos, en la cañada, está «La Puente», de origen romano.',
-      'La calva es su gran diversión: el campeón de España de 2012 es de aquí.'
+      'La calva es su gran diversión: el campeón de España de 2012 es de aquí.',
+      'Las dos campanas de la iglesia eran de 1928 y llevan grabado el nombre del alcalde de entonces. En abril de 2026 robaron la pequeña.',
+      'Por San Marcos, el 25 de abril, es tradición comer huevos.'
     ],
     mon: {
       n: 'Iglesia de San Juan Degollado',
@@ -5463,7 +6264,17 @@ export const PUEBLOS = {
       estilo: 'Parroquial',
       datos: [['Pila bautismal', 'de origen visigodo']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdehijaderos']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valdehijaderos'],
+      [
+        'La Gaceta de Salamanca (30/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/roban-campanas-iglesia-valdehijaderos-20260429063000-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (25/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/valdehijaderos-falta-cita-san-marcos-20260425200950-ga.html'
+      ]
+    ]
   },
   Valderrodrigo: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_del_Rosario_en_Valderrodrigo.jpg
@@ -5474,10 +6285,17 @@ export const PUEBLOS = {
     cur: [
       'Su nombre es «valle de Rodrigo», por quien dirigió su repoblación; hay quien apunta a Rodrigo González Girón, el de Ciudad Rodrigo.',
       'Fernando II lo dejó en manos de la Orden de Santiago en el siglo XII, y siguió en su obispado de León de Santiago hasta 1873.',
-      'Tiene una estatua del Torito Perdigón, que da nombre a su fiesta del último fin de semana de julio. En octubre celebra Las Madrinas.'
+      'Tiene una estatua del Torito Perdigón, que da nombre a su fiesta del último fin de semana de julio. En octubre celebra Las Madrinas.',
+      'El puente «El Ran», sobre el río de las Uces, es de 1904. En noviembre de 2025 un vehículo pesado hundió su empedrado.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valderrodrigo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valderrodrigo'],
+      [
+        'La Gaceta de Salamanca (22/11/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/identifican-presunto-autor-danos-historico-puente-ran-20251122113202-nt.html'
+      ]
+    ]
   },
   Valdunciel: {
     // https://commons.wikimedia.org/wiki/File:Valdunciel,_vista_de_la_poblaci%C3%B3n.jpg
@@ -5488,9 +6306,22 @@ export const PUEBLOS = {
     cur: [
       'Ya aparece como «Val Llonziel» en el fuero que Fernando II dio a Ledesma en 1161; en el siglo XIII se escribía Valnuziel.',
       'Perteneció al cuarto de Armuña de la tierra de Salamanca. El pueblo está a 804 metros, junto al arroyo de la Vega.',
-      'A mediados del siglo XIX dependían de él las alquerías de Huelmos de Sañedo y Narros de Valdunciel. Su iglesia es la de San Vicente Mártir.'
+      'A mediados del siglo XIX dependían de él las alquerías de Huelmos de Sañedo y Narros de Valdunciel. Su iglesia es la de San Vicente Mártir.',
+      'Todavía se ve circular por el pueblo un tractor Lanz de los años cincuenta, matriculado como vehículo histórico.',
+      'De aquí era el sacerdote Ángel Alonso Escribano, beatificado en 2017.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdunciel']]
+    mon: { n: 'Iglesia de San Vicente Mártir', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valdunciel'],
+      [
+        'La Gaceta de Salamanca (5/12/2024)',
+        'https://www.lagacetadesalamanca.es/campo/motor-ruge-20241205123606-nt.html'
+      ],
+      [
+        'Salamanca24horas (13/8/2017)',
+        'https://www.salamanca24horas.com/provincia/comarca-de-salamanca/misa-accion-gracias-valdunciel-beatificacion'
+      ]
+    ]
   },
   Valsalabroso: {
     cur: [
@@ -5580,9 +6411,22 @@ export const PUEBLOS = {
     cur: [
       'Tomaría el nombre de un tal Pelay o Pelayo Rodríguez que dirigió su repoblación; por eso los del pueblo lo llaman a menudo «Pelayo».',
       'En los documentos de Ramiro III y Bermudo II de León aparece un Pelayo Rodríguez, conde de Cea, cercano a la corte, aunque no se puede asegurar que fuera él.',
-      'El municipio incluye la pequeña pedanía de Peramato.'
+      'El municipio incluye la pequeña pedanía de Peramato.',
+      'La pared trasera de la iglesia de San Esteban servía de frontón.',
+      'Los vecinos de la calle El Cardadal tienen su propia fiesta de las greguerías, en honor a Ramón Gómez de la Serna.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelarrodr%C3%ADguez']]
+    mon: { n: 'Iglesia de San Esteban Protomártir', tipo: 'iglesia' },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pelarrodr%C3%ADguez'],
+      [
+        'La Gaceta de Salamanca (25/9/2026)',
+        'https://www.lagacetadesalamanca.es/tu-gaceta/ecos/la-gaceta-pelarrodriguez-bonito-20260925105040-nt.html'
+      ],
+      [
+        'Salamanca24horas (26/5/2020)',
+        'https://www.salamanca24horas.com/provincia/ledesma-campo-charro/encuentro-virtual-amigos-pelarrodriguez-greguerias'
+      ]
+    ]
   },
   'Poveda de las Cintas': {
     // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Poveda_de_las_Cintas.jpg
@@ -5593,9 +6437,16 @@ export const PUEBLOS = {
     cur: [
       'Tras la repoblación de los reyes de León quedó en el cuarto de Villoria de la tierra de Salamanca.',
       'Madoz lo describía en una altura a la izquierda del río Guareña, cuyas aguas regaban algunos prados.',
-      'Entonces su iglesia era de Nuestra Señora del Castillo y los vecinos bebían de una fuente de agua «de mala calidad por su crudeza». Hoy la parroquia es la de Nuestra Señora del Rosario.'
+      'Entonces su iglesia era de Nuestra Señora del Castillo y los vecinos bebían de una fuente de agua «de mala calidad por su crudeza». Hoy la parroquia es la de Nuestra Señora del Rosario.',
+      'En 2026 el Ayuntamiento preparaba junto a la biblioteca una «tienda con vida», para volver a tener tienda y atender también a los pueblos cercanos.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Poveda_de_las_Cintas']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Poveda_de_las_Cintas'],
+      [
+        'La Gaceta de Salamanca (8/11/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/nueva-tienda-vida-poveda-comarca-20261108185848-nt.html'
+      ]
+    ]
   },
   'Ahigal de Villarino': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Ahigal_de_Villarino_vista_lateral.jpg
@@ -5648,10 +6499,17 @@ export const PUEBLOS = {
     cur: [
       'A su párroco lo llamaban «el obispillo de Brincones», porque de él dependían catorce vicarías.',
       'Cada vicario cobraba cien ducados del cura de Brincones, que a cambio se quedaba los diezmos de todas las vicarías, según Madoz.',
-      'Por el pueblo pasaba la calzada de Aldeadávila de la Ribera a Ledesma y Salamanca.'
+      'Por el pueblo pasaba la calzada de Aldeadávila de la Ribera a Ledesma y Salamanca.',
+      'Nadie sabe seguro de dónde viene su nombre. El filólogo Pascual Riesco cree que era el mote de sus molinos, por cómo se movían con el agua.'
     ],
     mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Brincones']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Brincones'],
+      [
+        'La Gaceta de Salamanca (2/7/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/mote-vinculado-agua-origen-curioso-nombre-pueblo-20240702103055-nt.html'
+      ]
+    ]
   },
   'Canillas de Abajo': {
     // https://commons.wikimedia.org/wiki/File:Fachada_del_palacio_de_Canillas_de_Abajo.jpg
@@ -5731,9 +6589,16 @@ export const PUEBLOS = {
     cur: [
       'De aquí es Agustín Sánchez Vidal, ensayista, guionista y novelista.',
       'Su fiesta de San Juan, el 24 de junio, se pasó al 24 de agosto para que pudiera venir más gente. También celebra Santa Lucía, el 13 de diciembre.',
-      'Madoz contaba que el Yeltes se cruzaba aquí por dos puentecitos de madera por los que solo podían pasar personas.'
+      'Madoz contaba que el Yeltes se cruzaba aquí por dos puentecitos de madera por los que solo podían pasar personas.',
+      'En 2024 era el municipio con menos habitantes de la provincia: 21 en el censo y una docena a diario. Son dos calles y una plazuela con fuente.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cilleros_de_la_Bastida']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Cilleros_de_la_Bastida'],
+      [
+        'La Gaceta de Salamanca (8/5/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/vive-pueblo-pequeno-salamanca-20240507060000-nt.html'
+      ]
+    ]
   },
   'Doñinos de Ledesma': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Zafrón_(Salamanca).jpg
@@ -5763,10 +6628,17 @@ export const PUEBLOS = {
     cur: [
       'Su plato más raro es «el limón»: limones, naranjas, chorizo, huevo cocido, ajo y, si se quiere, sardinas en lata, con una salsa de yema y vino. Lo típico de diario son las patatas meneás.',
       'De su pasado se sabe poco, porque el archivo municipal ardió en la década de 1930.',
-      'Madoz lo llamaba Mahillo, y contaba que por casi todas sus calles pasaban arroyuelos de agua.'
+      'Madoz lo llamaba Mahillo, y contaba que por casi todas sus calles pasaban arroyuelos de agua.',
+      'En octubre, por la Virgen del Rosario, hay encierro a caballo. Antes se almuerza en la dehesa: más de 300 bocadillos de escabeche en 2026.'
     ],
     mon: { n: 'Iglesia de Santa María Magdalena', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Ma%C3%ADllo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Ma%C3%ADllo'],
+      [
+        'La Gaceta de Salamanca (5/10/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/brillante-rapido-encierro-caballo-maillo-20261005143428-ga.html'
+      ]
+    ]
   },
   'El Manzano': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Julián_Martir_en_El_Manzano_lateral.jpg
@@ -5777,7 +6649,8 @@ export const PUEBLOS = {
     cur: [
       'La espadaña de su iglesia tiene una rareza: está construida al revés.',
       'A su «fuente romana» le viene el nombre del parecido: es de principios del siglo XIX y servía sobre todo de lavadero.',
-      'El primer sábado de octubre es su Fiesta Mayor, la del Rosario: las madrinas, vestidas de charras, sacan a la Virgen en procesión y luego se pujan los bollos maimones.'
+      'El primer sábado de octubre es su Fiesta Mayor, la del Rosario: las madrinas, vestidas de charras, sacan a la Virgen en procesión y luego se pujan los bollos maimones.',
+      'La iglesia de San Julián tiene un artesonado de madera de influencia mudéjar.'
     ],
     mon: {
       n: 'Iglesia de San Julián Mártir',
@@ -5789,7 +6662,13 @@ export const PUEBLOS = {
         ['Fuera', 'un vía crucis esculpido en piedra']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Manzano_(Espa%C3%B1a)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Manzano_(Espa%C3%B1a)'],
+      [
+        'La Gaceta de Salamanca (15/6/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/arcos-ecos-emociono-iglesia-manzano-20250615180709-ga.html'
+      ]
+    ]
   },
   'El Payo': {
     // https://commons.wikimedia.org/wiki/File:El_Payo,_fuente.jpg
@@ -5815,12 +6694,22 @@ export const PUEBLOS = {
     cur: [
       'Antes se llamaba simplemente Saugo, y así lo escribía todavía Madoz a mediados del siglo XIX.',
       'Alrededor del pueblo había, según Madoz, varias fuentes de «excelentes aguas», y unas cuantas casas quedaban al otro lado del arroyo Mayas.',
-      'En 1887 pasó de mil habitantes; hoy no llega a 200. De su término es también Posadillas.'
+      'En 1887 pasó de mil habitantes; hoy no llega a 200. De su término es también Posadillas.',
+      'En 2024 su único bar cumplió 50 años. Para celebrarlo, las vecinas se hicieron una foto «asaltando» una taberna de los años sesenta, cuando era cosa de hombres.',
+      'Conserva la costumbre de levantar un pino en las fiestas.'
     ],
     mon: { n: 'Iglesia de San Pedro Apóstol', tipo: 'iglesia' },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Sahugo'],
-      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/'],
+      [
+        'La Gaceta de Salamanca (3/9/2024)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/concurso-pueblo-mujeres-sahugo-asaltan-taberna-20240902060500-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (3/11/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/primeros-pasos-declarar-bien-interes-cultural-tradicion-20251103171041-nt.html'
+      ]
     ]
   },
   'Encinas de Arriba': {
@@ -5832,9 +6721,21 @@ export const PUEBLOS = {
     cur: [
       'Ejeme está a menos de dos kilómetros, pero en la otra orilla del Tormes: por carretera hay más de quince.',
       'En la Edad Media se llamaba Ezinas. Su escudo lleva tres encinas.',
-      'En tiempos de Madoz no había puente: el Tormes se cruzaba por un vado cuando traía poca agua, y se pescaban truchas, tencas, barbos y anguilas.'
+      'En tiempos de Madoz no había puente: el Tormes se cruzaba por un vado cuando traía poca agua, y se pescaban truchas, tencas, barbos y anguilas.',
+      'En julio los vecinos bajan más de un kilómetro del Tormes en barcas hechas por ellos, cuanto más raras mejor. En 2026 fue la edición número 16.',
+      'Sus fiestas de invierno son por San Esteban, el 26 de diciembre, con procesión y matanza.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinas_de_Arriba']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Encinas_de_Arriba'],
+      [
+        'La Gaceta de Salamanca (24/7/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/preparado-nueva-edicion-descenso-tormes-encinas-arriba-20260723070000-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (26/12/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/encinas-arriba-rinde-honores-san-esteban-dia-20251226191250-nt.html'
+      ]
+    ]
   },
   Espadaña: {
     // https://commons.wikimedia.org/wiki/File:Panorámica_de_La_Espadaña.jpg
@@ -5859,9 +6760,16 @@ export const PUEBLOS = {
     cur: [
       'Antes era García Rey: el nombre apuntaría a que lo fundó García I de León, que reinó del 910 al 914.',
       'Fue cabeza de una de las «rodas» en que se repartía la tierra de Ledesma.',
-      'Su término reúne nueve lugares, uno de ellos despoblado, con nombres como Alcornocal, Berrocalejo o Casasola de la Encomienda.'
+      'Su término reúne nueve lugares, uno de ellos despoblado, con nombres como Alcornocal, Berrocalejo o Casasola de la Encomienda.',
+      'Es el segundo municipio de la provincia con más proporción de vecinos con estudios superiores: 28 de 56, según el INE en 2025.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Garcirrey']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Garcirrey'],
+      [
+        'La Gaceta de Salamanca (10/3/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/aldeatejada-garcirrey-cabeza-pueblos-universitarios-20250309061500-nt.html'
+      ]
+    ]
   },
   'Gejuelo del Barro': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Gejuelo_del_Barro.jpg
@@ -5872,7 +6780,8 @@ export const PUEBLOS = {
     cur: [
       'En la dehesa de Muélledes está el dolmen de la Casa del Moro, del cuarto milenio antes de Cristo y casi intacto.',
       'En el siglo XIII se llamaba Sexolo, y en el XV, Xexuelo.',
-      'Madoz lo describía en un llano cercado de peñas y monte, con 26 casas y una iglesia de Santa Bárbara.'
+      'Madoz lo describía en un llano cercado de peñas y monte, con 26 casas y una iglesia de Santa Bárbara.',
+      'En 2025 los vecinos dibujaron en el campo una vaca morucha gigante con bolos de forraje y se metieron dentro para la foto. Ganaron el primer premio de fotografía de «Así somos en mi pueblo».'
     ],
     mon: {
       n: 'Dolmen de la Casa del Moro',
@@ -5880,7 +6789,17 @@ export const PUEBLOS = {
       epoca: 'Cuarto milenio antes de Cristo',
       datos: [['Dónde', 'en la dehesa de Muélledes']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gejuelo_del_Barro']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Gejuelo_del_Barro'],
+      [
+        'La Gaceta de Salamanca (1/9/2025)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/concurso-pueblo-gejuelo-barro-late-ritmo-vaca-20250829050000-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (20/9/2025)',
+        'https://www.lagacetadesalamanca.es/especiales/asi-somos-en-mi-pueblo/conoce-ganadores-concurso-pueblo-20250919061300-nt.html'
+      ]
+    ]
   },
   'Herguijuela de Ciudad Rodrigo': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Señora_de_las_Nieves,_Herguijuela_de_Ciudad_Rodrigo.jpg
@@ -5891,10 +6810,17 @@ export const PUEBLOS = {
     cur: [
       'Herguijuela viene del latín «ecclesiola», iglesita. Podría recordar una pequeña iglesia de época visigoda.',
       'Un arroyo parte el pueblo en dos laderas, y por su término pasan el Águeda y el Agadones.',
-      'De su municipio es también Cespedosa de Agadones.'
+      'De su municipio es también Cespedosa de Agadones.',
+      'En el paraje de El Castillo quedan restos de un recinto amurallado. En el pueblo, las casas son de pizarra y hay una ermita del Cristo de los Remedios.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de las Nieves', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_de_Ciudad_Rodrigo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_de_Ciudad_Rodrigo'],
+      [
+        'La Gaceta de Salamanca (21/5/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/pueblo-nombre-largo-provincia-salamanca-20240521170048-nt.html'
+      ]
+    ]
   },
   'Herguijuela del Campo': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_la_Purificación_de_Nuestra_Señora_en_Herguijuela_del_Campo.jpg
@@ -5919,10 +6845,22 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XII, cuando entró en la tierra de Ledesma, se llamaba Oriolos.',
       'Madoz contaba que todas sus casas formaban una sola calle, ancha y sin empedrar.',
-      'Fuera del pueblo está la ermita de la Santísima Trinidad, que la gente llamaba «Mesón Nuevo», junto a la calzada de Ledesma.'
+      'Fuera del pueblo está la ermita de la Santísima Trinidad, que la gente llamaba «Mesón Nuevo», junto a la calzada de Ledesma.',
+      'Aquí se apunta la lluvia para la Agencia Estatal de Meteorología desde marzo de 1954. En 2023 la Agencia premió a la vecina que se encarga desde 2001.',
+      'En 2026 estrenó un monumento diseñado por dos vecinos.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Iruelos']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iruelos'],
+      [
+        'Salamanca24horas (24/3/2023)',
+        'https://www.salamanca24horas.com/provincia/estacion-pluviometrica-iruelos-recibe-nueve'
+      ],
+      [
+        'Salamanca24horas (29/3/2026)',
+        'https://www.salamanca24horas.com/provincia/vitigudino-arribes-abadengo/iruelos-rinde-homenaje-identidad-inauguracion'
+      ]
+    ]
   },
   'Ituero de Azaba': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Silvestre,_Ituero_de_Azaba.jpg
@@ -5961,10 +6899,22 @@ export const PUEBLOS = {
     cur: [
       'La repoblaron gallegos de Orense, y hasta principios del siglo XX se habló aquí un dialecto gallego-portugués.',
       'Su nombre significa «bosque denso» en leonés y en gallego.',
-      'Alfonso IX de León se la dio al monasterio de Santa María de Aguiar. Con el Tratado de Alcañices, en 1297, el monasterio quedó en Portugal y el pueblo, en la frontera.'
+      'Alfonso IX de León se la dio al monasterio de Santa María de Aguiar. Con el Tratado de Alcañices, en 1297, el monasterio quedó en Portugal y el pueblo, en la frontera.',
+      'No tuvo escudo hasta 2026. Lleva un león, flores de lis por los monjes del Císter, y carrascas y espigas de centeno por el nombre del pueblo.',
+      'Es de los pocos pueblos con más mujeres que hombres: un 45 % más en 2025.'
     ],
     mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Bouza']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Bouza'],
+      [
+        'La Gaceta de Salamanca (20/4/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/bouza-presume-identidad-luz-propio-escudo-20260419172707-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (3/12/2025)',
+        'https://www.lagacetadesalamanca.es/salamanca/tres-pueblos-salmantinos-dos-hombres-censados-mujer-20251202192324-nt.html'
+      ]
+    ]
   },
   'La Cabeza de Béjar': {
     // https://commons.wikimedia.org/wiki/File:SA-La_Cabeza_de_Béjar_09.jpg
@@ -6003,10 +6953,21 @@ export const PUEBLOS = {
     cur: [
       'Es el municipio más alto de la provincia: el pueblo está a 1.242 metros.',
       'Desde aquí sube la carretera a la estación de esquí de La Covatilla.',
-      'Con el agua que baja de la sierra se regaban prados de «yerbas muy finas», contaba Madoz, que ponía su clima como «muy frío».'
+      'Con el agua que baja de la sierra se regaban prados de «yerbas muy finas», contaba Madoz, que ponía su clima como «muy frío».',
+      'Su patrón es el Espíritu Santo, y la fiesta, el Domingo de Pentecostés. Tiene un mirador nuevo.'
     ],
     mon: { n: 'Iglesia del Espíritu Santo', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Hoya_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Hoya_(Salamanca)'],
+      [
+        'La Gaceta de Salamanca (23/5/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/festival-candela-llega-pueblo-alto-provincia-20260523160538-ga.html'
+      ],
+      [
+        'La Gaceta de Salamanca (24/5/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/espiritu-santo-vuelve-hoya-bendecir-fieles-20260524210719-ga.html'
+      ]
+    ]
   },
   'La Redonda': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Martín_en_La_Redonda_con_la_torre.jpg
@@ -6208,12 +7169,17 @@ export const PUEBLOS = {
     cur: [
       'Lo habrían repoblado gentes de Pedraza, la villa de Segovia, que le dieron su nombre.',
       'Madoz le contaba 130 habitantes; en 1950 llegó a 833, y hoy tiene algo más de 200.',
-      'En su término está el despoblado de Gómez Velasco, que ya entonces dependía de su párroco.'
+      'En su término está el despoblado de Gómez Velasco, que ya entonces dependía de su párroco.',
+      'En enero de 2025 bajó a 11,2 grados bajo cero, la tercera mínima de España ese día.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Pedraza_de_Alba'],
-      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/'],
+      [
+        'La Gaceta de Salamanca (16/1/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/frio-polar-llega-municipios-salmantinos-gente-sale-20250115061500-nt.html'
+      ]
     ]
   },
   'Peralejos de Arriba': {
@@ -6276,8 +7242,12 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba solo Puebla.',
       'En agosto hay encierros, como en los pueblos vecinos de Ituero y El Bodón.',
-      'En su pedanía de Castillejo de Azaba, las fiestas de agosto acaban con un ofertorio de roscones a la Virgen de Fátima, con música y bailes charros.'
+      'En su pedanía de Castillejo de Azaba, las fiestas de agosto acaban con un ofertorio de roscones a la Virgen de Fátima, con música y bailes charros.',
+      'De aquí era Miguel Méndez, uno de los «últimos de Filipinas» y el único salmantino que sobrevivió al asedio de Baler. Una placa en el Ayuntamiento lo recuerda desde 2023.',
+      'Felipe Calvo ha montado en una casa vieja un museo con 11.000 insectos de 2.000 especies, y algunos vivos, como los insectos palo.',
+      'En Castillejo de Azaba quedan restos de un castillo medieval. En 2025 las Cortes de Castilla y León aprobaron pedir que sea Bien de Interés Cultural.'
     ],
+    mon: { n: 'Castillo de Castillejo de Azaba', tipo: 'torre' },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Puebla_de_Azaba'],
       [
@@ -6287,6 +7257,22 @@ export const PUEBLOS = {
       [
         'El Español: fiestas de toros en la provincia',
         'https://www.elespanol.com/castilla-y-leon/region/salamanca/20230618/toro-eleva-temperatura-calendario-festivo-provincia-salamanca/771922837_0.html'
+      ],
+      [
+        'La Gaceta de Salamanca (18/12/2023)',
+        'https://www.lagacetadesalamanca.es/provincia/puebla-azaba-rinde-ante-heroe-filipinas-20231218201711-ga.html'
+      ],
+      [
+        'Salamanca24horas (18/12/2023)',
+        'https://www.salamanca24horas.com/provincia/ciudad-rodrigo/galeria-puebla-azaba-homenajea-d'
+      ],
+      [
+        'La Gaceta de Salamanca (17/7/2024)',
+        'https://www.lagacetadesalamanca.es/provincia/ano-600-visitas-apertura-casa-museo-insectos-20240715184652-nt.html'
+      ],
+      [
+        'La Gaceta de Salamanca (7/11/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/castillo-castillejo-azaba-incluido-catalogo-bienes-culturales-20251107155732-nt.html'
       ]
     ]
   },
@@ -6299,7 +7285,8 @@ export const PUEBLOS = {
     cur: [
       'Un miliario de la Vía de la Plata hizo de escalón en la puerta de la iglesia de San Medel, y después, de apoyo de la escalera del campanario.',
       'Marcaba la milla 145 y es de los años 250 o 251, del emperador Decio. Hoy está otra vez junto a la calzada, y en la iglesia queda una réplica.',
-      'En la Edad Media el pueblo se llamaba solo San Medel. Celebra San Pedro el primer fin de semana de julio.'
+      'En la Edad Media el pueblo se llamaba solo San Medel. Celebra San Pedro el primer fin de semana de julio.',
+      'A finales de agosto celebra el Cristo del Amparo, al que antes venían en rogativa los pueblos de la zona. En 2026 la misa fue en la iglesia de San Medel, que no tiene techo.'
     ],
     mon: {
       n: 'Miliario de la milla 145',
@@ -6315,6 +7302,10 @@ export const PUEBLOS = {
       [
         'Junta de Castilla y León: miliario 28',
         'https://www.jcyl.es/jcyl/patrimoniocultural/miliarios/assets/28_iglesia-de-san-medel.pdf'
+      ],
+      [
+        'La Gaceta de Salamanca (30/8/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/san-medel-cumple-cristo-amparo-regresa-iglesia-20260830195242-ga.html'
       ]
     ]
   },
@@ -6382,10 +7373,17 @@ export const PUEBLOS = {
     cur: [
       'Hasta 1982 se llamó Arroyomuerto, y mucha gente lo sigue llamando así.',
       'Madoz creía que el nombre venía del riachuelo junto al que está el pueblo.',
-      'Sus vecinos dejaron el pueblo antiguo, alrededor de la ermita, para bajar junto al río.'
+      'Sus vecinos dejaron el pueblo antiguo, alrededor de la ermita, para bajar junto al río.',
+      'En junio de 2022 acogió «Empoblados», un festival de arte contra la despoblación.'
     ],
     mon: { n: 'Iglesia de San Miguel', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Miguel_del_Robledo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/San_Miguel_del_Robledo'],
+      [
+        'Salamanca24horas (18/6/2022)',
+        'https://www.salamanca24horas.com/provincia/la-sierra/san-miguel-robledo-acoge-23'
+      ]
+    ]
   },
   'Sanchón de la Sagrada': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Miguel,_Sanchón_de_la_Sagrada_02.jpg
@@ -6482,12 +7480,17 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Velacos.',
       'Tiene tres despoblados en su término: Mazores Nuevo, Mazores Viejo y Morquera.',
-      'En 1960 pasaba de mil habitantes; hoy tiene unos 250.'
+      'En 1960 pasaba de mil habitantes; hoy tiene unos 250.',
+      'Entre Villaflores y Cantalapiedra quedan los restos de la torre de la Magdalena, una atalaya redonda de unos nueve metros de ancho que pudo ser musulmana.'
     ],
     mon: { n: 'Iglesia de San Martín', tipo: 'iglesia' },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Villaflores_(Salamanca)'],
-      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/'],
+      [
+        'La Gaceta de Salamanca (1/9/2026)',
+        'https://www.lagacetadesalamanca.es/provincia/peligran-ultimos-restos-historica-torre-pueblo-apenas-20260831110228-nt.html'
+      ]
     ]
   },
   Villarmuerto: {
@@ -6499,10 +7502,17 @@ export const PUEBLOS = {
     cur: [
       'No hay ningún muerto detrás que se sepa: en el siglo XIII ya era Villarmorto, y «villar» quiere decir pueblo en leonés.',
       'Tres arroyos cruzan su término, y uno de ellos pasa por el pueblo.',
-      'Su cosecha era sobre todo de centeno, según Madoz; lo demás se compraba en los mercados de Ledesma y Vitigudino.'
+      'Su cosecha era sobre todo de centeno, según Madoz; lo demás se compraba en los mercados de Ledesma y Vitigudino.',
+      'San Cipriano era el 16 de septiembre, pero la fiesta se pasó al segundo domingo de agosto. Su otro núcleo, Villargordo, celebra Santa Bárbara el 20 de agosto.'
     ],
     mon: { n: 'Iglesia de San Cipriano', tipo: 'iglesia' },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villarmuerto']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villarmuerto'],
+      [
+        'Salamanca24horas (3/2/2018)',
+        'https://www.salamanca24horas.com/provincia/vitigudino-arribes-abadengo/villarmuerto-municipio-leones-mes-turismo'
+      ]
+    ]
   },
   Villasdardo: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_la_Purísima_Concepción_en_Villasdardo_campanario.jpg
@@ -6529,7 +7539,8 @@ export const PUEBLOS = {
     cur: [
       'En su término está Lerilla, una ciudad prerromana, romana y visigoda levantada sobre un promontorio de roca.',
       'La defendían murallas, fosos y el propio barranco, como a otros castros salmantinos.',
-      'Allí han aparecido pizarras visigodas con grabados. De su municipio es también Villarejo.'
+      'Allí han aparecido pizarras visigodas con grabados. De su municipio es también Villarejo.',
+      'Su escudo hace honor al nombre: lleva una zamarra de pastor. También lleva el ídolo de Lerilla y una estela funeraria antigua.'
     ],
     mon: {
       n: 'Castro de Lerilla',
@@ -6539,7 +7550,11 @@ export const PUEBLOS = {
     },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Zamarra'],
-      ['Turismo de Castilla y León', 'https://www.turismocastillayleon.com/es/patrimonio-cultura/lerilla']
+      ['Turismo de Castilla y León', 'https://www.turismocastillayleon.com/es/patrimonio-cultura/lerilla'],
+      [
+        'La Gaceta de Salamanca (14/5/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/pelota-golf-pez-marino-fresas-secretos-esconden-20250512112751-ga.html'
+      ]
     ]
   },
   Zarapicos: {
@@ -6551,7 +7566,8 @@ export const PUEBLOS = {
     cur: [
       'Ya aparece como Çarapicos en 1161, en el fuero que Fernando II dio a Ledesma.',
       'En su monte está el Campo de Golf de Salamanca, de 18 hoyos, de 1990.',
-      'Por Santiago, a finales de julio, hay «lavado de caras» al amanecer, baile del arroz y baile de la escoba con chocolate.'
+      'Por Santiago, a finales de julio, hay «lavado de caras» al amanecer, baile del arroz y baile de la escoba con chocolate.',
+      'Su escudo lleva dos zarapitos, las aves que recuerdan su nombre, y una pelota de golf.'
     ],
     mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
     fuente: [
@@ -6560,7 +7576,11 @@ export const PUEBLOS = {
         'Festivales de España',
         'https://www.festivalesdeespana.com/festival/fiestas-de-santiago-y-santa-ana-zarapicos'
       ],
-      ['GolfPass', 'https://www.golfpass.com/courses/23222-salamanca-golf-country-club-zarapicos-course/']
+      ['GolfPass', 'https://www.golfpass.com/courses/23222-salamanca-golf-country-club-zarapicos-course/'],
+      [
+        'La Gaceta de Salamanca (14/5/2025)',
+        'https://www.lagacetadesalamanca.es/provincia/pelota-golf-pez-marino-fresas-secretos-esconden-20250512112751-ga.html'
+      ]
     ]
   }
 };
