@@ -7,8 +7,9 @@ const VUELO_FOTO = 720, // ms
   ENTRE_CURIOSIDADES = 130; // ms entre una curiosidad y la siguiente
 
 // Dónde cae en pantalla un punto de un mapa (SVG), o null si el mapa no está a la vista o el punto queda fuera de él
-function puntoEnPantalla(svg, x, y) {
-  const r = svg && svg.getBoundingClientRect(),
+// (o del hueco por el que se ve)
+function puntoEnPantalla(svg, x, y, hueco = svg) {
+  const r = hueco && hueco.getBoundingClientRect(),
     matriz = r && r.width && svg.getScreenCTM();
   if (!matriz) return null;
   const p = new DOMPoint(x, y).matrixTransform(matriz);
@@ -19,7 +20,7 @@ function municipioEnPantalla(m) {
   const camino = vistaProvincia && vistaProvincia.caminos.get(m);
   if (!camino) return null;
   const c = camino.getBBox();
-  return puntoEnPantalla($('#pm'), c.x + c.width / 2, c.y + c.height / 2);
+  return puntoEnPantalla($('#pm'), c.x + c.width / 2, c.y + c.height / 2, $('.pmf'));
 }
 
 // El hueco de la foto entre la salida (un círculo en «punto») y su sitio final, en el momento k (0 a 1)

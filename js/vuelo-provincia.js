@@ -24,7 +24,7 @@ function encuadreCapital({ aLienzo }, entera) {
 // Dónde está la capital en el hueco del minimapa, en píxeles, para que la ciudad encoja hacia ahí
 function origenDelVuelo({ aLienzo, vista }) {
   const [x, y] = aLienzo([plazaMayor().la, plazaMayor().lo]),
-    { clientWidth: ancho, clientHeight: alto } = $('#pm'),
+    { clientWidth: ancho, clientHeight: alto } = $('.pmf'),
     dentro = (n, tam) => (Math.min(1, Math.max(0, n)) * tam).toFixed(1) + 'px';
   return dentro((x - vista.x) / vista.w, ancho) + ' ' + dentro((y - vista.y) / vista.h, alto);
 }

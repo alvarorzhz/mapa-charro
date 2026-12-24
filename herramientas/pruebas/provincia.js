@@ -266,7 +266,7 @@ prueba('La ficha del pueblo deja ver el mapa de la provincia', async p => {
   await p.evaluate(() => abrirPueblo(PROVINCIA.m.find(m => m.n == 'Ledesma')));
   await p.waitForTimeout(600);
   const [mapa, ficha] = await p.evaluate(() =>
-    ['#pm', '#sh'].map(s => document.querySelector(s).getBoundingClientRect().top)
+    ['.pmf', '#sh'].map(s => document.querySelector(s).getBoundingClientRect().top)
   );
   // En el móvil el mapa sube hasta arriba, por encima del panel; en el escritorio la ficha va al lado
   if (!(await p.evaluate(() => esEscritorio())))
@@ -759,6 +759,55 @@ prueba('De la capital a la provincia: pulsar otra vez a medio vuelo no corta el 
   await hastaQue(() => p.evaluate(() => !document.documentElement.className.includes('vuelo')), 'sin restos');
   igual(await p.evaluate(() => estadoApp.pestana), 'prov', 'y acaba donde se pidió');
   igual(await p.evaluate(() => window.cortadas), [], 'sin errores sueltos');
+});
+prueba('Minimapa: al arrastrarlo se mueve lo ya pintado, sin redibujarlo en cada fotograma', async p => {
+  await pulsarPestana(p, '#vprov');
+  await p.click('.pmw .zb button');
+  await p.click('.pmw .zb button');
+  await p.evaluate(() => {
+    document.querySelector('.pmf').scrollIntoView({ block: 'center' });
+    window.redibujos = 0;
+    new MutationObserver(m => (window.redibujos += m.length)).observe($('#pm'), {
+      attributes: true,
+      attributeFilter: ['viewBox']
+    });
+  });
+  // Dónde se ve en la pantalla un punto fijo del mapa, y el recuadro
+  const mirar = () =>
+      p.evaluate(() => {
+        const q = new DOMPoint(70, 50).matrixTransform($('#pm').getScreenCTM()),
+          r = document.querySelector('.pmf').getBoundingClientRect(),
+          s = $('#pm').getBoundingClientRect();
+        return {
+          x: q.x,
+          y: q.y,
+          r: { x: r.x, y: r.y, w: r.width, h: r.height },
+          tapado: s.left <= r.left && s.top <= r.top && s.right >= r.right && s.bottom >= r.bottom,
+          transformado: $('#pm').style.transform,
+          redibujos: window.redibujos
+        };
+      }),
+    antes = await mirar(),
+    x = antes.r.x + antes.r.w * 0.4,
+    y = antes.r.y + antes.r.h / 2;
+  await p.mouse.move(x, y);
+  await p.mouse.down();
+  // El primer tramo no cuenta: hasta UMBRAL_TOQUE px es un toque, no un arrastre
+  await p.mouse.move(x + 10, y + 10);
+  await p.mouse.move(x + 12, y + 10);
+  await p.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  Object.assign(antes, await mirar());
+  for (let i = 1; i <= 10; i++) await p.mouse.move(x + 12 + i * 3, y + 10 + i * 2);
+  await hastaQue(async () => Math.abs((await mirar()).x - antes.x - 30) < 1.5, 'sigue al dedo');
+  const moviendo = await mirar();
+  cierto(Math.abs(moviendo.y - antes.y - 20) < 1.5, 'también de arriba abajo');
+  igual(moviendo.redibujos, 0, 'sin redibujar');
+  cierto(moviendo.transformado, 'se mueve la imagen');
+  cierto(moviendo.tapado, 'sin dejar huecos');
+  await p.mouse.up();
+  const fin = await mirar();
+  igual([fin.redibujos, fin.transformado], [1, ''], 'al soltar se redibuja una vez');
+  cierto(Math.abs(fin.x - moviendo.x) < 1 && Math.abs(fin.y - moviendo.y) < 1, 'y no da un salto');
 });
 prueba('Dehesa: hay corros en el mapa de la provincia', async p => {
   await pulsarPestana(p, '#vprov');

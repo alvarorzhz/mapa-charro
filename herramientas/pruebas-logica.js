@@ -23,6 +23,7 @@ const LOGICA = [
   'js/mi-salamanca-calculos.js',
   'js/boton-charro.js',
   'js/vista-previa.js',
+  'js/provincia.js',
   'js/pueblos.js',
   'js/mapa-vivo.js',
   'js/tinta.js',
@@ -831,6 +832,22 @@ prueba('Vuelo a la provincia: sale de un encuadre y llega al otro sin perder la 
     cierto(v.x <= 90 && v.x + v.w >= 90, 'la ciudad, siempre a la vista');
   }
   cierto(Number.isFinite(encuadreDeVuelo(hasta, hasta, 0.5).x), 'sin cambiar de tamaño');
+});
+prueba('Minimapa: mover lo ya pintado deja cada punto en su sitio, o pide redibujar', app => {
+  const moverPintado = app('moverPintado'),
+    pintada = { x: 40, y: 30, w: 40, h: 30 },
+    [ancho, alto] = [400, 300],
+    margen = 0.25;
+  igual(moverPintado(pintada, pintada, ancho, alto), { x: 0, y: 0, k: 1 }, 'sin moverse');
+  const vista = { x: 45, y: 28, w: 36, h: 27 },
+    t = moverPintado(pintada, vista, ancho, alto);
+  // El punto (60, 40): donde lo deja la transformación y donde tiene que verse
+  const visto = (p, eje, tam, px, d) =>
+    -margen * px + d + (t.k * (p - (pintada[eje] - margen * pintada[tam])) * px) / pintada[tam];
+  cierto(Math.abs(visto(60, 'x', 'w', ancho, t.x) - ((60 - vista.x) * ancho) / vista.w) < 1e-9, 'a lo ancho');
+  cierto(Math.abs(visto(40, 'y', 'h', alto, t.y) - ((40 - vista.y) * alto) / vista.h) < 1e-9, 'a lo alto');
+  igual(moverPintado(pintada, { ...pintada, x: 51 }, ancho, alto), null, 'fuera del margen');
+  igual(moverPintado(pintada, { x: 45, y: 34, w: 20, h: 15 }, ancho, alto), null, 'mucho más cerca');
 });
 prueba('Dehesa: los animales van y vuelven, y los corros no se enciman', app => {
   const [pasoDeAnimal, corrosQueCaben] = [app('pasoDeAnimal'), app('corrosQueCaben')];

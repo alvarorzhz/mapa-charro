@@ -217,7 +217,7 @@ function animarMinimapa(svg, encima, vista, aLienzo) {
   }
   ponerVelosLuz(svg, encima); // luz-dia.js
   pintarLuz();
-  crearLienzoVivo(svg, (l, ahora) => {
+  const pintar = (l, ahora) => {
     const { ctx } = l,
       s = l.ancho / vista.w,
       caida = 34;
@@ -240,13 +240,14 @@ function animarMinimapa(svg, encima, vista, aLienzo) {
     });
     ctx.globalAlpha = 1;
     pintarDehesa(l, ahora, vista, aLienzo); // dehesa.js
-  });
+  };
+  return crearLienzoVivo(svg, pintar, svg.parentNode); // el SVG es más grande que lo que se ve
 }
 
 // --- Lienzos ------------------------------------------------------------------------------
-// Un lienzo encima de un mapa, del tamaño de su dibujo (sin el borde). pintar(l, ahora) pone lo suyo; las cigüeñas
+// Un lienzo encima de un mapa, del tamaño de su dibujo (sin el borde) o del hueco por el que se ve. pintar(l, ahora) pone lo suyo; las cigüeñas
 // van siempre, por encima
-function crearLienzoVivo(svg, pintar) {
+function crearLienzoVivo(svg, pintar, hueco = svg) {
   const lienzo = crear('canvas', 'lienzo-vivo'),
     l = {
       lienzo,
@@ -257,36 +258,37 @@ function crearLienzoVivo(svg, pintar) {
       proximo: performance.now() + PRIMER_VUELO,
       ancho: 0,
       alto: 0,
-      aLaVista: false
+      aLaVista: false,
+      pintado: 0 // cuándo se pintó por última vez
     };
   if (!l.ctx) return null;
   lienzo.setAttribute('aria-hidden', 'true');
   svg.after(lienzo);
   mapaVivo.lienzos.push(l);
   new ResizeObserver(() => {
-    l.ancho = svg.clientWidth;
-    l.alto = svg.clientHeight;
+    l.ancho = hueco.clientWidth;
+    l.alto = hueco.clientHeight;
     const densidad = Math.min(2, devicePixelRatio || 1);
     lienzo.width = Math.round(l.ancho * densidad);
     lienzo.height = Math.round(l.alto * densidad);
     // Un SVG no tiene offsetLeft: su sitio sale de comparar su recuadro con el de su contenedor
     const caja = svg.parentNode,
-      r = svg.getBoundingClientRect(),
+      r = hueco.getBoundingClientRect(),
       rc = caja.getBoundingClientRect();
     Object.assign(lienzo.style, {
-      left: r.left - rc.left - caja.clientLeft + svg.clientLeft + 'px',
-      top: r.top - rc.top - caja.clientTop + svg.clientTop + 'px',
+      left: r.left - rc.left - caja.clientLeft + hueco.clientLeft + 'px',
+      top: r.top - rc.top - caja.clientTop + hueco.clientTop + 'px',
       width: l.ancho + 'px',
       height: l.alto + 'px'
     });
     l.colorAgua = getComputedStyle(document.documentElement).getPropertyValue('--agua-luz').trim();
     pintarLienzoVivo(l);
     arrancarMapaVivo();
-  }).observe(svg);
+  }).observe(hueco);
   new IntersectionObserver(entradas => {
     l.aLaVista = entradas[entradas.length - 1].isIntersecting; // si llegan varias juntas, vale la última
     arrancarMapaVivo();
-  }).observe(svg);
+  }).observe(hueco);
   return l;
 }
 
@@ -295,6 +297,7 @@ const mapaVivoDescansa = ahora => ahora - mapaVivo.tocado > DESCANSO_MAPA_VIVO;
 
 function pintarLienzoVivo(l, ahora = performance.now()) {
   if (!l.ancho) return;
+  l.pintado = ahora;
   l.ctx.setTransform(l.lienzo.width / l.ancho, 0, 0, l.lienzo.height / l.alto, 0, 0);
   l.ctx.clearRect(0, 0, l.ancho, l.alto);
   if (!mapaVivoActivo()) return;
@@ -312,7 +315,10 @@ function latirMapaVivo(ahora) {
   if (ahora - mapaVivo.ultimo >= 1000 / MAPA_VIVO_POR_SEGUNDO - 4) {
     mapaVivo.ultimo = ahora;
     mapaVivo.fotogramas++;
-    mapaVivo.lienzos.forEach(l => l.aLaVista && pintarLienzoVivo(l, ahora));
+    mapaVivo.lienzos.forEach(l => {
+      // Si el mapa se está moviendo, ya se ha pintado con él en este fotograma
+      if (l.aLaVista && Math.abs(ahora - l.pintado) > 12) pintarLienzoVivo(l, ahora);
+    });
   }
   arrancarMapaVivo();
 }

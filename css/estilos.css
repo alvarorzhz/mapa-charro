@@ -567,13 +567,24 @@ h1 {
   position: relative;
   margin: 4px 0 8px;
 }
-#pm {
-  display: block;
-  width: 100%;
+/* Lo que se ve del minimapa. El SVG es un 25 % más grande por cada lado (MARGEN_MINIMAPA, provincia.js) para poder
+   moverlo sin redibujarlo */
+.pmf {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 1.312;
   background: var(--fondo-mapa);
   border: 2px solid var(--linea);
   border-radius: var(--radio-tarjeta);
+}
+#pm {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  transform-origin: 0 0;
+  will-change: transform;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -4345,6 +4356,11 @@ button.ms-grupo:hover {
 }
 .pmg {
   filter: drop-shadow(0 1px 2.5px var(--sombra-mapa));
+}
+/* De cerca, sin sombras: se recalcularían cada vez que se redibuja, y en el iPhone es lo que más tarda */
+#pm.cerca .pmg,
+#pm.cerca .pmv-e {
+  filter: none;
 }
 .pmv-b.a {
   stroke-width: 3.8px;
