@@ -10,6 +10,21 @@ const textoHabitantes = m => {
   return conMiles(n) + (n == 1 ? ' habitante' : ' habitantes') + ' (INE, ' + HABITANTES.fecha.slice(-4) + ')';
 };
 
+// «Fiestas locales de 2026: 20 de enero y 8 de septiembre.» (datos/fiestas-locales.js); null si no hay datos
+const MESES_FIESTA =
+  'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+function textoFiestasLocales(m) {
+  const f = FIESTAS_LOCALES.m[m.ine];
+  if (!f) return null;
+  const dias = f.slice(1).map(d => {
+    const [mes, dia] = d.split('-').map(Number);
+    return dia + ' de ' + MESES_FIESTA[mes - 1];
+  });
+  return (
+    (dias.length == 1 ? 'Fiesta local' : 'Fiestas locales') + ' de ' + f[0] + ': ' + dias.join(' y ') + '.'
+  );
+}
+
 function abrirPueblo(m) {
   const f = fichaPueblo(m);
   estadoApp.zonaAbierta = null;
@@ -50,6 +65,8 @@ function abrirPueblo(m) {
         : crear('p', 'peds', (m.P.length == 1 ? 'Pedanía: ' : 'Pedanías: ') + nombres + '.')
     );
   }
+  const fiestas = textoFiestasLocales(m);
+  if (fiestas) caja.appendChild(crear('p', 'peds', fiestas));
   if (f.mon) {
     const mon = f.mon,
       linea = [mon.epoca, mon.estilo].filter(Boolean).join(' · ');
@@ -80,13 +97,15 @@ function abrirPueblo(m) {
   // Fuente
   const ap = $('#ap');
   ap.textContent = 'Fuente: ';
-  [...f.fuente, HABITANTES.fuente].forEach(([nombre, url], i) => {
-    const a = crear('a', '', nombre);
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    ap.append(i ? ' · ' : '', a);
-  });
+  [...f.fuente, HABITANTES.fuente, ...(fiestas ? [FIESTAS_LOCALES.fuente] : [])].forEach(
+    ([nombre, url], i) => {
+      const a = crear('a', '', nombre);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      ap.append(i ? ' · ' : '', a);
+    }
+  );
 
   // Botones: ver en el mapa de la provincia y cómo llegar
   const nb = $('#nb');

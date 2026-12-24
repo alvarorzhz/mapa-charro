@@ -22,7 +22,8 @@ const LOGICA = [
   'js/hora-dorada.js',
   'js/mi-salamanca-calculos.js',
   'js/boton-charro.js',
-  'js/vista-previa.js'
+  'js/vista-previa.js',
+  'js/pueblos.js'
 ];
 
 // Un objeto que se deja leer, llamar y construir sin fallar (para el DOM que tocan los scripts al cargar)
@@ -194,6 +195,20 @@ prueba('Vista previa: nombre, foto, una curiosidad y si ya has estado', app => {
     'pueblo con ficha: su comarca y su primera curiosidad'
   );
   igual(app('TRAZOS_VITOR').length, 6, 'el vítor: V, I, T, R, O y C');
+});
+
+prueba('Fiestas locales de los pueblos', app => {
+  const texto = app('textoFiestasLocales'),
+    datos = app('FIESTAS_LOCALES').m;
+  datos.x1 = [2026, '01-20', '09-08'];
+  datos.x2 = [2025, '08-16'];
+  igual(
+    ['x1', 'x2', 'x3'].map(ine => texto({ ine })),
+    ['Fiestas locales de 2026: 20 de enero y 8 de septiembre.', 'Fiesta local de 2025: 16 de agosto.', null],
+    'dos días, uno o sin datos'
+  );
+  delete datos.x1;
+  delete datos.x2;
 });
 
 prueba('Rutas: dificultad por distancia y subida, solo si hay perfil', app => {

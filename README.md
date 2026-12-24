@@ -40,6 +40,7 @@ js/datos/              Solo datos, sin lógica (cada archivo explica su formato 
   rutas-provincia.js   Rutas en coche; tramos-provincia.js, su camino por carretera (generado)
   pueblos.js           Fichas de pueblos de la provincia
   provincia.js         Municipios, comarcas y pedanías
+  fiestas-locales.js           Fiestas locales de cada municipio, de la Junta (generado)
   habitantes.js, censos.js    Población del INE: padrón y censos desde 1842 (generados)
   cultura.js, fiestas.js      Cultura y tradiciones; días especiales
   tiempo.js, desaparecida.js  «Salamanca en el tiempo» y la Salamanca desaparecida

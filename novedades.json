@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.48.0",
+    "fecha": "2026-12-24",
+    "titulo": "Las fichas de los pueblos, más a fondo",
+    "usuario": [
+      "222 curiosidades nuevas en 153 pueblos: el cocodrilo colgado en la iglesia de Santiago de la Puebla, «La Buena Moza» de Cantaracillo, los pastores de Abusejo que confundieron machos con cabras y muchas más.",
+      "52 pueblos estrenan monumento o lugar principal en su ficha, como los grabados de La Rueda en Navarredonda, el dolmen de Galisancho o el jardín del Coto en Peñacaballera.",
+      "Casi todas las fichas dicen ahora qué días son las fiestas locales del pueblo."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 181 fichas ampliadas (1162 → 1384 curiosidades, 211 → 263 con monumento). Fuentes: Wikipedia y el conjunto «relacion-monumentos» de los datos abiertos de la Junta.",
+      "js/datos/fiestas-locales.js, generado con herramientas/fiestas-locales.js (calendario de la Junta, 353 municipios); textoFiestasLocales en js/pueblos.js, con su comprobación y su prueba de lógica."
+    ]
+  },
+  {
     "version": "2.47.1",
     "fecha": "2026-12-24",
     "titulo": "Fichas que no se abrían",
@@ -104,23 +118,6 @@
     ],
     "tecnico": [
       "img/pueblo-<id>.jpg: 27 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario). Sin foto clara todavía: Aldearrubia y Palaciosrubios (categoría vacía) y Cantagallo (la única foto parece de otro Cantagallo)."
-    ]
-  },
-  {
-    "version": "2.43.0",
-    "fecha": "2026-12-14",
-    "titulo": "Treinta pueblos más y muchas palabras charras",
-    "usuario": [
-      "30 pueblos nuevos con ficha (ya son 140): Boada, que en 1905 quiso mudarse entero a Argentina; Garcihernández y la carga de los dragones del día después de los Arapiles; Villoruela y el bautismo de Felipe II que no fue; Palaciosrubios, Mozárbez, Santibáñez de Béjar, Matilla de los Caños, Los Santos, Galinduste, El Cubo de Don Sancho y muchos más.",
-      "14 palabras charras nuevas: ahibado, rescolgarse, estrumpir, soplamocos, perillán, garrapo, chiscar, el moro del cocido, cosquiña, ¡to!…",
-      "Dos leyendas nuevas en la Universidad: cómo los Maldonado sacaron su apellido de un malentendido en francés y el Cristo de las Batallas que acompañaba al Cid.",
-      "San Esteban: el retablo gigante de Churriguera, los cuadros de Coello y Palomino y el claustro de los Reyes."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 30 fichas nuevas (cur, mon cuando la fuente da época y estilo, fuente), todas con su artículo de Wikipedia; sin foto todavía.",
-      "js/datos/palabras.js: 14 palabras de las fuentes ya citadas (gaceta, tiatula2022, salamancahoy); los ids nuevos no chocan con los de antes.",
-      "js/datos/contenido.js: 2 leyendas en univ (Casa de las Conchas en Wikipedia; Cristo de las Batallas en La Gaceta, dic. 2026) y 3 curiosidades en sanesteban (Wikipedia).",
-      "Se dejaron fuera a propósito sucesos de violencia (crimen de Matilla de 1880, maquis de Los Santos en 1946, disparos de Palaciosrubios en 1931) y datos con fechas que se contradicen."
     ]
   }
 ]

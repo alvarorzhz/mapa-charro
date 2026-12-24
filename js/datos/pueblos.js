@@ -44,7 +44,8 @@ export const PUEBLOS = {
       'Cada 13 de junio se bendice el marrano de San Antón, un cerdo que andará suelto por las calles y que alimentan los vecinos hasta que se rifa el 17 de enero.',
       'El día después del 15 de agosto se representa La Loa, una comedia popular que mezcla lo religioso y lo profano.',
       'Cuenta la tradición que en el siglo XV las mujeres del pueblo derrotaron a las tropas portuguesas del prior de Crato y les quitaron el pendón, que todavía se guarda en el pueblo.',
-      'En 1520, según las crónicas, los vecinos fundieron anillos y joyas de plata para acabar una campana a la que le faltaba metal para las asas.'
+      'En 1520, según las crónicas, los vecinos fundieron anillos y joyas de plata para acabar una campana a la que le faltaba metal para las asas.',
+      'En quince canchales de sus alrededores hay pinturas rupestres, como las Cabras Pintás o los Canchales de Mahoma.'
     ],
     mon: {
       n: 'Iglesia parroquial',
@@ -52,7 +53,13 @@ export const PUEBLOS = {
       epoca: 'Terminada en 1733',
       datos: [['Púlpito', 'de granito policromado, siglo XVI']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alberca_(Salamanca)']],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alberca_(Salamanca)'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ],
     comer: [
       {
         n: 'Doña Consuelo',
@@ -542,7 +549,8 @@ export const PUEBLOS = {
     cur: [
       'En su término está Siega Verde: más de 500 grabados del Paleolítico en 96 paneles a lo largo de un kilómetro del río Águeda. Los descubrió Manuel Santonja el 17 de octubre de 1988.',
       'En 1640, en la guerra con Portugal, se libró aquí la batalla de Villar de la Yegua.',
-      'Su nombre aparece escrito por primera vez en 1376.'
+      'Su nombre aparece escrito por primera vez en 1376.',
+      'Durante un tiempo se llamó Villar de Caraveo, por el dueño que la compró. Los vecinos la recobraron por 15.000 maravedís, en parte con un préstamo de Fuenteguinaldo, y recuperaron el nombre.'
     ],
     mon: {
       n: 'Siega Verde',
@@ -660,7 +668,9 @@ export const PUEBLOS = {
     cur: [
       'La filoxera arrasó sus viñas hacia 1890 y muchos vecinos emigraron a Cuba; en 1919 fundaron en La Habana el Club Villarino, que todavía existe.',
       'La canción del «burro de Villarino» (para ellos, el burro del tío Silguero) se compuso en habla riberana; el burro tiene una escultura de granito frente a las escuelas.',
-      'Cuentan que, contra una plaga de pulgones, metieron 60 nombres de santos en un sombrero y salió tres veces San Juan de Sahagún. Su hoguera se enciende el 11 de junio.'
+      'Cuentan que, contra una plaga de pulgones, metieron 60 nombres de santos en un sombrero y salió tres veces San Juan de Sahagún. Su hoguera se enciende el 11 de junio.',
+      'El poblado de La Rachita se construyó para los trabajadores de la central hidroeléctrica, y el de Santa Catalina creció alrededor de los barracones de los obreros que la levantaron.',
+      'Cabeza de Framontanos fue municipio propio hasta 1974 y conserva sus fiestas, por San Juan.'
     ],
     mon: {
       n: 'Iglesia de Santa María la Mayor',
@@ -686,7 +696,9 @@ export const PUEBLOS = {
     cur: [
       'Aparece por primera vez en 1175, como Santa María de Liminares, en el documento con el que Fernando II de León restauró la diócesis de Ciudad Rodrigo.',
       'En 1647, durante la guerra de independencia de Portugal, lo incendió el gobernador portugués de la Beira.',
-      'El tren llegó el 25 de julio de 1887 con la línea de La Fuente de San Esteban a Barca de Alba, cerrada en 1985 y Bien de Interés Cultural desde 2000.'
+      'El tren llegó el 25 de julio de 1887 con la línea de La Fuente de San Esteban a Barca de Alba, cerrada en 1985 y Bien de Interés Cultural desde 2000.',
+      'De su castro de Las Merchanas vienen los verracos que hoy adornan la fachada de la Casa del Conde y la plaza del Mercado.',
+      'El nombre podría venir del leonés «llume», fuego, o del latín «limen», frontera.'
     ],
     mon: {
       n: 'Castro de Las Merchanas',
@@ -709,6 +721,10 @@ export const PUEBLOS = {
       [
         'Turismo de Castilla y León (Las Merchanas)',
         'https://www.turismocastillayleon.com/es/patrimonio-cultura/despoblado-castro-merchanas'
+      ],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
       ]
     ],
     comer: [
@@ -728,7 +744,9 @@ export const PUEBLOS = {
     cur: [
       'El 14 de mayo de 1721 se rompió una piedra hallada junto a la Virgen del Castillo, usada a veces de peana, y apareció una tablilla con su figura: la Virgen Chica.',
       'En el Pozo Airón, en el arroyo de los Cuernos, una cueva deja pasar por detrás de la cascada. El camino sale del arco de la plaza.',
-      'La fábrica de quesos se trasladó a Vitigudino, pero el queso sigue llevando el nombre de Pereña.'
+      'La fábrica de quesos se trasladó a Vitigudino, pero el queso sigue llevando el nombre de Pereña.',
+      'En 1262 Alfonso X el Sabio se la dio en señorío a Martín Alfonso, hijo de Alfonso IX de León.',
+      'El Pozo de los Humos, una de las grandes cascadas de las Arribes, cae en su límite con Masueco.'
     ],
     mon: {
       n: 'Iglesia de Santa María',
@@ -746,7 +764,8 @@ export const PUEBLOS = {
     cur: [
       'Unamuno escribió en 1898 sobre el negrillo (un olmo) que crecía junto a la iglesia, «el primero de España» en corpulencia según el tío Mateo de su relato.',
       'Su seminario, fundado en 1692 por Martín Cubilano, catedrático de Humanidades en Salamanca, fue el centro de estudios más importante de la comarca. Queda la fachada.',
-      'La grieta entre la torre y la nave de la iglesia se achacó durante años al terremoto de Lisboa de 1755, pero su origen es incierto.'
+      'La grieta entre la torre y la nave de la iglesia se achacó durante años al terremoto de Lisboa de 1755, pero su origen es incierto.',
+      'El Pozo de los Humos, una de las cascadas más conocidas de las Arribes, está en su límite con Pereña de la Ribera.'
     ],
     mon: {
       n: 'Iglesia de San Nicolás de Bari',
@@ -871,7 +890,8 @@ export const PUEBLOS = {
     cur: [
       'En octubre de 1809 el duque del Parque derrotó aquí al general francés Marchand: unas 1.500 bajas francesas frente a 700 españolas, y les tomaron un águila.',
       'En 1811 los lanceros de Julián Sánchez «El Charro» asaltaron un convoy francés en el término; en represalia, los franceses saquearon e incendiaron el pueblo.',
-      'En la fiesta de los cencerros, a finales de enero, los niños recorren el pueblo de madrugada tocando cencerros para despertar a los vecinos.'
+      'En la fiesta de los cencerros, a finales de enero, los niños recorren el pueblo de madrugada tocando cencerros para despertar a los vecinos.',
+      'Su nombre sería el de un antiguo propietario mozárabe, Tammam o Temam. En Cuéllar hubo en 1244 un alcalde que se llamaba Don Thamam.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -1002,7 +1022,9 @@ export const PUEBLOS = {
     cur: [
       'En 1462 la Villa y Tierra de Ledesma, a la que pertenecía, se dio como condado a Beltrán de la Cueva y dejó de ser realengo.',
       'Su iglesia de San Miguel Arcángel se levantó entre finales del siglo XVII y comienzos del XVIII.',
-      'Según la tradición, un terrateniente repartió su hacienda entre dos hijos; por eso el pueblo tiene dos pendones, que se guardan en la iglesia.'
+      'Según la tradición, un terrateniente repartió su hacienda entre dos hijos; por eso el pueblo tiene dos pendones, que se guardan en la iglesia.',
+      'Da nombre a la presa de Almendra, que está a seis kilómetros del pueblo.',
+      'El pozo de El Ruillón y algunas de sus fuentes se consideran de época romana.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -1131,7 +1153,9 @@ export const PUEBLOS = {
     cur: [
       'Entre noviembre de 1807 y mayo de 1813, en plena Guerra de la Independencia, por sus calles no dejaron de pasar tropas francesas, españolas, portuguesas y británicas.',
       'Wellington tuvo aquí su cuartel general en tres ocasiones. Una placa de bronce de Ricardo Flecha recuerda sus estancias, y un portal señala la casa donde vivió.',
-      'En su término está el castro de Irueña, de origen celta y luego romanizado. En las fiestas de agosto se mantiene la vieja costumbre de los toros a caballo, que atrae a jinetes también de Portugal.'
+      'En su término está el castro de Irueña, de origen celta y luego romanizado. En las fiestas de agosto se mantiene la vieja costumbre de los toros a caballo, que atrae a jinetes también de Portugal.',
+      'Sus calles forman círculos alrededor del centro.',
+      'Las obras de su iglesia de San Juan Bautista empezaron en 1543 y no acabaron hasta 1700.'
     ],
     mon: {
       n: 'Iglesia parroquial',
@@ -1139,7 +1163,13 @@ export const PUEBLOS = {
       epoca: 'Siglo XVI',
       datos: [['Retablo', 'de Lucas Mitata, manierismo romanista salmantino']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteguinaldo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteguinaldo'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Yecla de Yeltes': {
     // https://commons.wikimedia.org/wiki/File:Yecla_la_Vieja_Castro_278.JPG
@@ -1150,7 +1180,9 @@ export const PUEBLOS = {
     cur: [
       'A un kilómetro del pueblo está el castro vetón de Yecla la Vieja, que conserva entera su muralla, tres puertas y un campo de piedras hincadas para frenar a los atacantes.',
       'Su escudo, aprobado en 2006, lleva una escena de caza grabada en uno de los sillares del castro.',
-      'En el siglo XII se llamaba «Ecla» y a finales del XIII «Ecra»; el nombre de Yecla de Yeltes es oficial desde el 2 de julio de 1916.'
+      'En el siglo XII se llamaba «Ecla» y a finales del XIII «Ecra»; el nombre de Yecla de Yeltes es oficial desde el 2 de julio de 1916.',
+      'Hasta el siglo XV fue señorío del arzobispado de Santiago de Compostela.',
+      'Dentro del castro solo queda en pie la ermita de la Virgen del Castillo, levantada mucho después de que se abandonara.'
     ],
     mon: {
       n: 'Castro de Yecla la Vieja',
@@ -1161,7 +1193,13 @@ export const PUEBLOS = {
         ['Dentro', 'la ermita de Nuestra Señora del Castillo']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Yecla_de_Yeltes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Yecla_de_Yeltes'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Villavieja de Yeltes': {
     // https://commons.wikimedia.org/wiki/File:Soportales_(elcordon.es)_-_panoramio.jpg
@@ -1172,7 +1210,9 @@ export const PUEBLOS = {
     cur: [
       'El 8 de septiembre de 1650, durante la fiesta de la Virgen de la Peña de Francia, la atacaron tropas portuguesas. Los vecinos que se quedaron resistieron en la iglesia y les causaron más de cien muertos y heridos.',
       'Fue un pueblo de curtidores y zapateros: hacia 1909 había unos 50 talleres de calzado y 18 tenerías.',
-      'Se llama a sí misma «Capital de la Charrería». El 27 de agosto, en las fiestas de Nuestra Señora de los Caballeros, se baila el Cordón en la Plaza Mayor.'
+      'Se llama a sí misma «Capital de la Charrería». El 27 de agosto, en las fiestas de Nuestra Señora de los Caballeros, se baila el Cordón en la Plaza Mayor.',
+      'Se llamó Villar de la Vieja. No se sabe quién era la vieja: el «de Yeltes» llegó en 1916.',
+      'Cerca del dolmen de la dehesa de Nampalancar y junto a la carretera de Villares hubo, probablemente, dos poblados de la Edad del Cobre.'
     ],
     mon: {
       n: 'Puente de Hierro',
@@ -1195,7 +1235,9 @@ export const PUEBLOS = {
     cur: [
       'A mediados del siglo XVII se hizo villa independiente pagando 3.500 ducados.',
       'Ya aparece en el «Repertorio de todos los caminos de España» de Juan de Villuga, de 1546.',
-      'En San Marcos, el 25 de abril, se recitan «Las Relaciones»: peticiones y agradecimientos en verso. El Sábado Santo los mozos cortan ramas para El Ramo, y cada especie tiene su significado.'
+      'En San Marcos, el 25 de abril, se recitan «Las Relaciones»: peticiones y agradecimientos en verso. El Sábado Santo los mozos cortan ramas para El Ramo, y cada especie tiene su significado.',
+      'Está sobre un antiguo castro, y por aquí pasaron también los romanos: han aparecido un ara y restos de columnas.',
+      'Queda la llamada Casa de los Judíos, en ruinas, y dinteles de casas en los que las familias proclamaban su conversión.'
     ],
     mon: {
       n: 'Iglesia parroquial',
@@ -1213,9 +1255,22 @@ export const PUEBLOS = {
       'El 19 de septiembre de 1636 Felipe IV creó el marquesado de Valero para el duque de Béjar, con Valero, El Endrinal, San Miguel, Los Santos, Frades y Tornadizo.',
       'Su piscina natural en el río Quilamas, de 1985, aprovecha la presa de una central eléctrica de 1920 que daba luz también a Frades de la Sierra. Antes se llamaba «Charco el Pozo».',
       'La batalla de Segoyuela, entre don Rodrigo y los musulmanes, está en el origen de la leyenda de la reina Quilama, que da nombre a esta sierra.',
-      'Su nombre podría venir de Valerio, dueño de una villa romana. Su patrón es San Valerio, el 29 de enero, y el 2 de febrero celebra las Candelas.'
+      'Su nombre podría venir de Valerio, dueño de una villa romana. Su patrón es San Valerio, el 29 de enero, y el 2 de febrero celebra las Candelas.',
+      'En la Cueva del Tío Papas hay pinturas rupestres: figuras humanas y geométricas en rojo, algunas con el borde blanco.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valero_(Salamanca)']]
+    mon: {
+      n: 'Cueva del Tío Papas',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      datos: [['Pinturas', 'figuras humanas y geométricas']]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valero_(Salamanca)'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'San Esteban de la Sierra': {
     // https://commons.wikimedia.org/wiki/File:San_Esteban_de_la_Sierra_1.jpg
@@ -1226,7 +1281,8 @@ export const PUEBLOS = {
     cur: [
       'Los documentos más antiguos, del siglo XV, hablan de una comunidad judía con su propio barrio; entonces el pueblo se llamaba Santisteban.',
       'Su vino, que lleva el nombre de la sierra del Tiriñuelo, ganó la Espiga de Plata en 1997. Los dulces del pueblo son las perronillas y los sacatrapos.',
-      'Las fiestas del Cristo, desde el 14 de septiembre, cierran la cosecha y la vendimia. Empiezan con la Quema del Castillo: un mozo trepa por un tronco engrasado hasta el premio, desde hace décadas un jamón.'
+      'Las fiestas del Cristo, desde el 14 de septiembre, cierran la cosecha y la vendimia. Empiezan con la Quema del Castillo: un mozo trepa por un tronco engrasado hasta el premio, desde hace décadas un jamón.',
+      'En San Esteban los mayordomos de la fiesta van por matrimonios, y preparan dulces y anisete.'
     ],
     mon: {
       n: 'Puente sobre el Alagón',
@@ -1243,7 +1299,9 @@ export const PUEBLOS = {
     cur: [
       'Por el pueblo pasa la Vía de la Plata, que conserva aquí su firme romano en buen estado; a las afueras quedan dos miliarios.',
       'Antes que de peregrinos fue camino de arrieros. Su albergue, junto a la iglesia y llevado por el párroco don Blas Rodríguez, lo ha hecho uno de los grandes sitios del Camino de Santiago del sur, con un museo dedicado a la Vía.',
-      'Las casas tradicionales están hechas con pizarra.'
+      'Las casas tradicionales están hechas con pizarra.',
+      'En el siglo XVIII se llamaba «Fuente el Roble».',
+      'Junto al albergue hay un pequeño parque temático de la Vía de la Plata.'
     ],
     mon: {
       n: 'Iglesia de Santa María la Blanca',
@@ -1263,7 +1321,8 @@ export const PUEBLOS = {
     cur: [
       'Primero se llamó Aldea el Conde; lo de «Villanueva» llegó al hacerse villa, y «del Conde» recuerda a los condes de Miranda.',
       'Sus casas forman un núcleo cerrado, como una muralla, terminado en el siglo XVIII. Dentro quedan las «huertitas», a las que se entra por tres pasadizos bajo las casas y por «callejinas» entre muros de piedra de un metro.',
-      'Cada familia tiene su mote: «Lobos», «Quitapenas», «Dientes», «Canala» o «Puñalines». Por el pueblo pasa el Camino de los Prodigios, de unos 11 km con obras de arte, que sale de Miranda del Castañar.'
+      'Cada familia tiene su mote: «Lobos», «Quitapenas», «Dientes», «Canala» o «Puñalines». Por el pueblo pasa el Camino de los Prodigios, de unos 11 km con obras de arte, que sale de Miranda del Castañar.',
+      'En 2015 empezó el procedimiento para declararla conjunto histórico.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villanueva_del_Conde']]
   },
@@ -1276,7 +1335,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene del latín «ecclesiola», iglesita: en 1188 aparece como «Ecclesiola», y nada tiene que ver con Guijuelo.',
       'Ese mismo año de 1188 Alfonso IX de León lo donó al arzobispado de Santiago de Compostela.',
-      'Unamuno lo nombra en un poema de su «Cancionero» fechado el 28 de junio de 1928.'
+      'Unamuno lo nombra en un poema de su «Cancionero» fechado el 28 de junio de 1928.',
+      'En 1215 se la nombra como «Ecclesia» y en 1629 como «Erguijuela».'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_de_la_Sierra']]
   },
@@ -1284,7 +1344,8 @@ export const PUEBLOS = {
     cur: [
       'El primer documento que lo nombra es de 1224, cuando se llamaba Santa María del Campo. Su nombre se relaciona con el árabe y querría decir «campo de cultivo».',
       'Carlos V pasó por aquí camino de su retiro de Yuste: lo dice un documento del 8 de noviembre de 1556.',
-      'Cerca de la ermita del Cristo aparecieron pizarras visigodas con inscripciones en latín, hoy en el Museo de Salamanca. Es el pueblo del pintor Lorenzo Albarrán (1874–1938), que restauró obras del Palacio Real.'
+      'Cerca de la ermita del Cristo aparecieron pizarras visigodas con inscripciones en latín, hoy en el Museo de Salamanca. Es el pueblo del pintor Lorenzo Albarrán (1874–1938), que restauró obras del Palacio Real.',
+      'En la zona de Los Molinos hay restos de la Edad del Bronce.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora del Castillo',
@@ -1307,7 +1368,9 @@ export const PUEBLOS = {
     cur: [
       'Su nombre junta «barrueco», una roca suelta, con el color pardo del lugar.',
       'En 1157 Fernando II de León creó el señorío de Barruecopardo para Armengol VII, conde de Urgel, según se cuenta como regalo de boda. Desde 1195 fue de la Orden de Santiago.',
-      'Las tropas portuguesas lo saquearon en 1644 y lo quemaron en 1653 y 1654. Su mina de wolframio dio mineral en las dos guerras mundiales.'
+      'Las tropas portuguesas lo saquearon en 1644 y lo quemaron en 1653 y 1654. Su mina de wolframio dio mineral en las dos guerras mundiales.',
+      'Los romanos habrían llevado a sus vecinos a una aldea en llano, a un kilómetro, que la tradición llama Valverde.',
+      'En los años sesenta se encontraron hachas de mano, flechas, raspadores y molinos de sus primeros pobladores.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Barruecopardo']]
   },
@@ -1347,7 +1410,8 @@ export const PUEBLOS = {
     cur: [
       'Alfonso IX de León le dio concejo y título de villa en 1203: estaba junto al Tormes, en la raya con Ávila, y se le levantó una fortaleza para defenderla.',
       'Se quedó casi vacía en los años cincuenta y sesenta con el embalse de Santa Teresa, que iba a inundarla; al final el agua no llegó a anegar el pueblo.',
-      'Aquí nació en 1879 el médico Filiberto Villalobos, que fue ministro de Instrucción Pública en la Segunda República. Quedan trozos de su muralla medieval y restos de una sinagoga.'
+      'Aquí nació en 1879 el médico Filiberto Villalobos, que fue ministro de Instrucción Pública en la Segunda República. Quedan trozos de su muralla medieval y restos de una sinagoga.',
+      'Bajo el agua del embalse quedó el Cortinal de San Juan, un importante yacimiento visigodo.'
     ],
     mon: {
       n: 'Castillo de la Mora Encantada',
@@ -1365,7 +1429,9 @@ export const PUEBLOS = {
     cur: [
       'Se nombra por primera vez en 1219, en una donación de Alfonso IX de León; en 1226 el rey lo dio a la Orden de Alcántara.',
       'En los ríos Águeda, Roladrón y Rubiós se pueden encontrar pepitas de oro con la batea, y siempre han sido ricos en truchas.',
-      'Junto a la ermita del Cristo de la Misericordia, pequeña y gótica, hay un tilo milenario. Por San Juan, el 24 de junio, hay encierros y desencierros a caballo.'
+      'Junto a la ermita del Cristo de la Misericordia, pequeña y gótica, hay un tilo milenario. Por San Juan, el 24 de junio, hay encierros y desencierros a caballo.',
+      'Sus minas de estaño y wolframio se explotaron de 1903 a 1975. Hoy se visitan con guía sus galerías, como la del Pozo Hondo.',
+      'Una calzada cruzaba el Águeda por el puente romano de El Villar, que sigue en pie.'
     ],
     mon: {
       n: 'Iglesia de San Juan Evangelista',
@@ -1373,7 +1439,13 @@ export const PUEBLOS = {
       estilo: 'Románico hispano-portugués',
       datos: [['Visitada', 'en 1499 por frey Nicolás de Ovando']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Navasfr%C3%ADas']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Navasfr%C3%ADas'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Aldea del Obispo': {
     // https://commons.wikimedia.org/wiki/File:Aldea_del_Obispo_05_by-dpc.jpg
@@ -1384,7 +1456,9 @@ export const PUEBLOS = {
     cur: [
       'Debe su apellido a Fernando II de León, que en el siglo XII se la dio como señorío al obispo de Ciudad Rodrigo; así siguió hasta el siglo XIX.',
       'Con el Tratado de Alcañices, en 1297, León perdió el Riba-Coa y el pueblo quedó en plena frontera con Portugal.',
-      'El Real Fuerte de la Concepción se empezó el 8 de diciembre de 1663, día de la Inmaculada, y de ahí su nombre. El 20 de julio de 1810, ante la invasión de Masséna, los ingleses de Wellington lo volaron. En 2012 se restauró como hotel.'
+      'El Real Fuerte de la Concepción se empezó el 8 de diciembre de 1663, día de la Inmaculada, y de ahí su nombre. El 20 de julio de 1810, ante la invasión de Masséna, los ingleses de Wellington lo volaron. En 2012 se restauró como hotel.',
+      'En el Real Fuerte cabían hasta 1.500 infantes y 200 jinetes, con sus tres cuerpos unidos por pasadizos.',
+      'En la finca de El Gardón, en Castillejo de Dos Casas, quedan la muralla y algún cubo de un castillo del siglo XVI.'
     ],
     mon: {
       n: 'Real Fuerte de la Concepción',
@@ -1398,7 +1472,11 @@ export const PUEBLOS = {
     },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldea_del_Obispo'],
-      ['Wikipedia', 'https://es.wikipedia.org/wiki/Real_Fuerte_de_la_Concepción']
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Real_Fuerte_de_la_Concepción'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
     ]
   },
   'Castillejo de Martín Viejo': {
@@ -1410,7 +1488,9 @@ export const PUEBLOS = {
     cur: [
       'Comparte con Villar de la Yegua y Villar de Argañán los grabados de Siega Verde, hechos entre el 20.000 y el 11.000 antes de Cristo.',
       'Fue anejo de la parroquia de Villar del Rey hasta 1718, cuando la Guerra de Sucesión dejó aquel pueblo arrasado y el cura se mudó a Castillejo. Villar del Rey quedó deshabitado del todo el 25 de abril de 1810.',
-      'Sus fiestas son San Juan ante Portam Latinam, el 6 de mayo, y la Asunción, el 15 de agosto.'
+      'Sus fiestas son San Juan ante Portam Latinam, el 6 de mayo, y la Asunción, el 15 de agosto.',
+      'En sus grabados de Siega Verde hay caballos, uros, ciervos y cabras, y también animales que hoy ya no viven por aquí.',
+      'Tras la reconquista llegaron repobladores de media península: gallegos, asturianos, leoneses, segovianos, riojanos y hasta vascones.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Castillejo_de_Martín_Viejo']]
   },
@@ -1423,7 +1503,10 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XII Fernando II de León lo puso en manos de la Orden del Temple, que lo tuvo hasta que el papa disolvió la orden en 1311.',
       'El señorío de los Pacheco, de 1372, se convirtió en marquesado en 1533 por orden de Carlos I.',
-      'En 1920 los vecinos compraron todo el término municipal por 1.250.000 pesetas: hasta entonces las tierras eran de los marqueses de Cerralbo, a los que pagaban renta.'
+      'En 1920 los vecinos compraron todo el término municipal por 1.250.000 pesetas: hasta entonces las tierras eran de los marqueses de Cerralbo, a los que pagaban renta.',
+      'El XVII marqués de Cerralbo, Enrique de Aguilera y Gamboa, fue quien dio origen al Museo Cerralbo de Madrid.',
+      'El convento de Nuestra Señora de los Ángeles, del siglo XVI, fue de los franciscanos descalzos hasta la desamortización.',
+      'Su nombre uniría «cerro» y «blanco».'
     ],
     mon: {
       n: 'Castillo',
@@ -1442,7 +1525,9 @@ export const PUEBLOS = {
     cur: [
       'Su escudo, de 1965, lleva la cruz potenzada negra de los Templarios.',
       'Hacia la Inmaculada, en diciembre, se celebra la capachera: se mueven en círculo capachos ardiendo que iluminan la plaza. Se recuperó en 2019, después de 65 años sin celebrarse.',
-      'A mediados del siglo XIX, según Madoz, tenía 200 casas y 1.104 habitantes.'
+      'A mediados del siglo XIX, según Madoz, tenía 200 casas y 1.104 habitantes.',
+      'La torre del castillo, de la segunda mitad del siglo XV, es hoy la Casa del Parque de las Arribes del Duero.',
+      'Sobradillo podría querer decir «alcornocalillo»: «sobro» es alcornoque, como en portugués y en gallego.'
     ],
     mon: {
       n: 'Torre del Homenaje',
@@ -1450,7 +1535,13 @@ export const PUEBLOS = {
       epoca: 'Castillo del siglo XII; la torre se rehízo en el XV',
       datos: [['Escudos', 'de los Rodríguez de Ledesma']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sobradillo_(Salamanca)']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Sobradillo_(Salamanca)'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'El Bodón': {
     cur: [
@@ -1469,15 +1560,20 @@ export const PUEBLOS = {
     cur: [
       'En 1812 los franceses quemaron el pueblo y se llevaron la lámpara de la iglesia porque no les pagaron 14.000 reales.',
       'Para compensarlo, los vecinos entregaron a la Iglesia un castañar de 44 castaños valorado en 6.000 reales, y desde entonces aquel paraje se llama La Lámpara.',
-      'Por su término pasa la calzada romana de la Vía de la Plata: en 2001 se excavó su pavimento original, y aún se conserva el miliario CXXXIII.'
+      'Por su término pasa la calzada romana de la Vía de la Plata: en 2001 se excavó su pavimento original, y aún se conserva el miliario CXXXIII.',
+      'La calle Quemada recuerda el incendio de los franceses. Allí se enciende la hoguera de las fiestas del Cristo de la Piedad y de San Juan.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Puerto_de_Béjar']]
   },
   'Cespedosa de Tormes': {
     cur: [
       'La repobló hacia el año 1100 Raimundo de Borgoña, yerno de Alfonso VI. En 1393 Enrique III dio su señorío a Gil González Dávila.',
       'Fue de la provincia de Ávila hasta 1833, y en lo eclesiástico siguió dependiendo de Ávila hasta 1959.',
-      'En las fiestas de la Virgen del Carrascal, el 8 de septiembre, se baila la danza de palos.'
+      'En las fiestas de la Virgen del Carrascal, el 8 de septiembre, se baila la danza de palos.',
+      '«Cepedosa», como se escribía antes, vendría de «cepa», otro nombre del brezo.',
+      'Pleiteó con el concejo de Salvatierra por las lindes hasta bien entrado el siglo XV.',
+      'En La Torrecilla quedan restos de un asentamiento del final del Imperio romano.'
     ],
     mon: {
       n: 'Iglesia de la Exaltación de la Santa Cruz',
@@ -1494,9 +1590,27 @@ export const PUEBLOS = {
     cur: [
       'En su término han aparecido hachas y puntas de flecha de piedra pulimentada que podrían ser de hacia el 3000 antes de Cristo.',
       'En 1279 Alfonso X lo donó a su hija Beatriz, y en 1282 el infante Sancho lo vendió al concejo de Alba de Tormes. En 1304 los de Alba lo saquearon.',
-      'Según la leyenda, su patrón, Santiago, había luchado en varias batallas contra los moros. Su fiesta es el 25 de julio, y la de San Jorge, el 23 de abril.'
+      'Según la leyenda, su patrón, Santiago, había luchado en varias batallas contra los moros. Su fiesta es el 25 de julio, y la de San Jorge, el 23 de abril.',
+      'A la entrada de la iglesia cuelga un cocodrilo. Se cuenta que lo trajo el señor de la villa y que los vecinos lo mataron.',
+      'La capilla del Licenciado Toribio, del siglo XVI, tiene una reja de Juan Francés y un retablo atribuido a Diego Siloe y Felipe Bigarny.',
+      'Queda el arranque de su puente medieval, por donde pasaba un ramal hacia Medina del Campo.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santiago_de_la_Puebla']]
+    mon: {
+      n: 'Iglesia de Santiago',
+      tipo: 'iglesia',
+      estilo: 'Gótico',
+      datos: [
+        ['Capilla del Licenciado Toribio', 'primer tercio del siglo XVI'],
+        ['Retablo mayor', 'principios del siglo XVII']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Santiago_de_la_Puebla'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Galisancho: {
     // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Galisancho.jpg
@@ -1507,9 +1621,23 @@ export const PUEBLOS = {
     cur: [
       'Su primera fecha documentada es el 9 de junio de 1220, cuando aparece como «Galinsancho» en un intercambio de bienes entre el obispo de Salamanca y el cabildo de la catedral.',
       'Lo fundaron los repobladores leoneses con el nombre de «Galind Sancholo», en el cuarto de Cantalberque, tierra de Alba de Tormes.',
-      'Sus pueblos de colonización, Santa Teresa y Santa Inés, duplicaron la población: en los años noventa llegó a 785 vecinos. Su patrón es San Fernando, el 30 de mayo.'
+      'Sus pueblos de colonización, Santa Teresa y Santa Inés, duplicaron la población: en los años noventa llegó a 785 vecinos. Su patrón es San Fernando, el 30 de mayo.',
+      'Del dolmen de La Ermita han salido más de 200 vasijas. Se usó desde cerca del año 3000 a. C. hasta bien entrado el segundo milenio.',
+      'En el siglo XIII, Santa Teresa se llamaba Verzemuele y Cartala, Muno Cartala.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Galisancho']]
+    mon: {
+      n: 'Dolmen de La Ermita',
+      tipo: 'roca',
+      epoca: 'Desde cerca del 3000 a. C.',
+      datos: [['Tipo', 'sepulcro de corredor']]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Galisancho'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Robleda: {
     // https://commons.wikimedia.org/wiki/File:Robleda_(Salamanca).jpg
@@ -1519,6 +1647,7 @@ export const PUEBLOS = {
       'Cuando Fernando II de León creó la diócesis de Ciudad Rodrigo, en el siglo XII, se llamaba «Robreda».',
       'A mediados del siglo XIX, según Madoz, tenía 1.388 habitantes. Su escudo lleva cinco piñas verdes y cinco bellotas de oro.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Robleda_(Salamanca)']]
   },
   Martiago: {
@@ -1529,6 +1658,7 @@ export const PUEBLOS = {
       'En 1950, en unas obras de la iglesia, apareció una piedra votiva romana.',
       'En 1848, según Madoz, tenía 180 casas, 793 habitantes y tres molinos harineros.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martiago']]
   },
   Garcibuey: {
@@ -1540,7 +1670,9 @@ export const PUEBLOS = {
     cur: [
       'Cuenta la leyenda que en las Peñas las Palomas hay escondidas dos palomas de oro del tesoro de Muza y Don Rodrigo, y que la Cueva la Mora comunica con el castillo de las Quilamas.',
       'En los años cuarenta los vecinos levantaron con su trabajo el estanque de la Palla, un depósito de riego de 3.000 m³. En los sesenta crearon la cooperativa San Andrés, que hizo y vendió vino durante 25 años.',
-      'El 5 de febrero celebra las Águedas, y el 25 de abril va en romería por San Marcos a Cepeda.'
+      'El 5 de febrero celebra las Águedas, y el 25 de abril va en romería por San Marcos a Cepeda.',
+      'Por San Antón, el 17 de enero, se bendicen los animales a la puerta de la iglesia y se come el primer chorizo.',
+      'Antes del agua corriente se iba a por ella a dos fuentes: el Pilar de abajo y el Pilar de arriba.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Garcibuey']]
   },
@@ -1553,8 +1685,11 @@ export const PUEBLOS = {
     cur: [
       'A sus vecinos los llaman «gatos»: puede venir del dicho «arreguñan las bardas» o de la Peña del Gato, junto a la entrada norte del pueblo.',
       'Su puente Cantería, de piedra y con dos pequeños ojos, puede ser romano o medieval.',
-      'Tiene dos patrones, San Pablo, el 15 de enero, y San Marcos, el 25 de abril. En 1847 tenía 58 casas y 210 habitantes.'
+      'Tiene dos patrones, San Pablo, el 15 de enero, y San Marcos, el 25 de abril. En 1847 tenía 58 casas y 210 habitantes.',
+      'En San Marcos la procesión da la vuelta a la iglesia y luego hay ofertorio, con tamborileros y bailes charros.',
+      'En su frontón, de los años cincuenta, se juega también a la calva.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cereceda_de_la_Sierra']]
   },
   Juzbado: {
@@ -1566,7 +1701,8 @@ export const PUEBLOS = {
     cur: [
       'Un verraco vetón hallado en su término muestra que estaba habitado al menos desde el siglo V antes de Cristo.',
       'Lo fundó Ramiro II de León en el siglo X con el nombre de Iusvado, y en 1173 Fernando II se lo dio al obispo de Salamanca como señorío.',
-      'Desde 1985 funciona aquí la fábrica de combustible nuclear de Enusa, que abastece centrales de España y de otros países.'
+      'Desde 1985 funciona aquí la fábrica de combustible nuclear de Enusa, que abastece centrales de España y de otros países.',
+      'Ramiro II lo habría repoblado con gentes de Galicia, Asturias y el norte de León.'
     ],
     mon: {
       n: 'Museo de la Falla',
@@ -1583,7 +1719,8 @@ export const PUEBLOS = {
     cur: [
       'En la cueva de La Mora han aparecido piedras talladas de hace unos 300.000 años.',
       'En 1167 Fernando II se lo dio al obispo de Salamanca. El 26 de agosto de 1315 Alfonso XI mandó derribar su castillo por los males que causaba a la comarca.',
-      'Se llama «de Tormes» desde un real decreto del 2 de julio de 1916. En una pared de la iglesia hay agujeros que parecen de bala, de cuando la saquearon los franceses.'
+      'Se llama «de Tormes» desde un real decreto del 2 de julio de 1916. En una pared de la iglesia hay agujeros que parecen de bala, de cuando la saquearon los franceses.',
+      'Los capiteles de la iglesia conservan parte de su color: tres águilas de dos cabezas y Jesucristo entre San Pedro y San Pablo.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -1595,13 +1732,20 @@ export const PUEBLOS = {
         ['Lleva piedras', 'de la desaparecida iglesia de San Salvador']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Almenara_de_Tormes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Almenara_de_Tormes'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Palencia de Negrilla': {
     cur: [
       'Sus repobladores llegaron de la ciudad de Palencia. El apellido viene de los negrillos, los olmos, que casi desaparecieron con la enfermedad de los años setenta y ochenta.',
       'Según la leyenda, en una peste de la Edad Media los sanos se fueron a Palencia de Negrilla y los enfermos se quedaron en cuarentena en Negrilla de Palencia.',
-      'Fue señorío de la catedral, dependiente del obispo de Salamanca.'
+      'Fue señorío de la catedral, dependiente del obispo de Salamanca.',
+      'De la iglesia románica queda el muro norte, del siglo XII. La portada sur es una de las joyas del gótico hispanoflamenco de la provincia.'
     ],
     mon: {
       n: 'Iglesia de la Exaltación de la Santa Cruz',
@@ -1611,13 +1755,22 @@ export const PUEBLOS = {
         ['La llaman', 'una de las tres «catedrales» de La Armuña']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palencia_de_Negrilla']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Palencia_de_Negrilla'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Villaverde de Guareña': {
     cur: [
       'En 1480 los Reyes Católicos libraron a sus vecinos de dar soldados y alojar tropas. El privilegio se firmó en Córdoba el 31 de julio de 1482 y se renovaba en cada reinado.',
       'Según la tradición, en el siglo XVI un campesino halló un Cristo enterrado en la alquería de Sordos: los bueyes de Gomecello no lo pudieron mover, pero las vacas flacas de Villaverde sí.',
-      'Se llama «de Guareña» desde el 2 de julio de 1916, por un arroyo que va a dar al río Guareña.'
+      'Se llama «de Guareña» desde el 2 de julio de 1916, por un arroyo que va a dar al río Guareña.',
+      'En la Edad Media se llamaba Speola.',
+      'El privilegio de los Reyes Católicos se perdió con la Constitución, y Fernando VII lo renovó al volver el absolutismo.',
+      'La portada sur de la iglesia recuerda a las de Rodrigo Gil de Hontañón.'
     ],
     mon: {
       n: 'Iglesia de San Cornelio y San Cipriano',
@@ -1629,7 +1782,13 @@ export const PUEBLOS = {
         ['Tribuna', 'de 1601']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villaverde_de_Guareña']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Villaverde_de_Guareña'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Ahigal de los Aceiteros': {
     // https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Ahigal_de_Aceiteros.jpg
@@ -1640,7 +1799,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre vendría de «la Figal», la higuera: a finales del siglo XV todavía se llamaba Figal.',
       'Según contaban sus vecinos a Madoz, el primero que se asentó aquí fue un colmenero con su familia.',
-      'El 5 de julio de 1851 el Tribunal Supremo lo libró, con otros pueblos vecinos, de pagar el noveno a los duques de Alba. Lo celebra el 11 de mayo con la fiesta de El Noveno.'
+      'El 5 de julio de 1851 el Tribunal Supremo lo libró, con otros pueblos vecinos, de pagar el noveno a los duques de Alba. Lo celebra el 11 de mayo con la fiesta de El Noveno.',
+      'En el siglo XVIII su ayuntamiento era una panera, un almacén de grano.'
     ],
     mon: {
       n: 'Iglesia de Santa María Magdalena',
@@ -1662,7 +1822,9 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene de la repoblación de Fernando II de León hacia 1157, con gentes traídas de Galicia.',
       'En un contrafuerte de la iglesia, a unos 2,5 metros de altura, hay una piedra romana con un voto a Júpiter: «Vitulo, hijo de Arreino, cumplió de buen grado el voto».',
-      'El 5 de febrero, por las Águedas, es el día de las mujeres: las mayordomas del año anterior «echan» a las dos nuevas.'
+      'El 5 de febrero, por las Águedas, es el día de las mujeres: las mayordomas del año anterior «echan» a las dos nuevas.',
+      '«Argañán» podría venir de «argana», la raspa de la espiga, por lo bien que se da aquí el cereal.',
+      'Por San Isidro se bendicen los campos en procesión.'
     ],
     mon: {
       n: 'Iglesia de Santiago Apóstol',
@@ -1682,7 +1844,9 @@ export const PUEBLOS = {
     cur: [
       'Nació hacia 1227, cuando Alfonso IX creó el concejo de Montemayor del Río, del que le viene el apellido.',
       'Una placa de 2012 recuerda al maestro Melquiades Rodríguez Tocino, secuestrado y fusilado el 8 de agosto de 1936.',
-      'El 14 de septiembre sacan en romería al Cristo de la Salud por las calles.'
+      'El 14 de septiembre sacan en romería al Cristo de la Salud por las calles.',
+      'Su nombre recordaría las muchas colmenas que hubo en los alrededores.',
+      'Además de la iglesia tiene la ermita de Nuestra Señora de la Consolación.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -1704,7 +1868,8 @@ export const PUEBLOS = {
     cur: [
       'Aparece en el fuero de Ledesma de 1161 como «Golpeyas de la Torre».',
       'Desde los años sesenta tuvo una mina de estaño de 80 hectáreas. Cerró en 1988 y dejó un lago de unas tres hectáreas en el que no viven peces ni insectos.',
-      'Cuenta la leyenda que en la Peña de la Mora una bella mora bajaba cada mañana a peinarse al arroyo que pasa junto a una cueva. Su patrón es San Bartolomé, el 24 de agosto.'
+      'Cuenta la leyenda que en la Peña de la Mora una bella mora bajaba cada mañana a peinarse al arroyo que pasa junto a una cueva. Su patrón es San Bartolomé, el 24 de agosto.',
+      'Su iglesia es del siglo XVIII: se levantó cuando se hundió la románica.'
     ],
     mon: {
       n: 'Iglesia de San Nicolás de Bari',
@@ -1740,8 +1905,15 @@ export const PUEBLOS = {
     cur: [
       'Guarda un documento firmado por el rey en Ciudad Rodrigo el 19 de noviembre de 1213, escrito en bajo latín vulgar.',
       'El 13 de octubre de 1296, en Tordesillas, el monasterio que era su dueño renunció al lugar a cambio de 200 maravedíes que pagó Miranda.',
-      'Cerca está el dolmen de La Morisca, con un túmulo circular de diez metros de diámetro. Sus fiestas son el 18 de agosto.'
+      'Cerca está el dolmen de La Morisca, con un túmulo circular de diez metros de diámetro. Sus fiestas son el 18 de agosto.',
+      'El túmulo de La Morisca tiene solo medio metro de altura y pasó desapercibido hasta hace poco.'
     ],
+    mon: {
+      n: 'Dolmen de La Morisca',
+      tipo: 'roca',
+      epoca: 'Prehistoria',
+      datos: [['Túmulo', 'diez metros de diámetro']]
+    },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_Francia']]
   },
   Villasbuenas: {
@@ -1795,8 +1967,15 @@ export const PUEBLOS = {
     cur: [
       'Sobre el río Huebra está el castro de Saldañuela, una fortaleza de la Edad del Hierro.',
       'En el siglo XII Fernando II de León lo puso en manos de la Orden del Temple. Cuando el papa disolvió la orden, en 1311, pasó al obispo de Ciudad Rodrigo.',
-      'Su término está dentro del parque natural de Arribes del Duero, con cigüeña negra, alimoche y águila perdicera.'
+      'Su término está dentro del parque natural de Arribes del Duero, con cigüeña negra, alimoche y águila perdicera.',
+      'Hay dos teorías sobre su nombre: el color bermellón de la tierra o los membrillos, «marmiellos» en leonés.'
     ],
+    mon: {
+      n: 'Castro de Saldañuela',
+      tipo: 'roca',
+      epoca: 'Prerromano',
+      datos: [['Situación', 'sobre el río Huebra']]
+    },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bermellar']]
   },
   'Cerezal de Peñahorcada': {
@@ -1833,7 +2012,9 @@ export const PUEBLOS = {
     cur: [
       'Se fundó con la repoblación de Ramiro II de León, en el siglo X. En el XIII se escribía «Gayates».',
       'En 1196 su pedanía, Galleguillos, entonces «Galegos de Alfaraz», fue saqueada por tropas castellanas: la frontera estaba muy cerca.',
-      'Quedan restos de El Palacio, un palacio fortaleza del siglo XII.'
+      'Quedan restos de El Palacio, un palacio fortaleza del siglo XII.',
+      'Galleguillos tiene una pequeña iglesia románico-mudéjar de finales del siglo XII, con una rareza: una sola nave lateral.',
+      'El palacio se habría construido para descanso de Alfonso VI de León.'
     ],
     mon: {
       n: 'Iglesia del Salvador',
@@ -1845,7 +2026,13 @@ export const PUEBLOS = {
         ['Dentro', 'la tumba renacentista de Pedro Aponte (siglo XVI)']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gajates']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Gajates'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Rágama: {
     // https://commons.wikimedia.org/wiki/File:20210907_105303_Rágama.jpg
@@ -1856,7 +2043,9 @@ export const PUEBLOS = {
     cur: [
       'Fue de la Comunidad de Villa y Tierra de Arévalo desde la repoblación de los siglos XI y XII hasta 1833, cuando pasó a Salamanca.',
       'Aquí nació en 1464 Francisco de Carvajal, conquistador en México y Perú al que llamaron «el demonio de los Andes». Murió ejecutado en 1548.',
-      'A la salida hacia Peñaranda está El Humilladero: una cruz de granito con el Cristo delante y la Virgen detrás, bajo un pórtico de cuatro pilares.'
+      'A la salida hacia Peñaranda está El Humilladero: una cruz de granito con el Cristo delante y la Virgen detrás, bajo un pórtico de cuatro pilares.',
+      'Alrededor de la iglesia queda un conjunto de casas mudéjares tradicionales de dos plantas.',
+      'La iglesia guarda un artesonado de colores.'
     ],
     mon: {
       n: 'Iglesia del Salvador',
@@ -1955,7 +2144,9 @@ export const PUEBLOS = {
     cur: [
       'Una inscripción de la antigua ermita de San Juan recuerda su fundación en el año 583.',
       'Por aquí pasaba una calzada romana que se partía en dos: hacia Coria y hacia las minas de oro de Las Cavenes, en El Cabaco.',
-      'Las fiestas de San Agustín van del 26 al 29 de agosto, y el 29 es el Día del Toro. El 1 de noviembre se hace la Calbochada, con castañas asadas.'
+      'Las fiestas de San Agustín van del 26 al 29 de agosto, y el 29 es el Día del Toro. El 1 de noviembre se hace la Calbochada, con castañas asadas.',
+      'Santibáñez viene de «Sanctus Joannis», San Juan, por la ermita de la que solo quedan los cimientos en el monte.',
+      'El pueblo se asienta sobre un antiguo castro vetón.'
     ],
     mon: {
       n: 'Puente romano de Puentes de Alagón',
@@ -1994,7 +2185,8 @@ export const PUEBLOS = {
     cur: [
       'Antes se llamaba «Sarça de Conosapo». El «Pumareda» podría venir de un reparto de tierras del siglo XV con un licenciado de ese apellido.',
       'Entre los siglos XVI y XVIII fue anejo de Aldeadávila, y hasta el XIX dependió del conde de Ledesma.',
-      'Su torreón del reloj es de 1921.'
+      'Su torreón del reloj es de 1921.',
+      '«Pumareda» es, en leonés, un campo de manzanos.'
     ],
     mon: {
       n: 'Puente de Santo Domingo',
@@ -2015,6 +2207,7 @@ export const PUEBLOS = {
       'En el siglo XIII se escribía «Erzinasola». En 1185 se cerró el pleito con Zamora y pasó para siempre a la diócesis de Salamanca.',
       'En 1901, 104 vecinos compraron todo el término a los señores de Guadramiro por 475 000 pesetas.'
     ],
+    mon: { n: 'Castro del Picón de la Mora', tipo: 'roca', epoca: 'Segunda Edad del Hierro' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Encinasola_de_los_Comendadores']]
   },
   'Zorita de la Frontera': {
@@ -2144,7 +2337,8 @@ export const PUEBLOS = {
     cur: [
       'Fue villa del señorío del marqués de Malpica y la cabeza de las siete villas que lo formaban.',
       'Madoz contaba en 1848 un palacio del marqués ya inhabitable y las ruinas de un convento de los Mínimos.',
-      'Hasta el siglo XV fue de la Tierra de Ávila; después pasó a la jurisdicción de Salamanca.'
+      'Hasta el siglo XV fue de la Tierra de Ávila; después pasó a la jurisdicción de Salamanca.',
+      'Madoz contaba 75 casas, con la escuela en los altos del ayuntamiento y la cárcel, la panera y la carnicería en los bajos.'
     ],
     mon: {
       n: 'Palacio de los Marqueses de Mancera',
@@ -2164,6 +2358,7 @@ export const PUEBLOS = {
       'A mediados del siglo XIX tenía 957 vecinos y 240 casas, según Madoz.',
       'Su patrón es San Agustín, con fiesta el 28 de agosto.'
     ],
+    mon: { n: 'Iglesia de San Agustín', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Ciervo']]
   },
   Larrodrigo: {
@@ -2217,6 +2412,7 @@ export const PUEBLOS = {
       'Por su cercanía a Salamanca, su población se ha multiplicado por diez desde 1991. En 1848 Madoz le contaba 126 vecinos y unas 48 casas.',
       'Además de la iglesia de San Miguel, tiene la ermita de Nuestra Señora del Viso.'
     ],
+    mon: { n: 'Iglesia de San Miguel', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Monterrubio_de_Armu%C3%B1a']]
   },
   'Calvarrasa de Abajo': {
@@ -2346,9 +2542,25 @@ export const PUEBLOS = {
       'Felipe IV le dio el título de villa, y sus vecinos compraron después la jurisdicción al duque de Béjar.',
       'Es pueblo de canteros: el granito tiene aquí cuatro cooperativas. En 1849 Madoz contaba también fraguas y talleres de cencerros.',
       'Su Parque Temático del Granito recorre la historia de la cantería, con una calzada romana y esculturas de Amable Diego.',
-      'La Virgen del Gozo se celebra el lunes siguiente al primer lunes después de Pascua, con subasta de donaciones. Su patrón es San Bartolomé, el 24 de agosto.'
+      'La Virgen del Gozo se celebra el lunes siguiente al primer lunes después de Pascua, con subasta de donaciones. Su patrón es San Bartolomé, el 24 de agosto.',
+      'La capilla mayor de su iglesia, del siglo XIII, es de los góticos más antiguos de la provincia. Las tres naves son del XVI.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Los_Santos_(Salamanca)']]
+    mon: {
+      n: 'Iglesia parroquial',
+      tipo: 'iglesia',
+      epoca: 'Siglos XIII y XVI',
+      datos: [
+        ['Capilla mayor', 'gótica, del siglo XIII'],
+        ['Construcción', 'granito']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Los_Santos_(Salamanca)'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'La Vellés': {
     // https://commons.wikimedia.org/wiki/File:La_Vell%C3%A9s,_calle_Mayor.jpg
@@ -2359,7 +2571,8 @@ export const PUEBLOS = {
     cur: [
       'Se fundó con el nombre de Avilés, quizá con gente llegada de Asturias, y el nombre acabó en La Vellés.',
       'Desde el siglo XII fue del Abadengo de la Armuña, el señorío del cabildo de la catedral de Salamanca.',
-      'En 1849 Madoz lo describía con 150 casas de un solo piso y «6 calles desempedradas y sucias».'
+      'En 1849 Madoz lo describía con 150 casas de un solo piso y «6 calles desempedradas y sucias».',
+      'En septiembre de 1242 una mujer, Doña Facio, vendió a la catedral sus tierras y prados de Gansinos por 200 maravedís.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Vell%C3%A9s']]
   },
@@ -2367,7 +2580,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Aldea Ruvia, y fue señorío de los duques de Alba.',
       'Su iglesia de San Miguel es Bien de Interés Cultural desde el 29 de julio de 1993. Dentro destaca el Cristo de la Esperanza.',
-      'Celebra la Asunción el 15 de agosto y San Miguel el 29 de septiembre.'
+      'Celebra la Asunción el 15 de agosto y San Miguel el 29 de septiembre.',
+      'Su iglesia se levantó en 1620 sobre un santuario prerrománico, y conserva la cabecera antigua. El retablo barroco desapareció en la Guerra de la Independencia.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -2376,7 +2590,13 @@ export const PUEBLOS = {
       estilo: 'Bien de Interés Cultural',
       datos: [['BIC', '29 de julio de 1993']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrubia']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldearrubia'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Mozárbez: {
     // https://commons.wikimedia.org/wiki/File:Moz%C3%A1rbez,_Ayuntamiento.jpg
@@ -2408,7 +2628,8 @@ export const PUEBLOS = {
     cur: [
       'En la Alquería de Azán hubo una lujosa villa romana, habitada entre los siglos I y IV, junto a la calzada de Astorga a Mérida.',
       'El documento más antiguo que la nombra es de 1190: una donación a la Iglesia.',
-      'En julio de 1812 los vecinos dejaron el pueblo y se refugiaron en Salamanca; en el pico de Miranda chocaron aliados y franceses.'
+      'En julio de 1812 los vecinos dejaron el pueblo y se refugiaron en Salamanca; en el pico de Miranda chocaron aliados y franceses.',
+      'También hubo gente en época romana en Aldearrica, El Centenero, La Atalaya y La Torrecilla: han aparecido tejas, cerámica y ruedas de molino.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Miranda_de_Az%C3%A1n']]
   },
@@ -2442,6 +2663,7 @@ export const PUEBLOS = {
       'Nuevo Francos lo levantó en 1963 el Instituto Nacional de Colonización para regar con el canal de Villagonzalo.',
       'Tiene dos iglesias: la de San Benito en Machacón y la de San Cipriano en Francos Viejo.'
     ],
+    mon: { n: 'Iglesia de San Benito', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Machac%C3%B3n']]
   },
   Garcihernández: {
@@ -2508,7 +2730,9 @@ export const PUEBLOS = {
     cur: [
       'Al principio se llamaba solo El Cubo, por la torre defensiva de los reyes de León. El «de Don Sancho» llegó en el siglo XVIII.',
       'La tradición dice que en su casa fuerte estuvo preso el infante don Sancho, aunque otros autores atribuyen el nombre al rey Sancho IV.',
-      'Tiene dólmenes en El Campo, grabados prehistóricos en la Peña del Tejado y el molino del marqués de Cerralbo, junto al río Huebra.'
+      'Tiene dólmenes en El Campo, grabados prehistóricos en la Peña del Tejado y el molino del marqués de Cerralbo, junto al río Huebra.',
+      'En el siglo XVIII pasó a manos del marqués de Cerralbo.',
+      'Hoy el Ayuntamiento está en su castillo, una torre señorial de finales del siglo XIV o principios del XV.'
     ],
     mon: {
       n: 'Fortaleza',
@@ -2517,7 +2741,13 @@ export const PUEBLOS = {
       estilo: 'Casa fuerte, hoy en ruina',
       datos: [['Iglesia', 'Nuestra Señora de la O, siglos XVII–XVIII']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cubo_de_Don_Sancho']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cubo_de_Don_Sancho'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'El Cerro': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_El_Cerro_(Salamanca).JPG
@@ -2528,7 +2758,8 @@ export const PUEBLOS = {
     cur: [
       'Hacia 1227 Alfonso IX lo integró en el concejo de Montemayor del Río.',
       'Desde el área recreativa de La Dehesa, a un kilómetro, se ve tanto que lo llaman «el Balcón de Extremadura».',
-      'Hasta trece de sus vecinos han llegado a los cien años. Su patrón es San Ramón, el 31 de agosto, y a sus vecinos se les llama cerrúos.'
+      'Hasta trece de sus vecinos han llegado a los cien años. Su patrón es San Ramón, el 31 de agosto, y a sus vecinos se les llama cerrúos.',
+      'En sus alrededores hay castros que todavía no se han estudiado, y pocos vecinos saben dónde están.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Cerro_(Salamanca)']]
   },
@@ -2541,7 +2772,9 @@ export const PUEBLOS = {
     cur: [
       'Su nombre vendría del romano Valerio. En el siglo XVII el duque de Béjar creó el marquesado de Valero, y en el XVIII el pueblo compró su libertad al duque.',
       'La batalla de Segolluela, en su castillo, entre musulmanes y don Rodrigo, está en el origen de la leyenda de la Reina Quilama.',
-      'Su fiesta mayor es San Miguel, el 29 de septiembre, con jota; la Fiesta Chica, el 8 de mayo, con hoguera. Sus platos son los frejones y las patatas meneás.'
+      'Su fiesta mayor es San Miguel, el 29 de septiembre, con jota; la Fiesta Chica, el 8 de mayo, con hoguera. Sus platos son los frejones y las patatas meneás.',
+      'La iglesia se levantó a finales del siglo XV a las afueras del pueblo.',
+      'En sus cuevas hay pinturas en las paredes, y en la zona han aparecido cerámica y dólmenes.'
     ],
     mon: {
       n: 'Iglesia de San Miguel',
@@ -2561,7 +2794,8 @@ export const PUEBLOS = {
     cur: [
       'Antiguamente se llamaba Vañevárez. A finales del siglo XII los reyes de León dejaron el Abadengo en manos de la Orden del Temple.',
       'En la dehesa de Medinilla hay una necrópolis tardorromana y visigoda, y hay restos de la Edad del Bronce de unos tres mil años.',
-      'Su ayuntamiento es de 1792. El 14 de septiembre celebra al Cristo de la Salud, y el 7 de junio, su feria de ganado.'
+      'Su ayuntamiento es de 1792. El 14 de septiembre celebra al Cristo de la Salud, y el 7 de junio, su feria de ganado.',
+      'Medinilla, Arévalo y Arevalillo fueron de San Felices de los Gallegos antes de pasar a Bañobárez.'
     ],
     mon: {
       n: 'Iglesia de San Pedro Apóstol',
@@ -2583,6 +2817,7 @@ export const PUEBLOS = {
       'Además de San Juan, el 24 de junio, celebra la «Fiesta Nueva» el 15 de junio.',
       'Aquí nació en 1931 el poeta, ensayista y traductor Luis Frayle Delgado.'
     ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valverd%C3%B3n']]
   },
   'Serradilla del Arroyo': {
@@ -2637,8 +2872,11 @@ export const PUEBLOS = {
     cur: [
       'Antes se llamaba Villarseco de Yuso; tomó el «de los Reyes» de la ermita de Nuestra Señora de los Reyes, que Madoz llamó «grandiosa».',
       'Su pedanía de Berganciano se llamaba Bregançiano porque la repoblaron gentes de Braganza.',
-      'La presa de Almendra, levantada entre 1965 y 1970, anegó las tierras fértiles del norte del municipio.'
+      'La presa de Almendra, levantada entre 1965 y 1970, anegó las tierras fértiles del norte del municipio.',
+      'Su pedanía de El Campo tomó el apellido «de Ledesma» para no confundirse con El Campo de Peñaranda.',
+      'Gejo se llamaba Seyxu en el siglo XIII y Xexo en el XVI.'
     ],
+    mon: { n: 'Ermita de Nuestra Señora de los Reyes', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villaseco_de_los_Reyes']]
   },
   'Fuentes de Béjar': {
@@ -2650,7 +2888,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene de los muchos veneros, fuentes y manantiales de su término.',
       'Sus canteros trabajaron el granito desde el siglo XVI hasta mediados del XX.',
-      'En el cerro quedan restos de un castillo que podrían ser de los siglos VIII al XII, y su ermita de San Blas estaría sobre un posible templo romano.'
+      'En el cerro quedan restos de un castillo que podrían ser de los siglos VIII al XII, y su ermita de San Blas estaría sobre un posible templo romano.',
+      'Algunas de sus fuentes tienen nombre propio: Cebrián, Mari Muñoz, Olalla o la Parola. De ellas nace el río Sangusín.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuentes_de_B%C3%A9jar']]
   },
@@ -2663,7 +2902,9 @@ export const PUEBLOS = {
     cur: [
       'Aparece por primera vez como Cabrelas, en un documento de Fernando II de León de diciembre de 1173.',
       'Su señorío nació a finales del siglo XIV con Pedro de Anaya, y en 1894 Alfonso XIII lo convirtió en condado.',
-      'Su Semana Santa tiene más de siete siglos y pasos de Luis Salvador Carmona y Mariano Benlliure.'
+      'Su Semana Santa tiene más de siete siglos y pasos de Luis Salvador Carmona y Mariano Benlliure.',
+      'Según el documento se la llama Cabreias, Caprejas o, en una bula del papa Clemente IV de 1265, Cabrellas.',
+      'En su término hubo gente ya en época romana.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabrillas_(Salamanca)']]
   },
@@ -2693,6 +2934,7 @@ export const PUEBLOS = {
       'Cuando los llamaron antipatriotas, respondieron que «el patriotismo consiste en comer y en dar de comer a sus hijos». En 1906 el Estado creó en Boada un campo de demostración de cultivo.',
       'Madoz lo describía en 1846 sobre una pequeña altura en medio de un llano, con una laguna de «muy buenas tencas».'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Boada_(Salamanca)']]
   },
   'Calvarrasa de Arriba': {
@@ -2704,7 +2946,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Calvarrasa de Genescal y pertenecía al cuarto de Peña del Rey, de la jurisdicción de Salamanca.',
       'La batalla de los Arapiles, en 1812, se libró a pocos kilómetros del pueblo.',
-      'Su ermita barroca guarda a la Virgen de la Peña. Cuenta una leyenda que la imagen fue robada y llevada a la zona de la batalla de los Arapiles.'
+      'Su ermita barroca guarda a la Virgen de la Peña. Cuenta una leyenda que la imagen fue robada y llevada a la zona de la batalla de los Arapiles.',
+      '«Calva» y «rasa»: el nombre describe una llanura alta y sin vegetación.',
+      'En su Plaza Mayor está la iglesia de San Pedro Apóstol.'
     ],
     mon: {
       n: 'Ermita de la Virgen de la Peña',
@@ -2749,7 +2993,10 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Salmorales y pertenecía al cuarto de Villoria.',
       'Carlos I dio su señorío a los Alba, quitándoselo a los Maldonado, como premio por apoyarle en la guerra de las Comunidades.',
-      'Cuentan que San Morales y la vecina Huerta comparten patrón, San Bartolomé (24 de agosto), porque cambiaron una imagen del santo por un verraco.'
+      'Cuentan que San Morales y la vecina Huerta comparten patrón, San Bartolomé (24 de agosto), porque cambiaron una imagen del santo por un verraco.',
+      'En su término hay al menos tres yacimientos romanos.',
+      'También aparecieron pizarras grabadas con cuentas de ventas de cereal y ganado. Quizá alguna sirviera para enseñar.',
+      'La riada de San Policarpo, en 1626, causó aquí graves destrozos.'
     ],
     mon: {
       n: 'Iglesia de San Bartolomé',
@@ -2782,7 +3029,9 @@ export const PUEBLOS = {
     cur: [
       'Rollán es la forma de aquí de Roldán. Lucas Fernández, en el siglo XVI, ya juraba «¡Juro a sant Rollán!».',
       'Perteneció a la Orden de Alcántara. Su escudo lleva la cruz de la orden y la corona de infante de don Luis Antonio Jaime, hijo de Felipe V y señor de la villa.',
-      'Conserva restos de un verraco vetón de hacia el año 200 a. C. Algunos vecinos se unieron a la guerrilla de Julián Sánchez «el Charro» contra los franceses.'
+      'Conserva restos de un verraco vetón de hacia el año 200 a. C. Algunos vecinos se unieron a la guerrilla de Julián Sánchez «el Charro» contra los franceses.',
+      'En Salamanca los Rollán eran de los francos, llegados del otro lado de los Pirineos: en 1212 un Don Rollán tenía tierras en Santa Marta.',
+      'Cerca pasaban dos calzadas romanas: la de Los Mártires y la que unía Ledesma con Cáceres.'
     ],
     mon: {
       n: 'Iglesia de San Lorenzo',
@@ -2836,7 +3085,9 @@ export const PUEBLOS = {
     cur: [
       'Su pedanía de Llén es la más antigua: en la Edad Media se llamaba Layn Malo. Las Veguillas nació después, en el siglo XIV.',
       'En su término hubo un pueblo, Argança, repoblado con gente del Bierzo.',
-      'El Cristo de Cabrera es una talla románica sacada de un tronco. Unamuno lo llamó «Cristo campesino», y su romería es el 18 de junio.'
+      'El Cristo de Cabrera es una talla románica sacada de un tronco. Unamuno lo llamó «Cristo campesino», y su romería es el 18 de junio.',
+      'De aquí era el jurista Juan Iglesias Santos (1917-2003), premio Príncipe de Asturias de Ciencias Sociales en 2001.',
+      'La ermita del Cristo de Cabrera está a dos kilómetros y medio del pueblo, en un alto entre encinas.'
     ],
     mon: {
       n: 'Ermita del Santo Cristo de Cabrera',
@@ -2855,7 +3106,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media era Sant Pedro de Roçados, del cuarto de Peña del Rey.',
       'Cerca de las Siete Carreras apareció una inscripción que cuenta una reparación de la Vía de la Plata en tiempos de Nerón.',
-      'Un mapa de Nicolas Sanson de 1666 ya dibuja sus «Siete Carreras». Su iglesia de San Pedro tiene espadaña de dos filas de arcos.'
+      'Un mapa de Nicolas Sanson de 1666 ya dibuja sus «Siete Carreras». Su iglesia de San Pedro tiene espadaña de dos filas de arcos.',
+      'En el siglo XIII ya existían pedanías como Aldeagordo, Cemprón, Terrubias o Esteban Isidro, que se llamaba «Estevan Esudo».'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -2873,7 +3125,8 @@ export const PUEBLOS = {
     cur: [
       'En 1265 aparece como Parada de Suso, que quiere decir «de arriba». Pertenecía al cuarto de Baños.',
       'Tantos ganaderos vendían en Salamanca la leche de sus vacas que se le conocía como «Parada de los lecheros».',
-      'Por eso su escudo, aprobado en 2016, lleva una lechera de plata.'
+      'Por eso su escudo, aprobado en 2016, lleva una lechera de plata.',
+      '«Parada» sería el descanso después de una cuesta: el lugar llano donde uno se para a tomar aire. La de Abajo es hoy Florida de Liébana.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Parada_de_Arriba']]
   },
@@ -2952,7 +3205,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba solo El Campo. Tomó el apellido de Peñaranda para no confundirse con El Campo de Ledesma.',
       'Su iglesia es de ladrillo por fuera y tiene tres naves con columnas renacentistas; parece que la hizo Martín Navarro entre 1560 y 1570.',
-      'Sus dos pedanías, Aldeayuste y Riolobos, están despobladas.'
+      'Sus dos pedanías, Aldeayuste y Riolobos, están despobladas.',
+      'La torre de su iglesia se ve desde toda la comarca.',
+      'La portada norte de la iglesia, la más bonita, está sin uso y medio tapada por una capilla del siglo XVIII.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3010,7 +3265,8 @@ export const PUEBLOS = {
     cur: [
       'El primer documento que la nombra es del 17 de enero de 1268.',
       'Rubiales era un pueblo vecino de gentes de Galicia que se despobló en el siglo XVI; su término pasó a Parada.',
-      'Tiene más de 150 bodegas antiguas y un parque, La Alameda, de más de cinco hectáreas dentro del pueblo.'
+      'Tiene más de 150 bodegas antiguas y un parque, La Alameda, de más de cinco hectáreas dentro del pueblo.',
+      'De la iglesia de Rubiales, el pueblo despoblado, vienen algunos ornamentos de la parroquia y su Cristo del siglo XV.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3029,7 +3285,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Cipedres. Se ha propuesto que venga de «Ziti Petriz» y que sus primeros pobladores llegaran de la zona de Nájera.',
       'Llegó a 1421 habitantes en 1950. Tenía mercado de ganado los martes.',
-      'Es conocido por sus obleas artesanas.'
+      'Es conocido por sus obleas artesanas.',
+      'En la Edad Moderna fue cabeza de una de las «rodas» en que se repartía la tierra de Ledesma.'
     ],
     mon: {
       n: 'Iglesia de San Pedro Apóstol',
@@ -3047,8 +3304,11 @@ export const PUEBLOS = {
     cur: [
       'Perteneció al cuarto de Peña del Rey, de la jurisdicción de Salamanca.',
       'Madoz le contaba 603 habitantes a mediados del siglo XIX y hablaba de una fuente de agua ferruginosa.',
-      'El domingo de Pascua celebra el Día del Hornazo, y su patrona, Santa Marina, el 18 de julio.'
+      'El domingo de Pascua celebra el Día del Hornazo, y su patrona, Santa Marina, el 18 de julio.',
+      'Madoz contaba que el pósito, el almacén de grano del pueblo, lo había construido un sacerdote de aquí, y que la cárcel era oscura y «nada segura».',
+      'En sus fiestas hay calva, encuentro de carros, danzas y teatrillos.'
     ],
+    mon: { n: 'Iglesia de Santa Marina', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Escurial_de_la_Sierra']]
   },
   Vecinos: {
@@ -3060,7 +3320,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba, nada menos, Malos Vezinos.',
       'Pertenecía al cuarto de Corvacera, que tomaba el nombre de una de sus pedanías de hoy, Corbacera.',
-      'Su patrón es San Juan, el 24 de junio, como su iglesia.'
+      'Su patrón es San Juan, el 24 de junio, como su iglesia.',
+      'Sus pedanías ya estaban en el siglo XIII: Corbacera era Corvagera y Sanchiricones, Sanchinicones.'
     ],
     mon: {
       n: 'Iglesia de San Juan Bautista',
@@ -3078,7 +3339,8 @@ export const PUEBLOS = {
     cur: [
       'Cuando se hizo villa, hacia 1662, pasó a llamarse Salvatierra de Francia. Madoz todavía recogía los dos nombres en 1845.',
       'A mediados del siglo XIX tenía 30 molinos harineros junto a su río.',
-      'Su puente de piedra sobre el río Morasverdes mide 80 metros de largo.'
+      'Su puente de piedra sobre el río Morasverdes mide 80 metros de largo.',
+      'En 1475 los Reyes dieron por error a Luis de Miranda las tercias del pueblo, una parte de los diezmos. Se corrigió al año siguiente.'
     ],
     mon: {
       n: 'Iglesia de San Bartolomé',
@@ -3099,7 +3361,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre vendría del latín Sanctus Thyrsus, San Tirso. El fuero de Ledesma de 1161 ya lo cita.',
       'Perteneció a la diócesis de Zamora hasta 1959.',
-      'El alcornoque gordo de La Calahorra tiene unos 600 años. Una leyenda del pueblo explica el nombre del Teso Santo con una farsa del cura y el sacristán.'
+      'El alcornoque gordo de La Calahorra tiene unos 600 años. Una leyenda del pueblo explica el nombre del Teso Santo con una farsa del cura y el sacristán.',
+      'Su alcornoque gordo forma parte de la «Ruta de las Catedrales Vivas».'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -3119,7 +3382,8 @@ export const PUEBLOS = {
     cur: [
       'Muy cerca cae el Pozo de los Humos, una cascada de unos 50 metros entre Pereña y Masueco.',
       'En Las Espundias el río de las Uces esconde su cauce entre las rocas. El molino de Lucas, restaurado, se alcanza por el Puente Palo.',
-      'Su juego tradicional es el tiro al palancón.'
+      'Su juego tradicional es el tiro al palancón.',
+      'En el tiro al palancón se lanza, a pie parado, una pesada barra de hierro de picar piedra: tiene que girar en el aire y caer de punta.'
     ],
     mon: {
       n: 'Puente Robleo',
@@ -3138,7 +3402,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Moriel y pertenecía al cuarto de Peña del Rey.',
       'En los años cincuenta se abrieron sus minas, la «Mina Alegría», que cerraron en los ochenta.',
-      'Tiene un cementerio de arte, un museo del comercio y el centro de estudios de la Vía de la Plata y del viaje.'
+      'Tiene un cementerio de arte, un museo del comercio y el centro de estudios de la Vía de la Plata y del viaje.',
+      'Su iglesia parroquial está dedicada a El Salvador.'
     ],
     mon: {
       n: 'Cementerio de arte',
@@ -3158,6 +3423,7 @@ export const PUEBLOS = {
       'En su término está el aeropuerto de Salamanca-Matacán.',
       'En 1857 su término creció al unírsele Carpio Bernardo.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Visitación', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villagonzalo_de_Tormes']]
   },
   'Villar de Peralonso': {
@@ -3169,7 +3435,8 @@ export const PUEBLOS = {
     cur: [
       'Se llamaba Villar de Pero Alonso: «villar» es pueblo en leonés y Pero Alonso, probablemente, quien dirigió la repoblación.',
       'En Sahelicejos hay un dolmen que conserva su cámara funeraria.',
-      'Tuvo una mina de uranio desde los años cincuenta hasta los setenta, y durante buena parte del siglo XX fue un centro alfarero.'
+      'Tuvo una mina de uranio desde los años cincuenta hasta los setenta, y durante buena parte del siglo XX fue un centro alfarero.',
+      'Su iglesia está dedicada a la Asunción.'
     ],
     mon: {
       n: 'Dolmen de Sahelicejos',
@@ -3188,7 +3455,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Forfolera y pertenecía al cuarto de Armuña.',
       'Está dentro de la denominación de origen Tierra del Vino de Zamora, y todavía tiene bodegas familiares excavadas en la roca.',
-      'Los capiteles de su iglesia tienen leones con una sola cabeza, una arpía y un basilisco con dos águilas.'
+      'Los capiteles de su iglesia tienen leones con una sola cabeza, una arpía y un basilisco con dos águilas.',
+      'El nombre vendría del latín «malas hojas» o «falsas hojas»: hojarasca, en una palabra.',
+      'Los capiteles románicos de la iglesia recuerdan a los de San Martín, en Salamanca, y sus hojas en círculos, a la Catedral Vieja.'
     ],
     mon: {
       n: 'Iglesia de Santo Tomás',
@@ -3197,7 +3466,13 @@ export const PUEBLOS = {
       estilo: 'Románico',
       datos: [['Fiestas', 'Santa Isabel, primer fin de semana de julio']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Forfoleda']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Forfoleda'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Sanchotello: {
     // https://commons.wikimedia.org/wiki/File:SA-Sanchotello_calle_mayor.jpg
@@ -3208,7 +3483,10 @@ export const PUEBLOS = {
     cur: [
       'Los censos del siglo XIX lo escribían Sancho Tello.',
       'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
-      'El 31 de mayo se bendicen los campos en la Peña de los Frailes. Madoz escribió en 1849 que no había en él «nada que merezca describirse».'
+      'El 31 de mayo se bendicen los campos en la Peña de los Frailes. Madoz escribió en 1849 que no había en él «nada que merezca describirse».',
+      'Compartía estación de tren con el vecino Fresnedoso.',
+      'El 13 de septiembre se sube al Cristo del Humilladero en procesión, y baja una semana después.',
+      'Aquí la calva se juega mucho, como en Sorihuela, Valbuena o Puente del Congosto.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3258,7 +3536,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene de Sancho Muñoz, acortado con el tiempo.',
       'El 17 de noviembre de 1812 hubo un combate junto al río Huebra entre los aliados y los franceses. Sus jóvenes se llaman a sí mismos «Hijos del Huebra».',
-      'Su torre del reloj, en la plaza, es de 1897. El Cristo de la Buena Muerte, de finales del siglo XVI, podría ser de Juan de Juni o de su taller.'
+      'Su torre del reloj, en la plaza, es de 1897. El Cristo de la Buena Muerte, de finales del siglo XVI, podría ser de Juan de Juni o de su taller.',
+      'Muñoz, el siguiente pueblo río abajo, podría deber su nombre a la misma familia.'
     ],
     mon: {
       n: 'Torre del Reloj',
@@ -3277,7 +3556,8 @@ export const PUEBLOS = {
     cur: [
       'Alfonso VI de León la fundó a finales del siglo XI con categoría de villa.',
       'Cuando Portugal se quedó el Riba Côa en 1297, el pueblo pasó a ser frontera. Forcalhos, ya en Portugal, está a 8 kilómetros.',
-      'En los años sesenta se explotaron minas de uranio y estaño cerca del pueblo, y la población se duplicó.'
+      'En los años sesenta se explotaron minas de uranio y estaño cerca del pueblo, y la población se duplicó.',
+      'De familia de Casillas era el ganadero José Pinto (1961-2019), conocido por los concursos Saber y Ganar y ¡Boom!.'
     ],
     mon: {
       n: 'Dolmen de la Casa del Moro',
@@ -3296,7 +3576,9 @@ export const PUEBLOS = {
     cur: [
       'Se llamaba Oterdaguila (1265) u Otero del Águila (1240): el otero del águila.',
       'Según la tradición, los Reyes Católicos regalaron en 1503 la alquería de Espino-Arcillo al Gran Capitán.',
-      'Vecinos de Tardáguila y Arcediano encontraron la imagen de Santa Engracia en la raya entre los dos pueblos, y los de Tardáguila se la llevaron con sus bueyes.'
+      'Vecinos de Tardáguila y Arcediano encontraron la imagen de Santa Engracia en la raya entre los dos pueblos, y los de Tardáguila se la llevaron con sus bueyes.',
+      'Hacia 1880 el marqués de la Mina mandó excavar en Arcillo, y a mediados del siglo XX apareció allí un cementerio con sarcófagos de granito.',
+      'En Arcillo quedan la ermita de San Andrés y los restos de dos casas.'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -3333,8 +3615,10 @@ export const PUEBLOS = {
     cur: [
       'Su «Medianero» le viene de estar en la vieja frontera entre los reinos de León y Castilla. En el siglo XIII se escribía Forcajo.',
       'Perteneció al alfoz de Alba de Tormes.',
-      'Madoz le contaba en 1847 525 habitantes, 142 casas y una escuela con 54 niños, y citaba la ermita de Nuestra Señora de Valdegimena.'
+      'Madoz le contaba en 1847 525 habitantes, 142 casas y una escuela con 54 niños, y citaba la ermita de Nuestra Señora de Valdegimena.',
+      'Madoz situaba la ermita de Nuestra Señora de Valdejimena en el despoblado de Sancho Pedro de Abajo, entre fuentes «de aguas muy crudas».'
     ],
+    mon: { n: 'Ermita de Nuestra Señora de Valdejimena', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Horcajo_Medianero']]
   },
   Torresmenudas: {
@@ -3346,7 +3630,8 @@ export const PUEBLOS = {
     cur: [
       'El fuero que Fernando II de León dio a Ledesma en 1161 ya la nombra como Torres Menudas.',
       'En el Teso del Cuerno, en la raya con Forfoleda, hubo un poblado de la Edad del Bronce.',
-      'El Lunes de Aguas sacan en procesión a la Virgen de la Paz y por la tarde comen el hornazo en el monte. Dicen que se llama así porque ese día solía llover mucho.'
+      'El Lunes de Aguas sacan en procesión a la Virgen de la Paz y por la tarde comen el hornazo en el monte. Dicen que se llama así porque ese día solía llover mucho.',
+      'En la portada románica de su iglesia hay sapos, aves, un pez, un león y un hombre agarrado a una rama.'
     ],
     mon: {
       n: 'Iglesia de San Román',
@@ -3355,7 +3640,13 @@ export const PUEBLOS = {
       estilo: 'Románico',
       datos: [['Protección', 'Bien de Interés Cultural']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Torresmenudas']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Torresmenudas'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Anaya de Alba': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_de_Anaya_de_Alba.jpg
@@ -3366,7 +3657,8 @@ export const PUEBLOS = {
     cur: [
       'Ya se llamaba Anaya en el siglo XIII. El nombre podría venir del árabe an-nahya, «agua estancada».',
       'Madoz lo describía en 1845 en una llanura pantanosa, con un solo pozo para todo el pueblo; en verano tenían que pedir agua a los vecinos.',
-      'El 14 de septiembre el Santo Cristo del Ámparo sale de su ermita del cementerio hasta la iglesia. Aquí nació el poeta Adares (1923-2001).'
+      'El 14 de septiembre el Santo Cristo del Ámparo sale de su ermita del cementerio hasta la iglesia. Aquí nació el poeta Adares (1923-2001).',
+      'Otra teoría dice que Anaya viene del vasco «anaia», el hermano.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Anaya_de_Alba']]
   },
@@ -3397,7 +3689,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media el río Sangusín se llamaba Salgosin, que vendría de «abundante en sauces».',
       'Se conserva una estatua-menhir de hacia 2300-1900 a. C., hoy en el Museo de Salamanca.',
-      'Su iglesia gótica tiene una torre de 25 metros con una escalera de caracol de 53 pasos.'
+      'Su iglesia gótica tiene una torre de 25 metros con una escalera de caracol de 53 pasos.',
+      'No le puede ir mejor el nombre: tiene decenas de fuentes, como la de la Clica, la del Beso, la de Machaculos o el Caño de tía Tila.',
+      'La bóveda de su iglesia, estrellada y muy alta, tiene el mismo dibujo que la de La Fregeneda.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3405,7 +3699,13 @@ export const PUEBLOS = {
       estilo: 'Gótico',
       datos: [['Patrona', 'Virgen del Carrascal, en su ermita']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdefuentes_de_Sangus%C3%ADn']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Valdefuentes_de_Sangus%C3%ADn'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Pitiegua: {
     // https://commons.wikimedia.org/wiki/File:Pitiegua,_Iglesia_de_San_Miguel_Arcángel.jpg
@@ -3436,7 +3736,8 @@ export const PUEBLOS = {
     cur: [
       'Se llamaba Perreleios o Perrelegio, por lo pedregoso del terreno; en 1169 ya sale en un documento de Fernando II.',
       'Fue señorío de la Orden de Santiago desde el siglo XII hasta 1873.',
-      'Fue un pueblo alfarero hasta los años setenta. Por San Blas, el 3 de febrero, se bendicen las gargantillas, que protegen la garganta.'
+      'Fue un pueblo alfarero hasta los años setenta. Por San Blas, el 3 de febrero, se bendicen las gargantillas, que protegen la garganta.',
+      'En el siglo XIII era Perreleios «de Yuso», que quería decir de abajo.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peralejos_de_Abajo']]
   },
@@ -3449,7 +3750,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre vendría de su fundador, un tal Godumer Armentero.',
       'Perteneció a la Comunidad de Villa y Tierra de Ávila, y a su diócesis hasta 1959.',
-      'En la finca de Pero Fuertes hubo un monasterio visigodo o tardorromano. Su caño de Íñigo Blasco, de granito, es de 1903.'
+      'En la finca de Pero Fuertes hubo un monasterio visigodo o tardorromano. Su caño de Íñigo Blasco, de granito, es de 1903.',
+      'En su término hay restos megalíticos y romanos.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora del Rosario',
@@ -3482,6 +3784,7 @@ export const PUEBLOS = {
       'Su otro núcleo es Zaratán.',
       'Madoz lo describía en 1849 con 34 casas, el cementerio en lo alto del pueblo y un arroyo llamado Alameda.'
     ],
+    mon: { n: 'Iglesia de San Lorenzo', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Pino_de_Tormes']]
   },
   'Campillo de Azaba': {
@@ -3493,7 +3796,9 @@ export const PUEBLOS = {
     cur: [
       'Madoz lo llamaba en 1846 «Campillo de Ciudad Rodrigo o de Azaba», y decía que lo combatían todos los vientos.',
       'En su término está el despoblado medieval de Martinfernando; el pueblo de hoy es de la Edad Moderna.',
-      'Celebra San Antonio del 12 al 14 de junio y San Sebastián el 20 de enero.'
+      'Celebra San Antonio del 12 al 14 de junio y San Sebastián el 20 de enero.',
+      '«Campillo» no es aquí un campo pequeño, sino un claro sin árboles en medio de tierras de monte.',
+      'Su iglesia es del siglo XX, y tiene plaza de toros.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Campillo_de_Azaba']]
   },
@@ -3543,7 +3848,8 @@ export const PUEBLOS = {
     cur: [
       'Se llamaba Villarseco: «villar» es pueblo en leonés. Perdió la erre y después ganó el «de los Gamitos».',
       'Desde el siglo XII perteneció al alfoz de Ledesma.',
-      'Conserva fragua, lavaderos, molinos de agua y el dolmen de Muélledes o Casa del Moro.'
+      'Conserva fragua, lavaderos, molinos de agua y el dolmen de Muélledes o Casa del Moro.',
+      'Madoz le contaba cien casas y citaba una ermita de Nuestra Señora del Castillo. De su cura dependía también Encina de San Silvestre.'
     ],
     mon: {
       n: 'Dolmen de Muélledes',
@@ -3562,7 +3868,8 @@ export const PUEBLOS = {
     cur: [
       'En 1244 se escribía Archonata. Vendría de «arcón», un mojón de lindes; lo de «halcón» es etimología popular.',
       'Estuvo ligada a la casa de Alba en la Edad Media y la Moderna.',
-      'Su iglesia tiene un retablo del siglo XVIII y pinturas del XVI. Celebra el 29 de junio y San Bartolo, el 24 de agosto.'
+      'Su iglesia tiene un retablo del siglo XVIII y pinturas del XVI. Celebra el 29 de junio y San Bartolo, el 24 de agosto.',
+      'A principios del siglo XV pertenecía al cuarto de Rialmar, y en 1826 Miñano ya la llamaba Alconada.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Alconada']]
   },
@@ -3575,7 +3882,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Caniellas de Calçada y pertenecía al cuarto de Baños.',
       'Su pedanía de El Tejado era en el siglo XIII El Tellado, y allí está el castillo de El Tejado.',
-      'Madoz cuenta en 1846 que tenía una posada y una ermita de Nuestra Señora de Belén.'
+      'Madoz cuenta en 1846 que tenía una posada y una ermita de Nuestra Señora de Belén.',
+      'Conserva un torreón y la antigua estación de tren, entre Calzada y Castrejón.'
     ],
     mon: {
       n: 'Castillo de El Tejado',
@@ -3593,7 +3901,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Peidrosielo.',
       'Tras un saqueo castellano en 1196, Alfonso IX de León ayudó a recuperarlo; de entonces data el comienzo de su iglesia.',
-      'A principios del siglo XX muchos vecinos emigraron a California y a las acerías de Youngstown, en Ohio.'
+      'A principios del siglo XX muchos vecinos emigraron a California y a las acerías de Youngstown, en Ohio.',
+      'En el siglo XVI las bóvedas de su iglesia se cambiaron por un techo de madera a dos aguas.',
+      'En la iglesia de Turra de Alba, del siglo XII, una restauración retiró el retablo barroco que tapaba el ábside.'
     ],
     mon: {
       n: 'Iglesia de San Pedro Apóstol',
@@ -3602,7 +3912,13 @@ export const PUEBLOS = {
       estilo: 'Románico-mudéjar',
       datos: [['Pila bautismal', 'Siglo XII']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_Alba']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pedrosillo_de_Alba'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Guadramiro: {
     // https://commons.wikimedia.org/wiki/File:Torre_de_Guadramiro.jpg
@@ -3613,7 +3929,8 @@ export const PUEBLOS = {
     cur: [
       'Su nombre uniría el árabe wadi, río, con Ramiro II de León, que lo reconquistó tras la batalla de Simancas (939).',
       'Fue cabeza del señorío de Guadramiro. Diego de Torres Villarroel ambientó aquí una de sus obras.',
-      'Su torre del siglo XIV es, según la Wikipedia, el único edificio de la provincia con pináculos con pomas.'
+      'Su torre del siglo XIV es, según la Wikipedia, el único edificio de la provincia con pináculos con pomas.',
+      'Hasta el siglo XIX hubo autores que creían que aquí estuvo Miróbriga. En el siglo XII ya era villa.'
     ],
     mon: {
       n: 'Torre de Guadramiro',
@@ -3654,6 +3971,12 @@ export const PUEBLOS = {
       'El «de la Laguna» se le añadió en 1916, por una laguna que tuvo hasta mediados del siglo XX.',
       'Su iglesia románica se hundió en 1943; la de hoy se inauguró el 26 de mayo de 1946 en el mismo solar.'
     ],
+    mon: {
+      n: 'Iglesia parroquial',
+      tipo: 'iglesia',
+      epoca: '1946',
+      datos: [['Arquitecto', 'Francisco Gil y González']]
+    },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pajares_de_la_Laguna']]
   },
   'Horcajo de Montemayor': {
@@ -3665,8 +3988,11 @@ export const PUEBLOS = {
     cur: [
       'Está en la horca que forman el arroyo Valtornero y el río Sangusín. Lo de Montemayor viene del concejo al que perteneció desde 1227.',
       'Junto al Sangusín tiene puente, molino rehabilitado y unas tumbas que podrían ser visigodas.',
-      'Uno de sus rincones se llama el Recó de la Poca Sangre. Celebra San Pedro el 29 de junio.'
+      'Uno de sus rincones se llama el Recó de la Poca Sangre. Celebra San Pedro el 29 de junio.',
+      'Conserva su losa, el lavadero, y el potro donde se herraba a los animales.',
+      'A la entrada desde Béjar está la ermita del Humilladero.'
     ],
+    mon: { n: 'Iglesia de San Pedro', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Horcajo_de_Montemayor']]
   },
   Cordovilla: {
@@ -3678,7 +4004,9 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Cordoviella y pertenecía al cuarto de Villoria.',
       'En la madrugada del 24 al 25 de julio, los mozos dejan ramas de chopo en las ventanas de las solteras, que les responden con embutido, vino y pastas.',
-      'Madoz cuenta en 1847 que la casa del ayuntamiento servía también de cárcel.'
+      'Madoz cuenta en 1847 que la casa del ayuntamiento servía también de cárcel.',
+      'El 25 de julio la procesión de Santiago pasa entre las ramas de chopo que adornan las calles.',
+      'El 15 de mayo, por San Isidro, son «las fiestas chicas»: los agricultores invitan a vino y aperitivo.'
     ],
     mon: {
       n: 'Iglesia de Santiago',
@@ -3696,7 +4024,9 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Benvibre, lo que hace pensar que lo repoblaron gentes de Bembibre, en el Bierzo.',
       'En Navagallega quedan las ruinas del castillo de Santa Cruz, del siglo X, que mandó levantar Ramiro II de León.',
-      'Navagallega se unió a Membribe hacia 1850. Su iglesia de las Nieves es tardorrománica.'
+      'Navagallega se unió a Membribe hacia 1850. Su iglesia de las Nieves es tardorrománica.',
+      'La iglesia del pueblo es del siglo XVI y está en ruinas, sobre otra de hacia el XIII.',
+      'Las fiestas de San Roque empiezan el 16 de agosto y acaban con una gran paella en la plaza.'
     ],
     mon: {
       n: 'Castillo de Santa Cruz',
@@ -3734,7 +4064,8 @@ export const PUEBLOS = {
     cur: [
       'Tejeda vendría de «bosque de tejos»; Segoyuela, del celta: segos, «victoria», y briga, «ciudad».',
       'Hacia 1450 Fernando de Texeda vació Navarredonda y se llevó a sus vecinos a Tejeda. Cuando el corregidor de Salamanca llamó a concejo, no apareció ningún hombre.',
-      'El corregidor mandó derribar la horca del señor; la tradición la sitúa en el Teso de la Horca.'
+      'El corregidor mandó derribar la horca del señor; la tradición la sitúa en el Teso de la Horca.',
+      'Tejeda se nombra por primera vez, como Teyeda, el 9 de junio de 1220. En 1355 Pedro I dio su señorío a Alfonso Pérez de Tejeda.'
     ],
     mon: {
       n: 'Castillo de Tejeda',
@@ -3748,7 +4079,9 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XII pertenecía al cabildo de la catedral de Ciudad Rodrigo; en el XVII se hizo villa.',
       'Apareció una inscripción romana con el nombre «TONCATIVS».',
-      'Por San Antón, el 17 de enero, enciende una iluminaria. Tiene un mirador sobre los riscos del Águeda.'
+      'Por San Antón, el 17 de enero, enciende una iluminaria. Tiene un mirador sobre los riscos del Águeda.',
+      'En el Sierro Grande hay restos de la Edad del Cobre, y en El Olmo y El Encinar, de época romana.',
+      'El 5 de febrero celebra las Águedas.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Encina_(Salamanca)']]
   },
@@ -3761,7 +4094,8 @@ export const PUEBLOS = {
     cur: [
       'Según la tradición, el granito de sus canteras se llevó a Salamanca para adoquinar la Plaza Mayor.',
       'Su campanario está a unos 20 metros de la iglesia, que a su vez queda a 300 metros del pueblo.',
-      'El Ventorro de Fresnedoso fue parada de correos y caballerizas en la Vía de la Plata.'
+      'El Ventorro de Fresnedoso fue parada de correos y caballerizas en la Vía de la Plata.',
+      'A sus vecinos los llaman «habilidosos», dicen que por tener el campanario separado de la iglesia y por su fama de canteros.'
     ],
     mon: {
       n: 'Iglesia de San Antonio Abad',
@@ -3798,7 +4132,8 @@ export const PUEBLOS = {
     cur: [
       'Nació con la repoblación de Alfonso IX hacia 1227, dentro del concejo de Montemayor del Río.',
       'Su escudo lleva una becerra morucha y una cabeza de perro con un pan en la boca.',
-      'Por San Roque, el 16 de agosto, los devotos pujan por llevar un varal de las andas del santo al entrar en la iglesia.'
+      'Por San Roque, el 16 de agosto, los devotos pujan por llevar un varal de las andas del santo al entrar en la iglesia.',
+      'Tras la procesión de San Roque se subastan las pernillas entre los devotos, y hay torneos de calva y de cartas.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeacipreste']]
   },
@@ -3813,6 +4148,7 @@ export const PUEBLOS = {
       'Está en La Ramajería, en la comarca de Vitigudino.',
       'El domingo de Pascua se come el hornazo en La Peña Gorda. Celebra San Antonio el 13 y el 14 de junio.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Purificación', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Milano']]
   },
   'Olmedo de Camaces': {
@@ -3852,6 +4188,7 @@ export const PUEBLOS = {
       'El pueblo se quedó vacío y en 1784 lo repoblaron veinte familias de Olmedo de Camaces, Bañobárez y antiguos renteros.',
       'Madoz le contaba en 1847 tres molinos harineros y unas 1700 cabezas de ganado lanar fino.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Fuenteliante']]
   },
   'Carrascal del Obispo': {
@@ -3902,7 +4239,9 @@ export const PUEBLOS = {
     cur: [
       'Su nombre vendría de «cima», a través de Cimayón, por el pequeño cerro donde se asienta.',
       'En 1136 Alfonso VII lo dio al obispado de Salamanca; después fue de la encomienda de la Orden de San Juan.',
-      'Madoz describe en 1850 la casa palacio de la antigua encomienda y la ermita de San Miguel, que había sido su parroquia.'
+      'Madoz describe en 1850 la casa palacio de la antigua encomienda y la ermita de San Miguel, que había sido su parroquia.',
+      'En Soria hay un Zamajón, y su nombre tendría el mismo origen.',
+      'La encomienda de Zamayón llegaba hasta la dehesa de Valencia de la Encomienda, en Valdelosa.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -3920,7 +4259,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIV aparece como Naharros.',
       'Madoz cuenta en 1849 que por el pueblo pasaba la calzada de Ciudad Rodrigo a Alba de Tormes.',
-      'Su término creció en 1857 con Cortos de la Sierra y Peralejos de Solís, y en 1877 con Íñigo.'
+      'Su término creció en 1857 con Cortos de la Sierra y Peralejos de Solís, y en 1877 con Íñigo.',
+      'Sus pedanías ya existían en el siglo XIII: Íñigo era Enego y Peralejos de Solís, Perreleios.'
     ],
     mon: {
       n: 'Iglesia de la Purificación',
@@ -3938,7 +4278,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media eran Roveriza (Robliza), Coxes de Iohan Thome (Cojos) y Munno Donno (San Fernando).',
       'En septiembre de 1936, en el Campo del Hospicio de la finca de San Fernando, el general Franco fue nombrado jefe del Estado.',
-      'Madoz lo describía en 1849 con unas 50 casas y una escuela con 30 niños.'
+      'Madoz lo describía en 1849 con unas 50 casas y una escuela con 30 niños.',
+      'Cojos y Robliza se juntaron hacia 1850: uno puso 67 habitantes y el otro, 166.'
     ],
     mon: {
       n: 'Iglesia de Santo Domingo de Guzmán',
@@ -3974,7 +4315,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Aldeyuela, de donde viene su nombre de hoy. Quedó en la diócesis de Ciudad Rodrigo, creada por Fernando II de León en el siglo XII.',
       'Tiene dos humedales muy valiosos por los que pasan aves migratorias: la Laguna del Cristo y la Charca de la Cervera.',
-      'Su Torre del Reloj se levantó en 1886. Celebra al Cristo de la Laguna el 14 de septiembre.'
+      'Su Torre del Reloj se levantó en 1886. Celebra al Cristo de la Laguna el 14 de septiembre.',
+      'Unamuno escribió un poema junto a la laguna del Cristo «en la Aldehuela de Yeltes, una noche de luna llena».'
     ],
     mon: {
       n: 'Iglesia de la Purísima',
@@ -4001,8 +4343,11 @@ export const PUEBLOS = {
     cur: [
       'Se repobló hacia 1227 con Alfonso IX de León, dentro del concejo de Montemayor del Río, y toma el nombre de quien dirigió aquella repoblación.',
       'En junio de 1922 pasó por el pueblo Alfonso XIII, que iba de Las Hurdes a Béjar.',
-      'Madoz le contaba en 1847 451 habitantes, 170 casas y tres fuentes. Su patrón es el Cristo del Humilladero, con su ermita.'
+      'Madoz le contaba en 1847 451 habitantes, 170 casas y tres fuentes. Su patrón es el Cristo del Humilladero, con su ermita.',
+      'En Los Castillos hay grabados en granito de la Edad del Bronce, y tanto allí como en La Corona hubo castros.',
+      'En las Peñas del Ituero y la Toroza quedan escorias de minas romanas.'
     ],
+    mon: { n: 'Iglesia de San Martín', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Crist%C3%B3bal_(Salamanca)']]
   },
   'Sepulcro-Hilario': {
@@ -4014,7 +4359,9 @@ export const PUEBLOS = {
     cur: [
       'Según la tradición se llamaba Colmenar Viejo, hasta que apareció un sepulcro que una inscripción atribuía a un obispo Hilario. El nombre ya figura en 1480, aunque no está probado que ese obispo existiera.',
       'Del barro colorado de Las Barrizas salían tejas y ladrillos, y mezclado con paja daba a la lata de los cencerros un tono dorado y más dureza.',
-      'La concentración parcelaria dejó sus 23 467 parcelas en menos de mil, con 64 kilómetros de caminos nuevos.'
+      'La concentración parcelaria dejó sus 23 467 parcelas en menos de mil, con 64 kilómetros de caminos nuevos.',
+      'Tuvo un palacio: aún se llaman «prados del palacio» los que hay detrás de las escuelas.',
+      'Lo repobló Raimundo de Borgoña, y apellidos de la zona como Gascón o Garzón recordarían a los franceses que llegaron con él.'
     ],
     mon: {
       n: 'Iglesia de San Pedro ad Vincula',
@@ -4032,8 +4379,11 @@ export const PUEBLOS = {
     cur: [
       'Aparece por primera vez, como «Aguseio», en un documento de Fernando II de León del 14 de enero de 1174.',
       'Su fiesta mayor es el primer domingo de mayo, por San José; la segunda, por San Sebastián, el último fin de semana de enero.',
-      'Su iglesia de la Asunción es moderna: la antigua, mucho más valiosa, se derribó en los años sesenta.'
+      'Su iglesia de la Asunción es moderna: la antigua, mucho más valiosa, se derribó en los años sesenta.',
+      'Durante años se creyó que fue una fortaleza del rey de Navarra. Era una confusión con Ausejo, en La Rioja.',
+      'La leyenda de La Migá cuenta que unos pastores vieron cabras a lo lejos y migaron el pan para la leche. Eran machos, y se quedaron sin pan y sin leche.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Abusejo']]
   },
   'Pedrosillo el Ralo': {
@@ -4045,7 +4395,9 @@ export const PUEBLOS = {
     cur: [
       '«Ralo» vendría de que sus casas antiguas estaban más separadas de lo normal. En 1240 un documento de la diócesis lo llama Perosillo Raro.',
       'El garbanzo pequeño se llama «pedrosillano» en otras regiones por este pueblo, que era donde más se cultivaba.',
-      'Su ermita de Nuestra Señora de Gracia es del siglo XV.'
+      'Su ermita de Nuestra Señora de Gracia es del siglo XV.',
+      'Las campanas de su iglesia son de 1789 y de 1805.',
+      'Antes de llegar al nombre de hoy fue Perosielloraro, Perosilloralo y Pedrosillo-Ralo.'
     ],
     mon: {
       n: 'Iglesia de San Andrés',
@@ -4085,7 +4437,10 @@ export const PUEBLOS = {
     cur: [
       'Un mapa de 1700 lo llama «Landrina» y otro de 1800, «El Andrinal».',
       'Sus fiestas van del 24 de junio a la primera semana de julio, con romería y capeas; el patrón es San Pedro.',
-      'Madoz le contaba en 1847 524 habitantes, 115 casas y una escuela con cincuenta niños y niñas. Al municipio pertenecen también Casas de Monleón y Villar de Leche.'
+      'Madoz le contaba en 1847 524 habitantes, 115 casas y una escuela con cincuenta niños y niñas. Al municipio pertenecen también Casas de Monleón y Villar de Leche.',
+      'La iglesia, del siglo XVI, está sobre otra anterior con cripta. A su alrededor aparecieron tumbas hechas con lajas de pizarra.',
+      'En Villar de Leche queda parte de la torre del castillo de Valdemedina.',
+      'La ermita de la Virgen de El Mensegal, a dos kilómetros, es del siglo XVI.'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -4109,6 +4464,7 @@ export const PUEBLOS = {
       'A principios del siglo XVII ya era de Salamanca, y tenía cinco ermitas bien conservadas.',
       'Celebra San Juan el 24 de junio y, en agosto, las fiestas de la asociación cultural La Morera.'
     ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Palacios_del_Arzobispo']]
   },
   Éjeme: {
@@ -4122,6 +4478,7 @@ export const PUEBLOS = {
       'A sus vecinos se les llama ejemeños, ejemenses y también cigueños. El patrón es San Agustín.',
       'Además de Éjeme, el municipio tiene los núcleos de Portillo y Martín Vicente. El Tormes cruza su término.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/%C3%89jeme']]
   },
   'Serradilla del Llano': {
@@ -4143,8 +4500,11 @@ export const PUEBLOS = {
     cur: [
       'Aparece por primera vez en la bula con la que Alejandro III erigió la diócesis de Ciudad Rodrigo, en 1175.',
       'El tren de La Fuente de San Esteban a Barca de Alba, abierto en 1887, paró en Bogajo hasta que se cerró la línea en 1985.',
-      'Su patrona es Nuestra Señora del Peral, que da nombre a la iglesia, y sus fiestas son por San Juan, el 24 de junio.'
+      'Su patrona es Nuestra Señora del Peral, que da nombre a la iglesia, y sus fiestas son por San Juan, el 24 de junio.',
+      'Un «bogajo» es una bola que les sale a los robles: de ahí vendría el nombre.',
+      'Un documento medieval situaba en su término el monasterio de Peraria. Después el pueblo fue de los templarios.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora del Peral', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Bogajo']]
   },
   Peromingo: {
@@ -4158,6 +4518,7 @@ export const PUEBLOS = {
       'Desde 1425 votaba en Cortes con Salamanca, porque Béjar había perdido su voto.',
       'Madoz le contaba en 1849 65 casas, 293 habitantes y una escuela con cincuenta niños. Su iglesia es de Santo Domingo de Guzmán.'
     ],
+    mon: { n: 'Iglesia de Santo Domingo', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peromingo']]
   },
   'Dios le Guarde': {
@@ -4169,7 +4530,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XII, cuando se creó la diócesis de Ciudad Rodrigo, ya se llamaba Diosloguarde.',
       'En su término el río Morasverdes desemboca en el Yeltes, y casi todas sus calles están en cuesta.',
-      'Su fiesta es el Cristo, el 14 de septiembre; el último día, voluntarios cocinan paella y carne para una comida popular a las afueras.'
+      'Su fiesta es el Cristo, el 14 de septiembre; el último día, voluntarios cocinan paella y carne para una comida popular a las afueras.',
+      'Tiene plaza de toros, frontón y campo de fútbol de hierba natural.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Dios_le_Guarde']]
   },
@@ -4194,6 +4556,7 @@ export const PUEBLOS = {
       'Su municipio reúne siete núcleos: Carpio, Aldeanueva de Azaba, la Aldehuela, Fonseca, Hincapié, Manzano y Palacios.',
       'Su patrón es San Isidro Labrador, el 15 de mayo. Madoz le contaba en 1846 186 habitantes.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Concepción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Carpio_de_Azaba']]
   },
   Buenamadre: {
@@ -4213,7 +4576,9 @@ export const PUEBLOS = {
     cur: [
       'Antes se llamaba Garcivelasco. Cambió de nombre en el siglo XV, cuando cambió de dueño y recibió el título de villa.',
       'El 26 de julio de 1454 Enrique Enríquez y su mujer fundaron con sus bienes de aquí un mayorazgo, con licencia de Juan II.',
-      'Vive sobre todo de la vaca morucha, el toro de lidia y el cerdo ibérico, en fincas como Maza de San Pedro, Monte Alto o Negrillos.'
+      'Vive sobre todo de la vaca morucha, el toro de lidia y el cerdo ibérico, en fincas como Maza de San Pedro, Monte Alto o Negrillos.',
+      'En Monte Abajo se cría el toro de lidia de la ganadería de Juan Luis Fraile.',
+      'Quedan restos romanos en Maza de San Pedro y en Negrillos.'
     ],
     mon: {
       n: 'Iglesia de la Asunción',
@@ -4232,7 +4597,9 @@ export const PUEBLOS = {
     cur: [
       'Tiene un menhir fálico de la Edad de los Metales, uno de los pocos de su clase en la provincia.',
       'Su escudo lleva dos bordones de peregrino y veneras, porque por aquí pasaba un ramal del Camino de Santiago.',
-      'En 1462 Enrique IV hizo conde de Ledesma a Beltrán de la Cueva, con rentas de este pueblo. Fue de la diócesis de Salamanca hasta 1958, y desde entonces es de la de Ciudad Rodrigo.'
+      'En 1462 Enrique IV hizo conde de Ledesma a Beltrán de la Cueva, con rentas de este pueblo. Fue de la diócesis de Salamanca hasta 1958, y desde entonces es de la de Ciudad Rodrigo.',
+      'El menhir estuvo de pie junto a la ermita de Huebra. Lo mutilarían al construirla.',
+      'El Catastro de Ensenada medía el término en 36 yugadas: legua y media de norte a sur.'
     ],
     mon: {
       n: 'Castillo de Villares de Yeltes',
@@ -4255,7 +4622,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media aparece como La Mata, Porcariza y Sexu. Desde el siglo XII fue de la tierra de Ledesma.',
       'En El Guijo hay diez túmulos megalíticos del Calcolítico, y el dolmen de El Mesón, en Porqueriza, está casi intacto.',
-      'Sus fiestas van del 13 al 16 de agosto, con el día grande el 15, por la Asunción.'
+      'Sus fiestas van del 13 al 16 de agosto, con el día grande el 15, por la Asunción.',
+      'En El Gejo de Diego Gómez hay otro dolmen, con el túmulo bien conservado.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -4274,8 +4642,10 @@ export const PUEBLOS = {
     cur: [
       'Tras la repoblación medieval se llamaba Tavan de Moriel, y en el censo de 1842 aparece como Tavera de Abajo.',
       'Su término reúne más de una docena de núcleos, como Carreros, Padierno, Tabera de Arriba o Tellosancho, y varios despoblados.',
-      'Madoz le contaba en 1849 unas veinte casas y 63 almas. Su patrón es San Juan y su patrona, Santa Bárbara.'
+      'Madoz le contaba en 1849 unas veinte casas y 63 almas. Su patrón es San Juan y su patrona, Santa Bárbara.',
+      'En Tabera de Arriba está la iglesia de Santiago Apóstol.'
     ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tabera_de_Abajo']]
   },
   Saldeana: {
@@ -4284,7 +4654,8 @@ export const PUEBLOS = {
     cur: [
       'Según la leyenda, los romanos alzaron sobre el castro un templo a Diana, «Saltus Dianae», de donde vendría el nombre.',
       'Está dentro del parque natural de Arribes del Duero. Su mirador del Fraile y la Monja se llama así por dos rocas con esas formas.',
-      'En 1185 se resolvió un pleito entre las diócesis de Zamora y Salamanca por el pueblo, que pasó casi enseguida a la Orden de Santiago.'
+      'En 1185 se resolvió un pleito entre las diócesis de Zamora y Salamanca por el pueblo, que pasó casi enseguida a la Orden de Santiago.',
+      'Dentro del castro quedan restos de casas de planta rectangular, medio escondidos por la vegetación.'
     ],
     mon: {
       n: 'Castro de El Castillo',
@@ -4296,7 +4667,13 @@ export const PUEBLOS = {
         ['Conserva', 'parte de la muralla y un campo de piedras hincadas']
       ]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Saldeana']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Saldeana'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Villar de Argañán': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_parroquial_de_Villar_de_Arga%C3%B1%C3%A1n.jpg
@@ -4309,6 +4686,7 @@ export const PUEBLOS = {
       'En el dolmen de Hurtada aparecieron objetos de adorno: aquí ya vivía gente en la Prehistoria.',
       'Además de Villar, el municipio tiene los núcleos de Hurtada, Martillán y Sexmiro.'
     ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villar_de_Arga%C3%B1%C3%A1n']]
   },
   'La Alberguería de Argañán': {
@@ -4320,7 +4698,8 @@ export const PUEBLOS = {
     cur: [
       'Quedó en la frontera cuando León perdió el Riba-Côa por el Tratado de Alcañices, en 1297.',
       'Por Santa Ana, el 26 de julio, se ofrecen roscones que luego se subastan, y al día siguiente, Santa Ana Chica, hay vaquillas.',
-      'Tiene escudo aprobado, pero su ayuntamiento todavía no ha adoptado bandera.'
+      'Tiene escudo aprobado, pero su ayuntamiento todavía no ha adoptado bandera.',
+      'Los portugueses la atacaron en 1643 sin poder con el castillo. Lo tomaron en 1660, y al año siguiente se recuperó.'
     ],
     mon: {
       n: 'Castillo de La Alberguería',
@@ -4344,6 +4723,7 @@ export const PUEBLOS = {
       'Fue de la tierra de Ledesma. A sus vecinos se les llama santamarigüeños.',
       'Su patrón es el Cristo de las Batallas. Madoz le contaba en 1849 215 habitantes, 60 casas y una escuela con veinte niños.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Santa_Mar%C3%ADa_de_Sando']]
   },
   'Aldeanueva de la Sierra': {
@@ -4357,6 +4737,7 @@ export const PUEBLOS = {
       'Está en Las Quilamas, en la sierra de Francia, a 981 metros de altitud. A sus vecinos se les llama colambreros.',
       'Su iglesia está dedicada a San Pedro Apóstol, y sus campos son de secano, sobre todo de trigo y cebada.'
     ],
+    mon: { n: 'Iglesia de San Pedro Apóstol', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeanueva_de_la_Sierra']]
   },
   Pinedas: {
@@ -4368,7 +4749,9 @@ export const PUEBLOS = {
     cur: [
       'Nació con la repoblación de Alfonso IX de León hacia 1227, dentro del concejo de Montemayor del Río.',
       '«La Callejita» es un pequeño túnel que une la calle Larga con la plaza Mayor.',
-      'Madoz le contaba en 1849 170 habitantes y 32 casas.'
+      'Madoz le contaba en 1849 170 habitantes y 32 casas.',
+      'En el alto de los Palacios hay restos de castros y un sepulcro excavado en la roca, la Tumba del Moro.',
+      'La gripe de 1918 se llevó a 22 vecinos: en proporción, fue el pueblo más castigado de la provincia.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de las Nieves',
@@ -4392,6 +4775,7 @@ export const PUEBLOS = {
       'Está en la Tierra de Ledesma, a 776 metros de altitud. Su iglesia está dedicada a San Félix.',
       'Madoz le contaba en 1845 103 habitantes, unas treinta casas y 261 fanegas de tierra de cultivo.'
     ],
+    mon: { n: 'Iglesia de San Félix', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/El_Arco_(Salamanca)']]
   },
   'El Tejado': {
@@ -4403,7 +4787,8 @@ export const PUEBLOS = {
     cur: [
       'Es el primer pueblo de la provincia por el que entra el Tormes. Su ayuntamiento está en La Magdalena, y al municipio pertenece también La Casilla.',
       'Aquí nació, el 8 de junio de 1901, Salustiano Sánchez Blázquez, que entre junio y septiembre de 2013 fue el hombre vivo de más edad del mundo.',
-      'En 1539 pasó de la Orden de Calatrava a los duques de Alba. Hasta principios del siglo XVII fue de la Comunidad de Villa y Tierra de Ávila.'
+      'En 1539 pasó de la Orden de Calatrava a los duques de Alba. Hasta principios del siglo XVII fue de la Comunidad de Villa y Tierra de Ávila.',
+      'En lo más alto del cerro del Berrueco está Cancho Enamorado, un poblado de la Edad del Bronce donde se excavaron seis viviendas.'
     ],
     mon: {
       n: 'Cerro del Berrueco',
@@ -4426,7 +4811,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII ya se llamaba así. En el XV sus pedanías eran «Lañaya» y «Carrascalexo», hoy Anaya de Huebra y Carrascalejo de Huebra.',
       'Carrascalejo de Huebra es un pueblo de colonización de los años sesenta: sus obras salieron a subasta el 31 de julio de 1961. El Carrascalejo antiguo está despoblado.',
-      'Madoz le contaba en 1849 unas 45 casas y 140 almas.'
+      'Madoz le contaba en 1849 unas 45 casas y 140 almas.',
+      'Al Carrascalejo medieval lo llaman ahora Carrascalejo Viejo: se quedó vacío a mediados del siglo XX.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Sagrada_(Salamanca)']]
   },
@@ -4439,7 +4825,8 @@ export const PUEBLOS = {
     cur: [
       'Toma el nombre del río Huebra, que da nombre también a su comarca. Fue de la Valdobla de Salamanca.',
       'Madoz hablaba de una romería «muy concurrida» a la ermita de Nuestra Señora de la Esperanza, a media legua al sur del pueblo.',
-      'Su municipio reúne Berrocal, Domingo Señor, Coca de Huebra y Coquilla de Huebra, y los despoblados de Gallinero, Torre de Velayos y Villar del Profeta.'
+      'Su municipio reúne Berrocal, Domingo Señor, Coca de Huebra y Coquilla de Huebra, y los despoblados de Gallinero, Torre de Velayos y Villar del Profeta.',
+      'En la Edad Media ya existían Coca, Coquilla y Gallineros, y a Villar del Profeta lo llamaban «Billar».'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Huebra']]
   },
@@ -4452,8 +4839,10 @@ export const PUEBLOS = {
     cur: [
       'Está a 1054 metros de altitud, y su término sube hasta 1266 metros en un pico del suroeste.',
       'Entre 1974 y 1982 estuvo agregado a Guijuelo, hasta que recuperó su ayuntamiento.',
-      'Junto a la carretera de Ledrada está el «lago de las ranas», una charca donde hay ranas casi todo el año. Sus fiestas son por Santo Domingo de Guzmán, el 4 de agosto.'
+      'Junto a la carretera de Ledrada está el «lago de las ranas», una charca donde hay ranas casi todo el año. Sus fiestas son por Santo Domingo de Guzmán, el 4 de agosto.',
+      'A las afueras conserva un lavadero de piedra. En ese arroyo se merienda con música en las fiestas.'
     ],
+    mon: { n: 'Iglesia de Santo Domingo de Guzmán', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_B%C3%A9jar']]
   },
   Pelayos: {
@@ -4462,6 +4851,7 @@ export const PUEBLOS = {
       'La N-630 y la autovía de la Ruta de la Plata cruzan su término por la presa del embalse de Santa Teresa.',
       'Al municipio pertenecen Santa Teresa, Derrengada-Valhondos, Cañal y Velayos, y despoblados como Torre Clemente de Abajo y de Arriba.'
     ],
+    mon: { n: 'Iglesia de San Pedro', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pelayos']]
   },
   'Chagarcía Medianero': {
@@ -4488,14 +4878,17 @@ export const PUEBLOS = {
       'Hacia 1850 se le unió Carrasco, que sigue siendo su otro núcleo.',
       'Madoz le contaba en 1849 24 casas y 66 almas. Además de la iglesia de San Cristóbal, tiene la ermita de El Humilladero.'
     ],
+    mon: { n: 'Iglesia de San Cristóbal', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sanch%C3%B3n_de_la_Ribera']]
   },
   'Cabezabellosa de la Calzada': {
     cur: [
       'Su nombre vendría del latín «villosus», velludo: compara la vegetación de un altozano con el pelo de una cabeza. En la Edad Media se escribía Cabeçavellosa.',
       '«De la Calzada» porque está sobre la antigua calzada que unía Salamanca con Medina del Campo.',
-      'Madoz contaba en 1846 que sus anejos de La Mata y La Puebla de Escalonilla estaban ya destruidos y despoblados.'
+      'Madoz contaba en 1846 que sus anejos de La Mata y La Puebla de Escalonilla estaban ya destruidos y despoblados.',
+      'No es la única: hay otra Cabezabellosa en Cáceres, y en León y en Granada hay nombres con la misma idea, como Peñavellosa o Capileira.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabezabellosa_de_la_Calzada']]
   },
   Barbalos: {
@@ -4517,6 +4910,7 @@ export const PUEBLOS = {
       'En el Antiguo Régimen fue anejo de Fuenterroble de Salvatierra, hasta que se separó.',
       'Su iglesia está dedicada a los santos Fabián y Sebastián. Al municipio pertenece también Aldeanueva de Campomojado.'
     ],
+    mon: { n: 'Iglesia de San Fabián y San Sebastián', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Casafranca']]
   },
   'La Alameda de Gardón': {
@@ -4528,8 +4922,10 @@ export const PUEBLOS = {
     cur: [
       'El Tratado de Alcañices, en 1297, la dejó en la frontera, y para reforzarla se levantó el castillo de Gardón.',
       'En el censo de 1842 aparece solo como «Alameda».',
-      'Además de la iglesia de Santiago Apóstol, tiene la ermita del Cristo.'
+      'Además de la iglesia de Santiago Apóstol, tiene la ermita del Cristo.',
+      'En el siglo XVII las tropas portuguesas arrasaron la zona y quemaron el castillo de Gardón.'
     ],
+    mon: { n: 'Iglesia de Santiago Apóstol', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Alameda_de_Gard%C3%B3n']]
   },
   'Aldeavieja de Tormes': {
@@ -4541,7 +4937,8 @@ export const PUEBLOS = {
     cur: [
       'A un kilómetro al sureste del pueblo está el dolmen de El Terriñuelo, bien de interés cultural: es el rastro más antiguo de gente en su término.',
       'Lo fundó la repoblación de Alfonso IX de León a principios del siglo XIII, dentro del alfoz de Salvatierra. Hoy se asoma al embalse de Santa Teresa.',
-      'Madoz contaba en 1845 sus 313 habitantes dedicados al campo, al ganado y a la «trajinería con asnos». En 1974 lo unieron a Guijuelo, y en 1982 volvió a ser municipio.'
+      'Madoz contaba en 1845 sus 313 habitantes dedicados al campo, al ganado y a la «trajinería con asnos». En 1974 lo unieron a Guijuelo, y en 1982 volvió a ser municipio.',
+      'En el dolmen aparecieron cuchillos de sílex, puntas de flecha, un puñal y una plaquita de oro. Conserva diez de sus grandes piedras.'
     ],
     mon: {
       n: 'Dolmen de El Terriñuelo',
@@ -4550,7 +4947,13 @@ export const PUEBLOS = {
       estilo: 'Sepulcro megalítico',
       datos: [['Protección', 'Bien de interés cultural']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeavieja_de_Tormes']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeavieja_de_Tormes'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Arcediano: {
     // https://commons.wikimedia.org/wiki/File:Arcediano,_calle_de_Salamanca,_Ermita.jpg
@@ -4586,13 +4989,21 @@ export const PUEBLOS = {
       'Madoz lo describía partido en dos barrios, uno en ladera y otro en llano, con un puente de madera «bastante seguro» sobre el arroyo.',
       'Su iglesia de la Asunción, del siglo XVIII, está en lo alto de la Peña Abunacada. El 2 de julio, día de la Visitación, se juntan vecinos y forasteros de los pueblos de al lado.'
     ],
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Asunción',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVIII',
+      datos: [['Situación', 'en lo alto de la Peña Abunacada']]
+    },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Berrocal_de_Salvatierra']]
   },
   Cantaracillo: {
     cur: [
       'Aparece como Cantarziello desde 1250. Vendría de «Campo de Arziello», y «arziello» es un diminutivo antiguo de arco: quizá un resto de piedra que llamó la atención de los repobladores.',
       'Estaba en la frontera entre Castilla y León, y como Cantalapiedra tuvo una torre fortificada. Fue de la Comunidad de Villa y Tierra de Ávila hasta 1833.',
-      'Madoz la situaba en la carretera de Madrid a Portugal por Ciudad Rodrigo, con 120 casas y ganado lanar churro.'
+      'Madoz la situaba en la carretera de Madrid a Portugal por Ciudad Rodrigo, con 120 casas y ganado lanar churro.',
+      'A la torre de la iglesia la llaman «La Buena Moza», porque se ve a kilómetros a la redonda.',
+      'El ábside mudéjar, de ladrillo y hacia 1200, tiene una forma poligonal poco corriente. Las naves guardan un artesonado con mocárabes.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -4600,7 +5011,13 @@ export const PUEBLOS = {
       estilo: 'Con ábside mudéjar',
       datos: [['Ermita', 'del Santísimo Cristo']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cantaracillo']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Cantaracillo'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'Coca de Alba': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Coca_de_Alba.JPG
@@ -4611,9 +5028,26 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene del lugar de origen de sus repobladores: gentes de Coca, en Segovia.',
       'Por estar cerca de la frontera entre León y Castilla, las tropas castellanas lo atacaron y saquearon en 1196.',
-      'Su escudo, de 2014, lleva el ábside de la iglesia, cinco espigas y el ajedrezado de los duques de Alba. Aquí nació el jesuita Gaspar Astete.'
+      'Su escudo, de 2014, lleva el ábside de la iglesia, cinco espigas y el ajedrezado de los duques de Alba. Aquí nació el jesuita Gaspar Astete.',
+      'De la iglesia que ya existía en 1244 solo queda el ábside, con tres filas de arcos de ladrillo. La nave y la espadaña son de los años setenta.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Coca_de_Alba']]
+    mon: {
+      n: 'Iglesia parroquial',
+      tipo: 'iglesia',
+      epoca: 'Documentada en 1244',
+      estilo: 'Románico-mudéjar',
+      datos: [
+        ['Lo más antiguo', 'el ábside'],
+        ['Reforma', 'años setenta del siglo XX']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Coca_de_Alba'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'El Pedroso de la Armuña': {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_Apostol_en_El_Pedroso_de_la_Armu%C3%B1a.jpg
@@ -4624,7 +5058,8 @@ export const PUEBLOS = {
     cur: [
       'En 1532 Gonzalo de Ovalle cedió a los vecinos los «quiñones», tierras que hoy son del Ayuntamiento y que arrienda a gente empadronada en el pueblo.',
       'En 1487 la Corona mandó derribar la torre de Suero de Solís, que no se entendía con los vecinos; con su piedra y su solar se levantó la iglesia de San Pedro.',
-      'Hasta 1916 se llamaba solo El Pedroso: cambió de nombre para no confundirse con un pueblo andaluz. Su estación del tren de Medina a Salamanca abrió en 1877.'
+      'Hasta 1916 se llamaba solo El Pedroso: cambió de nombre para no confundirse con un pueblo andaluz. Su estación del tren de Medina a Salamanca abrió en 1877.',
+      'Creció junto al Cordel de Merinas, un camino de ganado trashumante. Sus fiestas empiezan el 26 de agosto.'
     ],
     mon: {
       n: 'Iglesia de San Pedro',
@@ -4659,6 +5094,7 @@ export const PUEBLOS = {
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta principios del siglo XV; desde 1425 votaba en Cortes con Salamanca.',
       'A mediados del siglo XIX tenía 739 habitantes y dos ermitas, la del Ecce Homo y la de Nuestra Señora de Gracia. Aquí nació el biblista Evaristo Martín Nieto.'
     ],
+    mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gallegos_de_Solmir%C3%B3n']]
   },
   'La Alamedilla': {
@@ -4693,7 +5129,8 @@ export const PUEBLOS = {
     cur: [
       'Junto al pueblo se alza la Peña Gorda, una mole de episienita de 41 metros de alto y 71 de diámetro, catalogada como lugar de interés geológico.',
       'La Peña Gorda se formó como granito hace unos 310-320 millones de años, a tres kilómetros bajo tierra; unas alteraciones la hicieron más dura y la erosión la dejó sola en la llanura.',
-      'En el siglo XIII se llamaba Penalfange, «Peña Alfanje», quizá por la curva de la roca. Su escudo, de 2016, lleva la peña y las armas de los duques de Alburquerque.'
+      'En el siglo XIII se llamaba Penalfange, «Peña Alfanje», quizá por la curva de la roca. Su escudo, de 2016, lleva la peña y las armas de los duques de Alburquerque.',
+      'Podría ser la «Penna» que Ramiro II repobló en el siglo X, aunque los historiadores la han buscado también en Peñaranda y en Peñausende.'
     ],
     mon: {
       n: 'La Peña Gorda',
@@ -4739,7 +5176,8 @@ export const PUEBLOS = {
     cur: [
       'En 1923 los vecinos compraron el pueblo entero, con sus tierras, al sobrino francés de su última dueña, por cuatro millones de reales.',
       'Del siglo XV al XVIII fue del Colegio Mayor de San Bartolomé de Salamanca. Ya aparece como «Bidola» en un documento de 1265.',
-      'La noche del 7 de diciembre celebra «Las Bolagas», una hoguera enorme de piornos; antes se quemaban bolagas, que ya escasean.'
+      'La noche del 7 de diciembre celebra «Las Bolagas», una hoguera enorme de piornos; antes se quemaban bolagas, que ya escasean.',
+      'Nadie está seguro de lo que significa su nombre. Unos lo creen anterior a los romanos; otros, que viene de «vetula», vieja.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Inmaculada',
@@ -4773,6 +5211,7 @@ export const PUEBLOS = {
       'Sus pedanías de Revilla y Matamala ya existían en el siglo XIII, cuando la primera se llamaba Ribileya.',
       'El pueblo está a 956 metros, en un altiplano que sube hasta los 1.009 del cerro Corral. Lo cruza la N-630 por su kilómetro 360.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora de la Asunción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Martinamor']]
   },
   Moronta: {
@@ -4784,7 +5223,8 @@ export const PUEBLOS = {
     cur: [
       'En 1904, 24 vecinos compraron a los marqueses de Castellanos todo el término municipal por 379.500 pesetas.',
       'Su origen estaría en la repoblación de Ramiro II de León, en el siglo X. Fernando II la cedió después a la Orden de Santiago, que la tuvo hasta el siglo XV.',
-      'A mediados del siglo XIX, Madoz contaba solo 22 casas y 94 habitantes, junto a la rivera de la Cabrera.'
+      'A mediados del siglo XIX, Madoz contaba solo 22 casas y 94 habitantes, junto a la rivera de la Cabrera.',
+      'En el siglo XV pasó con Guadramiro a los Maldonado, marqueses de Castellanos desde 1763.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Moronta']]
   },
@@ -4797,7 +5237,8 @@ export const PUEBLOS = {
     cur: [
       'Sotrobal aparece en 1178 y querría decir «bosque de lobos». Debe el apellido a un pueblo vecino, hoy despoblado, del que dependió.',
       'Las tropas castellanas la saquearon en 1196, y las francesas de Soult volvieron a saquear pueblo e iglesia en noviembre de 1812.',
-      'Por San Miguel, el 29 de septiembre, se baila con dulzaina y tamboril y hay capea en la plaza de toros del Calvario. De aquí es el torero Flores Blázquez, que tomó la alternativa en 1967.'
+      'Por San Miguel, el 29 de septiembre, se baila con dulzaina y tamboril y hay capea en la plaza de toros del Calvario. De aquí es el torero Flores Blázquez, que tomó la alternativa en 1967.',
+      'En el Paredón hay un yacimiento romano. En el siglo XVII el pueblo se llamaba Nava de Alba.'
     ],
     mon: {
       n: 'Iglesia de San Miguel',
@@ -4856,9 +5297,26 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene de las «peñas caballeras»: grandes bolos de granito apoyados sobre una base estrecha, que parecen a punto de caerse.',
       'Nació hacia 1227, cuando Alfonso IX de León creó el concejo de Montemayor del Río. Su escudo lleva hojas de castaño, una peña caballera y un miliario romano: su término está en la Ruta de la Plata.',
-      'En el paraje del Coto, hoy Colonia San Miguel, había un castaño que los entendidos tenían por uno de los más grandes de España, hasta que se secó y hubo que talarlo.'
+      'En el paraje del Coto, hoy Colonia San Miguel, había un castaño que los entendidos tenían por uno de los más grandes de España, hasta que se secó y hubo que talarlo.',
+      'El Coto es un jardín histórico de cuatro hectáreas terminado en 1910, con una gran escalinata y un cenador octogonal. Lo promovió el conde de Trespalacios.',
+      'Aquí se come calderillo bejarano, patatas revueltas y zorongollo.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1acaballera']]
+    mon: {
+      n: 'Coto de Nuestra Señora del Carmen',
+      tipo: 'jardin',
+      epoca: '1910',
+      datos: [
+        ['Arquitecto', 'Esteban Veyrat Pellorce'],
+        ['Superficie', 'cuatro hectáreas']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1acaballera'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Peñarandilla: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Pe%C3%B1arandilla.JPG
@@ -4869,7 +5327,8 @@ export const PUEBLOS = {
     cur: [
       'Alfonso IX la nombra en 1217 como «Penaranda de Sordos». Luego fue Peñaranda a secas, y el diminutivo le llegó por la vecina y más grande Peñaranda de Bracamonte.',
       'Su escudo y su bandera, de 2019, recuerdan el mudéjar de la zona, la casa de Alba y los últimos viajes de santa Teresa, con un libro y una pluma.',
-      'Su iglesia románico-mudéjar es de la época de la repoblación. El 15 de mayo el pueblo dedica una celebración a sus agricultores y ganaderos.'
+      'Su iglesia románico-mudéjar es de la época de la repoblación. El 15 de mayo el pueblo dedica una celebración a sus agricultores y ganaderos.',
+      'El ábside mudéjar de la iglesia y su puerta antigua aparecieron al quitar una pared que los tapaba.'
     ],
     mon: {
       n: 'Iglesia de Nuestra Señora de la Asunción',
@@ -4878,7 +5337,13 @@ export const PUEBLOS = {
       estilo: 'Románico-mudéjar',
       datos: [['Fiesta', 'la Asunción, el 15 de agosto']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1arandilla']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Pe%C3%B1arandilla'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Pizarral: {
     cur: [
@@ -4916,9 +5381,25 @@ export const PUEBLOS = {
     cur: [
       'Su nombre viene del latín «sal muria», salmuera: habla de suelos salinos. San Morales, cerca de la capital, tendría el mismo origen.',
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta el siglo XV, cuando pasó a la jurisdicción de Salamanca. Hoy linda con la provincia de Ávila.',
-      'Sus pellejeros fueron tan conocidos que en la comarca llamaban «pelliqueros» a todos los de Salmoral. Su fiesta grande es San Roque, el 16 de agosto.'
+      'Sus pellejeros fueron tan conocidos que en la comarca llamaban «pelliqueros» a todos los de Salmoral. Su fiesta grande es San Roque, el 16 de agosto.',
+      'La iglesia tiene naves laterales tan estrechas que parecen capillas.'
     ],
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Salmoral']]
+    mon: {
+      n: 'Iglesia de Nuestra Señora de la Asunción',
+      tipo: 'iglesia',
+      epoca: 'Siglo XVI',
+      datos: [
+        ['Construcción', 'sillares de granito'],
+        ['Capilla mayor', 'bóveda estrellada']
+      ]
+    },
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Salmoral'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   'San Pelayo de Guareña': {
     // https://commons.wikimedia.org/wiki/File:San_Pelayo_de_la_Guare%C3%B1a_(16448584074).jpg
@@ -4929,7 +5410,8 @@ export const PUEBLOS = {
     cur: [
       'Su iglesia románica es singular: por dentro es como un anfiteatro, con el altar más bajo que los fieles, que se sientan en gradas como en un teatro romano.',
       'En 1136 Alfonso VII lo dio al obispado de Salamanca, cuando se llamaba «Sant Pelayo».',
-      'Hasta 1916 se llamó solo San Pelayo; ese año tomó el apellido de Guareña. Por su término corre la ribera de Cañedo, que nace en Topas.'
+      'Hasta 1916 se llamó solo San Pelayo; ese año tomó el apellido de Guareña. Por su término corre la ribera de Cañedo, que nace en Topas.',
+      'La capilla mayor es de la segunda mitad del siglo XII. Tiene un pequeño rosetón calado, muy al gusto del románico de Zamora.'
     ],
     mon: {
       n: 'Iglesia de San Pelayo',
@@ -4937,7 +5419,13 @@ export const PUEBLOS = {
       estilo: 'Románica',
       datos: [['Interior', 'en gradas, como un anfiteatro']]
     },
-    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pelayo_de_Guare%C3%B1a']]
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/San_Pelayo_de_Guare%C3%B1a'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
+    ]
   },
   Sando: {
     // https://commons.wikimedia.org/wiki/File:Iglesia_de_Sando.jpg
@@ -4953,7 +5441,8 @@ export const PUEBLOS = {
     cur: [
       'Dicen que aquí había un bosque tan espeso y oscuro, tan tenebroso, que de él viene el nombre; y que el vecino Dios le Guarde se llama así porque se bendecía a quien iba a cruzarlo.',
       'El 17 de mayo de 1690 Carlos II creó el marquesado de Tenebrón para Félix Nieto de Silva.',
-      'En su cocina hay hornazo, patatas meneás y bollo maimón. La fiesta del pueblo es San Ceferino, el 26 de agosto.'
+      'En su cocina hay hornazo, patatas meneás y bollo maimón. La fiesta del pueblo es San Ceferino, el 26 de agosto.',
+      'Conserva la matanza, el Lunes de Aguas y las Águedas.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tenebr%C3%B3n']]
   },
@@ -4987,6 +5476,7 @@ export const PUEBLOS = {
       'Fernando II lo dejó en manos de la Orden de Santiago en el siglo XII, y siguió en su obispado de León de Santiago hasta 1873.',
       'Tiene una estatua del Torito Perdigón, que da nombre a su fiesta del último fin de semana de julio. En octubre celebra Las Madrinas.'
     ],
+    mon: { n: 'Iglesia de Nuestra Señora del Rosario', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valderrodrigo']]
   },
   Valdunciel: {
@@ -5006,8 +5496,10 @@ export const PUEBLOS = {
     cur: [
       'Fernando II lo nombra «Vallem Salebrosum» en un documento de diciembre de 1169.',
       'Los restos de un castro vetón muestran que ya había gente aquí en la Edad del Hierro.',
-      'En el siglo XVI era señorío compartido entre la Corona y el arciprestazgo de Santiago de Compostela. Su iglesia está dedicada a San Ildefonso.'
+      'En el siglo XVI era señorío compartido entre la Corona y el arciprestazgo de Santiago de Compostela. Su iglesia está dedicada a San Ildefonso.',
+      'En Las Uces está la ermita de la Madre de Dios, del siglo XII.'
     ],
+    mon: { n: 'Iglesia de San Ildefonso', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valsalabroso']]
   },
   'Villar de Gallimazo': {
@@ -5019,7 +5511,8 @@ export const PUEBLOS = {
     cur: [
       'En 1180 lo tomaron los ejércitos castellanos de Alfonso VIII, y Fernando II de León lo recuperó tres años después con el tratado de Fresno-Lavandera.',
       'La víspera de San Pedro ad Víncula, su fiesta grande del 1 de agosto, el pueblo se come las doce uvas frente al reloj del Ayuntamiento.',
-      'Junto a su pedanía de Pedrezuela de San Bricio está el azud de Riolobos, una de las mayores reservas de aves migratorias de la provincia.'
+      'Junto a su pedanía de Pedrezuela de San Bricio está el azud de Riolobos, una de las mayores reservas de aves migratorias de la provincia.',
+      'A principios del siglo XX le llegó el tren, con la línea de Salamanca a Ávila.'
     ],
     mon: {
       n: 'Iglesia de San Pedro ad Víncula y San Felipe',
@@ -5051,7 +5544,8 @@ export const PUEBLOS = {
     cur: [
       'Su término guarda el dolmen de El Torrejón, los dólmenes de El Guijo y el poblado neolítico de Peñamecer.',
       'Quedan una fuente romana y el arco de un puente romano, al que llaman «La Puente».',
-      'En la Virgen de las Nieves, el 5 de agosto, se canta «la parodia», coplas que critican al Ayuntamiento y lo más sonado del año. La víspera de Santa Águeda las mujeres encienden una hoguera para quemar lo malo.'
+      'En la Virgen de las Nieves, el 5 de agosto, se canta «la parodia», coplas que critican al Ayuntamiento y lo más sonado del año. La víspera de Santa Águeda las mujeres encienden una hoguera para quemar lo malo.',
+      'El Ayuntamiento ha recuperado la fiesta de San Vicente, el 22 de enero. Se bebe «la Juana», una limonada que lleva de casi todo.'
     ],
     mon: {
       n: 'Dolmen de El Torrejón',
@@ -5071,7 +5565,9 @@ export const PUEBLOS = {
     cur: [
       'En la fiesta del Cristo, el segundo fin de semana de mayo, la procesión va acompañada de un cerezo cortado la víspera, colgado de galletas, rosquillas y perrunillas que los vecinos se comen al acabar.',
       'Antes se llamaba Vallegera de Béjar y era del cuarto de Valvaneda de la Comunidad de Villa y Tierra de Béjar. En su término está el puerto de Vallejera, a 1.200 metros.',
-      'El castaño es casi el 60 % de sus árboles: con los pueblos vecinos de la sierra forma una de las zonas más castañeras de Europa.'
+      'El castaño es casi el 60 % de sus árboles: con los pueblos vecinos de la sierra forma una de las zonas más castañeras de Europa.',
+      'Es el segundo pueblo más alto de la provincia, a 1.240 metros, solo por detrás de La Hoya.',
+      'La escuela, cerrada en 1978 por falta de niños, es hoy un alojamiento de 25 plazas.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vallejera_de_Riofr%C3%ADo']]
   },
@@ -5110,7 +5606,8 @@ export const PUEBLOS = {
     cur: [
       'Ahigal viene del leonés «la figal», la higuera: en 1265 se escribía Figal, y desde el siglo XVII, La Higal.',
       'Madoz contaba a mediados del siglo XIX que tenía dos barrios y un palacio de los antiguos condes de Ledesma.',
-      'Entonces pasaban de mil sus ovejas churras, y en su término había «mucha caza» de liebres, perdices, lobos y raposas.'
+      'Entonces pasaban de mil sus ovejas churras, y en su término había «mucha caza» de liebres, perdices, lobos y raposas.',
+      'El «de Villarino» le vendría de la «roda» de Villarino, una de las partes de la tierra de Ledesma.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Ahigal_de_Villarino']]
   },
@@ -5165,7 +5662,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Caniellas de Pero Nunno.',
       'Sus pedanías ya existían entonces con otros nombres: Quejigal era Quexigal, y Sagos era Sabugo.',
-      'Conserva el palacio del marqués de Canillas. El pueblo está a 814 metros, junto al río Seco, y la autovía A-62 cruza su término.'
+      'Conserva el palacio del marqués de Canillas. El pueblo está a 814 metros, junto al río Seco, y la autovía A-62 cruza su término.',
+      'Su iglesia parroquial es la de San Vicente Mártir.'
     ],
     mon: { n: 'Palacio del marqués de Canillas', tipo: 'palacio' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Canillas_de_Abajo']]
@@ -5179,7 +5677,8 @@ export const PUEBLOS = {
     cur: [
       'En un testamento de 1264 aparece como Candelpino. El «Cant-» de Cantalpino, Cantalapiedra y Cantaracillo vendría de «campo», quizá campo de batalla: los tres están en la antigua frontera de León y Castilla.',
       'Aquí nació sor Eusebia Palomino, la monja salesiana que beatificó Juan Pablo II.',
-      'En 1950 llegó a tener 2.490 habitantes; hoy ronda los 800.'
+      'En 1950 llegó a tener 2.490 habitantes; hoy ronda los 800.',
+      'La iglesia está llena de marcas de cantero, y al pie de la torre se abre una portada plateresca.'
     ],
     mon: {
       n: 'Iglesia de San Pedro Apóstol',
@@ -5198,7 +5697,11 @@ export const PUEBLOS = {
         'https://www.turismocastillayleon.com/en/heritage-culture/churches-chapels/parish-church-san-pedro-apostol-cantalpino'
       ],
       ['Tus Casas Rurales', 'https://www.tuscasasrurales.com/que-ver-en-cantalpino-5564.htm'],
-      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/']
+      ['INE, censos de población desde 1842', 'https://www.ine.es/intercensal/'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
     ]
   },
   Castraz: {
@@ -5210,7 +5713,8 @@ export const PUEBLOS = {
     cur: [
       'En su pedanía de Sepúlveda de Yeltes está la ermita de la Virgen de la Vega, que se tiene por templaria.',
       'Pedraza de Yeltes, hoy despoblado, conserva una torre y una ermita.',
-      'En 1887 vivían aquí 385 personas; hoy son poco más de treinta.'
+      'En 1887 vivían aquí 385 personas; hoy son poco más de treinta.',
+      'En el dolmen de Sepúlveda aparecieron objetos de adorno prehistóricos.'
     ],
     mon: { n: 'Torre de Pedraza de Yeltes', tipo: 'torre' },
     fuente: [
@@ -5401,7 +5905,8 @@ export const PUEBLOS = {
     cur: [
       'Hasta la década de 1920 se llamó Herguijuela de la Sierpe, por el pueblo vecino.',
       'Su nombre medieval era El Erguixuela, del latín «ecclesiola», iglesita. Y «campo» quería decir terreno sin árboles.',
-      'En tiempos de Madoz la mayor parte de sus tierras eran del marqués de Cerralbo.'
+      'En tiempos de Madoz la mayor parte de sus tierras eran del marqués de Cerralbo.',
+      'Se fundó en el siglo XIV. Sus fiestas son el 2 de febrero y el 14 de junio.'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Herguijuela_del_Campo']]
   },
@@ -5485,7 +5990,9 @@ export const PUEBLOS = {
     cur: [
       'Debe su nombre a la Vía de la Plata, y tiene un fortín romano.',
       'La calzada lo partía en dos obispados: a un lado, La Calzada era de Coria; al otro, la calle de las Casas de la Calzada era de Plasencia.',
-      'El 14 de septiembre, de noche, los vecinos pasean al Cristo en procesión y cantan ante las casas que lo piden.'
+      'El 14 de septiembre, de noche, los vecinos pasean al Cristo en procesión y cantan ante las casas que lo piden.',
+      'Era pueblo de frontera: La Calzada pertenecía al reino de León y quedaba fuera de la tierra de Béjar.',
+      'Tiene iglesia de la Asunción y ermita del Cristo de la Misericordia.'
     ],
     mon: { n: 'Fortín romano', tipo: 'torre', epoca: 'Época romana' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Calzada_de_B%C3%A9jar']]
@@ -5524,7 +6031,8 @@ export const PUEBLOS = {
     cur: [
       'Era una dehesa que sus vecinos llevaban en renta de padres a hijos, y acabaron comprándola.',
       'En 1939 la dueña quiso desahuciarlos. Ganaron el pleito en Sequeros y en Salamanca, y el 16 de diciembre de 1940 firmaron la escritura.',
-      'La repartieron en 96 partes entre 19 renteros, y con los gastos les costó cerca de un millón y medio de pesetas.'
+      'La repartieron en 96 partes entre 19 renteros, y con los gastos les costó cerca de un millón y medio de pesetas.',
+      'Hoy tiene menos de cincuenta vecinos, y en invierno quedan unos veinte.'
     ],
     mon: { n: 'Iglesia de San Juan Bautista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Sierpe_(Salamanca)']]
@@ -5593,7 +6101,9 @@ export const PUEBLOS = {
     cur: [
       'De aquí era Tomás González Hernández (1780-1833), que reorganizó el Archivo de Simancas después de la guerra de la Independencia.',
       'Por su término pasa el Camino del Agua, una ruta de unos 9 kilómetros desde Mogarraz con esculturas en el bosque, como «Serena», una ninfa entre los árboles.',
-      'Madoz contaba que casi todo el pueblo era una sola calle, con casas de dos y tres pisos.'
+      'Madoz contaba que casi todo el pueblo era una sola calle, con casas de dos y tres pisos.',
+      'El Camino del Agua cruza el río Bocino por una pasarela y el arroyo Milano por dos puentes, y tiene un mirador sobre Mogarraz.',
+      'Quedan casas serranas de madera, con sus tramoneras.'
     ],
     mon: {
       n: 'Iglesia de San Miguel Arcángel',
@@ -5614,7 +6124,8 @@ export const PUEBLOS = {
     cur: [
       'Tiene su día de la tortilla: los vecinos suben a la peña de La Corbera y comparten las que hacen con patatas de sus huertas.',
       'Hasta el siglo XX se llamó solo Navalmoral.',
-      'En tiempos de Madoz su cura atendía también una parte de Béjar, el arrabal.'
+      'En tiempos de Madoz su cura atendía también una parte de Béjar, el arrabal.',
+      'Todavía se hacen la vendimia y la matanza a la antigua usanza.'
     ],
     mon: { n: 'Iglesia de San Bartolomé Apóstol', tipo: 'iglesia' },
     fuente: [
@@ -5651,11 +6162,17 @@ export const PUEBLOS = {
     cur: [
       'A sus vecinos los llaman «caleros»: el pueblo está en la zona de Las Quilamas conocida como La Calería.',
       'En la Edad Media era del arciprestazgo de la Valdobla.',
-      'Celebra sus fiestas el 1 de junio y el 30 de noviembre.'
+      'Celebra sus fiestas el 1 de junio y el 30 de noviembre.',
+      'En La Rueda, una gran losa de pizarra al aire libre, hay grabados de escaleras, pies y jinetes con sus caballos.'
     ],
+    mon: { n: 'Grabados de La Rueda', tipo: 'roca', datos: [['Situación', 'junto al Pico de la Cueva']] },
     fuente: [
       ['Wikipedia', 'https://es.wikipedia.org/wiki/Navarredonda_de_la_Rinconada'],
-      ['Escapada Rural', 'https://www.escapadarural.com/que-hacer/navarredonda-de-la-rinconada']
+      ['Escapada Rural', 'https://www.escapadarural.com/que-hacer/navarredonda-de-la-rinconada'],
+      [
+        'Monumentos de Castilla y León (Junta)',
+        'https://analisis.datosabiertos.jcyl.es/explore/dataset/relacion-monumentos/'
+      ]
     ]
   },
   Pastores: {
@@ -5708,7 +6225,8 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Perreleios de Suso: «suso» quería decir arriba.',
       'El nombre de hoy ya aparece en un inventario del archivo de la catedral de Salamanca de 1616.',
-      'Celebra San Mateo el 21 de septiembre, y tiene una ermita de Nuestra Señora de los Villares.'
+      'Celebra San Mateo el 21 de septiembre, y tiene una ermita de Nuestra Señora de los Villares.',
+      'Desde el siglo XII fue de la tierra de Ledesma.'
     ],
     mon: { n: 'Ermita de Nuestra Señora de los Villares', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Peralejos_de_Arriba']]
@@ -5743,7 +6261,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Pozos de Fenoio: «fenoio» es hinojo en leonés.',
       'Su escudo es un jeroglífico: dos brocales de pozo y una mata de hinojo.',
-      'Por el sur de su término baja el Huebra, que después se junta con el Yeltes.'
+      'Por el sur de su término baja el Huebra, que después se junta con el Yeltes.',
+      'En el siglo XVI se escribía «Pozos de Ynoxo»: el leonés iba dejando paso al castellano.'
     ],
     mon: { n: 'Iglesia de San Juan Evangelista', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pozos_de_Hinojo']]
@@ -5891,7 +6410,8 @@ export const PUEBLOS = {
     cur: [
       'Junto a su iglesia se encontró el «Guerrero de Tremedal», una estatua-menhir de la Edad del Bronce que está en el Museo de Salamanca.',
       'Es una figura humana de granito de 1,81 metros, con collar, cinturón, armas y costillas marcadas. Le falta la cabeza.',
-      'Se cuenta que antes estuvo junto a una fuente de aguas termales.'
+      'Se cuenta que antes estuvo junto a una fuente de aguas termales.',
+      'En Peñalvo está la iglesia del Santo Ángel de la Guarda.'
     ],
     mon: {
       n: 'Guerrero de Tremedal',
@@ -5939,7 +6459,8 @@ export const PUEBLOS = {
     cur: [
       'En la Edad Media se llamaba Val de Mielec, y en el siglo XV, Valdemielque.',
       'Desde 2007 corre cada agosto sus 10 kilómetros, en las fiestas de San Roque.',
-      'Está en la calzada que subía del puerto de Béjar a Alba de Tormes. En su término quedan los despoblados de Velaviejo y Abusejo de Arriba.'
+      'Está en la calzada que subía del puerto de Béjar a Alba de Tormes. En su término quedan los despoblados de Velaviejo y Abusejo de Arriba.',
+      'En la Edad Media Velaviejo era un pueblo y se escribía «Vela Vieyo».'
     ],
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdemierque']]
   },
@@ -5992,7 +6513,9 @@ export const PUEBLOS = {
     cur: [
       'En el siglo XIII se llamaba Villares Sordo, y en el XV, Villares Dardo.',
       'En el siglo XVI fue señorío de Fernán Álvarez Abarca, médico del rey.',
-      'Conserva sus «antanas», que así se llaman aquí las fuentes antiguas.'
+      'Conserva sus «antanas», que así se llaman aquí las fuentes antiguas.',
+      'En su término hay un dolmen, la Casa del Moro, con restos de la cámara y del corredor.',
+      '«Villares» quería decir en leonés pueblos, o casas. Lo que significa «Dardo» nadie lo sabe.'
     ],
     mon: { n: 'Iglesia de la Purísima Concepción', tipo: 'iglesia' },
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Villasdardo']]

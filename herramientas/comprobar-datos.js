@@ -33,6 +33,7 @@ const datos = [
   'firebase',
   'palabras',
   'fiestas',
+  'fiestas-locales',
   'cultura',
   'detalles',
   'fachadas',
@@ -45,7 +46,7 @@ const datos = [
 ];
 const codigo =
   sinExport(datos.map(d => leer('js/datos/' + d + '.js')).join('\n;\n')) +
-  '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
+  '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, FIESTAS_LOCALES, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
   ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS })';
 const D = vm.runInNewContext(codigo, {});
 
@@ -283,6 +284,19 @@ D.PARQUES.forEach(p =>
     `Parque «${p.n}»: datos raros`
   )
 );
+
+// --- Fiestas locales de cada municipio (las genera herramientas/fiestas-locales.js) -----------------------
+{
+  const codigos = new Set(D.PROVINCIA.m.map(m => m.ine));
+  for (const ine in D.FIESTAS_LOCALES.m) {
+    const [anio, ...dias] = D.FIESTAS_LOCALES.m[ine];
+    comprobar(codigos.has(ine), `Fiestas locales: ${ine} no es un municipio de la provincia`);
+    comprobar(
+      anio > 2000 && dias.length && dias.every(d => !isNaN(new Date(`${anio}-${d}T00:00:00Z`))),
+      `Fiestas locales: datos raros de ${ine}; ejecuta node herramientas/fiestas-locales.js`
+    );
+  }
+}
 
 // --- Habitantes de cada municipio (los genera herramientas/habitantes.js) ---------------------------------
 D.PROVINCIA.m.forEach(m =>
