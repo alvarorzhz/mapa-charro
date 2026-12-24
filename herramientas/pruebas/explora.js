@@ -910,3 +910,26 @@ prueba('Salamanca de noche: cerrada de día, entera de noche, con velas y logro'
     'al cerrar, el mapa vuelve a ser el de siempre'
   );
 });
+
+// --- Edificios que se levantan y caen (tiempo-edificios.js) -----------------------------
+prueba('En el tiempo: los edificios se levantan y se derrumban al cambiar de etapa', async p => {
+  const visible = id => p.evaluate(i => EDIFICIOS.find(e => e.m.id == i).g.style.display != 'none', id);
+  await p.evaluate(() => abrirTiempo(5));
+  cierto(!(await visible('plazamayor')), 'en 1500–1699 no hay Plaza Mayor');
+  await p.evaluate(() => pintarEtapa(6));
+  cierto(await visible('plazamayor'), 'en el XVIII, sí');
+  cierto((await p.evaluate(() => animacionesEtapa.length)) > 0, 'y se levanta');
+  await p.evaluate(() => pintarEtapa(7));
+  cierto((await p.$$('.edif-polvo')).length > 0, 'con la francesada, lo que cae levanta polvo');
+  await hastaQue(
+    () => p.evaluate(() => !restosEtapa.length && !animacionesEtapa.length),
+    'y al acabar se recoge'
+  );
+  igual((await p.$$('.edif-polvo')).length, 0, 'sin polvo en el mapa');
+  await p.evaluate(() => {
+    pintarEtapa(8);
+    cerrarFicha();
+  });
+  igual(await p.$eval('#edif', e => e.style.display), 'none', 'al salir no queda ninguno');
+  igual((await p.$$('.edif-polvo')).length, 0, 'ni a medio animar');
+});

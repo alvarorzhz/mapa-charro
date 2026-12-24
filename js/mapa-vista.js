@@ -61,6 +61,7 @@ function ponerViewBox() {
     sincronizarFondoReal();
   }
   vistaPintada = { x: v.x, y: v.y, w: v.w };
+  if (typeof moverMapaVivo == 'function') moverMapaVivo(); // mapa-vivo.js: el río, con el mapa
 }
 
 // Al arrastrar o deslizar sin cambiar la escala, redibujar todo el SVG en cada fotograma es lo que
@@ -80,6 +81,7 @@ function moverSinRedibujar() {
     return false;
   mapaSvg.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
   if (typeof moverFondoReal == 'function') moverFondoReal(mapaSvg.style.transform);
+  if (typeof moverMapaVivo == 'function') moverMapaVivo();
   return true;
 }
 
@@ -186,6 +188,7 @@ function recolocarSegunZoom(siempre) {
   if (typeof colocarMonumentos == 'function') colocarMonumentos(u);
   if (typeof colocarTiempo == 'function') colocarTiempo(u); // tiempo.js: puertas de la muralla
   if (typeof colocarDesaparecidos == 'function') colocarDesaparecidos(u); // desaparecida.js: fantasmas
+  if (typeof colocarEdificios == 'function') colocarEdificios(u); // tiempo-edificios.js: monumentos de cada época
   if (typeof colocarVelas == 'function') colocarVelas(u); // noche.js: velas de las leyendas
   // marcaPosicion se declara en ubicacion.js, que carga después: aquí puede no existir aún
   if (typeof marcaPosicion != 'undefined' && marcaPosicion)
@@ -205,6 +208,7 @@ function recolocarSegunZoom(siempre) {
 const FLOTAN_SOBRE_EL_MAPA = '#vlist, .zb, .leyenda-mini, .rosa-vientos, .credito-fondo-real';
 const HOLGURA_ROTULOS = 2, // px de aire entre dos rótulos
   RODEO_ROTULOS = 12; // px que se mueve el nombre de un vecino arriba o abajo para no chocar (hasta dos veces)
+let cajasRotulos = []; // [x0, y0, x1, y1] de cada rótulo y pictograma a la vista, en unidades del mapa
 function apartarRotulos() {
   const marco = document.querySelector('.mw')?.getBoundingClientRect();
   if (!marco || !marco.width) return;
@@ -256,6 +260,12 @@ function apartarRotulos() {
     if (dy) e.t.setAttribute('transform', e.t.getAttribute('transform') + ` translate(0 ${dy})`);
     puestos.push([c[0], c[1] + dy, c[2], c[3] + dy]);
   });
+  // Para que el agua del río (mapa-vivo.js) no pase por encima de ellos
+  const r = mapaSvg.getBoundingClientRect(),
+    u = vistaMapa.w / (tamMapa.w || r.width || 380);
+  cajasRotulos = [...puestos, ...iconos].map(c =>
+    c.map((q, i) => (i % 2 ? vistaMapa.y + (q - r.top) * u : vistaMapa.x + (q - r.left) * u))
+  );
 }
 
 // Si el nombre de una zona pisa el de otra, se queda el de la más importante (la abierta, luego las

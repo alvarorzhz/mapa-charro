@@ -33,6 +33,7 @@ import * as fiestas from './datos/fiestas.js';
 import * as fiestasLocales from './datos/fiestas-locales.js';
 import * as palabras from './datos/palabras.js';
 import * as relieve from './datos/relieve.js';
+import * as nieve from './datos/nieve.js';
 import * as edificiosMonumentos from './datos/edificios-monumentos.js';
 import * as vuelos3d from './datos/vuelos-3d.js';
 
@@ -68,6 +69,7 @@ Object.assign(
   fiestas,
   fiestasLocales,
   relieve,
+  nieve,
   vuelos3d,
   edificiosMonumentos
 );

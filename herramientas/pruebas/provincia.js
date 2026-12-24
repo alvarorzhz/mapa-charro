@@ -699,3 +699,11 @@ prueba('Se abren todas las fichas de los pueblos', async p => {
   });
   igual(mal, [], 'fichas que fallan');
 });
+
+prueba('Provincia: nieve en las sierras solo en invierno', async p => {
+  igual(await p.evaluate(() => esInvierno(new Date('2026-07-15T12:00:00Z'))), false, 'julio no es invierno');
+  await p.clock.setFixedTime(new Date('2027-01-15T12:00:00Z'));
+  await p.evaluate(() => cambiarPestana('prov'));
+  cierto((await p.$$('#pm .nieve path')).length > 5, 'en enero, las cumbres en blanco');
+  igual((await p.$$('.pmw .lienzo-vivo')).length, 1, 'con su lienzo para los copos y las cigüeñas');
+});

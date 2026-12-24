@@ -536,3 +536,31 @@ prueba('Las estaciones y los cines salen como «Sitio» en el buscador', async p
   await p.waitForTimeout(200);
   cierto((await texto(p, '#sr')).includes('Monumento ·'), 'y los monumentos, «Monumento»');
 });
+
+// --- Cómo entra la ficha (ficha-entrada.js) ----------------------------------------
+prueba('Ficha: la foto sale del mapa y las curiosidades entran una a una', async p => {
+  await p.evaluate(() => {
+    window.vuelos = 0;
+    new MutationObserver(l =>
+      l.forEach(m => m.addedNodes.forEach(n => n.className == 'foto-volando' && window.vuelos++))
+    ).observe(document.body, { childList: true });
+    abrirFicha('centro');
+  });
+  await hastaQue(() => p.evaluate(() => window.vuelos == 1), 'la foto vuela');
+  await hastaQue(
+    () => p.evaluate(() => !document.querySelector('.foto-volando')),
+    'al llegar se quita la copia'
+  );
+  igual(await p.$eval('#ph', e => e.classList.contains('volando')), false, 'queda la foto de la ficha');
+  await p.$eval('#cu', e => e.scrollIntoView());
+  await hastaQue(
+    () => p.$eval('#cu p', e => getComputedStyle(e).opacity == '1' && !e.getAnimations().length),
+    'la curiosidad acaba puesta'
+  );
+  // Cerrar a medio vuelo no deja nada suelto
+  await p.evaluate(() => {
+    abrirFicha('univ');
+    cerrarFicha();
+  });
+  await hastaQue(() => p.evaluate(() => !document.querySelector('.foto-volando')), 'sin copia al cerrar');
+});
