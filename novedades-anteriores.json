@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.46.3",
+    "fecha": "2026-12-20",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "San Bernardo: la primera piedra de Salas Pombo en 1947, el convento de las Oblatas y los Maristas, y la iglesia de San Juan de Mata con sus reliquias.",
+      "Pizarrales: la espadaña de su iglesia vieja, su pasado obrero y el depósito de 1979 al que no llegaba el agua.",
+      "Capuchinos: la plaza de Burgos y lo que llegó tras los vecinos.",
+      "Aldeatejada: las Vísperas Nupciales de Felipe II y su Feria de la Miel."
+    ],
+    "tecnico": [
+      "js/datos/contenido.js: 11 curiosidades nuevas en sanbernardo (+4), pizarrales (+3), capuchinos (+2) y aldeatejada (+2), cada una con su // Fuente (salamancaenelayer, Arquitectura Viva, La Crónica, SALAMANCArtv, El Español, Salamanca Diario, Agronews). Parroquia de San Juan de Mata situada en San Bernardo con Nominatim."
+    ]
+  },
+  {
     "version": "2.46.2",
     "fecha": "2026-12-15",
     "titulo": "Fotos para veintidós pueblos más",

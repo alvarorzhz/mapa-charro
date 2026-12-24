@@ -298,7 +298,7 @@ function mostrarFicha() {
   else $('#demo').before(...extras);
   estadoApp.fichaConExtrasAbajo = false;
   // En el móvil, sube la página hasta el mapa (el de la provincia en su pestaña) para que se vea por encima del panel
-  const mapaVisible = { map: '.mw', prov: '#pm' }[estadoApp.pestana];
+  const mapaVisible = { map: '.mw', prov: '.pmf' }[estadoApp.pestana];
   if (!esEscritorio() && mapaVisible && document.querySelector(mapaVisible)) {
     // Con la barra de estado translúcida (app instalada en el iPhone), el mapa queda bajo la hora, no detrás
     const hueco = 8 + (parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0),

@@ -115,7 +115,7 @@ const botonesPedania = p =>
 // Minimapa de municipios con zoom y arrastre. Devuelve { caminos, encuadrar(m) }.
 // Autovías, nacionales y la CL-517 (datos/carreteras-provincia.js) en una capa «capa» de un mapa de la
 // provincia con la proyección aLienzo. Devuelve una función que pone los escudos (A-62…) a la escala «f»,
-// para que no crezcan al acercar el mapa.
+// para que no crezcan al acercar el mapa. «visto» es lo que se ve, si no es todo el viewBox.
 function pintarCarreterasProvincia(capa, aLienzo) {
   const linea = l =>
     'M' +
@@ -143,15 +143,15 @@ function pintarCarreterasProvincia(capa, aLienzo) {
       crearSvg('title', {}, g).textContent = c.ref + ': ' + c.n;
       return { g, w, sitios: SITIOS_ESCUDO.map(t => aLienzo(P[Math.floor((P.length - 1) * t)])) };
     });
-  return f => {
+  return (f, visto) => {
     const svg = capa.ownerSVGElement,
-      vb = svg && svg.viewBox.baseVal,
+      vb = visto ? { x: visto.x, y: visto.y, width: visto.w, height: visto.h } : svg && svg.viewBox.baseVal,
       matriz = svg && svg.getScreenCTM(),
       puestos = [],
       pisan = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
     // Los botones de zoom, en unidades del lienzo
     if (matriz && svg.parentNode)
-      svg.parentNode.querySelectorAll('.zb').forEach(el => {
+      (svg.closest('.pmw') || svg.parentNode).querySelectorAll('.zb').forEach(el => {
         const r = el.getBoundingClientRect(),
           inv = matriz.inverse(),
           p1 = new DOMPoint(r.left, r.top).matrixTransform(inv),
@@ -179,13 +179,41 @@ function pintarCarreterasProvincia(capa, aLienzo) {
   };
 }
 
+// Redibujar los 362 municipios en cada fotograma es lo que más cuesta, sobre todo en el iPhone. El SVG se dibuja con un
+// margen alrededor de lo que se ve y, al arrastrar o pellizcar, se mueve con una transformación CSS la imagen ya
+// pintada: solo se redibuja al salirse del margen, si la escala cambia bastante o al terminar.
+const MARGEN_MINIMAPA = 0.25, // fracción del recuadro, por cada lado; la misma que en .pmf #pm (estilos.css)
+  ESCALA_SIN_REDIBUJAR = 1.18; // cuánto se puede estirar o encoger la imagen ya pintada
+
+// La transformación { x, y, k } (px y escala, desde la esquina del SVG) que enseña «vista» con lo dibujado para
+// «pintada» en un recuadro de ancho × alto px, o null si hay que redibujar
+function moverPintado(pintada, vista, ancho, alto) {
+  const k = pintada.w / vista.w,
+    M = MARGEN_MINIMAPA,
+    cabe = (p, tamP, v, tamV) => v >= p - M * tamP - 1e-6 && v + tamV <= p + (1 + M) * tamP + 1e-6;
+  if (
+    k > ESCALA_SIN_REDIBUJAR ||
+    k < 1 / ESCALA_SIN_REDIBUJAR ||
+    !cabe(pintada.x, pintada.w, vista.x, vista.w) ||
+    !cabe(pintada.y, pintada.h, vista.y, vista.h)
+  )
+    return null;
+  return {
+    x: ((pintada.x - vista.x - M * pintada.w) * ancho) / vista.w + M * ancho,
+    y: ((pintada.y - vista.y - M * pintada.h) * alto) / vista.h + M * alto,
+    k
+  };
+}
+
 function construirMinimapa(contenedor) {
-  const caja = crear('div', 'pmw');
+  const caja = crear('div', 'pmw'),
+    marco = crear('div', 'pmf'); // el recuadro por el que se ve el mapa, que es más grande (MARGEN_MINIMAPA)
+  caja.appendChild(marco);
   contenedor.appendChild(caja);
   const sv = crearSvg(
     'svg',
     { id: 'pm', role: 'img', 'aria-label': 'Mapa de los municipios de la provincia de Salamanca' },
-    caja
+    marco
   );
   const boton = (texto, etiqueta) => {
     const b = crear('button', '', texto);
@@ -233,23 +261,78 @@ function construirMinimapa(contenedor) {
     W = 1.86 * 0.755 * K,
     H = 1.07 * K;
   const vista = { x: 0, y: 0, w: W, h: H };
-  const ajustar = () => {
+  let pintada = null, // la vista con la que está dibujado el SVG
+    lienzoVivo = null, // el de la nieve, la dehesa y las cigüeñas (mapa-vivo.js)
+    recuadro = null, // sitio de lo que se ve en la pantalla, medido una vez por gesto
+    marcoPendiente = 0,
+    finGesto = 0;
+  const medirRecuadro = () => {
+    const r = marco.getBoundingClientRect();
+    return {
+      left: r.left + marco.clientLeft,
+      top: r.top + marco.clientTop,
+      width: marco.clientWidth,
+      height: marco.clientHeight
+    };
+  };
+  const limitar = () => {
     vista.w = Math.min(W, Math.max(W / 8, vista.w));
     vista.h = (vista.w * H) / W;
     vista.x = Math.max(0, Math.min(W - vista.w, vista.x));
     vista.y = Math.max(0, Math.min(H - vista.h, vista.y));
-    sv.setAttribute('viewBox', vista.x + ' ' + vista.y + ' ' + vista.w + ' ' + vista.h);
-    escalarEscudos((0.36 * vista.w) / W);
-    escalarSeleccion((0.36 * vista.w) / W);
-    escalarPunto((0.36 * vista.w) / W);
   };
-  const zoom = (factor, cx = vista.x + vista.w / 2, cy = vista.y + vista.h / 2) => {
+  // El dibujo entero, con su margen
+  const redibujar = () => {
+    const M = MARGEN_MINIMAPA,
+      { x, y, w, h } = vista;
+    sv.style.transform = '';
+    sv.setAttribute('viewBox', [x - M * w, y - M * h, (1 + 2 * M) * w, (1 + 2 * M) * h].join(' '));
+    sv.classList.toggle('cerca', w < W * 0.999); // sin sombras, que son lo más caro (estilos.css)
+    pintada = { ...vista };
+    escalarEscudos((0.36 * w) / W, vista);
+    escalarSeleccion((0.36 * w) / W);
+    escalarPunto((0.36 * w) / W);
+  };
+  // Enseña la vista moviendo lo ya pintado, si se puede; los animales van con el mapa en el mismo fotograma
+  const mostrar = () => {
+    const { width, height } = recuadro || medirRecuadro(),
+      t = pintada && moverPintado(pintada, vista, width, height);
+    if (t)
+      sv.style.transform = `translate(${t.x.toFixed(2)}px, ${t.y.toFixed(2)}px) scale(${t.k.toFixed(5)})`;
+    else redibujar();
+    if (lienzoVivo) pintarLienzoVivo(lienzoVivo);
+  };
+  const ajustar = () => {
+    limitar();
+    redibujar();
+    if (lienzoVivo) pintarLienzoVivo(lienzoVivo);
+  };
+  const terminarMovimiento = () => {
+    clearTimeout(finGesto);
+    if (!recuadro) return;
+    cancelAnimationFrame(marcoPendiente);
+    marcoPendiente = 0;
+    recuadro = null;
+    ajustar();
+  };
+  // En los gestos, como mucho una vez por fotograma. Con la rueda no hay dedos que soltar: acaba con una pausa
+  const ajustarPronto = () => {
+    limitar();
+    recuadro ||= medirRecuadro();
+    marcoPendiente ||= requestAnimationFrame(() => {
+      marcoPendiente = 0;
+      mostrar();
+    });
+    clearTimeout(finGesto);
+    if (!gestos.dedos) finGesto = setTimeout(terminarMovimiento, ESPERA_FIN_GESTO);
+  };
+  const zoom = (factor, cx = vista.x + vista.w / 2, cy = vista.y + vista.h / 2, poner = ajustar) => {
     const w = Math.min(W, Math.max(W / 8, vista.w / factor)),
       r = w / vista.w;
     vista.x = cx - (cx - vista.x) * r;
     vista.y = cy - (cy - vista.y) * r;
     vista.w = w;
-    ajustar();
+    poner();
   };
 
   // Trama para los pueblos con marca «Quiero ir»
@@ -368,23 +451,27 @@ function construirMinimapa(contenedor) {
   };
   const gestos = activarGestos(sv, {
     aPunto: (cx, cy) => {
-      const r = sv.getBoundingClientRect();
+      const r = recuadro || medirRecuadro();
       return [vista.x + ((cx - r.left) / r.width) * vista.w, vista.y + ((cy - r.top) / r.height) * vista.h];
     },
-    zoom,
+    zoom: (factor, x, y) => zoom(factor, x, y, ajustarPronto),
     mover: (fx, fy) => {
       vista.x -= fx * vista.w;
       vista.y -= fy * vista.h;
-      ajustar();
+      ajustarPronto();
     },
+    medir: () => recuadro || medirRecuadro(),
+    alSoltar: terminarMovimiento,
     puedeMover: () => vista.w < W // con la provincia entera a la vista no hay nada que arrastrar
   });
   ajustar();
   // Ir de un encuadre a otro (vuelo-provincia.js); si se toca el mapa por el camino, se queda ahí
   let vuelo = 0;
   const pararVuelo = () => {
+    if (!vuelo) return;
     cancelAnimationFrame(vuelo);
     vuelo = 0;
+    ajustar(); // nítido, por si se para a medio camino
   };
   ['pointerdown', 'wheel'].forEach(que =>
     caja.addEventListener(que, pararVuelo, { capture: true, passive: true })
@@ -395,13 +482,15 @@ function construirMinimapa(contenedor) {
       paso = ahora => {
         const t = Math.min(1, Math.max(0, ahora - inicio) / ms);
         Object.assign(vista, encuadreDeVuelo(desde, hasta, t));
-        ajustar();
+        limitar();
+        if (t < 1) mostrar();
+        else ajustar();
         vuelo = t < 1 ? requestAnimationFrame(paso) : 0;
       };
     paso(inicio);
   };
   // En invierno, nieve en las sierras; y cigüeñas (mapa-vivo.js, carga después)
-  if (typeof animarMinimapa == 'function') animarMinimapa(sv, capaComarcas, vista, aLienzo);
+  if (typeof animarMinimapa == 'function') lienzoVivo = animarMinimapa(sv, capaComarcas, vista, aLienzo);
   // Mantener pulsado un municipio: su vista previa (vista-previa.js, carga después)
   if (typeof activarVistaPreviaProvincia == 'function') activarVistaPreviaProvincia(sv, caminos);
 
@@ -604,7 +693,7 @@ function seleccionarPueblo(m, encuadrar) {
   enlaceVista();
   if (encuadrar) {
     vistaProvincia.encuadrar(m);
-    $('#pm').scrollIntoView({ behavior: comoDesplazar(), block: 'center' });
+    $('.pmf').scrollIntoView({ behavior: comoDesplazar(), block: 'center' });
   }
 }
 
