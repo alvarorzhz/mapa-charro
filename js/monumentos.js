@@ -175,6 +175,7 @@ function pintarInfografia(m) {
   const visita = bloqueVisita(VISITAS[m.id]);
   if (visita) caja.appendChild(visita);
   m.curiosidades.forEach((t, i) => caja.appendChild(crear('p', i ? 'curio mas' : 'curio', t)));
+  if (m.id == MONUMENTO_DEL_CIELO) caja.appendChild(bloqueCielo()); // cielo.js
   const fuentes = crear('p', 'fte', 'Fuente: ');
   m.fuente.forEach(([nombre, url], i) => {
     const a = crear('a', '', nombre);

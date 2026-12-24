@@ -21,7 +21,7 @@ function actualizar() {
       (estadoApp.progreso.f ? ' · 🐸' : '')
   );
   if (pisadasPintadas != null && pisadas > pisadasPintadas) {
-    animarUnaVez(cifra, 'sube');
+    rodarCifras(cifra, pisadasPintadas, pisadas); // cuentakilometros.js
     animarUnaVez($('#pg').parentNode, 'brillo');
   }
   pisadasPintadas = pisadas;
@@ -116,8 +116,9 @@ function pintarLista() {
     );
 }
 
-$('#vmap').onclick = () => conTransicion(() => cambiarPestana('map'));
-$('#vprov').onclick = () => conTransicion(() => cambiarPestana('prov'));
+// Entre la capital y la provincia se va volando (vuelo-provincia.js)
+$('#vmap').onclick = () => volarA('map');
+$('#vprov').onclick = () => volarA('prov');
 $('#vlist').onclick = () => conTransicion(() => cambiarPestana('list'));
 
 // --- Filtros del mapa (en el panel de capas): estado de la zona, parte de la ciudad y monumentos ---

@@ -380,6 +380,23 @@ function construirMinimapa(contenedor) {
     puedeMover: () => vista.w < W // con la provincia entera a la vista no hay nada que arrastrar
   });
   ajustar();
+  // Ir de un encuadre a otro (vuelo-provincia.js); si se toca el mapa por el camino, se queda ahí
+  let vuelo = 0;
+  const pararVuelo = () => cancelAnimationFrame(vuelo);
+  ['pointerdown', 'wheel'].forEach(que =>
+    caja.addEventListener(que, pararVuelo, { capture: true, passive: true })
+  );
+  const volar = (desde, hasta, ms) => {
+    pararVuelo();
+    const inicio = performance.now(),
+      paso = ahora => {
+        const t = Math.min(1, Math.max(0, ahora - inicio) / ms);
+        Object.assign(vista, encuadreDeVuelo(desde, hasta, t));
+        ajustar();
+        if (t < 1) vuelo = requestAnimationFrame(paso);
+      };
+    paso(inicio);
+  };
   // En invierno, nieve en las sierras; y cigüeñas (mapa-vivo.js, carga después)
   if (typeof animarMinimapa == 'function') animarMinimapa(sv, capaComarcas, vista, aLienzo);
   // Mantener pulsado un municipio: su vista previa (vista-previa.js, carga después)
@@ -392,13 +409,14 @@ function construirMinimapa(contenedor) {
       ys = ps.map(q => q[1]),
       cx = (Math.min(...xs) + Math.max(...xs)) / 2,
       cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    pararVuelo();
     vista.w = Math.max(W / 6, vista.w > W / 3 ? W / 3 : vista.w);
     vista.h = (vista.w * H) / W;
     vista.x = cx - vista.w / 2;
     vista.y = cy - vista.h / 2;
     ajustar();
   };
-  return { caminos, encuadrar, resaltar, posicion };
+  return { caminos, encuadrar, resaltar, posicion, vista, volar, aLienzo };
 }
 
 // Lista desplegable por comarcas, con cada municipio y sus pedanías
@@ -641,16 +659,17 @@ function actualizarProvincia() {
     porVisitar =
       pueblos.filter(m => estadoMunicipio(m) == 'w').length +
       pedanias.filter(p => estadoClave(p.k) == 'w').length;
-  $('#pcn').textContent =
-    pueblosPisados +
-    ' de ' +
-    pueblos.length +
-    ' pueblos y ' +
-    pedaniasPisadas +
-    ' de ' +
-    pedanias.length +
-    ' pedanías pisados' +
-    (porVisitar ? ', ' + porVisitar + ' por visitar' : '');
+  const cifras = [pueblosPisados, pedaniasPisadas].map(n => crear('span', 'cifra', String(n)));
+  $('#pcn').replaceChildren(
+    cifras[0],
+    ' de ' + pueblos.length + ' pueblos y ',
+    cifras[1],
+    ' de ' + pedanias.length + ' pedanías pisados' + (porVisitar ? ', ' + porVisitar + ' por visitar' : '')
+  );
+  // Al sumar, la cifra rueda (cuentakilometros.js)
+  const antes = vistaProvincia.pisados;
+  vistaProvincia.pisados = [pueblosPisados, pedaniasPisadas];
+  if (antes) cifras.forEach((c, i) => rodarCifras(c, antes[i], vistaProvincia.pisados[i]));
   vistaProvincia.comarcas.forEach(c => {
     const marcables = c.municipios.filter(m => !m.cap),
       pisados = marcables.filter(m => estadoMunicipio(m) == 'v').length;

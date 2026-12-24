@@ -156,7 +156,7 @@ prueba('Buscar, abrir ficha y marcar', async p => {
   // Al subir, la cifra entra animada y la barra lleva un brillo (el texto ya es el final desde el principio)
   cierto(
     await p.evaluate(() => {
-      const anim = e => e.getAnimations().length > 0 || e.classList.contains('sube');
+      const anim = e => e.getAnimations().length > 0 || e.classList.contains('rodando');
       return (
         anim(document.querySelector('#cn .cifra')) ||
         !matchMedia('(prefers-reduced-motion: no-preference)').matches
@@ -165,7 +165,7 @@ prueba('Buscar, abrir ficha y marcar', async p => {
     'la cifra de zonas pisadas se anima al subir'
   );
   await llegaA(
-    () => p.$eval('#cn .cifra', e => e.classList.contains('sube')),
+    () => p.$eval('#cn .cifra', e => e.classList.contains('rodando')),
     false,
     'y la animación se quita al acabar'
   );
@@ -612,3 +612,17 @@ prueba(
   },
   { hash: '?rana=1' }
 );
+
+prueba('Cielo de Salamanca: se encienden una a una en la ficha de la Universidad', async p => {
+  await p.evaluate(() => abrirMonumento('universidad'));
+  igual((await p.$$('.cielo .constelacion')).length, 14, 'las 14');
+  await p.$eval('.cielo svg', e => e.scrollIntoView({ block: 'center' }));
+  const encendidas = () => p.$$eval('.cielo .encendida', es => es.length);
+  await hastaQue(async () => (await encendidas()) == 2, 'primero una y luego otra');
+  igual(await texto(p, '.rotulo-cielo'), 'Virgo · signo del Zodiaco', 'dice cuál es');
+  await p.$eval('.cielo .constelacion:last-of-type', g => g.dispatchEvent(new MouseEvent('click')));
+  igual(await encendidas(), 14, 'al tocar una, todas');
+  igual(await texto(p, '.rotulo-cielo'), 'Corona Austral · constelación del sur', 'y dice cuál es');
+  await p.evaluate(() => abrirMonumento('clerecia'));
+  igual(await p.$('.cielo'), null, 'solo en la suya');
+});

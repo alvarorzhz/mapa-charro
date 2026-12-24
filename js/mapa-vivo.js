@@ -239,6 +239,7 @@ function animarMinimapa(svg, encima, vista, aLienzo) {
       ctx.stroke();
     });
     ctx.globalAlpha = 1;
+    pintarDehesa(l, ahora, vista, aLienzo); // dehesa.js
   });
 }
 
@@ -299,6 +300,7 @@ function pintarLienzoVivo(l, ahora = performance.now()) {
   if (!mapaVivoActivo()) return;
   l.pintar(l, ahora);
   if (l == lienzoCapital && typeof pintarClima == 'function') pintarClima(l, ahora); // clima.js, que carga después
+  if (l == lienzoCapital && typeof pintarCampanas == 'function') pintarCampanas(l, ahora); // campanas.js
   pintarVuelo(l, ahora);
 }
 

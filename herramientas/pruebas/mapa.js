@@ -568,3 +568,31 @@ prueba('Barrio conquistado: la tinta se extiende por la zona y luego queda su co
   });
   await hastaQue(async () => !(await p.$('.tinta')), 'sin mancha si se quita la marca');
 });
+
+prueba(
+  'Campanas: las torres repican y sueltan palomas',
+  async p => {
+    await hastaQue(() => p.evaluate(() => !!repique), 'suenan');
+    const estado = await p.evaluate(() => ({ toques: repique.toques, torres: Object.keys(repique.palomas) }));
+    cierto(estado.toques >= 1 && estado.toques <= 12, 'como la hora');
+    cierto(estado.torres.includes('catedrales'), 'las de la catedral');
+    await p.evaluate(() => {
+      repique.inicio -= 60000;
+    });
+    await hastaQue(() => p.evaluate(() => !repique), 'y acaban');
+    await p.evaluate(() => {
+      ponerMapaVivo(false);
+      repicar(3);
+    });
+    igual(await p.evaluate(() => repique), null, 'sin mapa vivo no tocan');
+  },
+  { hash: '?campanas=1' }
+);
+prueba('Marcador: al sumar un sitio, la cifra rueda y se queda la nueva', async p => {
+  await p.evaluate(() => marcarZona('vidal', 'v'));
+  igual(await p.$$eval('#cn .rodillo', rs => rs.map(r => r.dataset.tira)), ['0\n1'], 'del 0 al 1');
+  igual(await texto(p, '#cn .cifra'), '1', 'el texto ya es el nuevo');
+  await hastaQue(async () => !(await p.$('#cn .rodillos')), 'al acabar se quitan');
+  await p.evaluate(() => marcarZona('vidal', null));
+  igual(await p.$('#cn .rodillos'), null, 'al quitar no rueda');
+});
