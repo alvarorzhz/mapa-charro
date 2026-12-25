@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.53.0",
+    "fecha": "2026-12-25",
+    "titulo": "Fichas bordadas",
+    "usuario": [
+      "Al sacar la ficha de un barrio o de un pueblo asoma una cenefa de lino que se borda sola, al estilo del bordado de la Sierra de Francia: palomas, leones, pájaras, águilas de dos cabezas y tulipanes.",
+      "Cada barrio y cada pueblo tiene su propio bordado."
+    ],
+    "tecnico": [
+      "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
+      "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
+    ]
+  },
+  {
     "version": "2.52.3",
     "fecha": "2026-12-24",
     "titulo": "La provincia, más ligera",
@@ -132,19 +145,6 @@
     "tecnico": [
       "js/pueblos.js: `mon.datos` es opcional; sin él, abrirPueblo fallaba.",
       "Prueba nueva en herramientas/pruebas/provincia.js: abre las 349 fichas."
-    ]
-  },
-  {
-    "version": "2.47.0",
-    "fecha": "2026-12-22",
-    "titulo": "55 pueblos nuevos y 138 fotos",
-    "usuario": [
-      "55 pueblos más con su ficha: Peñaparda, Lagunilla, Cantalpino, El Maíllo, El Payo, Villaflores, Puerto Seguro, La Calzada de Béjar y muchos otros. Con ellos, todos los municipios de la provincia tienen ya algo que contar.",
-      "138 pueblos estrenan foto: el castillo de Tejeda, la portada románica de Santiz, el ábside mudéjar de Pedrosillo de Alba, el puente medieval de Espino de la Orbada, la ermita del Cristo Afligido de Lagunilla y muchas más."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 55 fichas nuevas (294 → 349), cada una con su fuente.",
-      "img/pueblo-<id>.jpg: 138 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario), revisadas una a una. Autor y licencia salen del wikitexto (action=raw). Sin foto clara: Barceo, Ventosa del Río Almar, Alba de Yeltes (autor desconocido) y Aldeaseca de Alba."
     ]
   }
 ]

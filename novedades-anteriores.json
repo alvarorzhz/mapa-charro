@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.47.0",
+    "fecha": "2026-12-22",
+    "titulo": "55 pueblos nuevos y 138 fotos",
+    "usuario": [
+      "55 pueblos más con su ficha: Peñaparda, Lagunilla, Cantalpino, El Maíllo, El Payo, Villaflores, Puerto Seguro, La Calzada de Béjar y muchos otros. Con ellos, todos los municipios de la provincia tienen ya algo que contar.",
+      "138 pueblos estrenan foto: el castillo de Tejeda, la portada románica de Santiz, el ábside mudéjar de Pedrosillo de Alba, el puente medieval de Espino de la Orbada, la ermita del Cristo Afligido de Lagunilla y muchas más."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 55 fichas nuevas (294 → 349), cada una con su fuente.",
+      "img/pueblo-<id>.jpg: 138 fotos de Wikimedia Commons (640×430, con autor y licencia en el pie y la página de Commons en un comentario), revisadas una a una. Autor y licencia salen del wikitexto (action=raw). Sin foto clara: Barceo, Ventosa del Río Almar, Alba de Yeltes (autor desconocido) y Aldeaseca de Alba."
+    ]
+  },
+  {
     "version": "2.46.3",
     "fecha": "2026-12-20",
     "titulo": "Más curiosidades",

@@ -127,6 +127,7 @@ function abrirPueblo(m) {
   pintarBotonesFicha();
   mostrarFicha();
   entrarUnaAUna(); // ficha-entrada.js
+  sacarCenefa(m.n); // cenefa.js
   enlaceFicha('pueblo/' + slug(m.n), m.n);
 }
 

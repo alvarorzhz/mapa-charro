@@ -28,6 +28,7 @@ const LOGICA = [
   'js/mapa-vivo.js',
   'js/tinta.js',
   'js/rana.js',
+  'js/cenefa.js',
   'js/ruta-animada.js',
   'js/luz-dia.js',
   'js/clima.js',
@@ -803,6 +804,42 @@ prueba('Tinta: al acabar cubre la zona entera', app => {
       puntos = [...mancha.matchAll(/[MQ ]?(-?[\d.]+) (-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
     cierto(puntos.length > 40 && puntos.every(q => Math.hypot(q[0] - 50, q[1] - 50) > 19.8), 'llega a todo');
   }
+});
+prueba('Cenefa: motivos bien cortados, simétrica y siempre la misma para cada sitio', app => {
+  const [motivos, hilos, filas, puntadasCenefa] = [
+    app('MOTIVOS_CENEFA'),
+    app('HILOS_CENEFA'),
+    app('FILAS_CENEFA'),
+    app('puntadasCenefa')
+  ];
+  for (const [clave, m] of Object.entries(motivos)) {
+    cierto(m.length == 13 && m.every(f => f.length == m[0].length && f.length <= 15), clave + ', su tamaño');
+    cierto(
+      m.every(f => [...f].every(h => h == '.' || hilos[h])),
+      clave + ', hilos que existen'
+    );
+  }
+  for (const nombre of ['Centro', 'La Alberca', 'Ledesma', 'Béjar', 'Pizarrales', 'Vitigudino'])
+    for (const dePie of [false, true])
+      for (const largo of [123, 124, 260]) {
+        const P = puntadasCenefa(largo, nombre, dePie),
+          [ancho, alto] = dePie ? [filas, largo] : [largo, filas];
+        cierto(
+          P.every(([x, y]) => x >= 0 && y >= 0 && x < ancho && y < alto),
+          nombre + ': dentro de la tira'
+        );
+        cierto(
+          P.every((q, i) => q[3] >= 0 && q[3] <= 1 && (!i || q[3] >= P[i - 1][3])),
+          'en orden'
+        );
+        igual(puntadasCenefa(largo, nombre, dePie), P, 'siempre igual');
+        if (dePie || largo % 2 == 0) continue;
+        const puestas = new Set(P.map(([x, y, h]) => x + ',' + y + h));
+        cierto(
+          P.every(([x, y, h]) => puestas.has(largo - 1 - x + ',' + y + h)),
+          nombre + ': simétrica'
+        );
+      }
 });
 prueba('Cuentakilómetros: cada cifra gira lo suyo', app => {
   const girosDeCifras = app('girosDeCifras');

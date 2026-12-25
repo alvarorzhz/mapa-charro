@@ -559,6 +559,23 @@ prueba('Ficha: la foto sale en su sitio y las curiosidades entran una a una', as
   );
 });
 
+// --- La cenefa de bordado (cenefa.js) ----------------------------------------------
+prueba('Ficha: al sacar un barrio o un pueblo asoma la cenefa, se borda y se guarda', async p => {
+  const hay = () => p.$$eval('.cenefa', c => c.length);
+  await p.evaluate(() => abrirFicha('centro'));
+  igual(await hay(), 1, 'en un barrio');
+  cierto(
+    await p.$eval('.cenefa', e => e.ariaHidden == 'true' && getComputedStyle(e).pointerEvents == 'none'),
+    'sin lector ni toques'
+  );
+  await p.evaluate(() => abrirPueblo(PROVINCIA.m.find(m => m.n == 'La Alberca')));
+  igual(await hay(), 1, 'al pasar a un pueblo, solo la suya');
+  await hastaQue(async () => (await hay()) == 0, 'se guarda sola');
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.evaluate(() => abrirFicha('centro'));
+  igual(await hay(), 0, 'con menos movimiento no sale');
+});
+
 // --- Rutas que se dibujan (ruta-animada.js) ---------------------------------------
 prueba('Ruta a pie: el camino se dibuja solo con el caminante, y al acabar queda entero', async p => {
   const caminos = () =>
