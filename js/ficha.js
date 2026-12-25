@@ -379,6 +379,7 @@ function abrirFicha(id) {
   pintarBotonesFicha();
   mostrarFicha();
   entrarUnaAUna(); // ficha-entrada.js
+  sacarCenefa(z.n); // cenefa.js
   enlaceFicha(id, z.n);
 }
 

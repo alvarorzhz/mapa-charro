@@ -7694,3 +7694,30 @@ body.tiempo .tinta {
     transition: none;
   }
 }
+
+/* --- La cenefa de bordado serrano que asoma por el canto de la ficha al sacarla (cenefa.js) --- */
+.cenefa {
+  position: absolute;
+  /* Sale de detrás del filete de la ficha: 1,5px por debajo de él, para que no asome el mapa entre los dos */
+  z-index: -1;
+  bottom: calc(100% + 1.5px);
+  left: 22px;
+  right: 22px;
+  height: 59px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cenefa canvas {
+  display: block;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .cenefa {
+    top: 22px;
+    right: calc(100% + 1.5px);
+    bottom: 22px;
+    left: auto;
+    width: 59px;
+    height: auto;
+  }
+}
