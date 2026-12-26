@@ -7509,6 +7509,31 @@ body.tiempo .tinta {
   transform-box: fill-box;
   transform-origin: center;
 }
+/* Varias fotos en una ficha (pintarFotosDe, ficha.js): las flechas y la cuenta, bajo la foto a la derecha */
+.pase-fotos {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 4px 12px;
+}
+.pase-fotos[hidden] {
+  display: none;
+}
+.pase-fotos button {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0 0 3px;
+  font-size: var(--letra-titulo);
+  line-height: 1;
+}
+.pase-fotos span {
+  min-width: 40px;
+  text-align: center;
+  font-size: var(--letra-pequena);
+  font-variant-numeric: tabular-nums;
+}
 /* La rana de las fotos (rana.js): asoma por el borde de abajo, y el recuadro la recorta */
 .rana-hueco {
   position: relative;
