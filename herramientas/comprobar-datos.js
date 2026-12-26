@@ -570,6 +570,12 @@ D.RUTAS_PROVINCIA.forEach(r => {
 
 // --- Pueblos de la provincia --------------------------------------------------
 const municipios = new Set(D.PROVINCIA.m.map(m => m.n));
+const fotosUsadas = new Set(),
+  conFotoDeRuta = new Set(
+    D.RUTAS_PROVINCIA.flatMap(r =>
+      r.paradas.filter(p => p.foto).map(p => p.municipio.replace(/ \(.*\)$/, ''))
+    )
+  );
 for (const n in D.PUEBLOS) {
   const p = D.PUEBLOS[n];
   comprobar(municipios.has(n), `Pueblo «${n}»: no está en PROVINCIA (el nombre tiene que coincidir)`);
@@ -577,14 +583,23 @@ for (const n in D.PUEBLOS) {
   comprobar(p.fuente && p.fuente.length, `Pueblo «${n}»: sin fuente`);
   if (p.mon) comprobar(pictogramas.has(p.mon.tipo), `Pueblo «${n}»: no hay pictograma «${p.mon.tipo}»`);
   if (p.comer) revisarSitios(p.comer, n);
-  if (p.foto) {
-    comprobar(existe(p.foto[0]), `Pueblo «${n}»: no existe ${p.foto[0]}`);
-    comprobar(
-      /Foto: .+·/.test(p.foto[1] || ''),
-      `Pueblo «${n}»: el pie debe llevar «Foto: autor · licencia»`
-    );
+  // foto: la principal (en img/); fotos: las demás (en galeria/, que no se guarda para usar sin conexión)
+  comprobar(
+    !p.fotos || p.foto || conFotoDeRuta.has(n),
+    `Pueblo «${n}»: tiene «fotos» pero no foto principal`
+  );
+  for (const f of [p.foto, ...(p.fotos || [])].filter(Boolean)) {
+    comprobar(existe(f[0]), `Pueblo «${n}»: no existe ${f[0]}`);
+    comprobar(/Foto: .+·/.test(f[1] || ''), `Pueblo «${n}»: el pie debe llevar «Foto: autor · licencia»`);
+    comprobar(!fotosUsadas.has(f[0]), `Pueblo «${n}»: ${f[0]} ya es de otra ficha`);
+    fotosUsadas.add(f[0]);
   }
+  for (const f of p.fotos || [])
+    comprobar(/^galeria\//.test(f[0]), `Pueblo «${n}»: ${f[0]} tiene que ir en galeria/`);
 }
+if (existe('galeria'))
+  for (const f of fs.readdirSync(path.join(RAIZ, 'galeria')))
+    comprobar(fotosUsadas.has('galeria/' + f), `galeria/${f} no la usa ningún pueblo`);
 for (const n in D.ALFOZ)
   comprobar(municipios.has(n) && idsZona.has(D.ALFOZ[n]), `ALFOZ: «${n}» mal enlazado`);
 

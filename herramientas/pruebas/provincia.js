@@ -114,6 +114,49 @@ prueba('Ficha de pueblo', async (p, url) => {
   igual(await p.evaluate(() => JSON.parse(localStorage.charro2).p), { m37010: 'w' }, 'marca el pueblo');
 });
 
+prueba('Ficha de pueblo con varias fotos: flechas, dedo, y la que no llega se quita', async (p, url) => {
+  const foto = () => p.$eval('#ph', e => e.getAttribute('src'));
+  await p.goto(url + '#pueblo/ledesma');
+  await p.waitForSelector('#sh.o');
+  const fotos = await p.evaluate(() => {
+    const m = PROVINCIA.m.find(m => m.n == 'Ledesma');
+    return fotosDePueblo(fichaPueblo(m), paradasDeMunicipio(m), culturaDeMunicipio(m)).map(f => f[0]);
+  });
+  const n = fotos.length;
+  cierto(n >= 3 && new Set(fotos).size == n, 'varias fotos, sin repetir');
+  igual(await foto(), fotos[0], 'empieza por la principal');
+  igual(await texto(p, '#phc'), '1 / ' + n, 'con la cuenta');
+  await p.click('#phs');
+  igual([await foto(), await texto(p, '#phc')], [fotos[1], '2 / ' + n], 'la siguiente');
+  cierto((await texto(p, '#pc')).includes('Foto: '), 'con su autor');
+  await p.click('#pha');
+  await p.click('#pha');
+  igual(await foto(), fotos[n - 1], 'y hacia atrás da la vuelta');
+  await p.evaluate(() => {
+    const img = $('#ph'),
+      toque = (tipo, x) => {
+        const t = new Touch({ identifier: 1, target: img, clientX: x, clientY: 200 });
+        img.dispatchEvent(
+          new TouchEvent(tipo, { touches: tipo == 'touchend' ? [] : [t], changedTouches: [t] })
+        );
+      };
+    toque('touchstart', 250);
+    toque('touchend', 100);
+  });
+  igual(await foto(), fotos[0], 'al deslizar el dedo, la siguiente');
+  await p.evaluate(() => pintarFotosDe([['img/no-existe.jpg', 'A. Foto: B · CC0'], FOTOS.tejares]));
+  await hastaQue(
+    () => p.evaluate(() => $('#phn').hidden && $('#ph').getAttribute('src') == FOTOS.tejares[0]),
+    'la que no llega se quita'
+  );
+  await p.evaluate(() => pintarFotosDe([['img/no-existe-2.jpg', 'A. Foto: B · CC0']]));
+  await hastaQue(() => p.$eval('#ph', e => e.hidden), 'y si era la única, sin foto');
+  // Con una sola foto no hay flechas, tampoco al pasar a un barrio
+  await p.click('#x');
+  await p.evaluate(() => abrirFicha('tejares'));
+  cierto(await p.$eval('#phn', e => e.hidden), 'en un barrio, sin flechas');
+});
+
 prueba('Mantener pulsado un pueblo en el minimapa enseña su vista previa', async p => {
   await pulsarPestana(p, '#vprov');
   await p.evaluate(() => transicionActual && transicionActual.finished); // durante el cambio no se toca nada

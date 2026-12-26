@@ -22,6 +22,7 @@ function pintarFoto(id) {
 }
 // foto: [ruta, pie de foto con autor y licencia] (o nada)
 function pintarFotoDe(foto) {
+  $('#phn').hidden = true; // las flechas, solo con varias fotos (pintarFotosDe)
   $('#ph').hidden = $('#pc').hidden = !foto;
   asomarRana(foto); // rana.js
   if (!foto) return;
@@ -34,6 +35,40 @@ function pintarFotoDe(foto) {
   }
   $('#ph').alt = foto[1].split('. Foto')[0];
   $('#pc').textContent = foto[1];
+}
+
+// Varias fotos ([[ruta, pie], …]) en el mismo hueco, con flechas y «1 / 3»; también se pasan deslizando el dedo.
+// Solo se baja la que se ve. Si una no llega (sin conexión o en el Artifact, donde no caben todas), se quita.
+let pasarFoto = () => {};
+function pintarFotosDe(fotos, i = 0) {
+  pintarFotoDe(fotos[i]);
+  const varias = fotos.length > 1;
+  $('#phn').hidden = !varias;
+  pasarFoto = varias ? paso => pintarFotosDe(fotos, (i + paso + fotos.length) % fotos.length) : () => {};
+  $('#phc').textContent = i + 1 + ' / ' + fotos.length;
+  $('#phc').setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + fotos.length);
+  const img = $('#ph');
+  img.onerror = () => {
+    img.classList.remove('cargando');
+    if (!fotos[i] || img.getAttribute('src') != fotos[i][0]) return;
+    const quedan = fotos.filter((f, k) => k != i);
+    pintarFotosDe(quedan, quedan.length ? i % quedan.length : 0);
+  };
+}
+$('#pha').onclick = () => pasarFoto(-1);
+$('#phs').onclick = () => pasarFoto(1);
+{
+  let inicio = null;
+  $('#ph').addEventListener('touchstart', e => (inicio = e.touches.length == 1 ? e.touches[0] : null), {
+    passive: true
+  });
+  $('#ph').addEventListener('touchend', e => {
+    if (!inicio) return;
+    const dx = e.changedTouches[0].clientX - inicio.clientX,
+      dy = e.changedTouches[0].clientY - inicio.clientY;
+    inicio = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 2 * Math.abs(dy)) pasarFoto(dx < 0 ? 1 : -1);
+  });
 }
 
 // sitios: [{ n, t, a, p, s }]; lugar: para buscarlos en Google Maps. Van en una línea plegada «Dónde comer · N»,
