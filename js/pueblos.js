@@ -39,7 +39,7 @@ function abrirPueblo(m) {
   $('#mz').hidden = true;
   const paradas = paradasDeMunicipio(m),
     cultura = culturaDeMunicipio(m);
-  pintarFotoDe(f.foto || fotoDePueblo(paradas, cultura));
+  pintarFotosDe(fotosDePueblo(f, paradas, cultura));
   pintarCulturaEnFicha(cultura);
   pintarRelacionados(relacionadosDePueblo(m, paradas));
   pintarDemografia(m);
@@ -145,14 +145,28 @@ function paradasDeMunicipio(m) {
   return lista;
 }
 
-// Foto de la ficha: la de una parada de ruta del pueblo o, si no hay, la de una de sus tradiciones (cultura.js)
+const fotoDeCultura = c => [
+  c.foto.src,
+  c.foto.pie + '. Foto: ' + c.foto.autor + ' · ' + c.foto.licencia + ' · Wikimedia Commons'
+];
+// Foto principal si no tiene la suya: la de una parada de ruta del pueblo o, si no hay, la de una de sus
+// tradiciones (cultura.js)
 function fotoDePueblo(paradas, cultura) {
   const conFoto = paradas.find(x => x.p.foto);
   if (conFoto) return conFoto.p.foto;
   const c = cultura.find(c => c.foto);
-  return c
-    ? [c.foto.src, c.foto.pie + '. Foto: ' + c.foto.autor + ' · ' + c.foto.licencia + ' · Wikimedia Commons']
-    : null;
+  return c ? fotoDeCultura(c) : null;
+}
+// Todas las de la ficha, sin repetir: la principal, las demás suyas (fotos, en PUEBLOS), las de sus paradas de
+// ruta y las de las tradiciones que son solo de ese pueblo
+function fotosDePueblo(f, paradas, cultura) {
+  const fotos = [
+    f.foto || fotoDePueblo(paradas, cultura),
+    ...(f.fotos || []),
+    ...paradas.map(x => x.p.foto),
+    ...cultura.filter(c => c.foto && (c.municipios || []).length == 1).map(fotoDeCultura)
+  ].filter(Boolean);
+  return fotos.filter((x, i) => fotos.findIndex(y => y[0] == x[0]) == i);
 }
 
 // Centro aproximado del término municipal (media de los puntos de su linde más larga)

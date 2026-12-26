@@ -1,6 +1,7 @@
 // Fichas de pueblos de la provincia: { 'Nombre del municipio' (igual que en PROVINCIA): {
 //   cur: [curiosidades], mon: monumento o lugar principal { n, tipo (pictograma), epoca, estilo, datos },
-//   foto (opcional): [ruta, pie con «Foto: autor · licencia»] de Wikimedia Commons,
+//   foto (opcional): [ruta, pie con «Foto: autor · licencia»] de Wikimedia Commons, la principal (img/),
+//   fotos (opcional): [las demás, igual] (galeria/),
 //   comer: [{ n, a, p, s }], fuente: [[nombre, url]] } }. Todo con fuente verificable.
 // Los habitantes salen de habitantes.js (INE), para todos los municipios.
 export const PUEBLOS = {
@@ -39,6 +40,13 @@ export const PUEBLOS = {
     ]
   },
   'La Alberca': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:La_Alberca,_vista.jpg
+      [
+        'galeria/la-alberca-2.jpg',
+        'Casas de La Alberca entre huertas. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En 1940 fue el primer pueblo de España declarado Conjunto Histórico-Artístico.',
       'Cada 13 de junio se bendice el marrano de San Antón, un cerdo que andará suelto por las calles y que alimentan los vecinos hasta que se rifa el 17 de enero.',
@@ -110,6 +118,13 @@ export const PUEBLOS = {
     ]
   },
   Candelario: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_general_de_Candelario.jpg
+      [
+        'galeria/candelario-2.jpg',
+        'Candelario al pie de la sierra. Foto: seiho · CC BY-SA 2.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Sus batipuertas permiten cerrar la casa aunque el portón esté abierto, y servían de burladero al matar las reses.',
       'Por las regaderas, canalillos en las calles, baja el agua de los neveros de la sierra; se usaban para limpiar tras la matanza.',
@@ -143,6 +158,13 @@ export const PUEBLOS = {
     ]
   },
   Ledesma: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:General_view_of_Ledesma.jpg
+      [
+        'galeria/ledesma-2.jpg',
+        'El Tormes y el Puente Viejo desde Ledesma. Foto: Envision Studio · CC BY-SA 2.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su nombre viene del romano Bletisa; Plutarco ya menciona a sus habitantes, los bletonenses.',
       'Su puente viejo, de base románica del siglo XII, fue hasta el XIX el más alto sobre el Tormes. En 1812 las tropas de Napoleón volaron uno de sus arcos.',
@@ -211,6 +233,13 @@ export const PUEBLOS = {
     ]
   },
   'Miranda del Castañar': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Miranda_del_Casta%C3%B1ar.jpg
+      [
+        'galeria/miranda-del-castanar-2.jpg',
+        'Plaza de toros de Miranda del Castañar, cuadrada y empedrada. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su casco antiguo es conjunto histórico-artístico desde el 8 de marzo de 1973.',
       'La muralla se empezó a principios del siglo XIII y conserva sus cuatro puertas.',
@@ -320,6 +349,13 @@ export const PUEBLOS = {
       'img/pueblo-guijuelo.jpg',
       'El Torreón, ábside de una antigua iglesia gótica. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Guijuelo.jpg
+      [
+        'galeria/guijuelo-2.jpg',
+        'Plaza de toros de Guijuelo. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'El jamón y los embutidos dan trabajo a unas 2.500 personas en 173 empresas: el 65 % de la población activa.',
       'El tren llegó en 1896 y pasó por el pueblo hasta mediados de los ochenta.',
@@ -408,6 +444,13 @@ export const PUEBLOS = {
     ]
   },
   'Aldeadávila de la Ribera': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_de_Aldead%C3%A1vila_de_la_Ribera,_Castilla_y_Le%C3%B3n_(Espa%C3%B1a).jpg
+      [
+        'galeria/aldeadavila-de-la-ribera-2.jpg',
+        'Aldeadávila de la Ribera, con la torre de la iglesia. Foto: MaGrc · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su presa, con unos 2.400 GWh al año, es la de mayor producción eléctrica de España.',
       'El cañón del Duero en los Arribes supera los 100 km: uno de los mayores de la península.',
@@ -1327,6 +1370,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/San_Esteban_de_la_Sierra']]
   },
   'Fuenterroble de Salvatierra': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Fuenterroble_de_Salvatierra.JPG
+    foto: [
+      'img/pueblo-fuenterroble-de-salvatierra.jpg',
+      'Iglesia de Fuenterroble de Salvatierra. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Por el pueblo pasa la Vía de la Plata, que conserva aquí su firme romano en buen estado; a las afueras quedan dos miliarios.',
       'Antes que de peregrinos fue camino de arrieros. Su albergue, junto a la iglesia y llevado por el párroco don Blas Rodríguez, lo ha hecho uno de los grandes sitios del Camino de Santiago del sur, con un museo dedicado a la Vía.',
@@ -1466,6 +1514,18 @@ export const PUEBLOS = {
     ]
   },
   'Salvatierra de Tormes': {
+    // https://commons.wikimedia.org/wiki/File:CASTILLO_DE_SALVATIERRA_DE_TORMES.JPG
+    foto: [
+      'img/pueblo-salvatierra-de-tormes.jpg',
+      'Ruinas del castillo de Salvatierra de Tormes. Foto: Alfredo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:PB020901_Muralla_Salvatierra_de_Tormes.jpg
+      [
+        'galeria/salvatierra-de-tormes-2.jpg',
+        'Puerta del Río de la muralla, desde el castillo, con el embalse de Santa Teresa detrás. Foto: FLAVIVSAETIVS · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Alfonso IX de León le dio concejo y título de villa en 1203: estaba junto al Tormes, en la raya con Ávila, y se le levantó una fortaleza para defenderla.',
       'Se quedó casi vacía en los años cincuenta y sesenta con el embalse de Santa Teresa, que iba a inundarla; al final el agua no llegó a anegar el pueblo.',
@@ -1603,6 +1663,11 @@ export const PUEBLOS = {
     ]
   },
   'El Bodón': {
+    // https://commons.wikimedia.org/wiki/File:Moniloto_de_El_Bod%C3%B3n.jpg
+    foto: [
+      'img/pueblo-el-bodon.jpg',
+      'Monumento al combate de El Bodón, del 25 de septiembre de 1811. Foto: Alta Falisa · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'El 25 de septiembre de 1811, en la Guerra de la Independencia, se libró aquí el combate de El Bodón entre los franceses y los aliados de Wellington.',
       'En la lucha, la caballería francesa tomó dos cañones portugueses y el 5.º regimiento de infantería inglés los recuperó cargando contra ella. Al día siguiente Wellington no quiso pelear en Fuenteguinaldo y se retiró a Portugal.',
@@ -1626,6 +1691,23 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Puerto_de_Béjar']]
   },
   'Cespedosa de Tormes': {
+    // https://commons.wikimedia.org/wiki/File:Letrero_de_Cespedosa_de_Tormes.jpg
+    foto: [
+      'img/pueblo-cespedosa-de-tormes.jpg',
+      'Entrada a Cespedosa de Tormes, con la torre del castillo al fondo. Foto: @ondasderuido · CC BY-SA 2.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Castillocespedosa.jpg
+      [
+        'galeria/cespedosa-de-tormes-2.jpg',
+        'Torre del castillo de Cespedosa de Tormes. Foto: Richigomez · CC BY-SA 4.0 · Wikimedia Commons'
+      ],
+      // https://commons.wikimedia.org/wiki/File:Paisaje,_Cespedosa.jpg
+      [
+        'galeria/cespedosa-de-tormes-3.jpg',
+        'Encinas en Cespedosa de Tormes. Foto: @ondasderuido · CC BY-SA 2.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'La repobló hacia el año 1100 Raimundo de Borgoña, yerno de Alfonso VI. En 1393 Enrique III dio su señorío a Gil González Dávila.',
       'Fue de la provincia de Ávila hasta 1833, y en lo eclesiástico siguió dependiendo de Ávila hasta 1959.',
@@ -1646,6 +1728,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cespedosa_de_Tormes']]
   },
   'Santiago de la Puebla': {
+    // https://commons.wikimedia.org/wiki/File:Santiago_de_la_puebla_antigua.jpg
+    foto: [
+      'img/pueblo-santiago-de-la-puebla.jpg',
+      'Portada de la iglesia de Santiago de la Puebla, en una foto antigua del «Catálogo monumental» de Gómez-Moreno. Foto: Manuel Gómez-Moreno · Dominio público · Wikimedia Commons'
+    ],
     cur: [
       'En su término han aparecido hachas y puntas de flecha de piedra pulimentada que podrían ser de hacia el 3000 antes de Cristo.',
       'En 1279 Alfonso X lo donó a su hija Beatriz, y en 1282 el infante Sancho lo vendió al concejo de Alba de Tormes. En 1304 los de Alba lo saquearon.',
@@ -2275,6 +2362,11 @@ export const PUEBLOS = {
     ]
   },
   'La Zarza de Pumareda': {
+    // https://commons.wikimedia.org/wiki/File:Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Baile_de_la_rosca_-_Zarza_de_Pomareda_(Salamanca).jpg
+    foto: [
+      'img/pueblo-la-zarza-de-pumareda.jpg',
+      'Baile de la rosca en La Zarza de Pumareda, en una lámina antigua. Foto: Fundación Joaquín Díaz · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Antes se llamaba «Sarça de Conosapo». El «Pumareda» podría venir de un reparto de tierras del siglo XV con un licenciado de ese apellido.',
       'Entre los siglos XVI y XVIII fue anejo de Aldeadávila, y hasta el XIX dependió del conde de Ledesma.',
@@ -2374,6 +2466,18 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Gomecello']]
   },
   Espeja: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Lino_Espeja.jpg
+    foto: [
+      'img/pueblo-espeja.jpg',
+      'Iglesia de San Lino, en Espeja. Foto: Tuispi · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Espeja_-_Memorial_to_Maj-Gal_Henry_MacKinnon.jpg
+      [
+        'galeria/espeja-2.jpg',
+        'Recuerdo del general Mackinnon, junto a la iglesia de Espeja. Foto: Alta Falisa · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Aparece por primera vez en 1376, en un documento del archivo de Ciudad Rodrigo.',
       'En 1626 se vendió como villa de señorío, y en 1685 el hijo del comprador fue nombrado marqués de Espeja.',
@@ -2383,6 +2487,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Espeja']]
   },
   'Paradinas de San Juan': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pedro_(Paradinas_de_San_Juan,_Salamanca).jpg
+    foto: [
+      'img/pueblo-paradinas-de-san-juan.jpg',
+      'Iglesia de San Pedro, en Paradinas de San Juan. Foto: jm · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Se documenta en 1113, cuando la reina Urraca la donó a la Orden de San Juan, de la que toma el apellido.',
       'En 1183 se trataron aquí las paces entre Fernando II de León y Alfonso VIII de Castilla. En 1197 los castellanos tomaron la villa y su castillo.',
@@ -3069,6 +3178,11 @@ export const PUEBLOS = {
     ]
   },
   Palaciosrubios: {
+    // https://commons.wikimedia.org/wiki/File:Vista_de_la_iglesia_de_Palacios_Rubios_desde_la_era.JPG
+    foto: [
+      'img/pueblo-palaciosrubios.jpg',
+      'Palaciosrubios y su iglesia, desde la era. Foto: julioje79 · CC BY 3.0 · Wikimedia Commons'
+    ],
     cur: [
       '«Palacio» era antes un granero y «rubio», rojo: el nombre hablaría de un granero rojo, quizá de ladrillo, o de un almacén de rubión, una clase de trigo.',
       'Aquí nació Juan López de Vivero (1450-1524), consejero de los Reyes Católicos, conocido como Juan López de Palacios Rubios.',
@@ -3144,6 +3258,18 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabrillas_(Salamanca)']]
   },
   Cantagallo: {
+    // https://commons.wikimedia.org/wiki/File:Vista_de_Cantagallo_(Salamanca).jpg
+    foto: [
+      'img/pueblo-cantagallo.jpg',
+      'Una calle de Cantagallo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Ermita_del_Cristo_de_las_Batallas_de_Cantagallo_(Salamanca).jpg
+      [
+        'galeria/cantagallo-2.jpg',
+        'Ermita del Cristo de las Batallas, en Cantagallo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'La tradición dice que su Cristo de las Batallas estuvo en la batalla de las Navas de Tolosa, en 1212.',
       'Por su término pasa el límite con Extremadura, en el pico Peña Negra, de 1.634 metros.',
@@ -3248,6 +3374,11 @@ export const PUEBLOS = {
     ]
   },
   Buenavista: {
+    // https://commons.wikimedia.org/wiki/File:Plaza_de_Buenavista.jpg
+    foto: [
+      'img/pueblo-buenavista.jpg',
+      'Plaza en la calle de Santa Isabel de Buenavista. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Hasta 1910 se llamaba Pocilgas. En la Edad Media era Bozigas, y en el siglo XV, Poçilgas.',
       'Hoy el núcleo más poblado del término no es Buenavista, sino Cuatro Calzadas, que creció en el siglo XXI con sus urbanizaciones.',
@@ -4584,6 +4715,18 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Tejeda_y_Segoyuela']]
   },
   'La Encina': {
+    // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_La_Encina.jpg
+    foto: [
+      'img/pueblo-la-encina.jpg',
+      'Vista de La Encina. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_y_fuente_en_La_Encina.jpg
+      [
+        'galeria/la-encina-2.jpg',
+        'Plaza y fuente de La Encina. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En el siglo XII pertenecía al cabildo de la catedral de Ciudad Rodrigo; en el XVII se hizo villa.',
       'Apareció una inscripción romana con el nombre «TONCATIVS».',
@@ -4897,6 +5040,15 @@ export const PUEBLOS = {
     ]
   },
   Cristóbal: {
+    // https://commons.wikimedia.org/wiki/File:Crist%C3%B3bal_de_la_Sierra_-_vista_da_igrexa.jpg
+    foto: [
+      'img/pueblo-cristobal.jpg',
+      'Iglesia de Cristóbal. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Crist%C3%B3bal_de_la_Sierra_-_fonte.jpg
+      ['galeria/cristobal-2.jpg', 'Fuente de Cristóbal. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons']
+    ],
     cur: [
       'Se repobló hacia 1227 con Alfonso IX de León, dentro del concejo de Montemayor del Río, y toma el nombre de quien dirigió aquella repoblación.',
       'En junio de 1922 pasó por el pueblo Alfonso XIII, que iba de Las Hurdes a Béjar.',
@@ -5167,6 +5319,11 @@ export const PUEBLOS = {
     ]
   },
   Buenamadre: {
+    // https://commons.wikimedia.org/wiki/File:Tumbafrailes.png
+    foto: [
+      'img/pueblo-buenamadre.jpg',
+      'El río Tumbafrailes a su paso por Buenamadre. Foto: Javitomad · Dominio público · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre viene de «Bonam Matrem», como figura en la donación de Fernando II de León de enero de 1167, la primera vez que se nombra.',
       'Con aquella donación el rey se lo dio en señorío al alcaide de Salamanca, Miguel Sexmiro.',
@@ -5496,6 +5653,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Nava_de_B%C3%A9jar']]
   },
   Pelayos: {
+    // https://commons.wikimedia.org/wiki/File:Dehesa_Los_Valhondos_Jamon_BEHER_Bernardo_Hernandez_Salamanca_Pelayos.jpg
+    foto: [
+      'img/pueblo-pelayos.jpg',
+      'Dehesa de encinas en Pelayos. Foto: Pravdaverita · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'En el siglo XIII ya se llamaba así. Madoz le contaba en 1849 226 almas y una iglesia de San Pedro.',
       'La N-630 y la autovía de la Ruta de la Plata cruzan su término por la presa del embalse de Santa Teresa.',
@@ -5561,6 +5723,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Cabezabellosa_de_la_Calzada']]
   },
   Barbalos: {
+    // https://commons.wikimedia.org/wiki/File:El_r%C3%ADo_Huebra_en_Moraleja_de_Huebra.jpg
+    foto: [
+      'img/pueblo-barbalos.jpg',
+      'El río Huebra y su puente en Moraleja de Huebra, pedanía de Barbalos. Foto: Javi hdh · CC BY-SA 3.0 · Wikimedia Commons'
+    ],
     cur: [
       'Dos de sus núcleos ya existían en la Edad Media, con los nombres de Endura y El Corral: hoy son Hondura de Huebra y Corral de Garcíñigo.',
       'Su municipio reúne además Alcazarén y Moraleja de Huebra, y el despoblado de Garcíñigo.',
@@ -5681,6 +5848,11 @@ export const PUEBLOS = {
     ]
   },
   Cantaracillo: {
+    // https://commons.wikimedia.org/wiki/File:Cantaracillo_05_by-dpc.jpg
+    foto: [
+      'img/pueblo-cantaracillo.jpg',
+      'Una calle de Cantaracillo. Foto: David Perez · CC BY 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Aparece como Cantarziello desde 1250. Vendría de «Campo de Arziello», y «arziello» es un diminutivo antiguo de arco: quizá un resto de piedra que llamó la atención de los repobladores.',
       'Estaba en la frontera entre Castilla y León, y como Cantalapiedra tuvo una torre fortificada. Fue de la Comunidad de Villa y Tierra de Ávila hasta 1833.',
@@ -6126,6 +6298,11 @@ export const PUEBLOS = {
     ]
   },
   Pizarral: {
+    // https://commons.wikimedia.org/wiki/File:Pizarral_18.jpg
+    foto: [
+      'img/pueblo-pizarral.jpg',
+      'Una calle de Pizarral. Foto: 19Tarrestnom65 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre lo dice todo: el terreno es de pizarra, y de pizarra son sus fuentes y los puentecillos sobre el arroyo y el regato que cruzan el pueblo.',
       'Aparece escrito como «Piçarral» en 1629. Su caserío de Torozos quizá recuerde a los repobladores venidos de los Montes de Torozos, entre Palencia y Valladolid.',
@@ -6324,6 +6501,18 @@ export const PUEBLOS = {
     ]
   },
   Valsalabroso: {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Valsalabroso.jpg
+    foto: [
+      'img/pueblo-valsalabroso.jpg',
+      'Iglesia de Valsalabroso. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Casa_consistorial_de_Valsalabroso.jpg
+      [
+        'galeria/valsalabroso-2.jpg',
+        'Ayuntamiento de Valsalabroso. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Fernando II lo nombra «Vallem Salebrosum» en un documento de diciembre de 1169.',
       'Los restos de un castro vetón muestran que ya había gente aquí en la Edad del Hierro.',
@@ -7463,6 +7652,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Valdemierque']]
   },
   'Ventosa del Río Almar': {
+    // https://commons.wikimedia.org/wiki/File:Iglesia_de_Ventosa_del_R%C3%ADo_Almar.jpg
+    foto: [
+      'img/pueblo-ventosa-del-rio-almar.jpg',
+      'Iglesia de Ventosa del Río Almar. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Se llama así por el viento que le da, y Almar vendría de «alamar», alameda.',
       'Su escudo, de 2014, lleva un monte con cuevas, un olmo y la torre de la iglesia.',

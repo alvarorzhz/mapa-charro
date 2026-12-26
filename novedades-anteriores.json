@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.47.1",
+    "fecha": "2026-12-24",
+    "titulo": "Fichas que no se abrían",
+    "usuario": [
+      "Arreglado: 29 pueblos de la última tanda, como El Maíllo, Villaflores, La Calzada de Béjar o Zarapicos, no abrían su ficha al pulsarlos."
+    ],
+    "tecnico": [
+      "js/pueblos.js: `mon.datos` es opcional; sin él, abrirPueblo fallaba.",
+      "Prueba nueva en herramientas/pruebas/provincia.js: abre las 349 fichas."
+    ]
+  },
+  {
     "version": "2.47.0",
     "fecha": "2026-12-22",
     "titulo": "55 pueblos nuevos y 138 fotos",

@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.54.0",
+    "fecha": "2026-12-26",
+    "titulo": "Más fotos de los pueblos",
+    "usuario": [
+      "La ficha de un pueblo puede llevar varias fotos: se pasan con las flechas o deslizando el dedo.",
+      "Veinte pueblos que no tenían ninguna ya la tienen, entre ellos Salvatierra de Tormes, Cespedosa de Tormes, Espeja, El Bodón y Santiago de la Puebla.",
+      "Ciudad Rodrigo, Ledesma, Alba de Tormes, La Alberca, Béjar, Candelario o Miranda del Castañar enseñan ahora más de una."
+    ],
+    "tecnico": [
+      "js/ficha.js: pintarFotosDe (flechas, cuenta, deslizar; quita la que no llega). js/pueblos.js: fotosDePueblo junta foto, fotos, las de las paradas de ruta y las de las tradiciones solo suyas.",
+      "Las fotos de más van en galeria/: no entran en la lista de sw.js (se guardan al verlas).",
+      "comprobar-datos: pie, archivo sin repetir y nada suelto en galeria/. Prueba de página nueva."
+    ]
+  },
+  {
     "version": "2.53.0",
     "fecha": "2026-12-25",
     "titulo": "Fichas bordadas",
@@ -133,18 +148,6 @@
     "tecnico": [
       "js/datos/pueblos.js: 181 fichas ampliadas (1162 → 1384 curiosidades, 211 → 263 con monumento). Fuentes: Wikipedia y el conjunto «relacion-monumentos» de los datos abiertos de la Junta.",
       "js/datos/fiestas-locales.js, generado con herramientas/fiestas-locales.js (calendario de la Junta, 353 municipios); textoFiestasLocales en js/pueblos.js, con su comprobación y su prueba de lógica."
-    ]
-  },
-  {
-    "version": "2.47.1",
-    "fecha": "2026-12-24",
-    "titulo": "Fichas que no se abrían",
-    "usuario": [
-      "Arreglado: 29 pueblos de la última tanda, como El Maíllo, Villaflores, La Calzada de Béjar o Zarapicos, no abrían su ficha al pulsarlos."
-    ],
-    "tecnico": [
-      "js/pueblos.js: `mon.datos` es opcional; sin él, abrirPueblo fallaba.",
-      "Prueba nueva en herramientas/pruebas/provincia.js: abre las 349 fichas."
     ]
   }
 ]
