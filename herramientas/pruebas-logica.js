@@ -937,6 +937,30 @@ prueba('Rana: en una de cada cinco fotos, y cada día en otras', app => {
   cierto(manana.filter(f => hoy.includes(f)).length < 90, 'al día siguiente, otras');
 });
 
+prueba('Artifact: el código junto da los mismos datos y no pide las fotos que no van', app => {
+  const { sellar } = require('./version'),
+    { juntar } = require('./juntar'),
+    raiz = path.join(__dirname, '..'),
+    sellado = sellar().archivos,
+    leer = f => sellado[f] ?? fs.readFileSync(path.join(raiz, f), 'utf8'),
+    datosCon = sinFotos => {
+      const ctx = vm.createContext({});
+      vm.runInContext(juntar(leer, sinFotos).archivos['js/datos-globales.js'], ctx);
+      return ctx;
+    };
+  const todo = datosCon([]);
+  igual(JSON.stringify(todo.PUEBLOS) == app('JSON.stringify(PUEBLOS)'), true, 'los mismos pueblos');
+  const foto = Object.values(todo.PUEBLOS).find(f => f.foto).foto[0];
+  cierto(!JSON.stringify(datosCon([foto]).PUEBLOS).includes(foto), 'sin la foto que no cabe');
+  const { archivos, quitados } = juntar(leer);
+  igual(
+    [...archivos['index.html'].matchAll(/<script [^>]*src="([^"?]+)/g)].map(m => m[1]),
+    ['js/antes.js', 'js/datos-globales.js', 'js/app.js'],
+    'tres archivos de código'
+  );
+  for (const f of quitados) cierto(fs.existsSync(path.join(raiz, f)), f + ' existe');
+});
+
 // --- Ejecución ----------------------------------------------------------------
 const app = cargarApp();
 let fallos = 0;
