@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.54.2",
+    "fecha": "2026-12-27",
+    "titulo": "Más curiosidades",
+    "usuario": [
+      "El Centro cuenta seis curiosidades nuevas: los jardines que tuvo la Plaza Mayor, sus 477 balcones, la última corrida, el nombre de sus campanas, el medallón de Alfonso IX y lo que hay bajo el Teatro Liceo. Y una leyenda: la maldición del Liceo.",
+      "San Juan explica por qué la iglesia de San Marcos es redonda, y qué apareció debajo de su suelo.",
+      "Carrascal de Barregas, Tejares y Buenos Aires también estrenan datos."
+    ],
+    "tecnico": [
+      "js/datos/contenido.js: centro +6 y una leyenda, sanjuan +3, carrascal +3, tejares +1; buenosaires, fecha de las llaves.",
+      "Frase de Carrascal puesta al día con el Padrón de 2025 (1.456 habitantes) y su tarjeta regenerada."
+    ]
+  },
+  {
     "version": "2.54.1",
     "fecha": "2026-12-27",
     "titulo": "Otra tanda de fotos",
@@ -133,19 +147,6 @@
       "js/mapa-vivo.js: un canvas transparente sobre cada mapa (30 fotogramas por segundo; para si no se ve o tras un minuto sin tocar nada). js/datos/nieve.js, cumbres del MDT25 con herramientas/nieve.js; el lector de PNG pasa a herramientas/png.js.",
       "js/ficha-entrada.js (volarFoto, entrarUnaAUna) y js/tiempo-edificios.js (capa #edif con los monumentos de RELACIONES_ETAPA y animarCambioDeEtapa).",
       "Con «menos movimiento» no se anima nada de esto."
-    ]
-  },
-  {
-    "version": "2.49.0",
-    "fecha": "2026-12-24",
-    "titulo": "Los pueblos pequeños, con más que contar",
-    "usuario": [
-      "155 curiosidades nuevas en 104 pueblos que tenían la ficha corta: el as de oros que elige mayordomo en Navales, «La Horca» de los quintos de Valdecarros, la pelota de golf del escudo de Zarapicos, el «caballo cagón» de Puebla de Yeltes y muchas más.",
-      "13 pueblos estrenan monumento en su ficha, como el verraco de Larrodrigo, el castillo de Buenamadre o la iglesia vieja de Aldehuela de la Bóveda.",
-      "Las curiosidades nuevas salen de noticias recientes, y cada ficha enlaza las suyas en las fuentes."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 104 fichas ampliadas (1384 → 1539 curiosidades, 263 → 276 con monumento). Fuentes: La Gaceta de Salamanca y Salamanca24horas, con la fecha de la noticia, y la Junta. Quedan 25 fichas con tres curiosidades o menos, sin fuentes que añadan nada."
     ]
   }
 ]

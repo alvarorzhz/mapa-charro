@@ -6,7 +6,19 @@ export const CURIOSIDADES = {
   centro: [
     'La Plaza Mayor es barroca, obra de los Churriguera: se levantó entre 1729 y 1756. No es un cuadrado perfecto, porque sus cuatro lados miden distinto.',
     'Cada 25 de julio se coloca en lo alto la Mariseca, un toro de lata que anuncia las corridas de las ferias.',
-    'La Torre del Clavero, del siglo XV, mide unos 28 metros. El clavero era quien guardaba las llaves y los archivos de la Orden de Alcántara.'
+    'La Torre del Clavero, del siglo XV, mide unos 28 metros. El clavero era quien guardaba las llaves y los archivos de la Orden de Alcántara.',
+    // Fuente: https://www.lagacetadesalamanca.es/salamanca/seis-curiosidades-de-la-plaza-mayor-que-no-conocias-MF10731278
+    'La Plaza Mayor tuvo árboles y jardines: las primeras acacias se plantaron en 1870, y en la primavera de 1954 se quitó todo para poner las losas de granito de hoy. Los coches no salieron de ella hasta 1972.',
+    // Fuente: https://www.salamancahoy.es/salamanca/ciudad/plaza-mayor-salamanca-cuadrada-nueve-curiosidades-sabias-20230416170502-nt.html
+    'A la Plaza Mayor se asoman 477 balcones. En el lado de Petrineros forman una línea seguida, porque los dueños quisieron ampliarlos para alquilarlos en los espectáculos; enfrente van de uno en uno.',
+    // Fuente: https://www.lagacetadesalamanca.es/salamanca/seis-curiosidades-de-la-plaza-mayor-que-no-conocias-MF10731278
+    'La Plaza Mayor fue también plaza de toros, incluso antes de estar terminada. La última corrida fue de noche, el 13 de junio de 1992.',
+    // Fuente: https://www.salamancahoy.es/salamanca/ciudad/plaza-mayor-salamanca-cuadrada-nueve-curiosidades-sabias-20230416170502-nt.html
+    'Las cuatro campanas del Ayuntamiento tienen nombre: Romana, Satinay, Bentula y Esquilonada. Llegaron con la espadaña, unos cien años después de acabarse la plaza.',
+    // Fuente: https://www.eldiario.es/castilla-y-leon/provincias/salamanca/plaza-mayor-salamanca-luce-nuevo-medallon-homenaje-alfonso-ix-leon_1_10430690.html
+    'Alfonso IX, el rey que fundó la Universidad, no tuvo su medallón en la Plaza Mayor hasta el 4 de agosto de 2023. Óscar Alvariño lo talló allí mismo, subido a un andamio durante tres meses.',
+    // Fuente: https://salamanca.es/que-ver/monumentos/teatro-liceo
+    'Al rehabilitar el Teatro Liceo, que es de 1862, aparecieron restos del claustro del convento de San Antonio el Real. Siguen allí, bajo el escenario.'
   ],
   univ: [
     'La Universidad la fundó Alfonso IX de León en 1218. Su fachada esconde una rana sobre una calavera: dicen que da suerte a quien la encuentra.',
@@ -42,7 +54,13 @@ export const CURIOSIDADES = {
     'La iglesia de San Juan de Barbalos es de 1150 y la levantaron los caballeros de la Orden del Hospital de San Juan de Jerusalén. «Barbalos» era el pueblo donde la orden tenía sus tierras.',
     'Dentro está el Cristo de la Zarza, del siglo XII: una talla en nogal de unos dos metros.',
     // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_de_Barbalos
-    'Aunque en el siglo XVIII la reformaron a lo barroco, conserva su ábside románico con tres ventanas y una cornisa con caras, animales y hasta una escena de músicos. Es Bien de Interés Cultural desde 1983.'
+    'Aunque en el siglo XVIII la reformaron a lo barroco, conserva su ábside románico con tres ventanas y una cornisa con caras, animales y hasta una escena de músicos. Es Bien de Interés Cultural desde 1983.',
+    // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Marcos_(Salamanca)
+    'Por fuera, San Marcos es un círculo de piedra; por dentro esconde tres naves y tres ábsides. Se pensó que la habían redondeado después para defenderse, pero en 1967 se vio que las marcas de los canteros se repiten por toda la obra: nació redonda.',
+    // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Marcos_(Salamanca)
+    'En las obras de 1967 en San Marcos salió de debajo del suelo un Cristo de madera del siglo XIV, roto y sin nariz, pies ni pierna izquierda. Lo restauró Alfonso Albarrán.',
+    // Fuente: https://es.wikipedia.org/wiki/Iglesia_de_San_Marcos_(Salamanca)
+    'San Marcos dejó de ser parroquia en 1887 y tardó 81 años en volver a serlo: fue en 1968.'
   ],
   tenerias: [
     'Su nombre viene de las tenerías, los talleres donde se curtían las pieles junto al río. Antes se le llamó barrio de Santiago.',
@@ -377,7 +395,9 @@ export const CURIOSIDADES = {
     'El palacio de verano de los marqueses de Castellanos, del siglo XVIII, es hoy un centro de educación vial.',
     'En la octava de Pentecostés se celebra la romería de la Virgen de la Salud, con alfarería, garrapiñadas y chanfaina.',
     // Fuente: https://es.wikipedia.org/wiki/Tejares
-    'Sus aguas sulfurosas, minero-medicinales, tuvieron fama. Su aceña molió grano, después dio electricidad y hoy es vivienda.'
+    'Sus aguas sulfurosas, minero-medicinales, tuvieron fama. Su aceña molió grano, después dio electricidad y hoy es vivienda.',
+    // Fuente: https://www.salamancahoy.es/salamanca/ciudad/mural-echar-raices-vecinos-trastormes-unidos-pared-20260422184231-nt.html
+    'En abril de 2026, escolares y vecinos de los barrios de este lado del río pintaron juntos un mural en el parque de la Salud. Su lema: «Barrios con raíces».'
   ],
   alambres: [
     'Su nombre viene de las alambradas de los corrales de ganado que había junto al Teso de la Feria y el Cordel de Merinas.',
@@ -527,7 +547,13 @@ export const CURIOSIDADES = {
     // Fuentes: https://salamancamedica.es/el-hospital-de-los-montalvos/ y https://www.lagacetadesalamanca.es/salamanca/el-gobierno-eliminara-los-carteles-en-la-n-620-que-anuncian-el-hospital-martinez-anido-CN8384127
     'El sanatorio lo proyectó Rafael Bergamín, que se exilió en Venezuela tras la guerra. Lo terminó Genaro de No, y al final tuvo 601 camas. Abrió en 1948 con el nombre del militar Martínez Anido, y se llama Los Montalvos desde 2001.',
     // Fuente: https://carrascaldebarregas.com/historia-del-municipio/
-    'El sanatorio tuvo cementerio propio: entre 1950 y 1985 se enterró allí a 1.071 personas. Su fachada luce la cruz de Lorena, símbolo de la lucha contra la tuberculosis.'
+    'El sanatorio tuvo cementerio propio: entre 1950 y 1985 se enterró allí a 1.071 personas. Su fachada luce la cruz de Lorena, símbolo de la lucha contra la tuberculosis.',
+    // Fuente: https://es.wikipedia.org/wiki/Carrascal_de_Barregas
+    'A mediados del siglo XIX, el pueblo tenía 77 habitantes y unas veinte casas.',
+    // Fuente: https://es.wikipedia.org/wiki/Carrascal_de_Barregas
+    'Peñasolana empezó a dibujarse en 1978, con parcelas para chalés. No se vendió tanto como se esperaba y se siguió con adosados, que todos conocen como los «colorines».',
+    // Fuente: https://salamancadiario.com/20220610/guillermo-rivas-estas-son-las-mejores-fiestas-que-ha-habido-nunca-en-carrascal-de-barregas/
+    'En las fiestas de junio, después de la misa se sirve el «vino carrascaleño», con charanga.'
   ],
   pelabravo: [
     'Según la tradición lo fundó Pelay o Pelayo Bravo, por orden de los reyes de León.',
@@ -610,7 +636,8 @@ export const CURIOSIDADES = {
     'El 27 de mayo de 1976 una tormenta convirtió la calle Mayor en un río. Meses después, unos 300 vecinos se encerraron 26 horas en su capilla para pedir soluciones.'
   ],
   buenosaires: [
-    'Nació en 1983 en la periferia, entre la vía del tren, la autovía y el río.',
+    // Fuente: https://www.salamancahoy.es/salamanca/ciudad/decenas-personas-vuelcan-buenos-aires-celebre-aniversario-20230625204502-nt.html
+    'Nació en 1983 en la periferia, entre la vía del tren, la autovía y el río. Los primeros vecinos recibieron las llaves de sus pisos el 6 de junio.',
     // Fuente: http://habitat.aq.upm.es/evbpes/abpes_9.html
     'Se construyó para realojar a unas 350 familias humildes que vivían en casas deterioradas del casco antiguo, cuando se rehabilitó el centro histórico.',
     // Fuente: https://www.elespanol.com/castilla-y-leon/region/salamanca/20260520/asdecoba-herencia-aristocrata-obrero-pulmon-social-lucha-narcotrafico-salamanca/1003744247823_0.html
@@ -739,7 +766,9 @@ export const LEYENDAS = {
     'Se cuenta que, para acabar con las luchas de los bandos, los Reyes Católicos mandaron desmochar las torres de los nobles. La del Clavero se libró; la de la Casa de las Conchas quedó mucho más baja.',
     'San Martín partió su capa para compartirla con un mendigo y esa noche soñó con Cristo vestido con esa mitad. La media capa se guardó como reliquia y de ella vendría la palabra «capilla». La escena está sobre la puerta del Obispo de la Plaza Mayor, junto a su iglesia del Corrillo.',
     'El milagro del Pozo Amarillo: en esta calle, san Juan de Sahagún salvó a un niño que se había caído a un pozo. Una lápida lo recuerda.',
-    'Cuenta la tradición que en 1706, en la Guerra de Sucesión, los salmantinos se encomendaron a la Virgen de la Vega y rechazaron a las tropas portuguesas; como premio, Felipe V habría concedido a la ciudad su Plaza Mayor.'
+    'Cuenta la tradición que en 1706, en la Guerra de Sucesión, los salmantinos se encomendaron a la Virgen de la Vega y rechazaron a las tropas portuguesas; como premio, Felipe V habría concedido a la ciudad su Plaza Mayor.',
+    // Fuente: https://salamanca.es/que-ver/monumentos/teatro-liceo
+    'La maldición del Liceo: se dice que, el día que se llene el teatro entero, ocurrirá una desgracia. Por eso, cuentan, siempre quedan algunas butacas sin vender.'
   ],
   univ: [
     // Fuente: https://es.wikipedia.org/wiki/Casa_de_las_Conchas

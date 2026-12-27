@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.49.0",
+    "fecha": "2026-12-24",
+    "titulo": "Los pueblos pequeños, con más que contar",
+    "usuario": [
+      "155 curiosidades nuevas en 104 pueblos que tenían la ficha corta: el as de oros que elige mayordomo en Navales, «La Horca» de los quintos de Valdecarros, la pelota de golf del escudo de Zarapicos, el «caballo cagón» de Puebla de Yeltes y muchas más.",
+      "13 pueblos estrenan monumento en su ficha, como el verraco de Larrodrigo, el castillo de Buenamadre o la iglesia vieja de Aldehuela de la Bóveda.",
+      "Las curiosidades nuevas salen de noticias recientes, y cada ficha enlaza las suyas en las fuentes."
+    ],
+    "tecnico": [
+      "js/datos/pueblos.js: 104 fichas ampliadas (1384 → 1539 curiosidades, 263 → 276 con monumento). Fuentes: La Gaceta de Salamanca y Salamanca24horas, con la fecha de la noticia, y la Junta. Quedan 25 fichas con tres curiosidades o menos, sin fuentes que añadan nada."
+    ]
+  },
+  {
     "version": "2.48.0",
     "fecha": "2026-12-24",
     "titulo": "Las fichas de los pueblos, más a fondo",

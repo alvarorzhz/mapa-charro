@@ -94,7 +94,7 @@ export const ZONAS = [
   ['santamarta', 'Santa Marta de Tormes', 'Santa Marta', 5, 40.94921, -5.63062, 'Segundo municipio de la provincia, con unos 15.000 vecinos, pegado a la capital.'],
   ['carbajosa', 'Carbajosa de la Sagrada', 'Carbajosa', 5, 40.93293, -5.65083, 'Pasó de unos 1.700 vecinos en el año 2000 a casi 7.800: el que más ha crecido.'],
   ['doninos', 'Doñinos de Salamanca', 'Doñinos', 5, 40.95923, -5.74614, 'Más de 2.200 vecinos, a unos 7 km de la capital, hacia el oeste.'],
-  ['carrascal', 'Carrascal de Barregas', 'Carrascal|de Barregas', 5, 40.97855, -5.76156, 'Unos 1.100 vecinos y un término de 77 km², al oeste de la capital.'],
+  ['carrascal', 'Carrascal de Barregas', 'Carrascal|de Barregas', 5, 40.97855, -5.76156, 'Unos 1.450 vecinos y un término de 77 km², al oeste de la capital.'],
   ['pelabravo', 'Pelabravo', 'Pelabravo', 5, 40.93668, -5.5791, 'Pueblo al sureste de la capital, con unos 1.400 vecinos.'],
   ['moriscos', 'Moriscos', 'Moriscos', 5, 41.0081, -5.5831, 'Pueblo de La Armuña a unos 9 km de la capital; su origen se remonta al siglo XIV.'],
   ['castmoriscos', 'Castellanos de Moriscos', 'Castellanos|de Moriscos', 5, 41.0185, -5.5902, 'En La Armuña, a unos 8 km de la capital y con unos 3.100 vecinos.'],
