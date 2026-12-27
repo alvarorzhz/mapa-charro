@@ -105,7 +105,8 @@ const servirMapLibreFalso = p =>
 const mapLibreFalso = async p => {
   p.pedidasMapLibre = 0;
   // La app solo ejecuta el MapLibre de verdad (SRI): aquí se le da la huella del falso
-  await p.route(/\/js\/mapa-real\.js/, async r => {
+  // (app.js es el código junto del Artifact, juntar.js)
+  await p.route(/\/js\/(mapa-real|app)\.js/, async r => {
     const res = await r.fetch();
     r.fulfill({
       response: res,

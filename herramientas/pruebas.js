@@ -28,13 +28,21 @@ const TIPOS = {
 // Servidor estático mínimo en localhost (el modo sin conexión necesita localhost o https). Sirve la web como
 // se publica: index.html, sw.js y los que llevan huellas, sellados en memoria (herramientas/version.js)
 const SELLADOS = require('./version').sellar(RAIZ).archivos;
+// PRUEBAS_JUNTO=1 pasa las pruebas con el código junto, como va en el Artifact de Claude (juntar.js)
+const QUITADOS = new Set();
+if (process.env.PRUEBAS_JUNTO) {
+  const junto = require('./juntar').juntar(f => SELLADOS[f] ?? fs.readFileSync(path.join(RAIZ, f), 'utf8'));
+  Object.assign(SELLADOS, junto.archivos);
+  junto.quitados.forEach(f => QUITADOS.add(f));
+}
 function servir() {
   const srv = http.createServer((req, res) => {
     let f = decodeURIComponent(req.url.split('?')[0]);
     if (f.endsWith('/')) f += 'index.html';
     const ruta = path.join(RAIZ, f),
-      sellado = SELLADOS[path.relative(RAIZ, ruta).split(path.sep).join('/')];
-    if (!ruta.startsWith(RAIZ) || !fs.existsSync(ruta)) {
+      relativa = path.relative(RAIZ, ruta).split(path.sep).join('/'),
+      sellado = SELLADOS[relativa];
+    if (!ruta.startsWith(RAIZ) || QUITADOS.has(relativa) || (sellado == null && !fs.existsSync(ruta))) {
       res.writeHead(404);
       return res.end();
     }
@@ -149,6 +157,8 @@ async function pasarPrueba(navegador, url, [ancho, alto], { fn, opciones }) {
   // PRUEBAS_SOLO=texto pasa solo las pruebas cuyo nombre lo contiene (para ir más rápido mientras se trabaja)
   const elegidas = pruebas.filter(
     x =>
+      // El modo sin conexión (sw.js) no va en el Artifact: con el código junto no hay nada que probar
+      !(process.env.PRUEBAS_JUNTO && x.opciones.conServiceWorker) &&
       (!process.env.PRUEBAS_SOLO || x.nombre.includes(process.env.PRUEBAS_SOLO)) &&
       (!soloZonas || soloZonas.includes(x.zona))
   );

@@ -121,7 +121,7 @@ const SIN_SELLAR = {
     s.includes("const VERSION = '';") && /\/\/ <archivos>\nconst ARCHIVOS = \[\];\n\/\/ <\/archivos>/.test(s)
 };
 
-module.exports = { sellar, SIN_SELLAR };
+module.exports = { sellar, SIN_SELLAR, huellaDe };
 
 if (require.main === module) {
   const destino = process.argv[2];

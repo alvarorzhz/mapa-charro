@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.50.0",
+    "fecha": "2026-12-24",
+    "titulo": "El mapa cobra vida",
+    "usuario": [
+      "Mapa vivo: el Tormes corre, de vez en cuando cruzan cigüeñas y, en invierno, nieva en las sierras del mapa de la provincia. Si prefieres el mapa quieto, se apaga en el botón de capas.",
+      "Al abrir una ficha, la foto sale de su sitio en el mapa y crece hasta su hueco, y las curiosidades van entrando una a una.",
+      "«Salamanca en el tiempo»: al cambiar de época, los monumentos se levantan, lo que la ciudad perdió se derrumba y la muralla se dibuja alrededor."
+    ],
+    "tecnico": [
+      "js/mapa-vivo.js: un canvas transparente sobre cada mapa (30 fotogramas por segundo; para si no se ve o tras un minuto sin tocar nada). js/datos/nieve.js, cumbres del MDT25 con herramientas/nieve.js; el lector de PNG pasa a herramientas/png.js.",
+      "js/ficha-entrada.js (volarFoto, entrarUnaAUna) y js/tiempo-edificios.js (capa #edif con los monumentos de RELACIONES_ETAPA y animarCambioDeEtapa).",
+      "Con «menos movimiento» no se anima nada de esto."
+    ]
+  },
+  {
     "version": "2.49.0",
     "fecha": "2026-12-24",
     "titulo": "Los pueblos pequeños, con más que contar",
