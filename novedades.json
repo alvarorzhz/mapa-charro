@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.54.1",
+    "fecha": "2026-12-27",
+    "titulo": "Otra tanda de fotos",
+    "usuario": [
+      "Treinta y seis pueblos enseñan una foto más: el castillo de San Felices de los Gallegos, el embalse de Saucelle en piragua, Monleón desde el aire, los miradores de Hinojosa de Duero…",
+      "Barceo y Calzada de Valdunciel ya tienen la suya."
+    ],
+    "tecnico": [
+      "38 fotos de Wikimedia Commons: 36 en galeria/ y dos en img/. Quedan sin foto Tenebrón, Aldeaseca de Alba y Alba de Yeltes."
+    ]
+  },
+  {
     "version": "2.54.0",
     "fecha": "2026-12-26",
     "titulo": "Más fotos de los pueblos",
@@ -134,20 +146,6 @@
     ],
     "tecnico": [
       "js/datos/pueblos.js: 104 fichas ampliadas (1384 → 1539 curiosidades, 263 → 276 con monumento). Fuentes: La Gaceta de Salamanca y Salamanca24horas, con la fecha de la noticia, y la Junta. Quedan 25 fichas con tres curiosidades o menos, sin fuentes que añadan nada."
-    ]
-  },
-  {
-    "version": "2.48.0",
-    "fecha": "2026-12-24",
-    "titulo": "Las fichas de los pueblos, más a fondo",
-    "usuario": [
-      "222 curiosidades nuevas en 153 pueblos: el cocodrilo colgado en la iglesia de Santiago de la Puebla, «La Buena Moza» de Cantaracillo, los pastores de Abusejo que confundieron machos con cabras y muchas más.",
-      "52 pueblos estrenan monumento o lugar principal en su ficha, como los grabados de La Rueda en Navarredonda, el dolmen de Galisancho o el jardín del Coto en Peñacaballera.",
-      "Casi todas las fichas dicen ahora qué días son las fiestas locales del pueblo."
-    ],
-    "tecnico": [
-      "js/datos/pueblos.js: 181 fichas ampliadas (1162 → 1384 curiosidades, 211 → 263 con monumento). Fuentes: Wikipedia y el conjunto «relacion-monumentos» de los datos abiertos de la Junta.",
-      "js/datos/fiestas-locales.js, generado con herramientas/fiestas-locales.js (calendario de la Junta, 353 municipios); textoFiestasLocales en js/pueblos.js, con su comprobación y su prueba de lógica."
     ]
   }
 ]

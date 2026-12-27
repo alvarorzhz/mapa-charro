@@ -273,6 +273,13 @@ export const PUEBLOS = {
     ]
   },
   Mogarraz: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Fuente_de_la_Pila.jpg
+      [
+        'galeria/mogarraz-2.jpg',
+        'Fuente de la Pila, en Mogarraz. Foto: Remisina · CC BY-SA 3.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Una exposición en las fachadas ha «resucitado» los rostros de 388 vecinos que no emigraron en los años sesenta.',
       'Su conjunto histórico es Bien de Interés Cultural desde 1998.',
@@ -611,6 +618,13 @@ export const PUEBLOS = {
     ]
   },
   'Hinojosa de Duero': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_desde_el_Mirador_de_la_Pe%C3%B1a_La_Vela_01.jpg
+      [
+        'galeria/hinojosa-de-duero-2.jpg',
+        'Vista desde el mirador de la Peña La Vela, en Hinojosa de Duero. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Forma parte del Parque Natural de Arribes del Duero, declarado en 2002.',
       'Hay restos vetones en los castros de Moncalvo y de la Escala.',
@@ -631,6 +645,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Hinojosa_de_Duero']]
   },
   'San Felices de los Gallegos': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Castillo_de_San_Felices_de_Gallegos_torre.jpg
+      [
+        'galeria/san-felices-de-los-gallegos-2.jpg',
+        'Castillo de San Felices de los Gallegos. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su castillo lo mandó levantar en 1296 el rey Dionisio I de Portugal.',
       'Con el Tratado de Alcañices (1297) pasó a Portugal, y en 1326 volvió a León.',
@@ -673,6 +694,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Sotoserrano']]
   },
   Saucelle: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_del_embalse_de_Saucelle_desde_Vilvestre,_Castilla_y_L%C3%A9on_(Espa%C3%B1a).jpg
+      [
+        'galeria/saucelle-2.jpg',
+        'En piragua por el embalse de Saucelle, desde Vilvestre. Foto: MaGrc · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su presa sobre el Duero se hizo entre 1950 y 1956.',
       'El poblado que se levantó para los trabajadores quedó abandonado y hoy es un complejo turístico.',
@@ -691,6 +719,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Saucelle']]
   },
   Mieza: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Ermita_del_Humilladero,_Mieza.jpg
+      [
+        'galeria/mieza-2.jpg',
+        'Ermita del Humilladero, en Mieza. Foto: peru, lili eta marije · CC BY-SA 2.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En las Cortes de Burgos de 1315 aparece como aldea del concejo de Ledesma.',
       'Entre 2000 y 2018 perdió 146 vecinos, el 42 %.',
@@ -804,6 +839,10 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Pere%C3%B1a_de_la_Ribera']]
   },
   Masueco: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vistamasueco2.jpg
+      ['galeria/masueco-2.jpg', 'Masueco entre viñas. Foto: Jacker585 · Dominio público · Wikimedia Commons']
+    ],
     cur: [
       'Unamuno escribió en 1898 sobre el negrillo (un olmo) que crecía junto a la iglesia, «el primero de España» en corpulencia según el tío Mateo de su relato.',
       'Su seminario, fundado en 1692 por Martín Cubilano, catedrático de Humanidades en Salamanca, fue el centro de estudios más importante de la comarca. Queda la fachada.',
@@ -859,6 +898,13 @@ export const PUEBLOS = {
       'img/pueblo-fuentesanesteban.jpg',
       'Estación de La Fuente de San Esteban-Boadilla. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:PlazaMayor_Laftesanesteban.JPG
+      [
+        'galeria/la-fuente-de-san-esteban-2.jpg',
+        'Mercadillo del domingo en la plaza Mayor de La Fuente de San Esteban. Foto: Nacho.grafista · CC0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Su estación abrió en 1886 y desde 1887 fue nudo ferroviario: de aquí salía la línea a Barca de Alba, camino de Oporto, cerrada en 1985.',
       'El Surexpreso, el tren París–Lisboa, paraba aquí: hacía el viaje por Salamanca, sin pasar por Madrid.',
@@ -910,6 +956,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-arapiles.jpg',
       'Monumento a la batalla de los Arapiles. Foto: Mapper59 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Panoramica_Arapiles_Salamanca.jpg
+      [
+        'galeria/arapiles-2.jpg',
+        'Campos a la entrada de Arapiles. Foto: Hari Seldon · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'El 22 de julio de 1812, en sus cerros, Wellington venció a Marmont: unas 12.500 bajas francesas, prisioneros incluidos, frente a 5.220 aliadas.',
@@ -1034,6 +1087,13 @@ export const PUEBLOS = {
       'img/pueblo-cantalapiedra.jpg',
       'Ayuntamiento de Cantalapiedra. Foto: Cruccone · CC BY 3.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Cantalapiedra_monumento_plaza.jpg
+      [
+        'galeria/cantalapiedra-2.jpg',
+        'Carro sobre un pilar, monumento en la plaza de Cantalapiedra. Foto: Cruccone · CC BY 3.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En 1136 el rey la donó al obispo de Salamanca. Los documentos la llaman Campum de Petra (1136) y Candelapiedra (1251) antes de Cantalapiedra (1265).',
       'De su muralla, levantada en la frontera entre León y Castilla, solo queda el Torreón del Deán, que debe el nombre a los deanes de la catedral de Salamanca.',
@@ -1093,6 +1153,13 @@ export const PUEBLOS = {
     ]
   },
   Almendra: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Una_lengua_del_Almendra_I_-_panoramio.jpg
+      [
+        'galeria/almendra-2.jpg',
+        'Una lengua del embalse de Almendra. Foto: Perronaider · CC BY-SA 3.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En 1462 la Villa y Tierra de Ledesma, a la que pertenecía, se dio como condado a Beltrán de la Cueva y dejó de ser realengo.',
       'Su iglesia de San Miguel Arcángel se levantó entre finales del siglo XVII y comienzos del XVIII.',
@@ -1109,6 +1176,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Almendra_(Salamanca)']]
   },
   Trabanca: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Se%C3%B1al_del_GR-14_en_el_puente_de_San_Lorenzo.jpg
+      [
+        'galeria/trabanca-2.jpg',
+        'Señal de la Senda del Duero (GR-14) hacia Trabanca, en el puente de San Lorenzo. Foto: Tres1416 · Dominio público · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En 1941 los vecinos compraron las tierras del marqués del Castelar.',
       'Es la sede de la Agrupación Europea de Cooperación Territorial Duero-Douro, que une a pueblos de los dos lados de la raya.',
@@ -1119,6 +1193,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Trabanca']]
   },
   Vilvestre: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_de_Vilvestre,_provincia_de_Salamanca,_Espa%C3%B1a.jpg
+      [
+        'galeria/vilvestre-2.jpg',
+        'Vista de Vilvestre. Foto: 63684091@N00 (Flickr) · CC BY-SA 2.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En 1192 Alfonso IX de León donó Vilvestre y su término al arzobispado de Santiago.',
       'Se fortificó entre la segunda mitad del siglo XII y comienzos del XIII para defender la frontera con Portugal. Su castillo quedó en ruinas en la guerra de Restauración portuguesa (1640–1668).',
@@ -1137,6 +1218,13 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Vilvestre']]
   },
   'La Fregeneda': {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:R%C3%ADo_%C3%81gueda_Camino_de_Hierro_La_Fregeneda_Parque_Natural_Arribes_del_Duero_Salamanca.jpg
+      [
+        'galeria/la-fregeneda-2.jpg',
+        'El Águeda desde el Camino de Hierro de La Fregeneda. Foto: Tanja Freibott · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'El Tratado de Alcañices, de 1297, llevó la raya al Águeda y convirtió en frontera el paso entre La Fregeneda y Barca de Alba.',
       'En 1811, en la Guerra de la Independencia, Wellington puso aquí su cuartel.',
@@ -1156,6 +1244,10 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/La_Fregeneda']]
   },
   Ledrada: {
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Torre_en_Ledrada.jpg
+      ['galeria/ledrada-2.jpg', 'Torre de Ledrada. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons']
+    ],
     cur: [
       'Desde 1209 forma parte de la Comunidad de Villa y Tierra de Béjar.',
       'En 1234 su beneficiado fue uno de los fundadores del «Cabildo de Clérigos del quarto de arriba de la tierra de Bexar».',
@@ -1176,6 +1268,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-monleon.jpg',
       'Castillo de Monleón. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_aerea_de_Monle%C3%B3n_(Salamanca,_Espa%C3%B1a).jpg
+      [
+        'galeria/monleon-2.jpg',
+        'Monleón desde el aire, dentro de su muralla. Foto: Oddmeter · Dominio público · Wikimedia Commons'
+      ]
     ],
     cur: [
       'En 1199 Alfonso IX lo hizo villa con concejo propio; en 1248 Fernando III se lo quitó y lo sumó al de Salamanca.',
@@ -1201,6 +1300,13 @@ export const PUEBLOS = {
       'img/pueblo-congosto.jpg',
       'Castillo y puente viejo de Puente del Congosto. Foto: David Perez · CC BY 3.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:PANORAMICA_PUENTE_DEL_CONGOSTO.jpg
+      [
+        'galeria/puente-del-congosto-2.jpg',
+        'Puente del Congosto y su castillo, desde el puente viejo. Foto: Eulalia Monteverde · CC0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Enrique III lo donó a Gil González Dávila el 2 de noviembre de 1393.',
       'Según la tradición, Isabel la Católica estaba en su castillo en 1497 cuando supo de la muerte de su hijo; el historiador Carlos Sánchez cree que quienes se alojaron fueron Margarita de Austria y la infanta Isabel.',
@@ -1223,6 +1329,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-fuenteguinaldo.jpg',
       'Casa del cuartel general de Wellington (1811-1812). Foto: Alta Falisa · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Fuenteguinaldo_-_Cuartel_General_de_Lord_Wellington.jpg
+      [
+        'galeria/fuenteguinaldo-2.jpg',
+        'Placa de la casa donde vivió lord Wellington, en Fuenteguinaldo. Foto: Malm1972 · CC BY-SA 3.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Entre noviembre de 1807 y mayo de 1813, en plena Guerra de la Independencia, por sus calles no dejaron de pasar tropas francesas, españolas, portuguesas y británicas.',
@@ -1305,6 +1418,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-cepeda.jpg',
       'Vista general de Cepeda. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Cepeda,_Salamanca_-_ermida_de_El_Humilladero.jpg
+      [
+        'galeria/cepeda-2.jpg',
+        'Ermita del Humilladero, en Cepeda. Foto: Estevoaei · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'A mediados del siglo XVII se hizo villa independiente pagando 3.500 ducados.',
@@ -1485,6 +1605,11 @@ export const PUEBLOS = {
     ]
   },
   'Calzada de Valdunciel': {
+    // https://commons.wikimedia.org/wiki/File:Miliariosclazada_devaldunciel.JPG
+    foto: [
+      'img/pueblo-calzada-de-valdunciel.jpg',
+      'Miliario romano, partido en trozos, junto al arroyo de Calzada de Valdunciel. Foto: Caligatus · Dominio público · Wikimedia Commons'
+    ],
     cur: [
       'Su nombre, «Calçada», viene de la Vía de la Plata, que pasa por el pueblo: junto al arroyo Valdunciel, a unos 14 km de Salamanca, queda un miliario partido.',
       'El pilón de la Fuente Buena, de origen romano, aprovecha una estela de granito de época imperial con una mujer recostada que sostiene un vaso.',
@@ -1572,6 +1697,13 @@ export const PUEBLOS = {
       'img/pueblo-aldea-del-obispo.jpg',
       'Ayuntamiento de Aldea del Obispo. Foto: David Perez · CC BY 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_Mayor_0230.jpg
+      [
+        'galeria/aldea-del-obispo-2.jpg',
+        'Plaza Mayor de Aldea del Obispo. Foto: Juan Lagunilla · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Debe su apellido a Fernando II de León, que en el siglo XII se la dio como señorío al obispo de Ciudad Rodrigo; así siguió hasta el siglo XIX.',
       'Con el Tratado de Alcañices, en 1297, León perdió el Riba-Coa y el pueblo quedó en plena frontera con Portugal.',
@@ -1618,6 +1750,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-cerralbo.jpg',
       'Cerralbo desde el castillo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Cerralbo.JPG
+      [
+        'galeria/cerralbo-2.jpg',
+        'El este de Cerralbo, desde el castillo. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'En el siglo XII Fernando II de León lo puso en manos de la Orden del Temple, que lo tuvo hasta que el papa disolvió la orden en 1311.',
@@ -1862,6 +2001,13 @@ export const PUEBLOS = {
       'img/pueblo-cereceda-de-la-sierra.jpg',
       'Vista de Cereceda de la Sierra. Foto: Calpisa · CC BY-SA 3.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Puente_Canter%C3%ADa_(Cereceda_de_la_Sierra).jpg
+      [
+        'galeria/cereceda-de-la-sierra-2.jpg',
+        'Puente Cantería, en Cereceda de la Sierra. Foto: Gato cereceda · CC BY-SA 3.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'A sus vecinos los llaman «gatos»: puede venir del dicho «arreguñan las bardas» o de la Peña del Gato, junto a la entrada norte del pueblo.',
       'Su puente Cantería, de piedra y con dos pequeños ojos, puede ser romano o medieval.',
@@ -2020,6 +2166,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-colmenar-de-montemayor.jpg',
       'Casa palaciega de Colmenar de Montemayor. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Colmenar_de_Montemayor,_vista.jpg
+      [
+        'galeria/colmenar-de-montemayor-2.jpg',
+        'Vista de Colmenar de Montemayor. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Nació hacia 1227, cuando Alfonso IX creó el concejo de Montemayor del Río, del que le viene el apellido.',
@@ -3399,6 +3552,13 @@ export const PUEBLOS = {
       'img/pueblo-san-morales.jpg',
       'Ayuntamiento de San Morales. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:San_Morales,_vista_de_la_poblaci%C3%B3n.jpg
+      [
+        'galeria/san-morales-2.jpg',
+        'Vista de San Morales. Foto: Malopez 21 · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En el siglo XIII se llamaba Salmorales y pertenecía al cuarto de Villoria.',
       'Carlos I dio su señorío a los Alba, quitándoselo a los Maldonado, como premio por apoyarle en la guerra de las Comunidades.',
@@ -3536,6 +3696,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-las-veguillas.jpg',
       'Iglesia y plaza de Las Veguillas. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:SA-Las_Veguillas_panor%C3%A1mica.jpg
+      [
+        'galeria/las-veguillas-2.jpg',
+        'Vista de Las Veguillas. Foto: Ytha67 · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Su pedanía de Llén es la más antigua: en la Edad Media se llamaba Layn Malo. Las Veguillas nació después, en el siglo XIV.',
@@ -3691,6 +3858,13 @@ export const PUEBLOS = {
       'img/pueblo-el-campo-de-penaranda.jpg',
       'Vista de El Campo de Peñaranda. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_El_Progreso_en_El_Campo_de_Pe%C3%B1aranda.jpg
+      [
+        'galeria/el-campo-de-penaranda-2.jpg',
+        'Plaza del Progreso, en El Campo de Peñaranda. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En la Edad Media se llamaba solo El Campo. Tomó el apellido de Peñaranda para no confundirse con El Campo de Ledesma.',
       'Su iglesia es de ladrillo por fuera y tiene tres naves con columnas renacentistas; parece que la hizo Martín Navarro entre 1560 y 1570.',
@@ -3712,6 +3886,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-aldeanueva-de-figueroa.jpg',
       'Iglesia de Santiago Apóstol, en Aldeanueva de Figueroa. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Paisaje_rural_(35501309204).jpg
+      [
+        'galeria/aldeanueva-de-figueroa-2.jpg',
+        'Campo segado en Aldeanueva de Figueroa. Foto: Frayle · CC0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Se llamaba Aldeanueva del Arçobispo, porque era señorío del arzobispo de Santiago.',
@@ -4000,6 +4181,13 @@ export const PUEBLOS = {
       'img/pueblo-sanchotello.jpg',
       'Calle Mayor de Sanchotello. Foto: Ytha67 · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:SA-Sanchotello_panor%C3%A1mica.jpg
+      [
+        'galeria/sanchotello-2.jpg',
+        'Tejados de Sanchotello y el monte de Piquitos. Foto: Ytha67 · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Los censos del siglo XIX lo escribían Sancho Tello.',
       'Desde 1209 formó parte de la Comunidad de Villa y Tierra de Béjar.',
@@ -4217,6 +4405,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-boveda-del-rio-almar.jpg',
       'Puente sobre el Almar, en Bóveda del Río Almar. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_en_la_calle_Salas_Pombo_en_B%C3%B3veda_del_R%C3%ADo_Almar.jpg
+      [
+        'galeria/boveda-del-rio-almar-2.jpg',
+        'Plaza de la calle Salas Pombo, en Bóveda del Río Almar. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Un documento de Alfonso VI del 30 de diciembre de 1107 ya la cita como «Bovatam, in rivulum de Almar».',
@@ -4611,6 +4806,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-horcajo-de-montemayor.jpg',
       'Puente sobre el Sangusín, en Horcajo de Montemayor. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Calle_Regajo_desde_Plaza_del_Ca%C3%B1o.jpg
+      [
+        'galeria/horcajo-de-montemayor-2.jpg',
+        'Calle Regajo, en Horcajo de Montemayor. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Está en la horca que forman el arroyo Valtornero y el río Sangusín. Lo de Montemayor viene del concejo al que perteneció desde 1227.',
@@ -5143,6 +5345,13 @@ export const PUEBLOS = {
   Endrinal: {
     // https://commons.wikimedia.org/wiki/File:Endrinal_01.jpg
     foto: ['img/pueblo-endrinal.jpg', 'Endrinal. Foto: 19Tarrestnom65 · CC BY-SA 4.0 · Wikimedia Commons'],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Endrinal_de_la_Sierra_-_panoramio.jpg
+      [
+        'galeria/endrinal-2.jpg',
+        'Vista de Endrinal. Foto: FRAN Lopez Riveiros · CC BY-SA 3.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Un mapa de 1700 lo llama «Landrina» y otro de 1800, «El Andrinal».',
       'Sus fiestas van del 24 de junio a la primera semana de julio, con romería y capeas; el patrón es San Pedro.',
@@ -5221,6 +5430,10 @@ export const PUEBLOS = {
   Bogajo: {
     // https://commons.wikimedia.org/wiki/File:Espada%C3%B1a_de_la_Iglesia_Parroquial_de_Bogajo.jpg
     foto: ['img/pueblo-bogajo.jpg', 'Espadaña de la iglesia. Foto: Mscs · CC BY-SA 4.0 · Wikimedia Commons'],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Puente_-_panoramio_-_Adolfo_Andr%C3%A9s.jpg
+      ['galeria/bogajo-2.jpg', 'Puente de Bogajo. Foto: Adolfo Andrés · CC BY-SA 3.0 · Wikimedia Commons']
+    ],
     cur: [
       'Aparece por primera vez en la bula con la que Alejandro III erigió la diócesis de Ciudad Rodrigo, en 1175.',
       'El tren de La Fuente de San Esteban a Barca de Alba, abierto en 1887, paró en Bogajo hasta que se cerró la línea en 1985.',
@@ -5951,6 +6164,13 @@ export const PUEBLOS = {
       'img/pueblo-gallegos-de-solmiron.jpg',
       'Gallegos de Solmirón nevado, en marzo de 2018. Foto: Amesamora · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Vista_desde_el_Cristo_(carretera_de_Guijuelo).jpg
+      [
+        'galeria/gallegos-de-solmiron-2.jpg',
+        'Gallegos de Solmirón, desde el Cristo. Foto: Amesamora · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       '«Gallegos» porque lo repoblaron gentes de Galicia, y «Solmirón» por estar al pie de la sierra del Mirón.',
       'Fue de la Comunidad de Villa y Tierra de Ávila hasta principios del siglo XV; desde 1425 votaba en Cortes con Salamanca.',
@@ -6670,6 +6890,11 @@ export const PUEBLOS = {
     fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Aldeaseca_de_Alba']]
   },
   Barceo: {
+    // https://commons.wikimedia.org/wiki/File:Casa_consistorial_de_Barceo.jpg
+    foto: [
+      'img/pueblo-barceo.jpg',
+      'Ayuntamiento de Barceo. Foto: Rastrojo · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
     cur: [
       'Es uno de los pocos pueblos de la provincia que se gobiernan en concejo abierto, con los vecinos reunidos en asamblea.',
       'En la Edad Media se llamaba Barteo, y su pedanía de Barceíno, Bartillino. El diminutivo indica que quienes la repoblaron venían de otras zonas del reino de León.',
@@ -7031,6 +7256,13 @@ export const PUEBLOS = {
       'img/pueblo-iruelos.jpg',
       'Campanario de la iglesia de Iruelos. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Puente_sobre_el_r%C3%ADo_Parpatelas_en_Iruelos.jpg
+      [
+        'galeria/iruelos-2.jpg',
+        'Puente sobre el Parpatelas, en Iruelos. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'En el siglo XII, cuando entró en la tierra de Ledesma, se llamaba Oriolos.',
       'Madoz contaba que todas sus casas formaban una sola calle, ancha y sin empedrar.',
@@ -7126,6 +7358,13 @@ export const PUEBLOS = {
       'img/pueblo-la-calzada-de-bejar.jpg',
       'La Calzada de Béjar, desde el fortín romano. Foto: pacorro39 · CC BY-SA 3.0 · Wikimedia Commons'
     ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Ermita_La_Calzada.JPG
+      [
+        'galeria/la-calzada-de-bejar-2.jpg',
+        'Ermita del Cristo de la Misericordia, en La Calzada de Béjar. Foto: Ramajero · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
+    ],
     cur: [
       'Debe su nombre a la Vía de la Plata, y tiene un fortín romano.',
       'La calzada lo partía en dos obispados: a un lado, La Calzada era de Coria; al otro, la calle de las Casas de la Calzada era de Plasencia.',
@@ -7192,6 +7431,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-lagunilla.jpg',
       'Ermita del Cristo Afligido, en Lagunilla. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Plaza_y_fuente_en_Lagunilla.jpg
+      [
+        'galeria/lagunilla-2.jpg',
+        'Plaza y fuente de Lagunilla. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'Tuvo palacio de verano de los obispos de Coria, de 1686: hasta aquí llegaba su diócesis.',
@@ -7427,6 +7673,13 @@ export const PUEBLOS = {
     foto: [
       'img/pueblo-puebla-de-azaba.jpg',
       'Ayuntamiento de Puebla de Azaba. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fotos: [
+      // https://commons.wikimedia.org/wiki/File:Puebla_de_Azaba,_fuente.jpg
+      [
+        'galeria/puebla-de-azaba-2.jpg',
+        'Fuente de Puebla de Azaba. Foto: Rodelar · CC BY-SA 4.0 · Wikimedia Commons'
+      ]
     ],
     cur: [
       'En la Edad Media se llamaba solo Puebla.',
