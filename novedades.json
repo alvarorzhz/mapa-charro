@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.55.0",
+    "fecha": "2026-12-28",
+    "titulo": "Los monumentos, mejor en 3D",
+    "usuario": [
+      "En el mapa en 3D de la capital, los monumentos principales ya se reconocen: la Plaza Mayor con sus arcos y balcones, San Esteban, la Universidad, la Casa de las Conchas con sus conchas, Monterrey, la Purísima, las Dueñas, el Palacio de Anaya, Fonseca, la Casa Lis, el Mercado, San Martín, La Glorieta y el Puente Romano con sus ojos.",
+      "Las catedrales y la Clerecía estrenan ventanas, portadas y campanarios.",
+      "Otros 17 monumentos tienen ya su altura medida y su tejado, y cada material va en su color: piedra, teja, pizarra y cristal."
+    ],
+    "tecnico": [
+      "herramientas/formas-3d.js y herramientas/modelos-monumentos.js: 14 modelos, añadidos para catedrales y Clerecía y 17 tejados, con alturas del LiDAR del IGN (mdsn_e025).",
+      "datos-3d/monumentos.json lleva el material (c), agrupa piezas iguales en MultiPolygon y descuenta la cuesta del relieve; pesa unos 200 KB comprimido (antes 31).",
+      "Colores --monumento-* en claro y oscuro; el crédito del 3D cita las alturas del IGN."
+    ]
+  },
+  {
     "version": "2.54.2",
     "fecha": "2026-12-27",
     "titulo": "Más curiosidades",
@@ -132,21 +147,6 @@
       "js/luz-dia.js (velos SVG y farolas según la altura del sol), js/clima.js (Open-Meteo, con las coordenadas fijas del centro; CSP y privacidad.html al día), js/ruta-animada.js, js/tinta.js y js/rana.js.",
       "La luz y el tiempo van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para verlo cualquier día: ?luz=, ?tiempo= y ?rana=1.",
       "encuadrarRuta deja la ruta entera por encima de la ficha en el móvil."
-    ]
-  },
-  {
-    "version": "2.50.0",
-    "fecha": "2026-12-24",
-    "titulo": "El mapa cobra vida",
-    "usuario": [
-      "Mapa vivo: el Tormes corre, de vez en cuando cruzan cigüeñas y, en invierno, nieva en las sierras del mapa de la provincia. Si prefieres el mapa quieto, se apaga en el botón de capas.",
-      "Al abrir una ficha, la foto sale de su sitio en el mapa y crece hasta su hueco, y las curiosidades van entrando una a una.",
-      "«Salamanca en el tiempo»: al cambiar de época, los monumentos se levantan, lo que la ciudad perdió se derrumba y la muralla se dibuja alrededor."
-    ],
-    "tecnico": [
-      "js/mapa-vivo.js: un canvas transparente sobre cada mapa (30 fotogramas por segundo; para si no se ve o tras un minuto sin tocar nada). js/datos/nieve.js, cumbres del MDT25 con herramientas/nieve.js; el lector de PNG pasa a herramientas/png.js.",
-      "js/ficha-entrada.js (volarFoto, entrarUnaAUna) y js/tiempo-edificios.js (capa #edif con los monumentos de RELACIONES_ETAPA y animarCambioDeEtapa).",
-      "Con «menos movimiento» no se anima nada de esto."
     ]
   }
 ]

@@ -17,9 +17,13 @@ const {
   edificioDePunto,
   piezasDeEdificio,
   distanciaM,
+  dentroDe,
   ensanchar,
-  altura
+  altura,
+  centro
 } = require('./edificios-osm');
+const { MODELOS, ANADIDOS, TEJADOS, conTejado } = require('./modelos-monumentos');
+const { leerPng } = require('./png');
 
 const RAIZ = path.join(__dirname, '..');
 const ENSANCHE = 0.7; // metros que se ensancha cada planta para tapar las paredes del edificio de debajo
@@ -78,10 +82,66 @@ const ALTURA_PUENTE = 3; // metros sobre el suelo (en OSM no tienen altura)
 // Las piezas de un puente: su planta, de una altura
 const piezasDePuente = pu =>
   pu.anillos.map(r => ({
-    h: +(altura(pu.t) == 5 ? ALTURA_PUENTE : altura(pu.t)).toFixed(1),
+    h: +((altura(pu.t) == 5 ? ALTURA_PUENTE : altura(pu.t)) + REALCE).toFixed(1),
     b: 0,
     r: [ensanchar(r, ENSANCHE)]
   }));
+
+// --- Modelos hechos a mano (modelos-monumentos.js), en metros desde su centro -----------------------------
+const REALCE = 0.6; // metros que se suben las piezas que salen tal cual de OSM, para tapar el edificio de debajo
+const proyeccion = ([lo0, la0]) => {
+  const kx = 111320 * Math.cos((la0 * Math.PI) / 180);
+  return {
+    aMetros: r => r.map(([lo, la]) => [(lo - lo0) * kx, (la - la0) * 111320]),
+    aGrados: r => r.map(([x, y]) => [lo0 + x / kx, la0 + y / 111320])
+  };
+};
+const cerrar = r => (r[0][0] == r[r.length - 1][0] && r[0][1] == r[r.length - 1][1] ? r : [...r, r[0]]);
+// La altura del suelo en un punto, en el mismo relieve que pinta la app (relieve/, Terrarium, zoom 10)
+const teselas = {};
+function suelo([lo, la]) {
+  const Z = 10,
+    TAM = 512,
+    n = 2 ** Z,
+    x = ((lo + 180) / 360) * n,
+    y = ((1 - Math.asinh(Math.tan((la * Math.PI) / 180)) / Math.PI) / 2) * n,
+    clave = `${Z}/${Math.floor(x)}/${Math.floor(y)}`;
+  const t = (teselas[clave] ??= leerPng(fs.readFileSync(path.join(RAIZ, `relieve/${clave}.png`)))),
+    px = Math.max(0, (x % 1) * TAM - 0.5),
+    py = Math.max(0, (y % 1) * TAM - 0.5),
+    i = Math.floor(px),
+    j = Math.floor(py),
+    v = (a, b) => {
+      const o = (Math.min(b, TAM - 1) * t.ancho + Math.min(a, TAM - 1)) * t.canales;
+      return t.px[o] * 256 + t.px[o + 1] + t.px[o + 2] / 256 - 32768;
+    },
+    f = px - i,
+    g = py - j;
+  return (v(i, j) * (1 - f) + v(i + 1, j) * f) * (1 - g) + (v(i, j + 1) * (1 - f) + v(i + 1, j + 1) * f) * g;
+}
+// MapLibre apoya cada polígono en la altura del relieve en su centro: en cuesta, las ventanas y las torres se
+// separarían del muro. Se descuenta esa diferencia para que todo el modelo quede a nivel (el del centro del
+// monumento, o «nivel»); lo que arranca del suelo sigue llegando hasta él
+function asentar(piezas, { centro: medio, nivel = suelo(medio) }) {
+  return piezas.flatMap(({ r, b, h, ...p }) => {
+    const puntos = r.flatMap(a => cerrar(a)),
+      sube = nivel - suelo([0, 1].map(i => puntos.reduce((s, q) => s + q[i], 0) / puntos.length)),
+      alto = +(h + sube).toFixed(1),
+      pie = b == 0 ? 0 : Math.max(0, +(b + sube).toFixed(1));
+    return alto > pie ? [{ ...p, h: alto, b: pie, r: r.map(cerrar) }] : [];
+  });
+}
+// Las piezas de un modelo, de metros a grados y ya asentadas. tapa: esconde el edificio de OpenFreeMap de debajo
+function piezasDeModelo(piezas, modelo) {
+  const { aGrados } = proyeccion(modelo.centro);
+  return asentar(
+    piezas.map(({ tapa, ...p }) => ({ ...p, r: p.r.map(aGrados), ...(tapa ? { t: 1 } : {}) })),
+    modelo
+  );
+}
+// La planta de un edificio de OSM como polígonos [contorno, ...patios], en metros
+const plantaEnMetros = (e, { aMetros }) =>
+  e.anillos.map(r => [aMetros(r), ...e.patios.filter(q => dentroDe(centro(q), r)).map(aMetros)]);
 
 const resultado = [];
 let sinEdificio = [];
@@ -89,7 +149,12 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
   if (PUENTES[m.id]) {
     const pu = puentes.find(e => e.n == PUENTES[m.id]);
     if (!pu) throw new Error(`${m.id}: no está el puente «${PUENTES[m.id]}» en OSM`);
-    resultado.push({ m: m.id, osm: pu.id, piezas: piezasDePuente(pu) });
+    const modelo = MODELOS[m.id];
+    resultado.push({
+      m: m.id,
+      osm: pu.id,
+      piezas: modelo ? piezasDeModelo(modelo.piezas(), modelo) : piezasDePuente(pu)
+    });
     console.log(`${m.id} → ${pu.id} ${pu.n} (puente)`);
     continue;
   }
@@ -98,17 +163,9 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
     if (!plaza) throw new Error(`${m.id}: no está la plaza «${PLAZAS[m.id]}» en OSM`);
     const borde = plaza.anillos[0],
       cierran = edificios.filter(e => e.anillos[0].some(v => distanciaM(v, borde) < TOCA_PLAZA));
-    const usadas = new Set();
-    const piezas = cierran.flatMap(e =>
-      piezasDeEdificio(
-        e,
-        partes.filter(p => !usadas.has(p.id)),
-        ENSANCHE,
-        true,
-        usadas,
-        true
-      )
-    );
+    const modelo = MODELOS[m.id],
+      pr = proyeccion(modelo.centro),
+      piezas = piezasDeModelo(modelo.piezas(cierran.flatMap(e => plantaEnMetros(e, pr))), modelo);
     resultado.push({ m: m.id, osm: cierran[0].id, mas: cierran.slice(1).map(e => e.id), piezas });
     console.log(`${m.id} → ${cierran.length} edificios alrededor de ${plaza.id} ${plaza.n}`);
     continue;
@@ -124,17 +181,32 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
     if (!otro) throw new Error(`${m.id}: no está el edificio ${id} en OSM`);
     return otro;
   });
+  if (MODELOS[m.id] || TEJADOS[m.id]) {
+    const modelo = MODELOS[m.id] || { centro: centro(ed.anillos[0]) },
+      plantas = plantaEnMetros(ed, proyeccion(modelo.centro)),
+      piezas = TEJADOS[m.id] ? plantas.flatMap(p => conTejado(p, TEJADOS[m.id])) : modelo.piezas(plantas[0]);
+    resultado.push({ m: m.id, osm: ed.id, piezas: piezasDeModelo(piezas, modelo) });
+    console.log(`${m.id} → ${ed.id} ${ed.n} (${MODELOS[m.id] ? 'modelo' : 'planta con tejado'})`);
+    continue;
+  }
   // Cada parte va solo con el primer edificio que la contiene, para no dibujarla dos veces
   const usadas = new Set();
-  const piezas = [ed, ...mas].flatMap(e =>
-    piezasDeEdificio(
-      e,
-      partes.filter(p => !usadas.has(p.id)),
-      ENSANCHE,
-      true,
-      usadas
+  const deOsm = [ed, ...mas]
+    .flatMap(e =>
+      piezasDeEdificio(
+        e,
+        partes.filter(p => !usadas.has(p.id)),
+        ENSANCHE,
+        true,
+        usadas
+      )
     )
-  );
+    .map(p => ({ ...p, h: +(p.h + REALCE).toFixed(1) }));
+  const anadido = ANADIDOS[m.id],
+    piezas = [
+      ...asentar(deOsm, anadido || { centro: centro(ed.anillos[0]) }),
+      ...(anadido ? piezasDeModelo(anadido.piezas(), anadido) : [])
+    ];
   resultado.push({ m: m.id, osm: ed.id, ...(mas.length ? { mas: mas.map(e => e.id) } : {}), piezas });
   console.log(
     `${m.id} → ${[ed, ...mas].map(e => e.id + ' ' + e.n).join(' + ')}${cercano ? ' (cercano)' : ''}`
@@ -151,20 +223,34 @@ fs.writeFileSync(
     JSON.stringify(resultado.map(({ piezas, ...e }) => e)) +
     ';\n'
 );
-const recortar = r => r.map(a => a.map(([x, y]) => [+x.toFixed(5), +y.toFixed(5)]));
+// Con seis decimales (unos 10 cm), que hacen falta para los pináculos y las ventanas
+const recortar = r => r.map(a => a.map(([x, y]) => [+x.toFixed(6), +y.toFixed(6)]));
+// Las piezas iguales (misma altura y material) de un monumento van juntas en un MultiPolygon, que pesa menos: las
+// filas de ventanas, los pináculos… Las que esconden edificios de OpenFreeMap (t) van sueltas
+function agrupar(id, piezas) {
+  const grupos = new Map();
+  piezas.forEach((p, i) => {
+    const clave = [p.b, p.h, p.c, p.t ? i : ''].join();
+    if (!grupos.has(clave)) grupos.set(clave, { p, poligonos: [] });
+    grupos.get(clave).poligonos.push(recortar(p.r));
+  });
+  return [...grupos.values()].map(({ p, poligonos }) => ({
+    type: 'Feature',
+    properties: { id, h: p.h, b: p.b, ...(p.c ? { c: p.c } : {}), ...(p.t ? { t: 1 } : {}) },
+    geometry:
+      poligonos.length == 1
+        ? { type: 'Polygon', coordinates: poligonos[0] }
+        : { type: 'MultiPolygon', coordinates: poligonos }
+  }));
+}
 fs.mkdirSync(path.join(RAIZ, 'datos-3d'), { recursive: true });
 fs.writeFileSync(
   path.join(RAIZ, 'datos-3d/monumentos.json'),
   JSON.stringify({
     type: 'FeatureCollection',
-    fuente: '© colaboradores de OpenStreetMap (ODbL). Generado por herramientas/edificios-monumentos.js',
-    features: resultado.flatMap(e =>
-      e.piezas.map(p => ({
-        type: 'Feature',
-        properties: { id: e.m, h: p.h, b: p.b, ...(p.t ? { t: 1 } : {}) },
-        geometry: { type: 'Polygon', coordinates: recortar(p.r) }
-      }))
-    )
+    fuente:
+      '© colaboradores de OpenStreetMap (ODbL); alturas de los modelos: © Instituto Geográfico Nacional. Generado por herramientas/edificios-monumentos.js',
+    features: resultado.flatMap(e => agrupar(e.m, e.piezas))
   })
 );
 console.log(

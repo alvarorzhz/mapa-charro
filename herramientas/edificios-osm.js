@@ -215,7 +215,17 @@ const FORMA_TEJADO = {
   hipped: t => 1 - t,
   gabled: t => 1 - t
 };
-const RODAJAS = 5;
+const rodajas = alto => Math.max(5, Math.min(9, Math.round(alto / 0.7)));
+// El material del tejado, para su color: teja en las naves, pizarra en las cúpulas que la llevan en OSM y, lo
+// demás (sin material), en piedra
+const AREA_TEJADO = 60; // m²: los más pequeños (pináculos, chapiteles) quedan en piedra
+const AREA_CUPULA = 150; // m²: solo las cúpulas grandes van en pizarra; las de las torres son de piedra
+function materialTejado(r, t) {
+  const cupula = t['roof:shape'] == 'dome' || t['roof:shape'] == 'onion',
+    pizarra = t['roof:material'] == 'slate';
+  if (cupula) return pizarra && areaM2(r) > AREA_CUPULA ? 'pizarra' : null;
+  return !pizarra && areaM2(r) > AREA_TEJADO ? 'teja' : null;
+}
 // Escala un anillo hacia su centro: f en todas direcciones o, con eje (vector unitario en metros), solo en
 // la dirección perpendicular a él
 function escalar(r, f, eje, decimales = 6) {
@@ -253,13 +263,16 @@ function piezasConTejado(r, t, h, b, ensanche) {
   const planta = ensanchar(r, ensanche),
     paredes = h - alto,
     eje = t['roof:shape'] == 'gabled' ? ejeCumbrera(r, t['roof:orientation']) : null,
+    c = materialTejado(r, t),
     piezas = [{ h: +paredes.toFixed(1), b: +b.toFixed(1), r: [planta] }];
-  for (let i = 0; i < RODAJAS; i++) {
-    const f = forma((i + 0.5) / RODAJAS);
+  const n = rodajas(alto);
+  for (let i = 0; i < n; i++) {
+    const f = forma((i + 0.5) / n);
     if (f < 0.05) break;
     piezas.push({
-      h: +(paredes + (alto * (i + 1)) / RODAJAS).toFixed(1),
-      b: +(paredes + (alto * i) / RODAJAS).toFixed(1),
+      h: +(paredes + (alto * (i + 1)) / n).toFixed(1),
+      b: +(paredes + (alto * i) / n).toFixed(1),
+      ...(c ? { c } : {}),
       t: 1, // rodaja de tejado: el 3D esconde los edificios de OpenFreeMap que asoman por ella
       r: [escalar(planta, f, eje)]
     });

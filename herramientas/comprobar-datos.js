@@ -467,7 +467,10 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
       'Falta datos-3d/monumentos.json (herramientas/edificios-monumentos.js)'
     )
   ) {
+    // Polygon o, las piezas iguales de un monumento, MultiPolygon; c es el material (sin él, piedra)
     const piezas = JSON.parse(leer('datos-3d/monumentos.json')).features,
+      materiales = ['teja', 'pizarra', 'cristal', 'hueco', 'claro'],
+      anillos = g => (g.type == 'MultiPolygon' ? g.coordinates.flat() : g.coordinates),
       conEdificio = new Set(D.EDIFICIOS_MONUMENTOS.map(e => e.m));
     conEdificio.forEach(m =>
       comprobar(
@@ -475,14 +478,15 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
         `Edificio del monumento ${m}: sin piezas en datos-3d`
       )
     );
-    piezas.forEach(({ properties: { id, h, b }, geometry: g }) =>
+    piezas.forEach(({ properties: { id, h, b, c }, geometry: g }) =>
       comprobar(
         conEdificio.has(id) &&
           h >= b &&
-          g.coordinates.every(
+          (!c || materiales.includes(c)) &&
+          anillos(g).every(
             a => a.length >= 4 && a.every(([lo, la]) => la > 40.9 && la < 41.05 && lo > -5.75 && lo < -5.55)
           ),
-        `Edificio del monumento ${id}: alturas o plantas raras`
+        `Edificio del monumento ${id}: alturas, plantas o materiales raros`
       )
     );
   }

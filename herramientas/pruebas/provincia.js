@@ -670,6 +670,19 @@ prueba(
       }, estilo.sources['edificios-monumentos'].data),
       'la Plaza Mayor y los puentes Romano y de Enrique Estevan, en dorado'
     );
+    // Los monumentos principales llevan tejados y ventanas, cada material con su color
+    cierto(
+      await p.evaluate(async a => {
+        const f = (await (await fetch(a)).json()).features;
+        return ['catedrales', 'clerecia', 'sanesteban', 'universidad', 'conchas', 'plazamayor'].every(id =>
+          ['teja', 'hueco'].every(c => f.some(x => x.properties.id == id && x.properties.c == c))
+        );
+      }, estilo.sources['edificios-monumentos'].data),
+      'los principales, con tejado y ventanas'
+    );
+    const color = capa('monumentos-edificios').paint['fill-extrusion-color'];
+    igual(JSON.stringify(color.slice(0, 2)), JSON.stringify(['match', ['get', 'c']]), 'color por material');
+    igual(new Set(color.slice(2).filter(v => /^(#|rgb)/.test(v))).size, 6, 'seis materiales, seis colores');
     cierto(
       await p.evaluate(
         async a => (await (await fetch(a)).json()).features.some(x => x.properties.pu == 1),

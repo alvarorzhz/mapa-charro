@@ -111,7 +111,8 @@ function estiloMapa3d() {
       // Las piezas de los edificios de los monumentos, con sus tejados (herramientas/edificios-monumentos.js)
       'edificios-monumentos': {
         type: 'geojson',
-        data: new URL('datos-3d/monumentos.json', document.baseURI).href
+        data: new URL('datos-3d/monumentos.json', document.baseURI).href,
+        tolerance: 0.1 // sin esto, de lejos se pierden los pináculos y las ventanas
       },
       // Edificios del centro histórico y de las paradas de la provincia (herramientas/edificios-3d.js): se
       // piden solo al abrir el 3D
@@ -339,15 +340,30 @@ function estiloMapa3d() {
           'fill-extrusion-vertical-gradient': true
         }
       },
-      // Los monumentos, en otro color y un poco más altos y anchos que su edificio de OpenFreeMap, que tapan
+      // Los monumentos: la piedra más dorada que la del centro histórico y cada material (teja, pizarra, vidrio,
+      // huecos) en su color. Las alturas ya vienen puestas en datos-3d/monumentos.json
       {
         id: 'monumentos-edificios',
         type: 'fill-extrusion',
         source: 'edificios-monumentos',
         minzoom: ZOOM_EDIFICIOS,
         paint: {
-          'fill-extrusion-color': color('--oro'),
-          'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['+', 0.6, ['get', 'h']]],
+          'fill-extrusion-color': [
+            'match',
+            ['get', 'c'],
+            'teja',
+            color('--monumento-teja'),
+            'pizarra',
+            color('--monumento-pizarra'),
+            'cristal',
+            color('--monumento-cristal'),
+            'hueco',
+            color('--monumento-hueco'),
+            'claro',
+            color('--monumento-claro'),
+            color('--monumento-piedra')
+          ],
+          'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['get', 'h']],
           'fill-extrusion-base': ['*', DUREZA_RELIEVE, ['get', 'b']],
           'fill-extrusion-opacity': [
             'interpolate',
@@ -863,7 +879,9 @@ function construirCapa3d() {
     enlace('MDT25 © Instituto Geográfico Nacional', 'https://www.ign.es'),
     ' (Portugal: ',
     enlace('Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'),
-    ') · ',
+    ') · Alturas de los monumentos: ',
+    enlace('LiDAR © IGN', 'https://pnoa.ign.es/pnoa-lidar'),
+    ' · ',
     enlace('OpenFreeMap', 'https://openfreemap.org'),
     ' © ',
     enlace('OpenStreetMap', 'https://www.openstreetmap.org/copyright')
