@@ -68,6 +68,12 @@
   /* Mapa en 3D: la piedra dorada de Villamayor del centro histórico y el resto de edificios, más neutros */
   --piedra-villamayor: #d6a85c;
   --edificio-neutro: #cfc8b6;
+  --monumento-piedra: #c98a2e;
+  --monumento-claro: #f0cf8e;
+  --monumento-teja: #b0683f;
+  --monumento-pizarra: #66707c;
+  --monumento-cristal: #8db4bd;
+  --monumento-hueco: #4d2f12;
   --zona-5: #b9bb7c;
   --zona-6: #c4a15a;
   --lim-fuerte: #33230d;
@@ -114,6 +120,12 @@
     --zona-4: #55472a;
     --piedra-villamayor: #9a7136;
     --edificio-neutro: #4a463d;
+    --monumento-piedra: #d9a441;
+    --monumento-claro: #f3d798;
+    --monumento-teja: #94502f;
+    --monumento-pizarra: #56616e;
+    --monumento-cristal: #7ba7b3;
+    --monumento-hueco: #2c1a0a;
     --zona-5: #4f5333;
     --zona-6: #3a3020;
     --lim-fuerte: #f0e2b8;
@@ -163,6 +175,12 @@
   --zona-4: #55472a;
   --piedra-villamayor: #9a7136;
   --edificio-neutro: #4a463d;
+  --monumento-piedra: #d9a441;
+  --monumento-claro: #f3d798;
+  --monumento-teja: #94502f;
+  --monumento-pizarra: #56616e;
+  --monumento-cristal: #7ba7b3;
+  --monumento-hueco: #2c1a0a;
   --zona-5: #4f5333;
   --zona-6: #3a3020;
   --lim-fuerte: #f0e2b8;
@@ -5216,7 +5234,7 @@ a.llegar.principal {
   background: var(--piedra-villamayor);
 }
 .m3d-leyenda .mo::before {
-  background: var(--oro);
+  background: var(--monumento-piedra);
   border-radius: 50%;
 }
 .m3d-info button {

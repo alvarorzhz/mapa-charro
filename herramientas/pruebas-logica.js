@@ -937,6 +937,81 @@ prueba('Rana: en una de cada cinco fotos, y cada día en otras', app => {
   cierto(manana.filter(f => hoy.includes(f)).length < 90, 'al día siguiente, otras');
 });
 
+// Las formas de los monumentos en 3D (herramientas/formas-3d.js), en metros
+const CUADRADO = [
+  [0, 0],
+  [20, 0],
+  [20, 10],
+  [0, 10]
+];
+prueba('Monumentos en 3D: un cuerpo lleva sus muros y un tejado que se estrecha hasta la cumbrera', () => {
+  const F = require('./formas-3d'),
+    [muros, ...tejado] = F.cuerpo(CUADRADO, 8, 12);
+  igual([muros.b, muros.h, muros.c], [0, 8, undefined], 'muros de piedra hasta el alero');
+  cierto(
+    tejado.every(p => p.c == 'teja' && p.b >= 8),
+    'encima, teja'
+  );
+  igual(+Math.max(...tejado.map(p => p.h)).toFixed(2), 12, 'hasta la cumbrera');
+  const areas = tejado.map(p => F.area(p.r));
+  cierto(
+    areas.every((a, i) => !i || a < areas[i - 1]),
+    'cada rodaja, más pequeña'
+  );
+  // Con hastiales a los lados cortos, el tejado llega de lado a lado
+  const lados = [
+      [CUADRADO[1], CUADRADO[2]],
+      [CUADRADO[3], CUADRADO[0]]
+    ],
+    ultima = F.cuerpo(CUADRADO, 8, 12, { hastiales: lados })
+      .at(-1)
+      .r[0].map(p => p[0]);
+  cierto(Math.min(...ultima) < 0.1 && Math.max(...ultima) > 19.9, 'a dos aguas');
+});
+prueba('Monumentos en 3D: meter y sacar un contorno, con su patio', () => {
+  const F = require('./formas-3d'),
+    patio = [
+      [8, 3],
+      [12, 3],
+      [12, 7],
+      [8, 7]
+    ];
+  igual(Math.round(F.area(F.meter([CUADRADO], 1)[0])), 18 * 8, 'un metro hacia dentro');
+  igual(Math.round(F.area(F.sacar(CUADRADO, 1))), 22 * 12, 'y hacia fuera');
+  igual(F.meter([CUADRADO], 6).length, 0, 'si no cabe, nada');
+  igual(Math.round(F.area([CUADRADO, patio])), 200 - 16, 'el patio se descuenta');
+  igual(Math.round(F.area(F.quitar([CUADRADO], [patio])[0])), 200 - 16, 'y se puede vaciar');
+});
+prueba('Monumentos en 3D: las ventanas asoman por fuera del muro, repartidas y a su altura', () => {
+  const F = require('./formas-3d'),
+    v = F.vanos([0, 0], [20, 0], 4, 1.5, 3, 6);
+  igual(v.length, 4, 'cuatro');
+  cierto(
+    v.every(p => p.c == 'hueco' && p.b == 3 && p.h == 6),
+    'de tres a seis metros'
+  );
+  // Andando de A a B, el exterior queda a la derecha (aquí, y negativa)
+  cierto(
+    v.every(p => Math.min(...p.r[0].map(q => q[1])) < 0),
+    'por fuera'
+  );
+  const arco = F.vanos([0, 0], [20, 0], 1, 2, 0, 6, { arco: true });
+  cierto(arco.length > 1 && Math.max(...arco.map(p => p.h)) <= 6.01, 'con arco, en rodajas y sin pasarse');
+});
+prueba('Monumentos en 3D: cada modelo es de un monumento de la app', app => {
+  const { MODELOS, ANADIDOS, TEJADOS } = require('./modelos-monumentos'),
+    ids = app('MONUMENTOS').map(m => m.id);
+  igual(
+    [MODELOS, ANADIDOS, TEJADOS].flatMap(o => Object.keys(o)).filter(id => !ids.includes(id)),
+    [],
+    'ninguno suelto'
+  );
+  cierto(
+    Object.values(TEJADOS).every(([alero, cumbre]) => alero > 2 && cumbre > alero),
+    'la cumbrera, por encima del alero'
+  );
+});
+
 // --- Ejecución ----------------------------------------------------------------
 const app = cargarApp();
 let fallos = 0;
