@@ -273,7 +273,6 @@ function piezasConTejado(r, t, h, b, ensanche) {
       h: +(paredes + (alto * (i + 1)) / n).toFixed(1),
       b: +(paredes + (alto * i) / n).toFixed(1),
       ...(c ? { c } : {}),
-      t: 1, // rodaja de tejado: el 3D esconde los edificios de OpenFreeMap que asoman por ella
       r: [escalar(planta, f, eje)]
     });
   }

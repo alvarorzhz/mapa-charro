@@ -3,7 +3,9 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { createHash } = require('crypto');
 const { sinExport } = require('./datos');
+const { leerTesela } = require('./mvt');
 
 const RAIZ = path.join(__dirname, '..');
 const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
@@ -26,6 +28,7 @@ const datos = [
   'tiempo',
   'carreteras',
   'provincia',
+  'ciudad-3d',
   'carreteras-provincia',
   'habitantes',
   'censos',
@@ -49,7 +52,7 @@ const datos = [
 const codigo =
   sinExport(datos.map(d => leer('js/datos/' + d + '.js')).join('\n;\n')) +
   '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, FIESTAS_LOCALES, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
-  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS, DEHESA, CONSTELACIONES_CIELO })';
+  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS, CIUDAD_3D, DEHESA, CONSTELACIONES_CIELO })';
 const D = vm.runInNewContext(codigo, {});
 
 const WEB_PUBLICA = 'https://alvarorzhz.github.io/mapa-charro/';
@@ -490,7 +493,31 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
       )
     );
   }
-  // Edificios del centro histórico y de las paradas de la provincia (herramientas/edificios-3d.js), que el 3D
+  // La ciudad entera (herramientas/ciudad-3d.js): cada tesela, con sus edificios dentro o casi
+  const { teselas, huella: huellaCiudad, edificios, zoom } = D.CIUDAD_3D,
+    contenido = createHash('sha256');
+  let muros = 0;
+  teselas.forEach(t => {
+    const f = `datos-3d/ciudad/${zoom}/${t}.pbf`;
+    if (!comprobar(existe(f), `Falta ${f} (herramientas/ciudad-3d.js)`)) return;
+    const b = fs.readFileSync(path.join(RAIZ, f)),
+      { nombre, extension, piezas } = leerTesela(b);
+    contenido.update(b);
+    muros += piezas.filter(x => !x.p.t && !x.p.n).length;
+    comprobar(
+      nombre == 'ciudad' &&
+        piezas.every(
+          ({ p: { h, b = 0 }, r }) =>
+            h > b &&
+            h < 90 &&
+            r.every(a => a.length > 2 && a.flat().every(v => v > -extension / 2 && v < extension * 1.5))
+        ),
+      `${f}: alturas o plantas raras`
+    );
+  });
+  comprobar(contenido.digest('hex').slice(0, 10) == huellaCiudad, 'La ciudad en 3D no es la de su huella');
+  comprobar(edificios > 20000 && muros >= edificios * 0.95, `Ciudad en 3D: solo ${muros} edificios`);
+  // Puentes y edificios de las paradas de la provincia (herramientas/edificios-3d.js), que el 3D
   // pide al abrirse
   if (
     comprobar(
@@ -500,24 +527,18 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
   ) {
     const { features } = JSON.parse(leer('datos-3d/edificios.json')),
       idsParadas = new Set(D.RUTAS_PROVINCIA.flatMap(r => r.paradas.map(p => p.id))),
-      casco = features.filter(f => f.properties.c == 1),
       puentes = features.filter(f => f.properties.pu == 1);
-    comprobar(casco.length > 500, `Edificios 3D: solo ${casco.length} en el centro histórico`);
     comprobar(puentes.length >= 4, `Edificios 3D: solo ${puentes.length} puentes sobre el Tormes`);
     features.forEach(f => {
-      const { c, p, pu, h, b } = f.properties;
-      comprobar(
-        c == null || c == 1 || c == 2,
-        `Edificio 3D: c=${c} no es ni 1 (centro histórico) ni 2 (alrededor)`
-      );
-      comprobar(c || pu || idsParadas.has(p), `Edificio 3D: la parada «${p}» no está en RUTAS_PROVINCIA`);
+      const { p, pu, h, b } = f.properties;
+      comprobar(pu || idsParadas.has(p), `Edificio 3D: la parada «${p}» no está en RUTAS_PROVINCIA`);
       if (f.geometry.type == 'Point') return;
       comprobar(
         h >= b &&
           f.geometry.coordinates.every(
             a => a.length >= 4 && a.every(([lo, la]) => la > 40.1 && la < 41.5 && lo > -7.1 && lo < -4.9)
           ),
-        `Edificio 3D ${c ? 'del centro histórico' : pu ? 'de un puente' : p}: alturas o plantas raras`
+        `Edificio 3D ${pu ? 'de un puente' : p}: alturas o plantas raras`
       );
     });
   }

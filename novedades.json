@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.56.0",
+    "fecha": "2026-12-28",
+    "titulo": "La ciudad entera en 3D",
+    "usuario": [
+      "El mapa en 3D enseña ya toda Salamanca edificio a edificio, unos 22.700 contando los alrededores: cada uno con la forma de su planta, sus patios, su altura y su tejado.",
+      "Los barrios se distinguen de un vistazo: los tejados de teja, las azoteas y las naves, cada uno en su color. El centro histórico sigue en piedra de Villamayor."
+    ],
+    "tecnico": [
+      "herramientas/ciudad-3d.js: plantas de OpenStreetMap, alturas y pendientes del LiDAR del IGN (mdsn_e025) y color del tejado de la ortofoto PNOA. 36 teselas vectoriales en datos-3d/ciudad (2,3 MB en total; se piden solo las que se ven), escritas con herramientas/mvt.js.",
+      "Fuera ocultarEdificiosTapados3d: la capa de OpenFreeMap no pinta en la capital (filtro distance). datos-3d/edificios.json baja de 659 a 20 KB."
+    ]
+  },
+  {
     "version": "2.55.0",
     "fecha": "2026-12-28",
     "titulo": "Los monumentos, mejor en 3D",
@@ -130,23 +143,6 @@
       "js/campanas.js, js/dehesa.js, js/vuelo-provincia.js, js/cielo.js y js/cuentakilometros.js; datos en js/datos/dehesa.js (con fuente por municipio) y js/datos/cielo.js (estrellas de d3-celestial).",
       "Las campanas y la dehesa van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para ver la hora cuando sea: ?campanas=1.",
       "El minimapa de la provincia expone vista, volar y aLienzo."
-    ]
-  },
-  {
-    "version": "2.51.0",
-    "fecha": "2026-12-24",
-    "titulo": "La luz, la lluvia y una rana",
-    "usuario": [
-      "El mapa tiene la luz de cada hora: se dora al atardecer y, de noche, se encienden las farolas desde la Plaza Mayor.",
-      "Si llueve, nieva o hay niebla en Salamanca, también en el mapa de la capital.",
-      "Las rutas se dibujan solas: un caminante recorre las de la ciudad, y un coche, las de la provincia.",
-      "Al marcar «He estado», el rojo se extiende por el barrio o el pueblo como tinta.",
-      "Busca la rana: algunos días asoma en las fotos. Si la tocas, salta."
-    ],
-    "tecnico": [
-      "js/luz-dia.js (velos SVG y farolas según la altura del sol), js/clima.js (Open-Meteo, con las coordenadas fijas del centro; CSP y privacidad.html al día), js/ruta-animada.js, js/tinta.js y js/rana.js.",
-      "La luz y el tiempo van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para verlo cualquier día: ?luz=, ?tiempo= y ?rana=1.",
-      "encuadrarRuta deja la ruta entera por encima de la ficha en el móvil."
     ]
   }
 ]
