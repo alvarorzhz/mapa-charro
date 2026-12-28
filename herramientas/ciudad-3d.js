@@ -17,6 +17,7 @@ const { sinExport } = require('./datos');
 const { descargar, dentroDe, centro, simplificar, altura, edificiosYPartes } = require('./edificios-osm');
 const { meter, area } = require('./formas-3d');
 const { leerPng } = require('./png');
+const { EMBLEMATICOS } = require('./modelos-emblematicos');
 const { poligonoCasco } = require('./casco');
 const { escribirTesela } = require('./mvt');
 
@@ -162,7 +163,10 @@ function leerAlturas(archivo) {
       ';this.E = EDIFICIOS_MONUMENTOS;',
     contexto
   );
-  const deMonumentos = new Set(contexto.E.flatMap(e => [e.osm, ...(e.mas || [])])),
+  const deMonumentos = new Set([
+      ...contexto.E.flatMap(e => [e.osm, ...(e.mas || [])]),
+      ...Object.values(EMBLEMATICOS).map(e => e.osm)
+    ]),
     casco = await poligonoCasco();
   const edificios = edificiosYPartes(JSON.parse(fs.readFileSync(osm, 'utf8')))
     .edificios.filter(e => e.t.building && e.t.building != 'no' && !deMonumentos.has(e.id))

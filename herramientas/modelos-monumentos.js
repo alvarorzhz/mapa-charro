@@ -1329,9 +1329,6 @@ const ANADIDOS = {
 // Los demás monumentos que en OSM no tienen partes: su planta con la altura del alero y de la cumbrera, medidas en el
 // mismo modelo de alturas del IGN (el alero, la mediana junto al borde; la cumbrera, lo más alto del tejado)
 const TEJADOS = {
-  'casa-muertes': [11.4, 14.2],
-  'palacio-salina': [13, 16.2],
-  calatrava: [12.4, 18.4],
   'casa-unamuno': [11.4, 14.4],
   'museo-salamanca': [9, 13],
   'santa-clara': [9.6, 13.8],
