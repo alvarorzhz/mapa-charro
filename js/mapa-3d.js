@@ -502,27 +502,6 @@ function estiloMapa3d() {
           'text-halo-color': color('--tarjeta'),
           'text-halo-width': 1.6
         }
-      },
-      // Los edificios emblemáticos que no son monumentos de la app: solo su nombre, sin ficha
-      {
-        id: 'emblematicos-nombres',
-        type: 'symbol',
-        source: 'edificios-monumentos',
-        minzoom: ZOOM_MONUMENTOS_MENORES,
-        filter: ['==', ['geometry-type'], 'Point'],
-        layout: {
-          'text-field': ['get', 'n'],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': 11,
-          'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
-          'text-radial-offset': 0.8,
-          'text-max-width': 9
-        },
-        paint: {
-          'text-color': color('--oro-texto'),
-          'text-halo-color': color('--tarjeta'),
-          'text-halo-width': 1.6
-        }
       }
     ]
   };
@@ -895,7 +874,6 @@ async function abrirMapa3d(boton = document.activeElement, donde = 'provincia') 
         tocado('monumentos-menores') ||
         tocado('monumentos-punto') ||
         tocado('monumentos-edificios'),
-      // Los emblemáticos que no están en la app no tienen ficha: el toque pasa a su zona
       mon = dorado && MONUMENTOS.find(x => x.id == dorado.properties.id),
       parada = !mon && (tocado('provincia-nombres') || tocado('provincia-edificios')),
       zona = !mon && !parada && m.getZoom() >= 11 && tocado('zonas'),

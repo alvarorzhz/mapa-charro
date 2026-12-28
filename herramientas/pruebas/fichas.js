@@ -289,12 +289,12 @@ prueba('Los avisos no tapan la ficha', async (p, url) => {
 
 prueba('Botón charro: celebra el barrio completo y el logro, sin estorbar', async (p, url) => {
   await p.clock.install();
-  // El Arrabal tiene un solo monumento, el Puente Romano: visto el puente, pisar el barrio lo completa
-  await p.goto(url + '#monumento/puenteromano');
+  // Sancti Spiritus tiene un solo monumento, su iglesia: vista la iglesia, pisar el barrio lo completa
+  await p.goto(url + '#monumento/spiritus');
   await p.click('.bt button[data-s=v]');
   await p.clock.runFor(6000); // que pase lo que celebre el primer monumento
   await p.evaluate(() => document.querySelectorAll('.celebracion-charra').forEach(e => e.remove()));
-  await p.goto(url + '#arrabal');
+  await p.goto(url + '#sancti');
   await p.click('.bt button[data-s=v]');
   cierto(!(await p.$('.celebracion-charra')), 'no tapa el aviso del vítor');
   await p.clock.runFor(2200);
@@ -317,7 +317,7 @@ prueba('Botón charro: celebra el barrio completo y el logro, sin estorbar', asy
     await p.mouse.click(5, 5);
     await p.clock.runFor(300);
   }
-  const barrio = vistos.indexOf('pequeño: Arrabal'),
+  const barrio = vistos.indexOf('pequeño: ' + (await p.evaluate(() => zonas.find(z => z.id == 'sancti').n))),
     logro = vistos.indexOf('grande: Primer vítor');
   cierto(
     barrio >= 0 && logro > barrio,
@@ -378,10 +378,16 @@ prueba('Fichas: para seguir explorando', async (p, url) => {
     mo.some(f => f[0] == 'En «Salamanca en el tiempo»:'),
     'y su etapa de la historia'
   );
-  await p.evaluate(() =>
-    [...document.querySelectorAll('#rel button')].find(b => b.textContent.includes('Casa Lis')).click()
-  );
-  igual(await p.evaluate(() => location.hash), '#monumento/casalis', 'y se abren');
+  const cercano = await p.evaluate(() => {
+    const fila = [...document.querySelectorAll('#rel .rel-fila')].find(f =>
+        f.textContent.includes('Cerca, en')
+      ),
+      boton = fila.querySelector('button'),
+      id = MONUMENTOS.find(m => boton.textContent.includes(m.n)).id;
+    boton.click();
+    return id;
+  });
+  igual(await p.evaluate(() => location.hash), '#monumento/' + cercano, 'y se abren');
   // Zona: rutas a pie y parques dentro de su límite; los monumentos visitados, con ✓
   await p.evaluate(() => {
     ponerVisita({ tipo: 'mo', id: 'catedrales', n: 'Catedrales' }, true);

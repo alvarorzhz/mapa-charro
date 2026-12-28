@@ -1,8 +1,8 @@
 // Más edificios de la capital modelados para el mapa en 3D (los usa edificios-monumentos.js), con las mismas
 // fuentes y medidas que modelos-monumentos.js: plantas de OpenStreetMap, cuerpos y cumbreras de la ortofoto PNOA
 // y alturas del modelo LiDAR del IGN. Las ventanas, las portadas y los remates son aproximados.
-//  - DE_LA_APP: monumentos de MONUMENTOS, por su id (se juntan con MODELOS);
-//  - EMBLEMATICOS: los que no están en MONUMENTOS: llevan su id de OSM y el nombre que se lee en el 3D.
+// DE_LA_APP: por su id de MONUMENTOS (se juntan con MODELOS); con `osm`, el edificio de OSM es ese y no aquel en el
+// que cae el punto del monumento.
 // Cada modelo recibe las plantas del edificio, [contorno, ...patios], en metros desde su «centro».
 const F = require('./formas-3d');
 const { cuerpo, muro, caja, vanos, cornisa, pinaculo, piramide, cupula, postes, giroDe } = F;
@@ -333,12 +333,9 @@ const DE_LA_APP = {
         ].flatMap(q => cupula(q, 3, 16, 9.8, 11, 'cristal', 0, 3))
       ];
     }
-  }
-};
-
-const EMBLEMATICOS = {
+  },
+  // --- Con su edificio de OSM, porque el centro puede caer en un patio ---
   ursulas: {
-    n: 'Convento de las Úrsulas',
     osm: 'relation/1183895',
     centro: [-5.667103, 40.966314],
     piezas([p]) {
@@ -389,7 +386,6 @@ const EMBLEMATICOS = {
     }
   },
   spiritus: {
-    n: 'Iglesia de Sancti Spiritus',
     osm: 'way/48707219',
     centro: [-5.65916, 40.965336],
     piezas([p]) {
@@ -426,7 +422,6 @@ const EMBLEMATICOS = {
     }
   },
   'san-benito': {
-    n: 'Iglesia de San Benito',
     osm: 'way/46928273',
     centro: [-5.666131, 40.963808],
     piezas([p]) {
@@ -470,7 +465,6 @@ const EMBLEMATICOS = {
     }
   },
   'san-cristobal': {
-    n: 'Iglesia de San Cristóbal',
     osm: 'way/75497873',
     centro: [-5.659182, 40.963926],
     piezas([p]) {
@@ -546,7 +540,6 @@ const EMBLEMATICOS = {
     }
   },
   barbalos: {
-    n: 'Iglesia de San Juan de Barbalos',
     osm: 'way/49590962',
     centro: [-5.666217, 40.967842],
     piezas([p]) {
@@ -580,7 +573,6 @@ const EMBLEMATICOS = {
     }
   },
   santiago: {
-    n: 'Iglesia de Santiago del Arrabal',
     osm: 'way/48871724',
     centro: [-5.668291, 40.958811],
     piezas([p]) {
@@ -611,7 +603,6 @@ const EMBLEMATICOS = {
     }
   },
   cantuariense: {
-    n: 'Iglesia de Santo Tomás Cantuariense',
     osm: 'way/59108128',
     centro: [-5.660229, 40.960177],
     piezas([p]) {
@@ -638,7 +629,6 @@ const EMBLEMATICOS = {
     }
   },
   'san-julian': {
-    n: 'Iglesia de San Julián',
     osm: 'way/48545323',
     centro: [-5.662052, 40.964842],
     piezas([p]) {
@@ -659,7 +649,6 @@ const EMBLEMATICOS = {
     }
   },
   'san-sebastian': {
-    n: 'Iglesia de San Sebastián',
     osm: 'way/48871734',
     centro: [-5.665732, 40.961732],
     piezas([p]) {
@@ -697,7 +686,6 @@ const EMBLEMATICOS = {
     }
   },
   'san-pablo': {
-    n: 'Iglesia de San Pablo',
     osm: 'relation/911154',
     centro: [-5.663438, 40.961899],
     piezas([p]) {
@@ -724,7 +712,6 @@ const EMBLEMATICOS = {
     }
   },
   arrabal: {
-    n: 'Iglesia Nueva del Arrabal',
     osm: 'relation/1157342',
     centro: [-5.668883, 40.955047],
     piezas([p]) {
@@ -760,7 +747,6 @@ const EMBLEMATICOS = {
     }
   },
   'escuelas-menores': {
-    n: 'Escuelas Menores',
     osm: 'relation/394490',
     centro: [-5.668203, 40.961404],
     piezas([p]) {
@@ -783,7 +769,6 @@ const EMBLEMATICOS = {
     }
   },
   'hospital-estudio': {
-    n: 'Hospital del Estudio',
     osm: 'relation/911043',
     centro: [-5.667688, 40.961435],
     piezas([p]) {
@@ -802,7 +787,6 @@ const EMBLEMATICOS = {
     }
   },
   orellana: {
-    n: 'Palacio de Orellana',
     osm: 'way/49590961',
     centro: [-5.664448, 40.962183],
     piezas([p]) {
@@ -854,8 +838,7 @@ const EMBLEMATICOS = {
       ];
     }
   },
-  abrantes: {
-    n: 'Casa de Abrantes',
+  'torre-anaya': {
     osm: 'relation/412813',
     centro: [-5.664561, 40.961959],
     piezas([p]) {
@@ -891,7 +874,6 @@ const EMBLEMATICOS = {
     }
   },
   episcopal: {
-    n: 'Palacio Episcopal',
     osm: 'way/666407266',
     centro: [-5.667364, 40.96064],
     piezas([p]) {
@@ -914,7 +896,6 @@ const EMBLEMATICOS = {
     }
   },
   'arias-corvelle': {
-    n: 'Palacio de Arias Corvelle',
     osm: 'relation/395500',
     centro: [-5.662896, 40.967601],
     piezas([p]) {
@@ -965,7 +946,6 @@ const EMBLEMATICOS = {
     }
   },
   figueroa: {
-    n: 'Palacio de Figueroa (Casino)',
     osm: 'relation/1192404',
     centro: [-5.664203, 40.965982],
     piezas([p]) {
@@ -989,7 +969,6 @@ const EMBLEMATICOS = {
     }
   },
   'maria-la-brava': {
-    n: 'Casa de Doña María la Brava',
     osm: 'way/117346212',
     centro: [-5.665081, 40.966766],
     piezas([p]) {
@@ -1007,7 +986,6 @@ const EMBLEMATICOS = {
     }
   },
   'banco-espana': {
-    n: 'Banco de España',
     osm: 'way/182891250',
     centro: [-5.66376, 40.966946],
     piezas([p]) {
@@ -1060,7 +1038,6 @@ const EMBLEMATICOS = {
     }
   },
   congresos: {
-    n: 'Palacio de Congresos',
     osm: 'relation/909228',
     centro: [-5.66965, 40.962662],
     piezas(plantas) {
@@ -1091,7 +1068,6 @@ const EMBLEMATICOS = {
     }
   },
   liceo: {
-    n: 'Teatro Liceo',
     osm: 'way/79570602',
     centro: [-5.662316, 40.96609],
     piezas([p]) {
@@ -1129,4 +1105,4 @@ const EMBLEMATICOS = {
   }
 };
 
-module.exports = { DE_LA_APP, EMBLEMATICOS };
+module.exports = { DE_LA_APP };

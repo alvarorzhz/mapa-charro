@@ -933,6 +933,631 @@ export const MONUMENTOS = [
     fuente: [['Turismo de Salamanca', 'https://salamanca.es/que-ver/museo/museo-del-cerro-de-san-vicente']]
   },
   {
+    id: 'ursulas',
+    n: 'Convento de las Úrsulas',
+    tipo: 'iglesia',
+    la: 40.966314,
+    lo: -5.667103,
+    zona: 'ursulas',
+    epoca: 'Fundado hacia 1460–1470 · iglesia de los siglos XV y XVI',
+    estilo: 'Gótico',
+    datos: [
+      ['Nombre oficial', 'Convento de la Anunciación'],
+      ['Fundadora', 'Sancha Maldonado'],
+      ['Sepulcro de Fonseca', 'Diego de Siloé, 1529']
+    ],
+    curiosidades: [
+      'El nombre engaña: sus monjas eran franciscanas. El convento empezó dedicado a santa Úrsula y una bula de 1480 lo cambió por la Anunciación, pero la ciudad se quedó con el primero.',
+      'El arzobispo Alonso de Fonseca, sobrino de la fundadora, lo amplió para enterrarse en él. Diego de Siloé hizo en Granada su sepulcro de mármol blanco, que está delante de la capilla mayor.',
+      'Las monjas se marcharon en abril de 2018. El museo volvió a abrir en octubre de 2019, reorganizado por la Fundación Las Edades del Hombre.'
+    ],
+    foto: [
+      'img/mon-ursulas.jpg',
+      'Convento de las Úrsulas. Foto: Javier Habladorcito · CC BY 2.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Convento_de_la_Anunciaci%C3%B3n_(Salamanca)'],
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/convento-de-las-ursulas']
+    ]
+  },
+  {
+    id: 'spiritus',
+    n: 'Iglesia de Sancti Spiritus',
+    tipo: 'iglesia',
+    la: 40.965336,
+    lo: -5.65916,
+    zona: 'sancti',
+    epoca: 'Fundada hacia 1190 · iglesia de 1541–1544',
+    estilo: 'Gótico tardío y plateresco',
+    datos: [
+      ['Arquitecto', 'fray Martín de Santiago'],
+      ['Esculturas del retablo mayor', 'Antonio de Paz, siglo XVII'],
+      ['Monumento nacional', 'desde 1931']
+    ],
+    curiosidades: [
+      'Es lo que queda del convento de las Comendadoras de Santiago. El edificio de al lado acabó de cárcel provincial, desde 1843, y se derribó en los años sesenta para hacer viviendas.',
+      'En lo alto de la portada, Santiago cabalga en la batalla de Clavijo entre los escudos de León y de Portugal. El de Portugal está por un error: se creía que la fundadora, María Méndez, era infanta portuguesa.',
+      'El antiguo coro bajo es la capilla del Cristo de los Milagros, que sale en procesión el domingo de la Ascensión. Encima tiene un artesonado mudéjar del siglo XVI.'
+    ],
+    foto: [
+      'img/mon-spiritus.jpg',
+      'Iglesia de Sancti Spiritus. Foto: Zarateman · Dominio público · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-sancti-spiritus'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_Sancti_Spiritus_(Salamanca)']
+    ]
+  },
+  {
+    id: 'san-benito',
+    n: 'Iglesia de San Benito',
+    tipo: 'iglesia',
+    la: 40.963808,
+    lo: -5.666131,
+    zona: 'centro',
+    epoca: 'Fundada en el siglo XII · rehecha desde 1506',
+    estilo: 'Gótico',
+    datos: [
+      ['La mandó rehacer', 'el arzobispo Alonso II de Fonseca'],
+      ['Panteón', 'de los Maldonado'],
+      ['Portada', 'la Anunciación']
+    ],
+    curiosidades: [
+      'Entre la hojarasca de la portada se esconde un tuno con su instrumento. Lo labró en 1995 Miguel Romero, el mismo cantero del astronauta de la Catedral Nueva.',
+      'Dio nombre a uno de los dos bandos de nobles que se enfrentaban en el siglo XV, el de San Benito; el otro era el de Santo Tomé. Una de sus campanas todavía se llama «Los Bandos».',
+      'Fonseca pagó la iglesia nueva en el mismo sitio donde lo habían bautizado.',
+      'El Calvario del retablo, de hacia 1510, estuvo antes en la capilla de la Universidad. Se atribuye a Gil de Ronza.'
+    ],
+    foto: ['img/mon-san-benito.jpg', 'Portada de San Benito. Foto: Zarateman · CC0 · Wikimedia Commons'],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-san-benito'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Benito_(Salamanca)']
+    ]
+  },
+  {
+    id: 'san-cristobal',
+    n: 'Iglesia de San Cristóbal',
+    tipo: 'iglesia',
+    la: 40.963926,
+    lo: -5.659182,
+    zona: 'sancristobal',
+    epoca: 'Siglo XII',
+    estilo: 'Románico',
+    datos: [
+      ['Primera noticia', '1128'],
+      ['Órdenes', 'Santo Sepulcro y San Juan de Jerusalén'],
+      ['Premio Europa Nostra', '2000, por su restauración']
+    ],
+    curiosidades: [
+      'Se levanta sobre la roca, y en la roca se excavaron tumbas con forma humana. Algunas se ven por fuera, junto a la cabecera.',
+      'Mira los canecillos, las piezas labradas bajo el alero: en las capillas laterales hay grupos de dos o tres cabezas grotescas apretadas.',
+      'Desde 1919 fue el colegio de San José, que cerró hacia 1960. En 1985 se hundió la bóveda de la nave, y entonces empezó la restauración.'
+    ],
+    foto: [
+      'img/mon-san-cristobal.jpg',
+      'Iglesia de San Cristóbal. Foto: Zarateman · CC0 · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-san-cristobal'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Crist%C3%B3bal_(Salamanca)']
+    ]
+  },
+  {
+    id: 'barbalos',
+    n: 'Iglesia de San Juan de Barbalos',
+    tipo: 'iglesia',
+    la: 40.967842,
+    lo: -5.666217,
+    zona: 'sanjuan',
+    epoca: 'Siglo XII',
+    estilo: 'Románico',
+    datos: [
+      ['La fundó', 'la Orden de San Juan de Jerusalén'],
+      ['Consagrada', 'en 1201, según una inscripción'],
+      ['Cristo de la Zarza', 'siglo XII, dos metros de alto']
+    ],
+    curiosidades: [
+      'Cuentan que los caballeros quisieron arrancar una zarza que no había manera de quitar, cavaron una zanja y apareció un crucificado. Es el Cristo de la Zarza, de madera de nogal.',
+      'Una inscripción junto a la puerta sur recuerda que aquí predicó san Vicente Ferrer a principios del siglo XV. Su púlpito estuvo al lado hasta principios del XX.',
+      'Tuvo «emparedadas»: mujeres que se encerraban en celdas pegadas a la iglesia y vivían de las limosnas que les daban por rezar.'
+    ],
+    foto: [
+      'img/mon-barbalos.jpg',
+      'Iglesia de San Juan de Barbalos. Foto: Cruccone · CC BY-SA 3.0 es · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Turismo de Salamanca',
+        'https://salamanca.es/que-ver/monumentos/iglesia-de-san-juan-bautista-de-barbalos'
+      ],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Juan_de_Barbalos_(Salamanca)']
+    ]
+  },
+  {
+    id: 'santiago',
+    n: 'Iglesia de Santiago del Arrabal',
+    tipo: 'iglesia',
+    la: 40.958811,
+    lo: -5.668291,
+    zona: 'tenerias',
+    epoca: 'Fundada en el siglo XII · rehecha en 1951–1965',
+    estilo: 'Neomudéjar',
+    datos: [
+      ['La fundaron', 'los mozárabes'],
+      ['Arquitecto de la obra', 'Anselmo Arenillas'],
+      ['Material', 'ladrillo']
+    ],
+    curiosidades: [
+      'Parece medieval, pero casi todo es del siglo XX. Iba a ser una restauración y acabó en iglesia nueva: se quitó la torre, se rehicieron ábsides y muros, y se añadió un cimborrio que nunca había tenido.',
+      'Hasta 1772 solo la Catedral y ella conservaron el derecho de asilo.',
+      'Hasta el siglo XIX, el Ayuntamiento venía a caballo la víspera y el día de Santiago para honrar al santo.',
+      'Era la parroquia de curtidores, pescadores y lavanderas. El barrio que la rodeaba desapareció en los años setenta y la dejó sola.'
+    ],
+    foto: [
+      'img/mon-santiago.jpg',
+      'Ábsides de Santiago del Arrabal. Foto: Hovallef · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-santiago'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_Santiago_del_Arrabal_(Salamanca)']
+    ]
+  },
+  {
+    id: 'cantuariense',
+    n: 'Iglesia de Santo Tomás Cantuariense',
+    tipo: 'iglesia',
+    la: 40.960177,
+    lo: -5.660229,
+    zona: 'santotomas',
+    epoca: 'Fundada en 1175',
+    estilo: 'Románico',
+    datos: [
+      ['Dedicada a', 'Tomás Becket, arzobispo de Canterbury'],
+      ['Cabecera', 'tres ábsides'],
+      ['Culto', 'anglicano, desde 2023']
+    ],
+    curiosidades: [
+      '«Cantuariense» quiere decir «de Canterbury». A Becket lo mataron en 1170 en su propia catedral, y cinco años después ya tenía iglesia aquí: se la considera la primera fuera de Inglaterra.',
+      'El dramaturgo salmantino Lucas Fernández fue su cura desde 1514, el mismo año en que imprimió sus Farsas y églogas.',
+      'Dentro, en un capitel del crucero, luchan dos jinetes: se lee como la guerra entre cristianos y musulmanes.',
+      'La plazuela de al lado, el Corralillo de Santo Tomás, es la única que conserva el nombre de los «corrales» que rodeaban las parroquias medievales.'
+    ],
+    foto: [
+      'img/mon-cantuariense.jpg',
+      'Torre de Santo Tomás Cantuariense. Foto: Sergio R. Valdunciel · CC BY-SA 3.0 es · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-santo-tomas-cantuariense'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_Santo_Tom%C3%A1s_Cantuariense_(Salamanca)']
+    ]
+  },
+  {
+    id: 'san-julian',
+    n: 'Iglesia de San Julián y Santa Basilisa',
+    tipo: 'iglesia',
+    la: 40.964842,
+    lo: -5.662052,
+    zona: 'centro',
+    epoca: 'Fundada en 1107 · reformada en los siglos XVI a XVIII',
+    estilo: 'Románico y barroco',
+    datos: [
+      ['De la obra románica', 'la portada norte y la base de la torre'],
+      ['Nazareno', 'José de Larra, 1716'],
+      ['Aquí está enterrado', 'Ramos del Manzano, preceptor de Carlos II']
+    ],
+    curiosidades: [
+      'En 1740 un predicador se dio cuenta de que en la iglesia no había imágenes de sus titulares. El san Julián que se veneraba era otro, el Hospitalario, a caballo y con una cierva.',
+      'Aquel año también se examinaron las reliquias, que habían perdido sus papeles. Un catedrático de Medicina dictaminó que el cúbito era de san Julián y el radio, de santa Basilisa.',
+      'En el muro que da a la plaza de Sexmeros, una lápida de pizarra señala el antiguo osario: «Los que dan consejos ciertos a los vivos son los muertos».'
+    ],
+    foto: [
+      'img/mon-san-julian.jpg',
+      'Torre de San Julián. Foto: Alberto Sánchez García · CC BY-SA 3.0 es · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Turismo de Salamanca',
+        'https://salamanca.es/que-ver/monumentos/iglesia-de-san-julian-y-santa-basilisa'
+      ],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Juli%C3%A1n_y_Santa_Basilisa_(Salamanca)']
+    ]
+  },
+  {
+    id: 'san-sebastian',
+    n: 'Iglesia de San Sebastián',
+    tipo: 'iglesia',
+    la: 40.961732,
+    lo: -5.665732,
+    zona: 'univ',
+    epoca: '1730–1739',
+    estilo: 'Barroco',
+    datos: [
+      ['Arquitecto', 'Alberto de Churriguera'],
+      ['Santos de las portadas', 'José de Larra'],
+      ['Era la capilla', 'del Colegio de Anaya']
+    ],
+    curiosidades: [
+      'Cerró al culto en 1840. Con el colegio convertido en Gobierno Civil, sirvió de archivo y de almacén de tabaco, y no volvió a ser parroquia hasta 1909.',
+      'Tenía una espadaña barroca que se arruinó en 1853; el frontón triangular de la fachada ocupa su lugar.',
+      'El terremoto de Lisboa de 1755 le causó daños que todavía se notan.',
+      'La portada lateral estuvo tapada por un muro hasta su última restauración. La preside san Juan de Sahagún, patrono de la ciudad y antiguo colegial de la casa.'
+    ],
+    foto: [
+      'img/mon-san-sebastian.jpg',
+      'Iglesia de San Sebastián. Foto: Cruccone · CC BY 3.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/iglesia-de-san-sebastian'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Sebasti%C3%A1n_(Salamanca)']
+    ]
+  },
+  {
+    id: 'san-pablo',
+    n: 'Iglesia de San Pablo',
+    tipo: 'iglesia',
+    la: 40.961899,
+    lo: -5.663438,
+    zona: 'sanesteban',
+    epoca: 'Consagrada en 1667',
+    estilo: 'Barroco',
+    datos: [
+      ['Primer nombre', 'Santísima Trinidad'],
+      ['Era de', 'los trinitarios descalzos'],
+      ['Se llama San Pablo', 'desde 1840']
+    ],
+    curiosidades: [
+      'Heredó el nombre de otra: en 1840 se mudó aquí la parroquia de San Pablo, porque su iglesia estaba en ruinas. Aquellas ruinas son las de San Polo. En la fachada sigue el relieve de la Trinidad, su primera titular.',
+      'Del convento solo queda la fachada. Fue cuartel de la Guardia Civil y ahora son los juzgados.',
+      'Dentro está Jesús Rescatado, imagen de una de las hermandades históricas de la Semana Santa salmantina.'
+    ],
+    foto: ['img/mon-san-pablo.jpg', 'Iglesia de San Pablo. Foto: Zarateman · CC0 · Wikimedia Commons'],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_de_San_Pablo_(Salamanca)']]
+  },
+  {
+    id: 'arrabal',
+    n: 'Iglesia Nueva del Arrabal',
+    tipo: 'iglesia',
+    la: 40.955047,
+    lo: -5.668883,
+    zona: 'arrabal',
+    epoca: '1952',
+    estilo: 'Historicista, a la manera de El Escorial',
+    datos: [
+      ['Arquitecto', 'Genaro de No'],
+      ['Material', 'piedra de Villamayor'],
+      ['Hoy', 'sin culto y cerrada al público']
+    ],
+    curiosidades: [
+      'Dio servicio poco más de medio siglo. En 2006 dejó de ser iglesia: estaba muy deteriorada y las carreteras la habían separado de sus barrios, así que el culto volvió a la vieja.',
+      'El gran mural del ábside es de Genaro de No Soler, hijo del arquitecto.',
+      'El Jueves Santo sale de aquí la Hermandad del Amor y de la Paz, que nació en esta iglesia en 1971, con la ciudad vieja de fondo.',
+      'En la isleta de enfrente quedaron hasta 2012 los olmos secos que Agustín Ibarrola pintó en los años noventa. Los recuerda una placa de bronce.'
+    ],
+    foto: [
+      'img/mon-arrabal.jpg',
+      'Iglesia Nueva del Arrabal. Foto: MiguelAlanCS · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Turismo de Salamanca',
+        'https://salamanca.es/que-ver/monumentos/iglesia-nueva-de-la-santisima-trinidad-del-arrabal'
+      ],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Iglesia_Nueva_del_Arrabal_(Salamanca)']
+    ]
+  },
+  {
+    id: 'escuelas-menores',
+    n: 'Escuelas Menores',
+    tipo: 'universidad',
+    la: 40.961404,
+    lo: -5.668203,
+    zona: 'univ',
+    epoca: 'Siglos XV y XVI · acabadas en 1533',
+    estilo: 'Plateresco',
+    datos: [
+      ['Se estudiaba', 'el bachiller'],
+      ['Patio', 'de arcos mixtilíneos'],
+      ['Dentro', 'el Cielo de Salamanca']
+    ],
+    curiosidades: [
+      'Eran la antesala de la Universidad: aquí se aprendía gramática o lógica, y solo con el título de bachiller se pasaba a las Escuelas Mayores, en la misma plaza.',
+      'El Cielo de Salamanca no se pintó para este sitio. Estaba en la bóveda de la antigua biblioteca de la Universidad, oculto durante siglos, y se trasladó aquí a mediados del siglo XX.',
+      'En los medallones de la portada se cree ver a Cristo, a Hércules y a Teseo. Más arriba está el escudo de Carlos V.',
+      'El patio ha acogido Los burgueses de Calais de Rodin, en 2002, y una muestra de Miquel Barceló, en 2018.'
+    ],
+    foto: [
+      'img/mon-escuelas-menores.jpg',
+      'Patio de las Escuelas Menores. Foto: José Luis Filpo Cabana · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Turismo de Salamanca',
+        'https://salamanca.es/que-ver/monumentos/patio-de-escuelas-menores-de-la-universidad-de-salamanca'
+      ],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Escuelas_Menores_(Salamanca)']
+    ]
+  },
+  {
+    id: 'hospital-estudio',
+    n: 'Hospital del Estudio',
+    tipo: 'universidad',
+    la: 40.961435,
+    lo: -5.667688,
+    zona: 'univ',
+    epoca: 'Fundado en 1413 · ampliado en 1483–1492',
+    estilo: 'Gótico tardío',
+    datos: [
+      ['Para', 'estudiantes sin recursos'],
+      ['Funcionó', 'hasta 1810'],
+      ['Hoy', 'rectorado de la Universidad']
+    ],
+    curiosidades: [
+      'Más que un hospital era un albergue: daba cama y cuidados a los estudiantes pobres. Una de las condiciones para entrar era no tener ninguna enfermedad contagiosa.',
+      'A los escudos de los Reyes Católicos de la portada les falta la granada, que se añadió después: cuando se labraron aún no habían conquistado Granada.',
+      'La portada era de colores. Al analizarla aparecieron restos de pintura azul y ocre.',
+      'En 1505 se alojó aquí Juan de Flandes, pintor de la reina Isabel, para hacer el retablo de la capilla de las Escuelas Mayores.'
+    ],
+    foto: [
+      'img/mon-hospital-estudio.jpg',
+      'Portada del Hospital del Estudio. Foto: José Luis Filpo Cabana · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Hospital_del_Estudio_(Salamanca)']]
+  },
+  {
+    id: 'orellana',
+    n: 'Palacio de Orellana',
+    tipo: 'palacio',
+    la: 40.962183,
+    lo: -5.664448,
+    zona: 'univ',
+    epoca: 'Hacia 1576 · ampliado en 1856',
+    estilo: 'Renacentista',
+    datos: [
+      ['Lo mandó hacer', 'Francisco Pereira de Anaya'],
+      ['Monumento', 'desde el año 2000'],
+      ['Hoy', 'propiedad privada, no se visita']
+    ],
+    curiosidades: [
+      'Seguramente es el último palacio renacentista que se levantó en la ciudad. Recuerda al de Monterrey, pero sin su decoración: solo lleva tres escudos.',
+      'La torre de la iglesia de San Adrián estaba pegada a él, y la calle pasaba por debajo de su arco. Cuando la derribaron, el palacio creció en 1856 copiando la fachada original.',
+      'Fíjate en los balcones del segundo piso: se alternan los frontones rectos y los curvos.',
+      'Durante la Guerra Civil tuvo aquí su despacho Wilhelm Faupel, embajador de Hitler ante Franco.'
+    ],
+    foto: [
+      'img/mon-orellana.jpg',
+      'Palacio de Orellana. Foto: Pipaina · CC BY-SA 3.0 es · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/palacio-de-orellana'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Palacio_de_Orellana']
+    ]
+  },
+  {
+    id: 'torre-anaya',
+    n: 'Torre de los Anaya',
+    tipo: 'torre',
+    la: 40.961959,
+    lo: -5.664561,
+    zona: 'univ',
+    epoca: 'Siglo XV · reformada en el XX',
+    estilo: 'Casa fuerte medieval',
+    datos: [
+      ['Linaje', 'los Anaya, como el palacio de Orellana'],
+      ['Del Ayuntamiento', 'desde 1985'],
+      ['Hoy', 'sala de exposiciones, gratis']
+    ],
+    curiosidades: [
+      'Mucha gente la llama Torre de Abrantes, pero es un error: el palacio de los duques de Abrantes estaba al otro lado de la calle.',
+      'En los años setenta le añadieron una planta de cristal con cornisa de hormigón. Gustó tan poco que hubo que cambiarla por piedra arenisca como la de abajo.',
+      'La galería que da a la calle San Pablo es nueva: se construyó en la reforma de 1987 a 1992. De la casa antigua quedan la torre, el patio y varios techos de madera.'
+    ],
+    foto: [
+      'img/mon-torre-anaya.jpg',
+      'Torre de los Anaya. Foto: Roman Santos · CC BY 2.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Turismo de Salamanca',
+        'https://salamanca.es/que-ver/monumentos/sala-de-exposiciones-de-la-torre-de-los-anaya'
+      ],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Torre_de_los_Anaya']
+    ]
+  },
+  {
+    id: 'episcopal',
+    n: 'Palacio Episcopal',
+    tipo: 'palacio',
+    la: 40.96064,
+    lo: -5.667364,
+    zona: 'univ',
+    epoca: '1887–1889',
+    estilo: 'Clasicista',
+    datos: [
+      ['Arquitecto', 'José Secall'],
+      ['Casa de los obispos', 'hasta 1964'],
+      ['Hoy', 'Museo Diocesano (desde 2023)']
+    ],
+    curiosidades: [
+      'Entre 1936 y 1937 fue la residencia y el cuartel general de Franco: se lo cedió el obispo Pla y Deniel. En el jardín se construyó un búnker.',
+      'Sustituye al palacio de los obispos de siempre, que venía del siglo XIV y amenazaba ruina: lo derribaron en 1887.',
+      'Fue también Museo de Historia de la Ciudad. El de ahora tiene obras de Fernando Gallego y Berruguete, y unas gafas de realidad virtual para sobrevolar la Catedral.',
+      'La estatua del padre Cámara, el obispo que lo mandó construir, es de Aniceto Marinas y antes estaba en la plaza de Anaya.'
+    ],
+    foto: ['img/mon-episcopal.jpg', 'Palacio Episcopal. Foto: Zarateman · CC0 · Wikimedia Commons'],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/museo/palacio-episcopal'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Palacio_Episcopal_de_Salamanca']
+    ]
+  },
+  {
+    id: 'arias-corvelle',
+    n: 'Palacio de Arias Corvelle',
+    tipo: 'palacio',
+    la: 40.967601,
+    lo: -5.662896,
+    zona: 'sanjuan',
+    epoca: '1470 · muy reformado después',
+    estilo: 'Gótico y renacentista',
+    datos: [
+      ['Fachada', 'esgrafiada'],
+      ['Patio', 'dos plantas, con medallones'],
+      ['Hoy', 'Centro Cultural Hispano-Japonés']
+    ],
+    curiosidades: [
+      'Este palacio y el de San Boal, a su lado, eran uno solo. Se dividieron definitivamente en 1906, cuando el marqués de Almarza vendió una parte para la Escuela de San Eloy.',
+      'Antes de llenarse de cultura japonesa fue Escuela de Comercio y facultad de Empresariales. El centro, de la Universidad, abrió en 1999.',
+      'Ha tenido un nombre por cada dueño: Arias Corvelle, marqués de Almarza, marqués de Cerralbo y San Boal, por la plaza.'
+    ],
+    foto: [
+      'img/mon-arias-corvelle.jpg',
+      'Fachada del palacio de Arias Corvelle. Foto: Zarateman · CC0 · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/palacio-de-san-boal'],
+      ['Wikipedia', 'https://es.wikipedia.org/wiki/Palacio_de_Arias_Corvelle_(Salamanca)']
+    ]
+  },
+  {
+    id: 'figueroa',
+    n: 'Palacio de Figueroa (Casino)',
+    tipo: 'palacio',
+    la: 40.965982,
+    lo: -5.664203,
+    zona: 'centro',
+    epoca: 'Mediados del siglo XVI · reformado en 1920 y 1948',
+    estilo: 'Renacentista',
+    datos: [
+      ['Lo mandó hacer', 'Juan Rodríguez de Figueroa'],
+      ['Dos fachadas', 'calles Zamora y Concejo'],
+      ['Del Casino', 'desde 1919']
+    ],
+    curiosidades: [
+      'Unamuno fue socio y presidente del Casino. La tarde del 12 de octubre de 1936, tras enfrentarse a Millán Astray en la Universidad, vino a su tertulia y lo abuchearon. Su hijo quiso sacarlo por la puerta más cercana y él contestó: «Tu padre nunca salió por la Puerta de los Carros».',
+      'Del palacio original quedan las dos portadas y alguna ventana. En 1948 se le añadió un piso y se derribó el torreón que miraba a la plaza de la Libertad.',
+      'En el centro de la cubierta de cristal del patio está el escudo de la ciudad. Se puede entrar a la cafetería por la calle Concejo.'
+    ],
+    foto: [
+      'img/mon-figueroa.jpg',
+      'Palacio de Figueroa. Foto: Chus.box · CC BY-SA 3.0 es · Wikimedia Commons'
+    ],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/palacio-de-rodriguez-de-figueroa']
+    ]
+  },
+  {
+    id: 'maria-la-brava',
+    n: 'Casa de Doña María la Brava',
+    tipo: 'palacio',
+    la: 40.966766,
+    lo: -5.665081,
+    zona: 'centro',
+    epoca: 'Hacia 1485',
+    estilo: 'Gótico',
+    datos: [
+      ['Del siglo XV queda', 'la fachada'],
+      ['Escudos', 'Enríquez de Sevilla, Monroy y Maldonado'],
+      ['Monumento', 'desde 1983']
+    ],
+    curiosidades: [
+      'Doña María no vivió entre estas paredes: la casa la levantaron sus descendientes en el solar de la suya. El escudo de la izquierda sí lleva sus armas, las de los Monroy.',
+      'Las bolas de piedra que la recorren eran un adorno muy de moda en tiempos de Isabel la Católica. El balcón se abrió más tarde.',
+      'En el siglo XX fue liceo escolar y sede del Centro Farmacéutico Salmantino.',
+      'La historia de su venganza está en «Salamanca de noche»: se lee entera cuando se pone el sol.'
+    ],
+    foto: [
+      'img/mon-maria-la-brava.jpg',
+      'Casa de Doña María la Brava. Foto: Tamorlan · CC BY 3.0 · Wikimedia Commons'
+    ],
+    fuente: [['Wikipedia', 'https://es.wikipedia.org/wiki/Casa_de_do%C3%B1a_Mar%C3%ADa_la_Brava']]
+  },
+  {
+    id: 'banco-espana',
+    n: 'Antiguo Banco de España',
+    tipo: 'palacio',
+    la: 40.966946,
+    lo: -5.66376,
+    zona: 'centro',
+    epoca: '1936–1940',
+    estilo: 'Historicista, con aire del Renacimiento',
+    datos: [
+      ['Arquitecto', 'Romualdo de Madariaga'],
+      ['De la Universidad', 'desde 2016'],
+      ['Hoy', 'Centro Internacional del Español']
+    ],
+    curiosidades: [
+      'Las cámaras acorazadas siguen en el semisótano. Donde se guardaban las pesetas se hacen exposiciones, lecturas dramatizadas y microteatro.',
+      'Se construyó en plena Guerra Civil y tardó cuatro años.',
+      'Tras el cierre del banco pasó casi dos décadas vacío, hasta que la Universidad lo estrenó en octubre de 2022. Se conservaron rejas y puertas blindadas.'
+    ],
+    foto: ['img/mon-banco-espana.jpg', 'Antiguo Banco de España. Foto: Zarateman · CC0 · Wikimedia Commons'],
+    fuente: [
+      [
+        'Diario de Castilla y León',
+        'https://www.diariodecastillayleon.es/castilla-y-leon/221016/8839/camara-acorazada-antiguo-banco-espana-salamanca-alberga-investigacion-espanol.html'
+      ],
+      [
+        'Ministerio de Hacienda',
+        'https://www.hacienda.gob.es/Documentacion/Publico/GabineteMinistro/Notas%20Prensa/2016/SUBSECRETAR%C3%8DA/17-05-16%20Nota%20Prensa%20Cesi%C3%B3n%20BE%20Salamanca.pdf'
+      ]
+    ]
+  },
+  {
+    id: 'congresos',
+    n: 'Palacio de Congresos',
+    tipo: 'auditorio',
+    la: 40.962662,
+    lo: -5.66965,
+    zona: 'univ',
+    epoca: '1988–1992',
+    estilo: 'Contemporáneo',
+    datos: [
+      ['Arquitecto', 'Juan Navarro Baldeweg'],
+      ['Sala menor', '400 personas'],
+      ['Sala exterior', '430 m²']
+    ],
+    curiosidades: [
+      'Lo mejor está dentro: la Sala Mayor tiene una cúpula suspendida, que descarga su peso en lo alto de los arcos que la llevan.',
+      'Se levantó donde estuvo el antiguo «barrio chino», en el que empezó a cantar de niño Rafael Farina. Su estatua está junto al edificio.'
+    ],
+    foto: [
+      'img/mon-congresos.jpg',
+      'Palacio de Congresos. Foto: Atletico11 · CC BY-SA 4.0 · Wikimedia Commons'
+    ],
+    fuente: [
+      [
+        'Wikipedia',
+        'https://es.wikipedia.org/wiki/Palacio_de_Congresos_y_Exposiciones_de_Castilla_y_Le%C3%B3n_(Salamanca)'
+      ]
+    ]
+  },
+  {
+    id: 'liceo',
+    n: 'Teatro Liceo',
+    tipo: 'teatro',
+    la: 40.96609,
+    lo: -5.662316,
+    zona: 'centro',
+    epoca: '1862 · reabierto en 2002',
+    datos: [
+      ['Lo levantó', 'la sociedad Liceo de la Unión'],
+      ['Del Ayuntamiento', 'desde 1997'],
+      ['Reapertura', 'con la reina Sofía, tras ocho años cerrado']
+    ],
+    curiosidades: [
+      'Está encima de un convento. Bajo el escenario siguen los restos del claustro de San Antonio el Real, de franciscanos, del siglo XVIII. La otra parte de las ruinas está dentro de la tienda Zara.',
+      'Dicen que, si un día se llena del todo, ocurrirá una desgracia. Por eso, cuentan, siempre quedan butacas sin vender.',
+      'La pintura del techo es de un profesor de Bellas Artes de la Universidad de Salamanca.'
+    ],
+    foto: ['img/mon-liceo.jpg', 'Teatro Liceo. Foto: MiguelAlanCS · CC BY-SA 4.0 · Wikimedia Commons'],
+    fuente: [
+      ['Turismo de Salamanca', 'https://salamanca.es/que-ver/monumentos/teatro-liceo'],
+      [
+        'Turismo de Castilla y León',
+        'https://www.turismocastillayleon.com/es/patrimonio-cultura/restos-convento-san-antonio-real'
+      ]
+    ]
+  },
+  {
     id: 'estacion-tren',
     n: 'Estación de tren',
     tipo: 'estacion',

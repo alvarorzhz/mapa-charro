@@ -151,16 +151,17 @@ prueba('Botón charro: un barrio está completo si está pisado y con todos sus 
       app('MONUMENTOS')
         .filter(m => m.zona == id)
         .map(m => m.id),
-    arrabal = delBarrio('arrabal'),
-    centro = delBarrio('centro');
-  cierto(arrabal.length == 1 && centro.length > 1, 'el Arrabal tiene un monumento y el Centro varios');
-  const completos = app('barriosCompletos');
+    centro = delBarrio('centro'),
+    barrio = app('zonas').find(z => delBarrio(z.id).length == 1)?.id;
+  cierto(barrio && centro.length > 1, 'hay un barrio con un solo monumento y el Centro tiene varios');
+  const suyo = delBarrio(barrio),
+    completos = app('barriosCompletos');
   igual(
-    completos({ arrabal: 'v', centro: 'v', tejares: 'v' }, [...arrabal, centro[0]]),
-    ['arrabal'],
-    'solo el Arrabal'
+    completos({ [barrio]: 'v', centro: 'v', tejares: 'v' }, [...suyo, centro[0]]),
+    [barrio],
+    'solo el barrio de un monumento'
   );
-  igual(completos({ arrabal: 'q' }, arrabal), [], '«Quiero ir» no cuenta');
+  igual(completos({ [barrio]: 'q' }, suyo), [], '«Quiero ir» no cuenta');
   igual(completos({ tejares: 'v' }, []), [], 'un barrio sin monumentos no se completa así');
   igual(completos({ centro: 'v' }, centro), ['centro'], 'el Centro, con todos');
 });
@@ -1012,32 +1013,24 @@ prueba('Monumentos en 3D: cada modelo es de un monumento de la app', app => {
   );
 });
 
-prueba('Edificios emblemáticos en 3D: con nombre, edificio de OSM y sin repetir monumentos', app => {
-  const { DE_LA_APP, EMBLEMATICOS } = require('./modelos-emblematicos'),
+prueba('Edificios emblemáticos en 3D: cada uno con su ficha y su edificio de OSM', app => {
+  const { DE_LA_APP } = require('./modelos-emblematicos'),
     { MODELOS, TEJADOS } = require('./modelos-monumentos'),
     ids = app('MONUMENTOS').map(m => m.id),
-    dorados = app('EDIFICIOS_MONUMENTOS').flatMap(e => [e.osm, ...(e.mas || [])]),
-    osm = Object.values(EMBLEMATICOS).map(e => e.osm);
+    edificios = app('EDIFICIOS_MONUMENTOS'),
+    conOsm = Object.entries(DE_LA_APP).filter(([, e]) => e.osm);
   igual(
     Object.keys(DE_LA_APP).filter(id => !ids.includes(id) || MODELOS[id] || TEJADOS[id]),
     [],
-    'los de la app, con un solo modelo'
+    'todos tienen ficha y un solo modelo'
   );
   igual(
-    Object.keys(EMBLEMATICOS).filter(id => ids.includes(id)),
+    conOsm.filter(([id, e]) => !edificios.some(x => x.m == id && x.osm == e.osm)).map(([id]) => id),
     [],
-    'los demás, con id propio'
+    'el edificio generado es el de su modelo'
   );
-  igual(new Set(osm).size, osm.length, 'un edificio cada uno');
-  igual(
-    osm.filter(id => dorados.includes(id) || !/^(way|relation)\/\d+$/.test(id)),
-    [],
-    'que no es ya el de un monumento'
-  );
-  cierto(
-    Object.values(EMBLEMATICOS).every(e => e.n && e.centro.length == 2),
-    'con nombre y sitio'
-  );
+  const osm = edificios.flatMap(e => [e.osm, ...(e.mas || [])]);
+  igual(new Set(osm).size, osm.length, 'un edificio no es de dos monumentos');
 });
 
 prueba('Ciudad en 3D: una tesela escrita se lee igual, con sus patios', () => {

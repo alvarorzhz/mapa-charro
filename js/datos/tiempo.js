@@ -189,9 +189,34 @@ export const RELACIONES_ETAPA = [
   { monumentos: ['botanico', 'cerro-sanvicente'], cultura: [] },
   { monumentos: ['puenteromano'], cultura: [] },
   { monumentos: [], cultura: [] },
-  { monumentos: ['catedrales', 'sanmarcos', 'sanmartin', 'santa-maria-vega'], cultura: [] },
   {
-    monumentos: ['universidad', 'conchas', 'clavero', 'duenas', 'santa-clara', 'casa-muertes'],
+    monumentos: [
+      'catedrales',
+      'sanmarcos',
+      'sanmartin',
+      'santa-maria-vega',
+      'san-cristobal',
+      'barbalos',
+      'cantuariense',
+      'san-julian',
+      'santiago'
+    ],
+    cultura: []
+  },
+  {
+    monumentos: [
+      'universidad',
+      'conchas',
+      'clavero',
+      'duenas',
+      'santa-clara',
+      'casa-muertes',
+      'ursulas',
+      'hospital-estudio',
+      'torre-anaya',
+      'arias-corvelle',
+      'maria-la-brava'
+    ],
     cultura: ['carnaval-del-toro', 'nebrija', 'beatriz-galindo', 'juan-del-encina', 'la-celestina']
   },
   {
@@ -203,7 +228,13 @@ export const RELACIONES_ETAPA = [
       'clerecia',
       'purisima',
       'veracruz',
-      'cueva'
+      'cueva',
+      'san-benito',
+      'spiritus',
+      'escuelas-menores',
+      'orellana',
+      'figueroa',
+      'san-pablo'
     ],
     cultura: [
       'francisco-maldonado',
@@ -214,18 +245,33 @@ export const RELACIONES_ETAPA = [
     ]
   },
   {
-    monumentos: ['plazamayor', 'clerecia', 'calatrava', 'palacio-anaya'],
+    monumentos: ['plazamayor', 'clerecia', 'calatrava', 'palacio-anaya', 'san-sebastian'],
     cultura: ['torres-villarroel', 'mariquelo']
   },
   { monumentos: [], cultura: ['julian-sanchez-el-charro'] },
-  { monumentos: ['cementerio', 'museo-salamanca', 'glorieta'], cultura: ['tomas-breton'] },
+  {
+    monumentos: ['cementerio', 'museo-salamanca', 'glorieta', 'episcopal', 'liceo'],
+    cultura: ['tomas-breton']
+  },
   {
     monumentos: ['casalis', 'mercado', 'puente-estevan'],
     cultura: ['gabriel-y-galan', 'unamuno', 'cancioneros-salmantinos']
   },
-  { monumentos: ['logia', 'casa-unamuno'], cultura: ['unamuno', 'rafael-farina', 'martin-gaite'] },
   {
-    monumentos: ['helmantico', 'huerto', 'aldehuela', 'museo-taurino', 'da2', 'automocion', 'monumenta'],
+    monumentos: ['logia', 'casa-unamuno', 'banco-espana', 'arrabal'],
+    cultura: ['unamuno', 'rafael-farina', 'martin-gaite']
+  },
+  {
+    monumentos: [
+      'helmantico',
+      'huerto',
+      'aldehuela',
+      'museo-taurino',
+      'da2',
+      'automocion',
+      'monumenta',
+      'congresos'
+    ],
     cultura: ['mayalde']
   }
 ];

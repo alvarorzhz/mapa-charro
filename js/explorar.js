@@ -13,7 +13,11 @@ function abrirMonumentos() {
   const visitados = monumentosVisitados(),
     caja = fichaLimpia(visitados.length + ' de ' + MONUMENTOS.length + ' visitados', 'Monumentos');
   caja.appendChild(
-    crear('p', 'hab', 'Los imprescindibles de la capital. Pulsa uno para ver su ficha y su sitio en el mapa.')
+    crear(
+      'p',
+      'hab',
+      'Monumentos y edificios con historia de la capital. Pulsa uno para ver su ficha y su sitio en el mapa.'
+    )
   );
   // Los detalles escondidos están en las fachadas de los monumentos: se llega a ellos desde aquí
   const encontrados = detallesEncontrados().length,

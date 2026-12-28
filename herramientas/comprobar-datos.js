@@ -471,23 +471,11 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
     )
   ) {
     // Polygon o, las piezas iguales de un monumento, MultiPolygon; c es el material (sin él, piedra)
-    // Los puntos son los nombres de los edificios emblemáticos que no están en MONUMENTOS
-    const todo = JSON.parse(leer('datos-3d/monumentos.json')).features,
-      piezas = todo.filter(f => f.geometry.type != 'Point'),
-      nombres = todo.filter(f => f.geometry.type == 'Point'),
-      { EMBLEMATICOS } = require('./modelos-emblematicos'),
-      emblematicos = new Set(Object.keys(EMBLEMATICOS)),
+    const piezas = JSON.parse(leer('datos-3d/monumentos.json')).features,
       materiales = ['teja', 'pizarra', 'cristal', 'hueco', 'claro', 'cesped'],
       anillos = g => (g.type == 'MultiPolygon' ? g.coordinates.flat() : g.coordinates),
       conEdificio = new Set(D.EDIFICIOS_MONUMENTOS.map(e => e.m));
-    comprobar(
-      nombres.map(f => f.properties.id + f.properties.n).join() ==
-        Object.entries(EMBLEMATICOS)
-          .map(([id, e]) => id + e.n)
-          .join(),
-      'Edificios emblemáticos: los nombres de datos-3d/monumentos.json no son los de modelos-emblematicos.js'
-    );
-    [...conEdificio, ...emblematicos].forEach(m =>
+    [...conEdificio].forEach(m =>
       comprobar(
         piezas.some(f => f.properties.id == m),
         `Edificio del monumento ${m}: sin piezas en datos-3d`
@@ -495,7 +483,7 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
     );
     piezas.forEach(({ properties: { id, h, b, c }, geometry: g }) =>
       comprobar(
-        (conEdificio.has(id) || emblematicos.has(id)) &&
+        conEdificio.has(id) &&
           h >= b &&
           (!c || materiales.includes(c)) &&
           anillos(g).every(

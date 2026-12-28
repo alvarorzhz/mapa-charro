@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.58.0",
+    "fecha": "2026-12-28",
+    "titulo": "22 monumentos nuevos con ficha",
+    "usuario": [
+      "Los edificios que en el mapa en 3D solo tenían nombre ya tienen ficha, con su historia, curiosidades y foto: las Úrsulas, Sancti Spiritus, San Benito, Santiago, las Escuelas Menores, el Palacio de Orellana, la Casa de Doña María la Brava, el Teatro Liceo y catorce más.",
+      "Salen también en el mapa, en Explora y en «Salamanca en el tiempo», y puedes marcarlos como visitados. Al haber más monumentos, tu porcentaje puede bajar; los logros que ya tenías se quedan.",
+      "Corregido un nombre del mapa en 3D: la que llamábamos Casa de Abrantes es la Torre de los Anaya.",
+      "Las cifras de las fichas ya no parten las palabras largas, como «Churriguera» o «Universidad»."
+    ],
+    "tecnico": [
+      "MONUMENTOS pasa de 46 a 68; fotos de Wikimedia Commons en img/mon-<id>.jpg y dos pictogramas nuevos (teatro y auditorio).",
+      "EMBLEMATICOS desaparece de herramientas/modelos-emblematicos.js: sus modelos van en DE_LA_APP con su edificio de OSM. Fuera la capa emblematicos-nombres del 3D."
+    ]
+  },
+  {
     "version": "2.57.0",
     "fecha": "2026-12-28",
     "titulo": "29 edificios emblemáticos más en 3D",
@@ -121,24 +136,6 @@
       "ponerVelosLuz se inserta antes de #lim (los velos y las farolas tapaban los límites) y #m lleva la clase de-noche, que pinta .lim en claro con halo oscuro en los dos temas.",
       "Farolas con menos halo y foco, niebla con opacidad 0.28 (antes 0.5) y .lim.linde de 1.4 px.",
       "Fuera volarFoto, huecoFotoVolando y puntoEnPantalla: queda entrarUnaAUna y el fundido de #ph."
-    ]
-  },
-  {
-    "version": "2.52.1",
-    "fecha": "2026-12-24",
-    "titulo": "Todo en su sitio",
-    "usuario": [
-      "En «Salamanca en el tiempo» ya no salen la lluvia ni las campanas de hoy.",
-      "La niebla del mapa se ve limpia, sin manchas grises.",
-      "En la provincia, los toros y los cerdos ya no dan saltos al acercar el mapa.",
-      "Si cambias muy rápido entre Capital y Provincia, el vuelo ya no se corta.",
-      "La rana salta siempre, también con la foto casi fuera de la pantalla."
-    ],
-    "tecnico": [
-      "Estabilización de lo publicado el 24 de diciembre (2.47.1 a 2.52.0), sin funciones nuevas.",
-      "pintarLienzoVivo no llama a pintarClima ni a pintarCampanas con body.tiempo; el banco de niebla se colorea con source-in; pintarDehesa usa el índice fijo de cada corro.",
-      "volarA quita sus clases solo si no hay otro vuelo en marcha, conTransicion recoge el rechazo de ready y saltarRana no calcula raíces de números negativos.",
-      "Los IntersectionObserver del mapa vivo y del Cielo miran todas las entradas que llegan juntas."
     ]
   }
 ]

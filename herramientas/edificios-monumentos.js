@@ -22,7 +22,7 @@ const {
   centro
 } = require('./edificios-osm');
 const { MODELOS: PRINCIPALES, ANADIDOS, TEJADOS, conTejado } = require('./modelos-monumentos');
-const { DE_LA_APP, EMBLEMATICOS } = require('./modelos-emblematicos');
+const { DE_LA_APP } = require('./modelos-emblematicos');
 const { leerPng } = require('./png');
 
 const MODELOS = { ...PRINCIPALES, ...DE_LA_APP };
@@ -179,9 +179,8 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
     console.log(`${m.id} → ${cierran.length} edificios alrededor de ${plaza.id} ${plaza.n}`);
     continue;
   }
-  const hallado = SU_EDIFICIO[m.id]
-    ? { ed: edificioPorId(SU_EDIFICIO[m.id], m.id) }
-    : edificioDePunto([m.lo, m.la], edificios);
+  const suyo = SU_EDIFICIO[m.id] || (DE_LA_APP[m.id] && DE_LA_APP[m.id].osm),
+    hallado = suyo ? { ed: edificioPorId(suyo, m.id) } : edificioDePunto([m.lo, m.la], edificios);
   if (!hallado) {
     sinEdificio.push(m.id);
     continue;
@@ -222,18 +221,6 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
   );
 }
 
-// Los edificios emblemáticos que no son monumentos de la app: solo se ven (y se leen) en el 3D, así que van en las
-// piezas, con su nombre en un punto, y no en la lista
-const emblematicos = Object.entries(EMBLEMATICOS).map(([id, modelo]) => ({
-  id,
-  n: modelo.n,
-  centro: modelo.centro,
-  piezas: piezasDeModelo(
-    modelo.piezas(plantaEnMetros(edificioPorId(modelo.osm, id), proyeccion(modelo.centro))),
-    modelo
-  )
-}));
-
 // La lista (qué monumento tiene edificio) va con la app; las piezas, aparte, en datos-3d/monumentos.json, que
 // el 3D pide solo al abrirse (con los tejados pesan unos 200 KB)
 fs.writeFileSync(
@@ -271,18 +258,10 @@ fs.writeFileSync(
     type: 'FeatureCollection',
     fuente:
       '© colaboradores de OpenStreetMap (ODbL); alturas de los modelos: © Instituto Geográfico Nacional. Generado por herramientas/edificios-monumentos.js',
-    features: [
-      ...resultado.flatMap(e => agrupar(e.m, e.piezas)),
-      ...emblematicos.flatMap(e => agrupar(e.id, e.piezas)),
-      ...emblematicos.map(e => ({
-        type: 'Feature',
-        properties: { id: e.id, n: e.n },
-        geometry: { type: 'Point', coordinates: e.centro }
-      }))
-    ]
+    features: [...resultado.flatMap(e => agrupar(e.m, e.piezas))]
   })
 );
 console.log(
   `${resultado.length} monumentos con edificio (${resultado.reduce((s, e) => s + e.piezas.length, 0)} piezas); ` +
-    `${emblematicos.length} emblemáticos más; sin edificio: ${sinEdificio.join(', ')}`
+    `sin edificio: ${sinEdificio.join(', ')}`
 );
