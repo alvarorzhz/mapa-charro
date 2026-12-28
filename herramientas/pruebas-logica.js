@@ -1012,6 +1012,34 @@ prueba('Monumentos en 3D: cada modelo es de un monumento de la app', app => {
   );
 });
 
+prueba('Edificios emblemáticos en 3D: con nombre, edificio de OSM y sin repetir monumentos', app => {
+  const { DE_LA_APP, EMBLEMATICOS } = require('./modelos-emblematicos'),
+    { MODELOS, TEJADOS } = require('./modelos-monumentos'),
+    ids = app('MONUMENTOS').map(m => m.id),
+    dorados = app('EDIFICIOS_MONUMENTOS').flatMap(e => [e.osm, ...(e.mas || [])]),
+    osm = Object.values(EMBLEMATICOS).map(e => e.osm);
+  igual(
+    Object.keys(DE_LA_APP).filter(id => !ids.includes(id) || MODELOS[id] || TEJADOS[id]),
+    [],
+    'los de la app, con un solo modelo'
+  );
+  igual(
+    Object.keys(EMBLEMATICOS).filter(id => ids.includes(id)),
+    [],
+    'los demás, con id propio'
+  );
+  igual(new Set(osm).size, osm.length, 'un edificio cada uno');
+  igual(
+    osm.filter(id => dorados.includes(id) || !/^(way|relation)\/\d+$/.test(id)),
+    [],
+    'que no es ya el de un monumento'
+  );
+  cierto(
+    Object.values(EMBLEMATICOS).every(e => e.n && e.centro.length == 2),
+    'con nombre y sitio'
+  );
+});
+
 prueba('Ciudad en 3D: una tesela escrita se lee igual, con sus patios', () => {
   const { escribirTesela, leerTesela } = require('./mvt'),
     piezas = [

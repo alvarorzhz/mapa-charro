@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.57.0",
+    "fecha": "2026-12-28",
+    "titulo": "29 edificios emblemáticos más en 3D",
+    "usuario": [
+      "En el mapa en 3D estrenan modelo propio la Torre del Clavero, San Marcos, la Casa de las Muertes, el Palacio de la Salina, el Colegio de Calatrava, el Helmántico y la estación de tren.",
+      "Se suman 22 edificios con su nombre: iglesias como las Úrsulas, Sancti Spiritus, Santiago o la del Arrabal, y palacios como Orellana, Abrantes, el Episcopal o el de Congresos."
+    ],
+    "tecnico": [
+      "herramientas/modelos-emblematicos.js: modelos a mano sobre plantas de OpenStreetMap y alturas del LiDAR del IGN; ventanas, portadas y remates, aproximados. Los que no son monumentos de la app llevan su nombre en datos-3d/monumentos.json (capa emblematicos-nombres) y no tienen ficha.",
+      "El punto del Estadio Helmántico pasa del hotel de al lado al propio estadio."
+    ]
+  },
+  {
     "version": "2.56.0",
     "fecha": "2026-12-28",
     "titulo": "La ciudad entera en 3D",
@@ -126,23 +139,6 @@
       "pintarLienzoVivo no llama a pintarClima ni a pintarCampanas con body.tiempo; el banco de niebla se colorea con source-in; pintarDehesa usa el índice fijo de cada corro.",
       "volarA quita sus clases solo si no hay otro vuelo en marcha, conTransicion recoge el rechazo de ready y saltarRana no calcula raíces de números negativos.",
       "Los IntersectionObserver del mapa vivo y del Cielo miran todas las entradas que llegan juntas."
-    ]
-  },
-  {
-    "version": "2.52.0",
-    "fecha": "2026-12-24",
-    "titulo": "Campanas, toros y un cielo pintado",
-    "usuario": [
-      "A las horas en punto, las torres repican en el mapa y sueltan palomas.",
-      "En el mapa de la provincia pastan toros y cerdos ibéricos entre las encinas.",
-      "Al pasar de la capital a la provincia, la cámara se eleva y la ciudad se aleja, como en un vuelo.",
-      "El Cielo de Salamanca se enciende, constelación a constelación, en la ficha de la Universidad. Toca una para ver cuál es.",
-      "Al sumar un sitio, las cifras del marcador ruedan como las de un cuentakilómetros."
-    ],
-    "tecnico": [
-      "js/campanas.js, js/dehesa.js, js/vuelo-provincia.js, js/cielo.js y js/cuentakilometros.js; datos en js/datos/dehesa.js (con fuente por municipio) y js/datos/cielo.js (estrellas de d3-celestial).",
-      "Las campanas y la dehesa van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para ver la hora cuando sea: ?campanas=1.",
-      "El minimapa de la provincia expone vista, volar y aLienzo."
     ]
   }
 ]

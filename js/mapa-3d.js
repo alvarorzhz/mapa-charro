@@ -352,6 +352,7 @@ function estiloMapa3d() {
         type: 'fill-extrusion',
         source: 'edificios-monumentos',
         minzoom: ZOOM_EDIFICIOS,
+        filter: ['has', 'h'],
         paint: {
           'fill-extrusion-color': [
             'match',
@@ -366,6 +367,8 @@ function estiloMapa3d() {
             color('--monumento-hueco'),
             'claro',
             color('--monumento-claro'),
+            'cesped',
+            color('--monumento-cesped'),
             color('--monumento-piedra')
           ],
           'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['get', 'h']],
@@ -486,6 +489,27 @@ function estiloMapa3d() {
         source: 'monumentos',
         minzoom: ZOOM_MONUMENTOS_MENORES,
         filter: ['==', ['get', 'top'], 0],
+        layout: {
+          'text-field': ['get', 'n'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 11,
+          'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+          'text-radial-offset': 0.8,
+          'text-max-width': 9
+        },
+        paint: {
+          'text-color': color('--oro-texto'),
+          'text-halo-color': color('--tarjeta'),
+          'text-halo-width': 1.6
+        }
+      },
+      // Los edificios emblemáticos que no son monumentos de la app: solo su nombre, sin ficha
+      {
+        id: 'emblematicos-nombres',
+        type: 'symbol',
+        source: 'edificios-monumentos',
+        minzoom: ZOOM_MONUMENTOS_MENORES,
+        filter: ['==', ['geometry-type'], 'Point'],
         layout: {
           'text-field': ['get', 'n'],
           'text-font': ['Noto Sans Regular'],
@@ -866,15 +890,17 @@ async function abrirMapa3d(boton = document.activeElement, donde = 'provincia') 
   // Un toque: lo de más arriba manda (monumento, luego zona de la capital, luego municipio)
   m.on('click', e => {
     const tocado = capa => m.queryRenderedFeatures(e.point, { layers: [capa] })[0],
-      mon =
+      dorado =
         tocado('monumentos') ||
         tocado('monumentos-menores') ||
         tocado('monumentos-punto') ||
         tocado('monumentos-edificios'),
+      // Los emblemáticos que no están en la app no tienen ficha: el toque pasa a su zona
+      mon = dorado && MONUMENTOS.find(x => x.id == dorado.properties.id),
       parada = !mon && (tocado('provincia-nombres') || tocado('provincia-edificios')),
       zona = !mon && !parada && m.getZoom() >= 11 && tocado('zonas'),
       municipio = !mon && !parada && !zona && tocado('municipios');
-    if (mon) mostrarMonumento3d(MONUMENTOS.find(x => x.id == mon.properties.id));
+    if (mon) mostrarMonumento3d(mon);
     else if (parada) mostrarParada3d(parada.properties.p);
     else if (zona) mostrarZona3d(zonas.find(z => z.id == zona.properties.id));
     else if (municipio) mostrarMunicipio3d(PROVINCIA.m[municipio.properties.i]);

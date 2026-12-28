@@ -21,9 +21,11 @@ const {
   altura,
   centro
 } = require('./edificios-osm');
-const { MODELOS, ANADIDOS, TEJADOS, conTejado } = require('./modelos-monumentos');
+const { MODELOS: PRINCIPALES, ANADIDOS, TEJADOS, conTejado } = require('./modelos-monumentos');
+const { DE_LA_APP, EMBLEMATICOS } = require('./modelos-emblematicos');
 const { leerPng } = require('./png');
 
+const MODELOS = { ...PRINCIPALES, ...DE_LA_APP };
 const RAIZ = path.join(__dirname, '..');
 const ENSANCHE = 0.7; // metros que se ensancha cada planta
 
@@ -63,9 +65,11 @@ const todos = edificiosYPartes(datos),
 // Monumentos que no son un edificio, o cuyo punto cae en el edificio de al lado: sin edificio
 const SIN_EDIFICIO = {
   huerto: 'es un jardín',
-  cueva: 'es una cripta bajo una plaza',
-  helmantico: 'el punto cae en el hotel de al lado del estadio'
+  cueva: 'es una cripta bajo una plaza'
 };
+// Monumentos cuyo punto no cae en su edificio (el de la estación está en los andenes; el del estadio, en el
+// césped, que es un patio): su edificio de OSM
+const SU_EDIFICIO = { helmantico: 'relation/2504343', 'estacion-tren': 'way/71223942' };
 // Monumentos que son más de un edificio de OSM: el punto cae en uno y los demás se añaden aquí (la torre de
 // las campanas de la Catedral Nueva está dibujada dentro de la planta de la Catedral Vieja)
 const MAS_EDIFICIOS = { catedrales: ['way/59010501'] };
@@ -142,6 +146,12 @@ function piezasDeModelo(piezas, modelo) {
 const plantaEnMetros = (e, { aMetros }) =>
   e.anillos.map(r => [aMetros(r), ...e.patios.filter(q => dentroDe(centro(q), r)).map(aMetros)]);
 
+const edificioPorId = (id, de) => {
+  const e = edificios.find(x => x.id == id);
+  if (!e) throw new Error(`${de}: no está el edificio ${id} en OSM`);
+  return e;
+};
+
 const resultado = [];
 let sinEdificio = [];
 for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
@@ -169,21 +179,21 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
     console.log(`${m.id} → ${cierran.length} edificios alrededor de ${plaza.id} ${plaza.n}`);
     continue;
   }
-  const hallado = edificioDePunto([m.lo, m.la], edificios);
+  const hallado = SU_EDIFICIO[m.id]
+    ? { ed: edificioPorId(SU_EDIFICIO[m.id], m.id) }
+    : edificioDePunto([m.lo, m.la], edificios);
   if (!hallado) {
     sinEdificio.push(m.id);
     continue;
   }
   const { ed, cercano } = hallado;
-  const mas = (MAS_EDIFICIOS[m.id] || []).map(id => {
-    const otro = edificios.find(e => e.id == id);
-    if (!otro) throw new Error(`${m.id}: no está el edificio ${id} en OSM`);
-    return otro;
-  });
+  const mas = (MAS_EDIFICIOS[m.id] || []).map(id => edificioPorId(id, m.id));
   if (MODELOS[m.id] || TEJADOS[m.id]) {
     const modelo = MODELOS[m.id] || { centro: centro(ed.anillos[0]) },
       plantas = plantaEnMetros(ed, proyeccion(modelo.centro)),
-      piezas = TEJADOS[m.id] ? plantas.flatMap(p => conTejado(p, TEJADOS[m.id])) : modelo.piezas(plantas[0]);
+      piezas = TEJADOS[m.id]
+        ? plantas.flatMap(p => conTejado(p, TEJADOS[m.id]))
+        : modelo.piezas(DE_LA_APP[m.id] ? plantas : plantas[0]);
     resultado.push({ m: m.id, osm: ed.id, piezas: piezasDeModelo(piezas, modelo) });
     console.log(`${m.id} → ${ed.id} ${ed.n} (${MODELOS[m.id] ? 'modelo' : 'planta con tejado'})`);
     continue;
@@ -211,6 +221,18 @@ for (const m of MONUMENTOS.filter(m => !SIN_EDIFICIO[m.id])) {
     `${m.id} → ${[ed, ...mas].map(e => e.id + ' ' + e.n).join(' + ')}${cercano ? ' (cercano)' : ''}`
   );
 }
+
+// Los edificios emblemáticos que no son monumentos de la app: solo se ven (y se leen) en el 3D, así que van en las
+// piezas, con su nombre en un punto, y no en la lista
+const emblematicos = Object.entries(EMBLEMATICOS).map(([id, modelo]) => ({
+  id,
+  n: modelo.n,
+  centro: modelo.centro,
+  piezas: piezasDeModelo(
+    modelo.piezas(plantaEnMetros(edificioPorId(modelo.osm, id), proyeccion(modelo.centro))),
+    modelo
+  )
+}));
 
 // La lista (qué monumento tiene edificio) va con la app; las piezas, aparte, en datos-3d/monumentos.json, que
 // el 3D pide solo al abrirse (con los tejados pesan unos 200 KB)
@@ -249,10 +271,18 @@ fs.writeFileSync(
     type: 'FeatureCollection',
     fuente:
       '© colaboradores de OpenStreetMap (ODbL); alturas de los modelos: © Instituto Geográfico Nacional. Generado por herramientas/edificios-monumentos.js',
-    features: resultado.flatMap(e => agrupar(e.m, e.piezas))
+    features: [
+      ...resultado.flatMap(e => agrupar(e.m, e.piezas)),
+      ...emblematicos.flatMap(e => agrupar(e.id, e.piezas)),
+      ...emblematicos.map(e => ({
+        type: 'Feature',
+        properties: { id: e.id, n: e.n },
+        geometry: { type: 'Point', coordinates: e.centro }
+      }))
+    ]
   })
 );
 console.log(
   `${resultado.length} monumentos con edificio (${resultado.reduce((s, e) => s + e.piezas.length, 0)} piezas); ` +
-    `sin edificio: ${sinEdificio.join(', ')}`
+    `${emblematicos.length} emblemáticos más; sin edificio: ${sinEdificio.join(', ')}`
 );
