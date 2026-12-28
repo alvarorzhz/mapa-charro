@@ -980,7 +980,7 @@ const MODELOS = {
         LADOS = 60,
         piezas = [];
       const anillo = (fuera, dentro, h, b, m) => ({ ...muro(F.corona(c, fuera, dentro, LADOS), h, b, m) });
-      piezas.push({ ...anillo(28, 27.4, 1.5, 0, 'teja'), tapa: true }); // la barrera
+      piezas.push(anillo(28, 27.4, 1.5, 0, 'teja')); // la barrera
       for (let i = 0; i < 7; i++) piezas.push(anillo(30.6 + i, 29.6 + i, 1.4 + i * 0.62, 0, 'claro'));
       piezas.push(anillo(38, 36.6, 6, 0, 'claro'));
       // Dos pisos de palcos cubiertos: por dentro, columnas; por fuera, el muro

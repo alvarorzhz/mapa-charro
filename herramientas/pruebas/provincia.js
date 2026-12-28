@@ -615,52 +615,24 @@ prueba(
       ),
       'con la torre de las campanas entera (está en la planta de la Catedral Vieja)'
     );
-    // Los edificios de OpenFreeMap del centro histórico se esconden: van en piedra y parpadeaban juntos
-    const cuadrado = (lo, la) => ({
-      type: 'Polygon',
-      coordinates: [
-        [
-          [lo, la],
-          [lo + 0.0001, la],
-          [lo + 0.0001, la + 0.0001],
-          [lo, la + 0.0001],
-          [lo, la]
-        ]
-      ]
-    });
-    cierto(
-      await p.evaluate(g => enCasco3d(g), cuadrado(-5.6645, 40.965)),
-      'un edificio junto a la Plaza Mayor está en el centro histórico'
-    );
-    cierto(
-      !(await p.evaluate(
-        g => enCasco3d({ type: 'MultiPolygon', coordinates: [g.coordinates] }),
-        cuadrado(-5.64, 40.975)
-      )),
-      'uno de Garrido, no'
-    );
-    cierto(
-      await p.evaluate(
-        ([fuera, dentro]) =>
-          enCasco3d({ type: 'MultiPolygon', coordinates: [fuera.coordinates, dentro.coordinates] }),
-        [cuadrado(-5.64, 40.975), cuadrado(-5.6645, 40.965)]
-      ),
-      'varias casas juntas de OpenFreeMap: basta con que una esté dentro'
-    );
+    // La ciudad entera, edificio a edificio, en teselas de la propia web; los de OpenFreeMap, solo fuera de ella
+    igual(capa('ciudad-edificios')['source-layer'], 'ciudad', 'los edificios de la capital');
+    cierto(capa('ciudad-tejados').minzoom > capa('ciudad-edificios').minzoom, 'los tejados, de más cerca');
+    const [distinto, [distancia, rectangulo]] = capa('edificios').filter;
+    igual([distinto, distancia, rectangulo.type], ['>', 'distance', 'Polygon'], 'OpenFreeMap, fuera');
     igual(
-      JSON.stringify(
-        await p.evaluate(() =>
-          cajaDe([
-            [-5.6, 40.9],
-            [-5.7, 41],
-            [-5.65, 40.95]
-          ])
-        )
-      ),
-      JSON.stringify([-5.7, 40.9, -5.6, 41]),
-      'la caja de unos puntos, para descartar rápido lo que está lejos de la capital'
+      rectangulo.coordinates[0][0],
+      estilo.sources.ciudad.bounds.slice(0, 2),
+      'justo hasta donde llegan las teselas'
     );
-    igual(capa('alrededor').filter[2], 2, 'las casas de alrededor del centro histórico, aparte');
+    cierto(
+      await p.evaluate(async plantilla => {
+        const url = plantilla.replace('{z}/{x}/{y}', '14/' + CIUDAD_3D.teselas[14]),
+          r = await fetch(url);
+        return r.ok && /\.pbf\?v=[0-9a-f]+$/.test(url) && (await r.arrayBuffer()).byteLength > 1000;
+      }, estilo.sources.ciudad.tiles[0]),
+      'y las teselas están, con la huella de su contenido'
+    );
     cierto(
       await p.evaluate(async a => {
         const f = (await (await fetch(a)).json()).features;
@@ -718,8 +690,7 @@ prueba(
       'w',
       'y se pinta en el 3D'
     );
-    // El centro histórico en piedra y los edificios de la provincia vienen de un archivo que solo se pide aquí
-    igual(capa('casco').source, 'edificios-3d', 'el centro histórico, aparte');
+    // Los edificios de la provincia vienen de un archivo que solo se pide aquí
     const archivo = estilo.sources['edificios-3d'].data;
     cierto(/\/datos-3d\/edificios\.json\?v=[0-9a-f]+$/.test(archivo), 'de un archivo de la propia web');
     cierto(

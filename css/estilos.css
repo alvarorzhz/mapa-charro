@@ -68,6 +68,8 @@
   /* Mapa en 3D: la piedra dorada de Villamayor del centro histórico y el resto de edificios, más neutros */
   --piedra-villamayor: #d6a85c;
   --edificio-neutro: #cfc8b6;
+  --tejado-ciudad: #c4a08a;
+  --tejado-casco: #c8945c;
   --monumento-piedra: #c98a2e;
   --monumento-claro: #f0cf8e;
   --monumento-teja: #b0683f;
@@ -120,6 +122,8 @@
     --zona-4: #55472a;
     --piedra-villamayor: #9a7136;
     --edificio-neutro: #4a463d;
+    --tejado-ciudad: #5e4537;
+    --tejado-casco: #84552f;
     --monumento-piedra: #d9a441;
     --monumento-claro: #f3d798;
     --monumento-teja: #94502f;
@@ -175,6 +179,8 @@
   --zona-4: #55472a;
   --piedra-villamayor: #9a7136;
   --edificio-neutro: #4a463d;
+  --tejado-ciudad: #5e4537;
+  --tejado-casco: #84552f;
   --monumento-piedra: #d9a441;
   --monumento-claro: #f3d798;
   --monumento-teja: #94502f;

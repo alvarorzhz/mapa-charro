@@ -1012,6 +1012,43 @@ prueba('Monumentos en 3D: cada modelo es de un monumento de la app', app => {
   );
 });
 
+prueba('Ciudad en 3D: una tesela escrita se lee igual, con sus patios', () => {
+  const { escribirTesela, leerTesela } = require('./mvt'),
+    piezas = [
+      {
+        p: { h: 9.4, b: 3 },
+        r: [
+          [
+            [0, 0],
+            [300, 0],
+            [300, 200],
+            [0, 200]
+          ],
+          [
+            [20, 40],
+            [40, 40],
+            [40, 20]
+          ]
+        ]
+      },
+      {
+        p: { h: 12, c: 1 },
+        r: [
+          [
+            [-5, 8190],
+            [8200, 8190],
+            [4, 9000]
+          ]
+        ]
+      }
+    ];
+  igual(
+    leerTesela(escribirTesela('ciudad', 8192, piezas)),
+    { nombre: 'ciudad', extension: 8192, piezas },
+    ''
+  );
+});
+
 // --- Ejecución ----------------------------------------------------------------
 const app = cargarApp();
 let fallos = 0;

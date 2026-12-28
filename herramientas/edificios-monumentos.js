@@ -1,7 +1,6 @@
 // Edificios de los monumentos para el mapa en 3D (js/mapa-3d.js): la planta y la altura del edificio de
 // OpenStreetMap en el que cae el punto de cada monumento (MONUMENTOS), con sus partes (torres, cúpulas:
-// building:part) si las tiene. En el 3D se pintan de otro color, un poco más anchos y altos que los edificios
-// de OpenFreeMap para taparlos. Los monumentos cuyo punto no cae dentro de un edificio (puentes, parques,
+// building:part) si las tiene. En el 3D se pintan de otro color, y herramientas/ciudad-3d.js no los repite. Los monumentos cuyo punto no cae dentro de un edificio (puentes, parques,
 // plazas abiertas) se quedan sin él. Los tejados con forma en OSM (cúpulas, chapiteles, a dos aguas) se
 // hacen en rodajas. Lo guarda en js/datos/edificios-monumentos.js (qué monumentos tienen edificio) y en
 // datos-3d/monumentos.json (las piezas), que el 3D pide al abrirse. Uso:
@@ -26,7 +25,7 @@ const { MODELOS, ANADIDOS, TEJADOS, conTejado } = require('./modelos-monumentos'
 const { leerPng } = require('./png');
 
 const RAIZ = path.join(__dirname, '..');
-const ENSANCHE = 0.7; // metros que se ensancha cada planta para tapar las paredes del edificio de debajo
+const ENSANCHE = 0.7; // metros que se ensancha cada planta
 
 const contexto = {};
 vm.runInNewContext(
@@ -88,7 +87,7 @@ const piezasDePuente = pu =>
   }));
 
 // --- Modelos hechos a mano (modelos-monumentos.js), en metros desde su centro -----------------------------
-const REALCE = 0.6; // metros que se suben las piezas que salen tal cual de OSM, para tapar el edificio de debajo
+const REALCE = 0.6; // metros que se suben las piezas que salen tal cual de OSM
 const proyeccion = ([lo0, la0]) => {
   const kx = 111320 * Math.cos((la0 * Math.PI) / 180);
   return {
@@ -131,11 +130,11 @@ function asentar(piezas, { centro: medio, nivel = suelo(medio) }) {
     return alto > pie ? [{ ...p, h: alto, b: pie, r: r.map(cerrar) }] : [];
   });
 }
-// Las piezas de un modelo, de metros a grados y ya asentadas. tapa: esconde el edificio de OpenFreeMap de debajo
+// Las piezas de un modelo, de metros a grados y ya asentadas
 function piezasDeModelo(piezas, modelo) {
   const { aGrados } = proyeccion(modelo.centro);
   return asentar(
-    piezas.map(({ tapa, ...p }) => ({ ...p, r: p.r.map(aGrados), ...(tapa ? { t: 1 } : {}) })),
+    piezas.map(p => ({ ...p, r: p.r.map(aGrados) })),
     modelo
   );
 }
@@ -226,17 +225,17 @@ fs.writeFileSync(
 // Con seis decimales (unos 10 cm), que hacen falta para los pináculos y las ventanas
 const recortar = r => r.map(a => a.map(([x, y]) => [+x.toFixed(6), +y.toFixed(6)]));
 // Las piezas iguales (misma altura y material) de un monumento van juntas en un MultiPolygon, que pesa menos: las
-// filas de ventanas, los pináculos… Las que esconden edificios de OpenFreeMap (t) van sueltas
+// filas de ventanas, los pináculos…
 function agrupar(id, piezas) {
   const grupos = new Map();
-  piezas.forEach((p, i) => {
-    const clave = [p.b, p.h, p.c, p.t ? i : ''].join();
+  piezas.forEach(p => {
+    const clave = [p.b, p.h, p.c].join();
     if (!grupos.has(clave)) grupos.set(clave, { p, poligonos: [] });
     grupos.get(clave).poligonos.push(recortar(p.r));
   });
   return [...grupos.values()].map(({ p, poligonos }) => ({
     type: 'Feature',
-    properties: { id, h: p.h, b: p.b, ...(p.c ? { c: p.c } : {}), ...(p.t ? { t: 1 } : {}) },
+    properties: { id, h: p.h, b: p.b, ...(p.c ? { c: p.c } : {}) },
     geometry:
       poligonos.length == 1
         ? { type: 'Polygon', coordinates: poligonos[0] }

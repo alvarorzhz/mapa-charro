@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.51.0",
+    "fecha": "2026-12-24",
+    "titulo": "La luz, la lluvia y una rana",
+    "usuario": [
+      "El mapa tiene la luz de cada hora: se dora al atardecer y, de noche, se encienden las farolas desde la Plaza Mayor.",
+      "Si llueve, nieva o hay niebla en Salamanca, también en el mapa de la capital.",
+      "Las rutas se dibujan solas: un caminante recorre las de la ciudad, y un coche, las de la provincia.",
+      "Al marcar «He estado», el rojo se extiende por el barrio o el pueblo como tinta.",
+      "Busca la rana: algunos días asoma en las fotos. Si la tocas, salta."
+    ],
+    "tecnico": [
+      "js/luz-dia.js (velos SVG y farolas según la altura del sol), js/clima.js (Open-Meteo, con las coordenadas fijas del centro; CSP y privacidad.html al día), js/ruta-animada.js, js/tinta.js y js/rana.js.",
+      "La luz y el tiempo van con «Mapa vivo»; con «menos movimiento» no se anima nada. Para verlo cualquier día: ?luz=, ?tiempo= y ?rana=1.",
+      "encuadrarRuta deja la ruta entera por encima de la ficha en el móvil."
+    ]
+  },
+  {
     "version": "2.50.0",
     "fecha": "2026-12-24",
     "titulo": "El mapa cobra vida",

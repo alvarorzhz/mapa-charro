@@ -1,6 +1,6 @@
 // Mapa en 3D de la provincia y de la capital (botones «3D» del minimapa de Provincia y del mapa de la capital):
 // el relieve de verdad, con los pueblos y las zonas de la capital coloreados según «He estado» / «Quiero ir»
-// encima, los edificios con su altura (OpenFreeMap), los monumentos rotulados y vuelos preparados
+// encima, los edificios con su altura (los de la capital, uno a uno: CIUDAD_3D), los monumentos rotulados y vuelos preparados
 // (VUELOS_3D). Usa MapLibre
 // (cargarMapLibre, mapa-real.js) y las teselas de relieve de la propia web (relieve/, RELIEVE), que se
 // piden solo al abrirlo: el mapa normal y la primera visita no bajan nada de esto. Calles, ríos y nombres
@@ -12,19 +12,14 @@ const mapa3d = {
   info: null,
   seleccionado: null,
   volverA: null,
-  recorrido: 0,
-  tejados: null, // [lon, lat, base] del centro de cada rodaja de tejado de los monumentos
-  ocultos: new Set(), // ids de los edificios de OpenFreeMap escondidos (ocultarEdificiosTapados3d)
-  casco: null, // polígonos [lat, lon] del centro histórico (cascoEnLaLo)
-  cajaCapital: null, // [oeste, sur, este, norte] del centro histórico y los tejados de los monumentos
-  revisados: new Set(), // trozos de edificios de OpenFreeMap ya mirados por ocultarEdificiosTapados3d
-  repasoPendiente: false // ya hay un repaso de edificios tapados para el próximo fotograma
+  recorrido: 0
 };
 const DUREZA_RELIEVE = 1.6; // el relieve se exagera un poco: la meseta es casi llana a esta escala
 const ZOOM_MONUMENTOS_MENORES = 16; // desde aquí, el nombre de los monumentos que no son de los principales
 const MAX_RECORRIDO = 12; // pueblos como mucho en el vuelo «Mis pueblos» (cada uno lleva unos 5 s)
 const PAUSA_RECORRIDO = 1800; // ms quieto sobre cada pueblo
 const ZOOM_EDIFICIOS = 14; // desde aquí, los edificios con altura (antes serían demasiados para el iPhone)
+const ZOOM_TEJADOS = 15; // y desde aquí, los tejados de la ciudad hasta la cumbrera
 
 // Colores y estado de cada municipio para pintarlos encima del relieve (mismo criterio que el minimapa)
 function municipiosEnGeojson() {
@@ -43,6 +38,20 @@ function municipiosEnGeojson() {
     }))
   };
 }
+
+// Un rectángulo [oeste, sur, este, norte]
+const rectanguloEnGeojson = ([o, s, e, n]) => ({
+  type: 'Polygon',
+  coordinates: [
+    [
+      [o, s],
+      [e, s],
+      [e, n],
+      [o, n],
+      [o, s]
+    ]
+  ]
+});
 
 // Zonas de la capital (con su polígono del mapa, pasado a latitud y longitud) y su marca
 function zonasEnGeojson() {
@@ -85,6 +94,35 @@ const cascoEnGeojson = () => ({
     .map(z => [[...z.P, z.P[0]].map(([x, y]) => desproyectar(x, y).reverse())])
 });
 
+// Los edificios de la capital (datos-3d/ciudad: h y b, de qué altura a qué altura; c, los del centro histórico, en
+// piedra de Villamayor; t, los tejados de teja; n, las rodajas del tejado por encima del alero)
+function capaCiudad3d(id, zoom, filtro, color) {
+  return {
+    id,
+    type: 'fill-extrusion',
+    source: 'ciudad',
+    'source-layer': 'ciudad',
+    minzoom: zoom,
+    filter: filtro,
+    paint: {
+      'fill-extrusion-color': [
+        'case',
+        ['all', ['has', 't'], ['has', 'c']],
+        color('--tejado-casco'),
+        ['has', 't'],
+        color('--tejado-ciudad'),
+        ['has', 'c'],
+        color('--piedra-villamayor'),
+        color('--edificio-neutro')
+      ],
+      'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['get', 'h']],
+      'fill-extrusion-base': ['*', DUREZA_RELIEVE, ['coalesce', ['get', 'b'], 0]],
+      'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], zoom, 0, zoom + 0.5, 1],
+      'fill-extrusion-vertical-gradient': true
+    }
+  };
+}
+
 function estiloMapa3d() {
   const css = getComputedStyle(document.documentElement),
     color = v => css.getPropertyValue(v).trim(),
@@ -114,8 +152,17 @@ function estiloMapa3d() {
         data: new URL('datos-3d/monumentos.json', document.baseURI).href,
         tolerance: 0.1 // sin esto, de lejos se pierden los pináculos y las ventanas
       },
-      // Edificios del centro histórico y de las paradas de la provincia (herramientas/edificios-3d.js): se
-      // piden solo al abrir el 3D
+      // Todos los edificios de la capital, con su altura y su tejado (herramientas/ciudad-3d.js), en teselas
+      // que se piden según se mira
+      ciudad: {
+        type: 'vector',
+        tiles: [new URL('datos-3d/', document.baseURI).href + 'ciudad/{z}/{x}/{y}.pbf?v=' + CIUDAD_3D.huella],
+        minzoom: CIUDAD_3D.zoom,
+        maxzoom: CIUDAD_3D.zoom,
+        bounds: CIUDAD_3D.limites
+      },
+      // Edificios de las paradas de la provincia y puentes (herramientas/edificios-3d.js): se piden solo al
+      // abrir el 3D
       'edificios-3d': {
         type: 'geojson',
         data: new URL('datos-3d/edificios.json', document.baseURI).href
@@ -239,14 +286,16 @@ function estiloMapa3d() {
           'line-opacity': 0.7
         }
       },
-      // Edificios con su altura (render_height de OpenStreetMap; si no la tienen, una planta y poco), con la
-      // misma exageración que el relieve para que no queden aplastados contra él
+      // Edificios de los pueblos con su altura (render_height de OpenStreetMap; si no la tienen, una planta y
+      // poco), con la misma exageración que el relieve para que no queden aplastados contra él. En la capital
+      // no: allí van los de datos-3d/ciudad, y las dos capas juntas parpadearían
       {
         id: 'edificios',
         type: 'fill-extrusion',
         source: 'osm',
         'source-layer': 'building',
         minzoom: ZOOM_EDIFICIOS,
+        filter: ['>', ['distance', rectanguloEnGeojson(CIUDAD_3D.limites)], 0],
         paint: {
           'fill-extrusion-color': color('--edificio-neutro'),
           'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['coalesce', ['get', 'render_height'], 6]],
@@ -263,53 +312,9 @@ function estiloMapa3d() {
           'fill-extrusion-vertical-gradient': true
         }
       },
-      // El centro histórico, en la piedra dorada de Villamayor, tapando los edificios de OpenFreeMap
-      {
-        id: 'casco',
-        type: 'fill-extrusion',
-        source: 'edificios-3d',
-        minzoom: ZOOM_EDIFICIOS,
-        filter: ['==', ['get', 'c'], 1],
-        paint: {
-          'fill-extrusion-color': color('--piedra-villamayor'),
-          'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['+', 0.4, ['get', 'h']]],
-          'fill-extrusion-base': ['*', DUREZA_RELIEVE, ['get', 'b']],
-          'fill-extrusion-opacity': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            ZOOM_EDIFICIOS,
-            0,
-            ZOOM_EDIFICIOS + 0.5,
-            1
-          ],
-          'fill-extrusion-vertical-gradient': true
-        }
-      },
-      // Las casas de alrededor del centro histórico, como las de OpenFreeMap: OpenFreeMap junta varias casas
-      // seguidas en un solo edificio, y si alguna cae en el centro histórico se esconde entero
-      {
-        id: 'alrededor',
-        type: 'fill-extrusion',
-        source: 'edificios-3d',
-        minzoom: ZOOM_EDIFICIOS,
-        filter: ['==', ['get', 'c'], 2],
-        paint: {
-          'fill-extrusion-color': color('--edificio-neutro'),
-          'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['get', 'h']],
-          'fill-extrusion-base': ['*', DUREZA_RELIEVE, ['get', 'b']],
-          'fill-extrusion-opacity': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            ZOOM_EDIFICIOS,
-            0,
-            ZOOM_EDIFICIOS + 0.5,
-            0.9
-          ],
-          'fill-extrusion-vertical-gradient': true
-        }
-      },
+      // La ciudad entera: los muros y el alero de cada edificio y, de cerca, el tejado hasta la cumbrera
+      capaCiudad3d('ciudad-edificios', ZOOM_EDIFICIOS, ['!', ['has', 'n']], color),
+      capaCiudad3d('ciudad-tejados', ZOOM_TEJADOS, ['has', 'n'], color),
       // Los demás puentes sobre el Tormes (el Romano y el de Enrique Estevan van en dorado, como monumentos)
       {
         id: 'puentes',
@@ -603,126 +608,6 @@ async function recorrerMisPueblos3d() {
   );
 }
 
-// Los edificios de OpenFreeMap que ya van dibujados de otra forma se esconden (por su id), y se repasa cada vez
-// que llega una tesela o el mapa se queda quieto:
-//  - los del centro histórico, que van en piedra (capa «casco») casi a la misma altura: las dos capas juntas
-//    parpadeaban al moverse;
-//  - los que asoman por los tejados de los monumentos (cúpulas, chapiteles), más estrechos que su planta,
-//    porque llegan planos hasta arriba: los que tienen dentro el centro de una rodaja y suben más que ella.
-// Se mira cada edificio de las teselas ya bajadas (no lo que se ve: muy inclinado, queryRenderedFeatures no
-// devuelve nada) una sola vez, y nada cuando el mapa está lejos de la capital: al sobrevolar Ciudad Rodrigo,
-// mirar uno a uno los 750 tejados en cada tesela bloqueaba el móvil
-async function ocultarEdificiosTapados3d() {
-  const m = mapa3d.mapa;
-  if (!m || m.getZoom() < ZOOM_EDIFICIOS) return;
-  if (!mapa3d.tejados) {
-    const fuente = m.getSource('edificios-monumentos'),
-      datos = fuente && fuente.getData ? await fuente.getData() : null;
-    if (!datos || mapa3d.mapa != m || mapa3d.tejados) return;
-    mapa3d.tejados = datos.features
-      .filter(f => f.properties.t)
-      .map(f => {
-        const r = f.geometry.coordinates[0].slice(0, -1);
-        return [
-          r.reduce((s, q) => s + q[0], 0) / r.length,
-          r.reduce((s, q) => s + q[1], 0) / r.length,
-          f.properties.b
-        ];
-      });
-    mapa3d.cajaCapital = cajaDe([
-      ...cascoEnLaLo()
-        .flat()
-        .map(([la, lo]) => [lo, la]),
-      ...mapa3d.tejados
-    ]);
-  }
-  const caja = mapa3d.cajaCapital,
-    vista = m.getBounds();
-  if (
-    vista.getWest() > caja[2] ||
-    vista.getEast() < caja[0] ||
-    vista.getSouth() > caja[3] ||
-    vista.getNorth() < caja[1]
-  )
-    return;
-  const ocultos = new Set(mapa3d.ocultos);
-  for (const f of m.querySourceFeatures('osm', { sourceLayer: 'building' })) {
-    if (f.id == null || ocultos.has(f.id)) continue;
-    const poligonos = f.geometry.type == 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
-    // Cada trozo de tesela, una vez (el mismo edificio puede venir partido en varias teselas)
-    const clave = f.id + ':' + poligonos[0][0][0];
-    if (mapa3d.revisados.has(clave)) continue;
-    mapa3d.revisados.add(clave);
-    const c = cajaDe(poligonos.flatMap(([anillo]) => anillo));
-    if (c[0] > caja[2] || c[2] < caja[0] || c[1] > caja[3] || c[3] < caja[1]) continue;
-    const tapado =
-      enCasco3d(f.geometry) ||
-      mapa3d.tejados.some(
-        ([lo, la, b]) =>
-          lo >= c[0] &&
-          lo <= c[2] &&
-          la >= c[1] &&
-          la <= c[3] &&
-          f.properties.render_height > b + 0.5 &&
-          poligonos.some(([anillo]) =>
-            dentroDePoligono(
-              anillo.map(([x, y]) => [y, x]),
-              la,
-              lo
-            )
-          )
-      );
-    if (tapado) ocultos.add(f.id);
-  }
-  if (ocultos.size == mapa3d.ocultos.size) return;
-  mapa3d.ocultos = ocultos;
-  m.setFilter('edificios', ['!', ['in', ['id'], ['literal', [...ocultos]]]]);
-}
-
-// [oeste, sur, este, norte] de una lista de puntos [lon, lat]
-function cajaDe(puntos) {
-  const caja = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [lo, la] of puntos) {
-    if (lo < caja[0]) caja[0] = lo;
-    if (la < caja[1]) caja[1] = la;
-    if (lo > caja[2]) caja[2] = lo;
-    if (la > caja[3]) caja[3] = la;
-  }
-  return caja;
-}
-
-// Los polígonos del centro histórico, en [lat, lon], con su caja [oeste, sur, este, norte] para descartar rápido
-function cascoEnLaLo() {
-  if (!mapa3d.casco)
-    mapa3d.casco = zonas
-      .filter(z => z.g == 0 && z.P)
-      .map(z => {
-        const P = z.P.map(([x, y]) => desproyectar(x, y));
-        P.caja = cajaDe(P.map(([la, lo]) => [lo, la]));
-        return P;
-      });
-  return mapa3d.casco;
-}
-
-// ¿Cae dentro del centro histórico el centro de la planta de un edificio (GeoJSON)?
-function enCasco3d(geometria) {
-  // OpenFreeMap junta varias casas seguidas en un solo edificio (MultiPolygon): basta con que una caiga dentro
-  const poligonos = geometria.type == 'MultiPolygon' ? geometria.coordinates : [geometria.coordinates];
-  return poligonos.some(([anillo]) => {
-    if (!anillo || !anillo.length) return false;
-    const lo = anillo.reduce((s, q) => s + q[0], 0) / anillo.length,
-      la = anillo.reduce((s, q) => s + q[1], 0) / anillo.length;
-    return cascoEnLaLo().some(
-      P =>
-        lo >= P.caja[0] &&
-        lo <= P.caja[2] &&
-        la >= P.caja[1] &&
-        la <= P.caja[3] &&
-        dentroDePoligono(P, la, lo)
-    );
-  });
-}
-
 // MapLibre no recalcula la altura del centro cuando llega el relieve después de moverse (se queda apuntando
 // al nivel del mar y la cumbre sale por arriba): se ajusta poco a poco (easeTo no mueve la altura)
 function ajustarAltura3d() {
@@ -827,9 +712,6 @@ function cerrarMapa3d() {
   // Se suelta el mapa: en el iPhone, un mapa 3D escondido sigue gastando memoria
   if (mapa3d.mapa) mapa3d.mapa.remove();
   mapa3d.mapa = null;
-  mapa3d.tejados = null;
-  mapa3d.ocultos = new Set();
-  mapa3d.revisados = new Set();
   if (mapa3d.volverA && mapa3d.volverA.isConnected) mapa3d.volverA.focus({ preventScroll: true });
 }
 
@@ -879,7 +761,7 @@ function construirCapa3d() {
     enlace('MDT25 © Instituto Geográfico Nacional', 'https://www.ign.es'),
     ' (Portugal: ',
     enlace('Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'),
-    ') · Alturas de los monumentos: ',
+    ') · Alturas de los edificios: ',
     enlace('LiDAR © IGN', 'https://pnoa.ign.es/pnoa-lidar'),
     ' · ',
     enlace('OpenFreeMap', 'https://openfreemap.org'),
@@ -980,16 +862,6 @@ async function abrirMapa3d(boton = document.activeElement, donde = 'provincia') 
   m.on('sourcedata', e => (e.sourceId == 'relieve' || e.sourceId == 'sombras') && alLlegarRelieve());
   m.on('idle', () => {
     mapa3d.capa.classList.remove('cargando');
-    ocultarEdificiosTapados3d();
-  });
-  // Cada tesela nueva de edificios se repasa al llegar, sin esperar a que el mapa se quede quieto
-  m.on('sourcedata', e => {
-    if (e.sourceId != 'osm' || !e.tile || mapa3d.repasoPendiente) return;
-    mapa3d.repasoPendiente = true;
-    requestAnimationFrame(() => {
-      mapa3d.repasoPendiente = false;
-      ocultarEdificiosTapados3d();
-    });
   });
   // Un toque: lo de más arriba manda (monumento, luego zona de la capital, luego municipio)
   m.on('click', e => {
