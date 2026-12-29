@@ -1033,6 +1033,29 @@ prueba('Edificios emblemáticos en 3D: cada uno con su ficha y su edificio de OS
   igual(new Set(osm).size, osm.length, 'un edificio no es de dos monumentos');
 });
 
+prueba('Ciudad en 3D: las partes de un edificio del Catastro se juntan en sus cuerpos', () => {
+  const { juntarPartes } = require('./plantas-catastro'),
+    { area } = require('./formas-3d'),
+    caja = (x0, y0, x1, y1) => [
+      [x0, y0],
+      [x1, y0],
+      [x1, y1],
+      [x0, y1],
+      [x0, y0]
+    ],
+    parte = (id, plantas, ...r) => ({ id, plantas, poligonos: [r] }),
+    total = l => Math.round(l.reduce((s, e) => s + area(e.r), 0));
+  let l = juntarPartes([parte('a', 5, caja(0, 0, 20, 20)), parte('a', 4, caja(20, 0, 20.8, 20))]);
+  igual([l.length, l[0].plantas, total(l)], [1, 5, 416], 'el vuelo de los balcones va con el edificio');
+  l = juntarPartes([parte('a', 5, caja(0, 0, 20, 20)), parte('a', 1, caja(20, 0, 30, 20))]);
+  igual(l.map(e => e.plantas).sort(), [1, 5], 'el bajo del patio, aparte');
+  l = juntarPartes([parte('a', 5, caja(0, 0, 20, 20)), parte('a', 6, caja(20, 0, 30, 20))], () => 16);
+  igual(l.length, 1, 'a la misma altura, un solo tejado');
+  igual(juntarPartes([parte('a', 0, caja(0, 0, 20, 20))]), [], 'un sótano no se levanta');
+  l = juntarPartes([parte('a', 3, caja(0, 0, 30, 30), caja(2, 2, 5, 5), caja(10, 10, 20, 20))]);
+  igual([l[0].r.length, total(l)], [2, 800], 'los patios de luces pequeños se tapan; los grandes, no');
+});
+
 prueba('Ciudad en 3D: una tesela escrita se lee igual, con sus patios', () => {
   const { escribirTesela, leerTesela } = require('./mvt'),
     piezas = [

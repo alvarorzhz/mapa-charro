@@ -17,6 +17,7 @@ function descargar(consulta) {
         'curl',
         [
           '-sS',
+          '--compressed',
           '-m',
           '240',
           '-A',

@@ -1,9 +1,9 @@
 // La ciudad entera para el mapa en 3D (js/mapa-3d.js): cada edificio de Salamanca y su alfoz cercano con su
 // planta, su altura medida y su tejado. Lo guarda en teselas vectoriales, datos-3d/ciudad/14/{x}/{y}.pbf, que el
 // 3D pide según se mira, y sus límites en js/datos/ciudad-3d.js.
-//  - plantas: OpenStreetMap (con sus patios);
+//  - plantas: el Catastro (plantas-catastro.js), con sus patios, y OpenStreetMap para lo que no está en él;
 //  - alturas: el modelo de alturas de edificios del IGN, hecho con LiDAR (cobertura mdsn_e025, cada 2,5 m). Si ahí
-//    no hay edificio (es más nuevo que el vuelo), las plantas que diga OpenStreetMap;
+//    no hay edificio (es más nuevo que el vuelo), las plantas que digan ellos;
 //  - tejados: son inclinados si las alturas del LiDAR suben del borde hacia dentro; el alero, la pendiente y la
 //    cumbrera salen de ahí. Son de teja si así se ven en la ortofoto PNOA del IGN.
 // Uso (tarda unos minutos; lo descargado se queda en la carpeta para la próxima vez):
@@ -19,17 +19,18 @@ const { meter, area } = require('./formas-3d');
 const { leerPng } = require('./png');
 const { poligonoCasco } = require('./casco');
 const { escribirTesela } = require('./mvt');
+const { plantasCatastro } = require('./plantas-catastro');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA = process.argv[2];
 if (!CARPETA) throw new Error('Falta la carpeta para las descargas');
 fs.mkdirSync(CARPETA, { recursive: true });
 
-// Las teselas de zoom 14 que cubren la capital, de punta a punta
+// Las teselas de zoom 14 que cubren todas las zonas de la app: de Doñinos a Pelabravo y de Aldeatejada a Moriscos
 const Z = 14,
   EXTENSION = 8192, // unidades por tesela: unos 22 cm
-  XS = [7931, 7936],
-  YS = [6142, 6147];
+  XS = [7928, 7939],
+  YS = [6138, 6150];
 const lonDe = x => (x / 2 ** Z) * 360 - 180,
   latDe = y => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** Z))) * 180) / Math.PI,
   xDe = lo => ((lo + 180) / 360) * 2 ** Z,
@@ -62,6 +63,22 @@ function utm(lo, la) {
     500000 + 0.9996 * A * (eta + suma(j => Math.cos(j * xi) * Math.sinh(j * eta))),
     0.9996 * A * (xi + suma(j => Math.sin(j * xi) * Math.cosh(j * eta)))
   ];
+}
+
+// Y al revés, de metros a grados: se corrige la diferencia hasta que casa (con dos o tres vueltas sobra)
+function lonLat([x, y]) {
+  let lo = -5.66,
+    la = 40.96;
+  for (let i = 0; i < 4; i++) {
+    const o = utm(lo, la),
+      ex = utm(lo + 1e-4, la).map((v, k) => (v - o[k]) / 1e-4),
+      ey = utm(lo, la + 1e-4).map((v, k) => (v - o[k]) / 1e-4),
+      det = ex[0] * ey[1] - ex[1] * ey[0],
+      [u, v] = [x - o[0], y - o[1]];
+    lo += (u * ey[1] - v * ey[0]) / det;
+    la += (v * ex[0] - u * ex[1]) / det;
+  }
+  return [lo, la];
 }
 
 // --- Descargas, en cuadros de LADO metros -----------------------------------------------------------------
@@ -126,6 +143,7 @@ function leerAlturas(archivo) {
     })
   );
   const cuadroDe = ([x, y]) => [Math.floor(x / LADO) * LADO, Math.floor(y / LADO) * LADO];
+  const enPlanta = (p, r) => dentroDe(p, r[0]) && !r.slice(1).some(q => dentroDe(p, q));
   const alturaEn = p => {
     const c = cuadroDe(p),
       g = alturas.get(c.join());
@@ -164,10 +182,11 @@ function leerAlturas(archivo) {
   );
   const deMonumentos = new Set(contexto.E.flatMap(e => [e.osm, ...(e.mas || [])])),
     casco = await poligonoCasco();
-  const edificios = edificiosYPartes(JSON.parse(fs.readFileSync(osm, 'utf8')))
-    .edificios.filter(e => e.t.building && e.t.building != 'no' && !deMonumentos.has(e.id))
+  const deOsm = edificiosYPartes(JSON.parse(fs.readFileSync(osm, 'utf8')))
+    .edificios.filter(e => e.t.building && e.t.building != 'no')
     .flatMap(e =>
       e.anillos.map(r => ({
+        id: e.id,
         t: e.t,
         centro: centro(r),
         r: [r, ...e.patios.filter(q => dentroDe(centro(q), r))].map(a =>
@@ -177,11 +196,49 @@ function leerAlturas(archivo) {
         )
       }))
     );
+  // La altura de un polígono en el LiDAR: la de en medio de unas cuantas muestras de dentro
+  const alturaDe = r => {
+    const xs = r[0].map(p => p[0]),
+      ys = r[0].map(p => p[1]),
+      paso = Math.max(1.5, Math.sqrt(area(r) / 60)),
+      h = [];
+    for (let x = Math.min(...xs) + paso / 2; x < Math.max(...xs); x += paso)
+      for (let y = Math.min(...ys) + paso / 2; y < Math.max(...ys); y += paso)
+        if (enPlanta([x, y], r) && alturaEn([x, y]) > 1.8) h.push(alturaEn([x, y]));
+    return h.length > 3 ? h.sort((a, b) => a - b)[Math.floor(h.length / 2)] : null;
+  };
+  // Las plantas del Catastro y, de OpenStreetMap, los edificios que no están en él (casi todos, más nuevos)
+  const delCatastro = (
+    await plantasCatastro(
+      CARPETA,
+      [0, 1].map(k => Math.min(...esquinas.map(e => e[k]))),
+      [0, 1].map(k => Math.max(...esquinas.map(e => e[k]))),
+      deOsm.filter(e => deMonumentos.has(e.id)).map(e => e.r),
+      alturaDe
+    )
+  )
+    .map(({ plantas, r }) => {
+      const grados = r.map(a => a.map(lonLat));
+      return {
+        t: { 'building:levels': String(plantas) },
+        plantas,
+        centro: centro(grados[0]),
+        r: grados.map(a =>
+          simplificar(a, SIMPLIFICAR)
+            .slice(0, -1)
+            .map(([lo, la]) => utm(lo, la))
+        )
+      };
+    })
+    .filter(
+      ({ centro: [lo, la], r }) =>
+        r[0].length > 2 && lo > LIMITES[0] && lo < LIMITES[2] && la > LIMITES[1] && la < LIMITES[3]
+    );
 
   // Rejilla para saber qué edificios hay junto a un punto
   const CELDA = 25,
     rejilla = new Map();
-  edificios.forEach(e => {
+  const apuntar = e => {
     const xs = e.r[0].map(p => p[0]),
       ys = e.r[0].map(p => p[1]);
     e.caja = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
@@ -191,12 +248,11 @@ function leerAlturas(archivo) {
         if (!rejilla.has(k)) rejilla.set(k, []);
         rejilla.get(k).push(e);
       }
-  });
-  const enPlanta = (p, r) => dentroDe(p, r[0]) && !r.slice(1).some(q => dentroDe(p, q)),
-    ocupado = (p, menos) =>
-      (rejilla.get(Math.floor(p[0] / CELDA) + ',' + Math.floor(p[1] / CELDA)) || []).some(
-        e => e != menos && enPlanta(p, e.r)
-      );
+  };
+  const ocupado = (p, menos) =>
+    (rejilla.get(Math.floor(p[0] / CELDA) + ',' + Math.floor(p[1] / CELDA)) || []).some(
+      e => e != menos && enPlanta(p, e.r)
+    );
   const aLado = (p, a, b) => {
     const dx = b[0] - a[0],
       dy = b[1] - a[1],
@@ -204,8 +260,27 @@ function leerAlturas(archivo) {
     return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]);
   };
 
+  delCatastro.forEach(apuntar);
+  const enCatastro = e => {
+    const paso = Math.max(1, Math.sqrt(area(e.r) / 60)),
+      xs = e.r[0].map(p => p[0]),
+      ys = e.r[0].map(p => p[1]);
+    let dentro = 0,
+      hay = 0;
+    for (let x = Math.min(...xs) + paso / 2; x < Math.max(...xs); x += paso)
+      for (let y = Math.min(...ys) + paso / 2; y < Math.max(...ys); y += paso)
+        if (enPlanta([x, y], e.r)) {
+          dentro++;
+          if (ocupado([x, y])) hay++;
+        }
+    return dentro ? hay / dentro : 1;
+  };
+  const soloOsm = deOsm.filter(e => !deMonumentos.has(e.id) && e.r[0].length > 2 && enCatastro(e) < 0.25);
+  soloOsm.forEach(apuntar);
+  const edificios = [...delCatastro, ...soloOsm];
+
   const teselas = new Map(),
-    cuenta = { edificios: 0, sinMedir: 0, inclinados: 0, teja: 0 };
+    cuenta = { edificios: 0, deOsm: soloOsm.length, sinMedir: 0, inclinados: 0, teja: 0 };
   for (const e of edificios) {
     const sup = area(e.r);
     if (sup < 6) continue;
@@ -260,6 +335,10 @@ function leerAlturas(archivo) {
       if (teja && sup < 600) sube = Math.min(2.5, dmax * PENDIENTE_TEJA);
     } else {
       h = medio(medidas.map(m => m.h));
+      // En los trozos pequeños, entre casas más altas o más bajas, el LiDAR (cada 2,5 m) da la altura de los
+      // vecinos: si no cuadra con sus plantas, mandan las plantas
+      if (e.plantas && sup < 150 && (h > e.plantas * 3.6 + 3 || h < e.plantas * 1.4))
+        medidas.forEach(m => (m.h = e.plantas * PLANTA + 0.4));
       // Recta altura = alero + pendiente · distancia al borde
       const n = medidas.length,
         md = medidas.reduce((s, m) => s + m.d, 0) / n,
