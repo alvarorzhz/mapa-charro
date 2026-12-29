@@ -15,3 +15,5 @@ js/datos/nieve.js
 datos-3d/edificios.json
 datos-3d/monumentos.json
 js/datos/ciudad-3d.js
+js/datos/arboles-3d.js
+herramientas/plantas-lidar.json

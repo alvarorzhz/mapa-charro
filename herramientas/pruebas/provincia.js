@@ -633,6 +633,20 @@ prueba(
       }, estilo.sources.ciudad.tiles[0]),
       'y las teselas están, con la huella de su contenido'
     );
+    // El suelo: calles, parques y cementerios de OpenFreeMap, debajo de los edificios, y los árboles
+    const orden = id => estilo.layers.findIndex(l => l.id == id);
+    for (const id of ['verde', 'cementerios', 'pistas', 'plazas', 'calles', 'vias-tren'])
+      cierto(orden(id) >= 0 && orden(id) < orden('ciudad-edificios'), id + ', en el suelo');
+    cierto(orden('calles-nombres') > orden('ciudad-edificios'), 'los nombres de las calles, encima');
+    cierto(capa('arboles').minzoom >= 15, 'los árboles, solo de cerca');
+    cierto(
+      await p.evaluate(async plantilla => {
+        const url = plantilla.replace('{z}/{x}/{y}', '14/' + ARBOLES_3D.teselas[14]),
+          r = await fetch(url);
+        return r.ok && /\.pbf\?v=[0-9a-f]+$/.test(url);
+      }, estilo.sources.arboles.tiles[0]),
+      'y sus teselas están'
+    );
     cierto(
       await p.evaluate(async a => {
         const f = (await (await fetch(a)).json()).features;
