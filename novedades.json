@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.60.0",
+    "fecha": "2026-12-29",
+    "titulo": "Vidrio en capas y mapa en 3D a pantalla completa",
+    "usuario": [
+      "Los botones y la leyenda del mapa son ahora de vidrio en capas: se ve más el mapa a través de ellos y el canto lleva brillo.",
+      "El mapa en 3D ocupa toda la pantalla, con los vuelos y la leyenda flotando encima."
+    ],
+    "tecnico": [
+      "Tokens --vidrio-*: tinte, luces y un desenfoque de 10 px (antes, 24 px) en los mandos del mapa.",
+      "En el 3D el desenfoque se quita mientras el mapa se mueve (.moviendo) y la cámara deja libre el hueco del pie (apartarDelPie3d)."
+    ]
+  },
+  {
     "version": "2.59.0",
     "fecha": "2026-12-29",
     "titulo": "Todos los barrios y pueblos de alrededor en 3D",
@@ -120,20 +133,6 @@
     "tecnico": [
       "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
       "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
-    ]
-  },
-  {
-    "version": "2.52.3",
-    "fecha": "2026-12-24",
-    "titulo": "La provincia, más ligera",
-    "usuario": [
-      "El mapa de la provincia se mueve con mucha más soltura al arrastrarlo y al pellizcarlo.",
-      "Los toros, las encinas y la nieve van pegados al mapa mientras lo mueves."
-    ],
-    "tecnico": [
-      "El minimapa se dibuja con un 25 % de margen por cada lado (MARGEN_MINIMAPA, .pmf) y, en los gestos y en el vuelo, se mueve con una transformación CSS (moverPintado): solo se redibuja al salirse del margen, si la escala cambia más de un 18 % o al terminar.",
-      "Los movimientos se juntan en uno por fotograma, con el recuadro medido una vez por gesto; el lienzo vivo se pinta en ese mismo fotograma.",
-      "De cerca, sin drop-shadow en los municipios ni en los escudos (#pm.cerca)."
     ]
   }
 ]

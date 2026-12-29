@@ -710,6 +710,7 @@ function repintarMapa3d() {
 function cerrarMapa3d() {
   if (!mapa3d.capa || mapa3d.capa.hidden) return;
   mapa3d.capa.hidden = true;
+  vidrioEnMovimiento3d(false);
   pararRecorrido3d();
   document.documentElement.classList.remove('con-ventana');
   // Se suelta el mapa: en el iPhone, un mapa 3D escondido sigue gastando memoria
@@ -773,16 +774,8 @@ function construirCapa3d() {
     ' © ',
     enlace('OpenStreetMap', 'https://www.openstreetmap.org/copyright')
   );
-  const caja = crear(
-    'div',
-    'm3d-caja',
-    crear('div', 'm3d-cab', titulo, cerrar),
-    lienzo,
-    vuelos,
-    mapa3d.info,
-    leyenda,
-    credito
-  );
+  mapa3d.pie = crear('div', 'm3d-pie', vuelos, mapa3d.info, leyenda, credito);
+  const caja = crear('div', 'm3d-caja', crear('div', 'm3d-cab', titulo, cerrar), lienzo, mapa3d.pie);
   caja.setAttribute('role', 'dialog');
   caja.setAttribute('aria-modal', 'true');
   caja.setAttribute('aria-labelledby', 't3d');
@@ -807,6 +800,26 @@ function camaraCapital3d() {
     pitch: 60,
     bearing: 0
   };
+}
+
+// El mapa ocupa toda la pantalla con el pie de vidrio encima: el centro de la cámara se aparta para que lo
+// enfocado no quede debajo (en pantallas anchas el pie va en una esquina y el hueco está a su derecha)
+function apartarDelPie3d() {
+  const m = mapa3d.mapa,
+    ancho = mapa3d.lienzo.clientWidth,
+    { offsetWidth: w, offsetHeight: h } = mapa3d.pie;
+  if (!m) return;
+  const lateral = w < ancho * 0.7;
+  m.setPadding({ top: lateral ? 0 : 60, right: 0, bottom: lateral ? 0 : h, left: lateral ? w : 0 });
+}
+
+// Mientras el mapa se mueve, el vidrio va sin desenfoque (.moviendo): rehacerlo en cada fotograma es lo que
+// cuesta. Vuelve un momento después de parar, para que no parpadee entre un gesto y el siguiente
+const ESPERA_VIDRIO = 200;
+function vidrioEnMovimiento3d(moviendo) {
+  clearTimeout(mapa3d.esperaVidrio);
+  if (moviendo) mapa3d.capa.classList.add('moviendo');
+  else mapa3d.esperaVidrio = setTimeout(() => mapa3d.capa.classList.remove('moviendo'), ESPERA_VIDRIO);
 }
 
 // donde: 'provincia' (toda la provincia) o 'capital' (lo que se ve del mapa de la capital)
@@ -850,6 +863,11 @@ async function abrirMapa3d(boton = document.activeElement, donde = 'provincia') 
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     });
   mapa3d.mapa = m;
+  apartarDelPie3d();
+  if (donde != 'capital') m.fitBounds(camara.bounds, { pitch: camara.pitch, padding: 10, duration: 0 });
+  m.on('resize', apartarDelPie3d);
+  m.on('movestart', () => vidrioEnMovimiento3d(true));
+  m.on('moveend', () => vidrioEnMovimiento3d(false));
   // Con la cámara quieta, cada vez que llega relieve: la altura del centro, bien puesta, y fuera el «Cargando»
   // cuando ya están las sombras a la vista
   const alLlegarRelieve = () => {

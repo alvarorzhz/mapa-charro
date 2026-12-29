@@ -76,12 +76,16 @@ const MAPLIBRE_FALSO = `window.maplibregl = { Map: class {
       window.camara3d = o;
       window.mapas3d = (window.mapas3d || 0) + 1;
       window.datos3d = {};
+      window.avisos3d = {};
     }
     else window.estiloFondo = o.style;
   }
   jumpTo(c) { if (!this.es3d) window.camaraFondo = c; }
   resize() {} setStyle(s) { window.estiloFondo = s; }
-  on() {} setFilter() {} isMoving() { return false; }
+  on(e, f) { if (this.es3d) (window.avisos3d[e] = window.avisos3d[e] || []).push(f); }
+  setPadding(m) { window.margen3d = m; }
+  getCenter() { return null; }
+  setFilter() {} isMoving() { return false; }
   once(e, f) { if (this.es3d && e == 'moveend') this.alParar = f; }
   getSource(id) { return { setData: d => (window.datos3d[id] = d) }; }
   flyTo(c) {
