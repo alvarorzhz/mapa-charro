@@ -516,7 +516,10 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
     );
   });
   comprobar(contenido.digest('hex').slice(0, 10) == huellaCiudad, 'La ciudad en 3D no es la de su huella');
-  comprobar(edificios > 20000 && muros >= edificios * 0.95, `Ciudad en 3D: solo ${muros} edificios`);
+  comprobar(
+    edificios > 50000 && muros >= edificios * 0.95,
+    `Ciudad en 3D: solo ${muros} cuerpos de edificio`
+  );
   // Puentes y edificios de las paradas de la provincia (herramientas/edificios-3d.js), que el 3D
   // pide al abrirse
   if (

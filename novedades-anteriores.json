@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.52.2",
+    "fecha": "2026-12-24",
+    "titulo": "Cada barrio, con su borde",
+    "usuario": [
+      "De noche, los límites entre barrios se ven claros, también entre los que ya has pisado.",
+      "Las farolas y la niebla del mapa son más suaves.",
+      "La foto de cada ficha aparece en su sitio, sin venir volando desde el mapa."
+    ],
+    "tecnico": [
+      "ponerVelosLuz se inserta antes de #lim (los velos y las farolas tapaban los límites) y #m lleva la clase de-noche, que pinta .lim en claro con halo oscuro en los dos temas.",
+      "Farolas con menos halo y foco, niebla con opacidad 0.28 (antes 0.5) y .lim.linde de 1.4 px.",
+      "Fuera volarFoto, huecoFotoVolando y puntoEnPantalla: queda entrarUnaAUna y el fundido de #ph."
+    ]
+  },
+  {
     "version": "2.52.1",
     "fecha": "2026-12-24",
     "titulo": "Todo en su sitio",

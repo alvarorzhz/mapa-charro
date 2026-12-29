@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.59.0",
+    "fecha": "2026-12-29",
+    "titulo": "Todos los barrios y pueblos de alrededor en 3D",
+    "usuario": [
+      "En el mapa en 3D aparecen los miles de edificios que faltaban: Villamayor, Doñinos, Pelabravo, Cabrerizos y Moriscos salen enteros, y se rellenan los huecos de Vidal, San José, Labradores, Garrido y los demás barrios.",
+      "Los edificios tienen ahora la forma del Catastro, cada cuerpo con su altura. Los patios que ves en los tejados son los que hay de verdad; los más pequeños no se dibujan."
+    ],
+    "tecnico": [
+      "herramientas/plantas-catastro.js: plantas del Catastro de 2021 (IDECyL, © Junta de Castilla y León) en lugar de las de OpenStreetMap, que solo queda para lo que no está en el Catastro.",
+      "La ciudad pasa de 36 a 151 teselas (de 2,3 a 4,6 MB en total; se piden solo las que se ven) y cubre todas las zonas de la app."
+    ]
+  },
+  {
     "version": "2.58.0",
     "fecha": "2026-12-28",
     "titulo": "22 monumentos nuevos con ficha",
@@ -121,21 +134,6 @@
       "El minimapa se dibuja con un 25 % de margen por cada lado (MARGEN_MINIMAPA, .pmf) y, en los gestos y en el vuelo, se mueve con una transformación CSS (moverPintado): solo se redibuja al salirse del margen, si la escala cambia más de un 18 % o al terminar.",
       "Los movimientos se juntan en uno por fotograma, con el recuadro medido una vez por gesto; el lienzo vivo se pinta en ese mismo fotograma.",
       "De cerca, sin drop-shadow en los municipios ni en los escudos (#pm.cerca)."
-    ]
-  },
-  {
-    "version": "2.52.2",
-    "fecha": "2026-12-24",
-    "titulo": "Cada barrio, con su borde",
-    "usuario": [
-      "De noche, los límites entre barrios se ven claros, también entre los que ya has pisado.",
-      "Las farolas y la niebla del mapa son más suaves.",
-      "La foto de cada ficha aparece en su sitio, sin venir volando desde el mapa."
-    ],
-    "tecnico": [
-      "ponerVelosLuz se inserta antes de #lim (los velos y las farolas tapaban los límites) y #m lleva la clase de-noche, que pinta .lim en claro con halo oscuro en los dos temas.",
-      "Farolas con menos halo y foco, niebla con opacidad 0.28 (antes 0.5) y .lim.linde de 1.4 px.",
-      "Fuera volarFoto, huecoFotoVolando y puntoEnPantalla: queda entrarUnaAUna y el fundido de #ph."
     ]
   }
 ]
