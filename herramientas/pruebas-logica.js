@@ -1056,6 +1056,32 @@ prueba('Ciudad en 3D: las partes de un edificio del Catastro se juntan en sus cu
   igual([l[0].r.length, total(l)], [2, 800], 'los patios de luces pequeños se tapan; los grandes, no');
 });
 
+prueba('Árboles en 3D: uno por copa, y nada de fachadas ni farolas', () => {
+  const { arbolesDe, piezasDe } = require('./arboles'),
+    lado = 20,
+    capa = puntos => {
+      const v = new Float32Array(lado * lado);
+      puntos.forEach(([i, j, h]) => (v[j * lado + i] = h));
+      return { ncols: lado, nrows: lado, v };
+    },
+    copa = (i, j, h) => [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => [i + a, j + b, a || b ? h * 0.7 : h])),
+    verde = () => 20,
+    nada = capa([]);
+  let l = arbolesDe(capa([...copa(5, 5, 8), ...copa(12, 12, 12)]), nada, verde);
+  igual(
+    l.map(a => a.h),
+    [8, 12],
+    'dos copas, dos árboles'
+  );
+  cierto(l[0].x > 0 && l[0].r >= 1.5 && l[0].r <= 4.5, 'con una copa razonable');
+  igual(arbolesDe(capa(copa(5, 5, 8)), nada, () => 0).length, 0, 'lo que no es verde no es un árbol');
+  igual(arbolesDe(capa(copa(5, 5, 2)), nada, verde).length, 0, 'ni un seto');
+  l = arbolesDe(capa([[5, 5, 22]]), capa([[6, 5, 22]]), verde);
+  igual(l.length, 0, 'ni un trozo de fachada');
+  const [abajo, arriba] = piezasDe([100, 100], 10, 12);
+  igual([abajo.p.h, arriba.p.h, arriba.p.a], [arriba.p.b, 10, 1], 'el remate, encima de la copa');
+});
+
 prueba('Ciudad en 3D: una tesela escrita se lee igual, con sus patios', () => {
   const { escribirTesela, leerTesela } = require('./mvt'),
     piezas = [

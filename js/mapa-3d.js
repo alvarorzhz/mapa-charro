@@ -19,6 +19,7 @@ const ZOOM_MONUMENTOS_MENORES = 16; // desde aquí, el nombre de los monumentos 
 const MAX_RECORRIDO = 12; // pueblos como mucho en el vuelo «Mis pueblos» (cada uno lleva unos 5 s)
 const PAUSA_RECORRIDO = 1800; // ms quieto sobre cada pueblo
 const ZOOM_EDIFICIOS = 14; // desde aquí, los edificios con altura (antes serían demasiados para el iPhone)
+const ZOOM_ARBOLES = 15; // los árboles, cuando ya se distinguen
 const ZOOM_TEJADOS = 15; // y desde aquí, los tejados de la ciudad hasta la cumbrera
 
 // Colores y estado de cada municipio para pintarlos encima del relieve (mismo criterio que el minimapa)
@@ -123,6 +124,156 @@ function capaCiudad3d(id, zoom, filtro, color) {
   };
 }
 
+// El suelo de cerca (calles, plazas, zonas verdes, pistas y cementerios), con lo que ya traen las teselas de
+// OpenFreeMap. Las calles, con su ancho aproximado en metros, que crece con el zoom como los edificios
+const ANCHO_CALLES = [
+  'match',
+  ['get', 'class'],
+  ['motorway', 'trunk'],
+  11,
+  ['primary', 'secondary'],
+  10,
+  'tertiary',
+  8.5,
+  'minor',
+  6.5,
+  'service',
+  4,
+  ['match', ['get', 'subclass'], 'pedestrian', 4.5, 1.8]
+];
+const PIXELES_POR_METRO = z => 2 ** z / 59070; // a la latitud de Salamanca
+const anchoReal = metros => [
+  'interpolate',
+  ['exponential', 2],
+  ['zoom'],
+  ZOOM_EDIFICIOS,
+  ['*', PIXELES_POR_METRO(ZOOM_EDIFICIOS), metros],
+  20,
+  ['*', PIXELES_POR_METRO(20), metros]
+];
+function capasSuelo3d(color) {
+  const deOsm = capa => ({ source: 'osm', 'source-layer': capa }),
+    clase = lista => ['in', ['get', 'class'], ['literal', lista]],
+    aparece = (z, tope) => ['interpolate', ['linear'], ['zoom'], z, 0, z + 0.8, tope],
+    esLinea = ['==', ['geometry-type'], 'LineString'];
+  return [
+    {
+      id: 'verde',
+      type: 'fill',
+      ...deOsm('landcover'),
+      minzoom: 12,
+      filter: clase(['grass', 'wood']),
+      paint: {
+        'fill-color': color('--parque'),
+        'fill-opacity': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          12,
+          0,
+          13,
+          ['match', ['get', 'class'], 'wood', 0.6, 0.45]
+        ]
+      }
+    },
+    {
+      id: 'cementerios',
+      type: 'fill',
+      ...deOsm('landuse'),
+      minzoom: 12,
+      filter: clase(['cemetery']),
+      paint: { 'fill-color': color('--edificio-neutro'), 'fill-opacity': aparece(12, 0.75) }
+    },
+    {
+      id: 'pistas',
+      type: 'fill',
+      ...deOsm('landuse'),
+      minzoom: ZOOM_EDIFICIOS,
+      filter: clase(['pitch', 'track', 'playground']),
+      paint: { 'fill-color': color('--tejado-ciudad'), 'fill-opacity': aparece(ZOOM_EDIFICIOS, 0.55) }
+    },
+    {
+      id: 'plazas',
+      type: 'fill',
+      ...deOsm('transportation'),
+      minzoom: ZOOM_EDIFICIOS,
+      filter: ['all', ['!', esLinea], clase(['path'])],
+      paint: { 'fill-color': color('--calle'), 'fill-opacity': aparece(ZOOM_EDIFICIOS, 0.7) }
+    },
+    {
+      id: 'calles',
+      type: 'line',
+      ...deOsm('transportation'),
+      minzoom: ZOOM_EDIFICIOS - 1,
+      filter: [
+        'all',
+        esLinea,
+        ['!=', ['get', 'brunnel'], 'tunnel'],
+        clase(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service', 'path'])
+      ],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': color('--calle'),
+        'line-width': anchoReal(ANCHO_CALLES),
+        'line-opacity': aparece(ZOOM_EDIFICIOS - 1, 0.8)
+      }
+    },
+    {
+      id: 'vias-tren',
+      type: 'line',
+      ...deOsm('transportation'),
+      minzoom: 12,
+      filter: ['all', esLinea, clase(['rail'])],
+      paint: {
+        'line-color': color('--tinta'),
+        'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.6, 17, 2],
+        'line-dasharray': [4, 2],
+        'line-opacity': 0.45
+      }
+    }
+  ];
+}
+// Los nombres de las calles, tumbados a lo largo, y los de parques y cementerios
+function capasNombresSuelo3d(color) {
+  const letra = {
+    'text-color': color('--tinta'),
+    'text-halo-color': color('--tarjeta'),
+    'text-halo-width': 1.2
+  };
+  return [
+    {
+      id: 'calles-nombres',
+      type: 'symbol',
+      source: 'osm',
+      'source-layer': 'transportation_name',
+      minzoom: 16.8, // de más lejos caen encima de los tejados
+      layout: {
+        'symbol-placement': 'line',
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 10.5,
+        'symbol-spacing': 350
+      },
+      paint: { ...letra, 'text-opacity': 0.8 }
+    },
+    {
+      id: 'parques-nombres',
+      type: 'symbol',
+      source: 'osm',
+      'source-layer': 'poi',
+      minzoom: 14.5,
+      filter: ['all', ['has', 'name'], ['in', ['get', 'class'], ['literal', ['park', 'cemetery']]]],
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Italic'],
+        'text-size': 11,
+        'text-max-width': 8
+      },
+      paint: letra
+    }
+  ];
+}
+
 function estiloMapa3d() {
   const css = getComputedStyle(document.documentElement),
     color = v => css.getPropertyValue(v).trim(),
@@ -157,6 +308,16 @@ function estiloMapa3d() {
       ciudad: {
         type: 'vector',
         tiles: [new URL('datos-3d/', document.baseURI).href + 'ciudad/{z}/{x}/{y}.pbf?v=' + CIUDAD_3D.huella],
+        minzoom: CIUDAD_3D.zoom,
+        maxzoom: CIUDAD_3D.zoom,
+        bounds: CIUDAD_3D.limites
+      },
+      // Los árboles, con la altura y la copa que mide el LiDAR (herramientas/arboles.js)
+      arboles: {
+        type: 'vector',
+        tiles: [
+          new URL('datos-3d/', document.baseURI).href + 'arboles/{z}/{x}/{y}.pbf?v=' + ARBOLES_3D.huella
+        ],
         minzoom: CIUDAD_3D.zoom,
         maxzoom: CIUDAD_3D.zoom,
         bounds: CIUDAD_3D.limites
@@ -236,6 +397,7 @@ function estiloMapa3d() {
         filter: clase(['residential', 'commercial', 'industrial', 'retail']),
         paint: { 'fill-color': color('--zona-3'), 'fill-opacity': 0.7 }
       },
+      ...capasSuelo3d(color),
       {
         id: 'agua',
         type: 'fill',
@@ -315,6 +477,28 @@ function estiloMapa3d() {
       // La ciudad entera: los muros y el alero de cada edificio y, de cerca, el tejado hasta la cumbrera
       capaCiudad3d('ciudad-edificios', ZOOM_EDIFICIOS, ['!', ['has', 'n']], color),
       capaCiudad3d('ciudad-tejados', ZOOM_TEJADOS, ['has', 'n'], color),
+      {
+        id: 'arboles',
+        type: 'fill-extrusion',
+        source: 'arboles',
+        'source-layer': 'arboles',
+        minzoom: ZOOM_ARBOLES,
+        paint: {
+          'fill-extrusion-color': ['case', ['has', 'a'], color('--parque'), color('--copa-arbol')],
+          'fill-extrusion-height': ['*', DUREZA_RELIEVE, ['get', 'h']],
+          'fill-extrusion-base': ['*', DUREZA_RELIEVE, ['get', 'b']],
+          'fill-extrusion-opacity': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            ZOOM_ARBOLES,
+            0,
+            ZOOM_ARBOLES + 0.4,
+            1
+          ],
+          'fill-extrusion-vertical-gradient': false
+        }
+      },
       // Los demás puentes sobre el Tormes (el Romano y el de Enrique Estevan van en dorado, como monumentos)
       {
         id: 'puentes',
@@ -428,6 +612,7 @@ function estiloMapa3d() {
           'text-halo-width': 1.2
         }
       },
+      ...capasNombresSuelo3d(color),
       {
         id: 'monumentos-punto',
         type: 'circle',

@@ -12,136 +12,44 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { createHash } = require('crypto');
-const { execFile } = require('child_process');
 const { sinExport } = require('./datos');
 const { descargar, dentroDe, centro, simplificar, altura, edificiosYPartes } = require('./edificios-osm');
 const { meter, area } = require('./formas-3d');
-const { leerPng } = require('./png');
 const { poligonoCasco } = require('./casco');
 const { escribirTesela } = require('./mvt');
 const { plantasCatastro } = require('./plantas-catastro');
+const {
+  Z,
+  EXTENSION,
+  XS,
+  YS,
+  LIMITES,
+  ESQUINAS,
+  LADO,
+  ALTURAS,
+  xDe,
+  yDe,
+  utm,
+  lonLat,
+  bajarCuadros
+} = require('./cuadros-ign');
 
 const RAIZ = path.join(__dirname, '..');
 const CARPETA = process.argv[2];
 if (!CARPETA) throw new Error('Falta la carpeta para las descargas');
 fs.mkdirSync(CARPETA, { recursive: true });
 
-// Las teselas de zoom 14 que cubren todas las zonas de la app: de Doñinos a Pelabravo y de Aldeatejada a Moriscos
-const Z = 14,
-  EXTENSION = 8192, // unidades por tesela: unos 22 cm
-  XS = [7928, 7939],
-  YS = [6138, 6150];
-const lonDe = x => (x / 2 ** Z) * 360 - 180,
-  latDe = y => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** Z))) * 180) / Math.PI,
-  xDe = lo => ((lo + 180) / 360) * 2 ** Z,
-  yDe = la => ((1 - Math.asinh(Math.tan((la * Math.PI) / 180)) / Math.PI) / 2) * 2 ** Z;
-const LIMITES = [lonDe(XS[0]), latDe(YS[1] + 1), lonDe(XS[1] + 1), latDe(YS[0])].map(v => +v.toFixed(6)); // oeste, sur, este, norte
-
 const PLANTA = 3.1; // metros por planta, si no hay altura medida
 const SIMPLIFICAR = 0.3; // metros: puntos que no cambian la forma
 const PENDIENTE_TEJA = 0.35; // la de un tejado de teja en el que no caben medidas para calcularla
 
-// --- UTM 30 N (EPSG:25830), en el que sirve los datos el IGN ----------------------------------------------
-function utm(lo, la) {
-  const a = 6378137,
-    f = 1 / 298.257222101,
-    e = Math.sqrt(f * (2 - f)),
-    n = f / (2 - f),
-    A = (a / (1 + n)) * (1 + n ** 2 / 4 + n ** 4 / 64),
-    al = [
-      n / 2 - (2 * n ** 2) / 3 + (5 * n ** 3) / 16,
-      (13 * n ** 2) / 48 - (3 * n ** 3) / 5,
-      (61 * n ** 3) / 240
-    ],
-    s = Math.sin((la * Math.PI) / 180),
-    l = ((lo + 3) * Math.PI) / 180,
-    t = Math.sinh(Math.atanh(s) - e * Math.atanh(e * s)),
-    xi = Math.atan2(t, Math.cos(l)),
-    eta = Math.atanh(Math.sin(l) / Math.sqrt(1 + t * t)),
-    suma = g => al.reduce((r, c, j) => r + c * g(2 * (j + 1)), 0);
-  return [
-    500000 + 0.9996 * A * (eta + suma(j => Math.cos(j * xi) * Math.sinh(j * eta))),
-    0.9996 * A * (xi + suma(j => Math.sin(j * xi) * Math.cosh(j * eta)))
-  ];
-}
-
-// Y al revés, de metros a grados: se corrige la diferencia hasta que casa (con dos o tres vueltas sobra)
-function lonLat([x, y]) {
-  let lo = -5.66,
-    la = 40.96;
-  for (let i = 0; i < 4; i++) {
-    const o = utm(lo, la),
-      ex = utm(lo + 1e-4, la).map((v, k) => (v - o[k]) / 1e-4),
-      ey = utm(lo, la + 1e-4).map((v, k) => (v - o[k]) / 1e-4),
-      det = ex[0] * ey[1] - ex[1] * ey[0],
-      [u, v] = [x - o[0], y - o[1]];
-    lo += (u * ey[1] - v * ey[0]) / det;
-    la += (v * ex[0] - u * ex[1]) / det;
-  }
-  return [lo, la];
-}
-
-// --- Descargas, en cuadros de LADO metros -----------------------------------------------------------------
-const LADO = 2000;
-const curl = (url, archivo) =>
-  new Promise((bien, mal) =>
-    execFile('curl', ['-sSf', '-m', '90', '-o', archivo, url], e => (e ? mal(e) : bien()))
-  );
-async function bajar(url, archivo, vale) {
-  for (let i = 0; i < 4; i++) {
-    if (fs.existsSync(archivo) && vale(fs.readFileSync(archivo))) return;
-    await curl(url, archivo).catch(() => {});
-  }
-  if (!vale(fs.readFileSync(archivo))) throw new Error('No se ha podido bajar ' + url);
-}
-const ALTURAS = (x, y) =>
-    'https://wcs-mds.idee.es/mds?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=mdsn_e025' +
-    `&SUBSET=x(${x},${x + LADO})&SUBSET=y(${y},${y + LADO})&FORMAT=ArcGrid`,
-  ORTOFOTO = (x, y) =>
-    'https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=' +
-    '&LAYERS=OI.OrthoimageCoverage&SRS=EPSG:25830&FORMAT=image/png&WIDTH=1000&HEIGHT=1000' +
-    `&BBOX=${x},${y},${x + LADO},${y + LADO}`;
-
-function leerAlturas(archivo) {
-  const texto = fs.readFileSync(archivo, 'latin1'),
-    dato = n => +new RegExp(n + '\\s+(-?[\\d.]+)').exec(texto)[1],
-    ncols = dato('ncols'),
-    nrows = dato('nrows'),
-    desde = /(?:cellsize|dy)\s+[\d.]+\s*\n(?:\s*NODATA_value\s+\S+\s*\n)?/i.exec(texto),
-    v = new Float32Array(ncols * nrows),
-    numeros = texto
-      .slice(desde.index + desde[0].length)
-      .trim()
-      .split(/\s+/, v.length);
-  if (numeros.length < v.length) throw new Error('Alturas a medias: ' + archivo);
-  for (let i = 0; i < v.length; i++) v[i] = +numeros[i] || 0;
-  return { ncols, nrows, v };
-}
-
 (async () => {
-  const esquinas = [0, 2].flatMap(i => [1, 3].map(j => utm(LIMITES[i], LIMITES[j]))),
-    minimo = k => Math.floor((Math.min(...esquinas.map(e => e[k])) - 100) / LADO) * LADO,
-    x0 = minimo(0),
-    y0 = minimo(1),
-    cuadros = [];
-  for (let x = x0; x < Math.max(...esquinas.map(e => e[0])) + 100; x += LADO)
-    for (let y = y0; y < Math.max(...esquinas.map(e => e[1])) + 100; y += LADO) cuadros.push([x, y]);
   const alturas = new Map(),
-    fotos = new Map(),
-    pendientes = [...cuadros];
-  await Promise.all(
-    Array.from({ length: 5 }, async () => {
-      for (let c; (c = pendientes.shift());) {
-        const [x, y] = c,
-          a = path.join(CARPETA, `alturas_${x}_${y}.asc`),
-          o = path.join(CARPETA, `foto_${x}_${y}.png`);
-        await bajar(ALTURAS(x, y), a, b => b.includes('ncols') && b.length > 1e6);
-        await bajar(ORTOFOTO(x, y), o, b => b.length > 1000 && b.readUInt32BE(0) == 0x89504e47);
-        alturas.set(c.join(), leerAlturas(a));
-        fotos.set(c.join(), leerPng(fs.readFileSync(o)));
-      }
-    })
-  );
+    fotos = new Map();
+  await bajarCuadros(CARPETA, { alturas: ALTURAS }, (c, a, foto) => {
+    alturas.set(c.join(), a.alturas);
+    fotos.set(c.join(), foto);
+  });
   const cuadroDe = ([x, y]) => [Math.floor(x / LADO) * LADO, Math.floor(y / LADO) * LADO];
   const enPlanta = (p, r) => dentroDe(p, r[0]) && !r.slice(1).some(q => dentroDe(p, q));
   const alturaEn = p => {
@@ -211,8 +119,8 @@ function leerAlturas(archivo) {
   const delCatastro = (
     await plantasCatastro(
       CARPETA,
-      [0, 1].map(k => Math.min(...esquinas.map(e => e[k]))),
-      [0, 1].map(k => Math.max(...esquinas.map(e => e[k]))),
+      [0, 1].map(k => Math.min(...ESQUINAS.map(e => e[k]))),
+      [0, 1].map(k => Math.max(...ESQUINAS.map(e => e[k]))),
       deOsm.filter(e => deMonumentos.has(e.id)).map(e => e.r),
       alturaDe
     )
@@ -277,10 +185,27 @@ function leerAlturas(archivo) {
   };
   const soloOsm = deOsm.filter(e => !deMonumentos.has(e.id) && e.r[0].length > 2 && enCatastro(e) < 0.25);
   soloOsm.forEach(apuntar);
-  const edificios = [...delCatastro, ...soloOsm];
+  // Y los que no están en ninguno de los dos pero se ven en el LiDAR y en la ortofoto (naves, cubiertas, casas
+  // nuevas): sus contornos, en metros UTM, sacados del LiDAR y mirados uno a uno
+  const soloLidar = JSON.parse(fs.readFileSync(path.join(__dirname, 'plantas-lidar.json'), 'utf8')).map(
+    r => ({
+      t: {},
+      centro: lonLat(centro([...r[0], r[0][0]])),
+      r
+    })
+  );
+  soloLidar.forEach(apuntar);
+  const edificios = [...delCatastro, ...soloOsm, ...soloLidar];
 
   const teselas = new Map(),
-    cuenta = { edificios: 0, deOsm: soloOsm.length, sinMedir: 0, inclinados: 0, teja: 0 };
+    cuenta = {
+      edificios: 0,
+      deOsm: soloOsm.length,
+      deLidar: soloLidar.length,
+      sinMedir: 0,
+      inclinados: 0,
+      teja: 0
+    };
   for (const e of edificios) {
     const sup = area(e.r);
     if (sup < 6) continue;

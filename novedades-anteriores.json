@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.52.3",
+    "fecha": "2026-12-24",
+    "titulo": "La provincia, más ligera",
+    "usuario": [
+      "El mapa de la provincia se mueve con mucha más soltura al arrastrarlo y al pellizcarlo.",
+      "Los toros, las encinas y la nieve van pegados al mapa mientras lo mueves."
+    ],
+    "tecnico": [
+      "El minimapa se dibuja con un 25 % de margen por cada lado (MARGEN_MINIMAPA, .pmf) y, en los gestos y en el vuelo, se mueve con una transformación CSS (moverPintado): solo se redibuja al salirse del margen, si la escala cambia más de un 18 % o al terminar.",
+      "Los movimientos se juntan en uno por fotograma, con el recuadro medido una vez por gesto; el lienzo vivo se pinta en ese mismo fotograma.",
+      "De cerca, sin drop-shadow en los municipios ni en los escudos (#pm.cerca)."
+    ]
+  },
+  {
     "version": "2.52.2",
     "fecha": "2026-12-24",
     "titulo": "Cada barrio, con su borde",

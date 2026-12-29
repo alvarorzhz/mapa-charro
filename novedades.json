@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.60.0",
+    "fecha": "2026-12-29",
+    "titulo": "Calles, parques y árboles en el mapa en 3D",
+    "usuario": [
+      "El suelo del mapa en 3D ya no está vacío: salen las calles con su nombre, las plazas, los parques, las pistas deportivas, las vías del tren y el cementerio con sus paseos, en todos los barrios.",
+      "También los árboles, más de 100.000, cada uno en su sitio y con la altura que mide el IGN desde el aire.",
+      "Y 160 naves, cubiertas y casas que faltaban, encontradas al repasar la ciudad barrio a barrio."
+    ],
+    "tecnico": [
+      "herramientas/arboles.js: teselas de árboles del LiDAR de vegetación del IGN (7 MB en total, 1,8 comprimidas; solo se piden las que se ven, desde el zoom 15).",
+      "Capas nuevas de suelo con las teselas de OpenFreeMap que ya se pedían; herramientas/plantas-lidar.json con los contornos que no están ni en el Catastro ni en OpenStreetMap."
+    ]
+  },
+  {
     "version": "2.59.0",
     "fecha": "2026-12-29",
     "titulo": "Todos los barrios y pueblos de alrededor en 3D",
@@ -120,20 +134,6 @@
     "tecnico": [
       "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
       "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
-    ]
-  },
-  {
-    "version": "2.52.3",
-    "fecha": "2026-12-24",
-    "titulo": "La provincia, más ligera",
-    "usuario": [
-      "El mapa de la provincia se mueve con mucha más soltura al arrastrarlo y al pellizcarlo.",
-      "Los toros, las encinas y la nieve van pegados al mapa mientras lo mueves."
-    ],
-    "tecnico": [
-      "El minimapa se dibuja con un 25 % de margen por cada lado (MARGEN_MINIMAPA, .pmf) y, en los gestos y en el vuelo, se mueve con una transformación CSS (moverPintado): solo se redibuja al salirse del margen, si la escala cambia más de un 18 % o al terminar.",
-      "Los movimientos se juntan en uno por fotograma, con el recuadro medido una vez por gesto; el lienzo vivo se pinta en ese mismo fotograma.",
-      "De cerca, sin drop-shadow en los municipios ni en los escudos (#pm.cerca)."
     ]
   }
 ]
