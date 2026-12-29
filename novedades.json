@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.61.0",
+    "fecha": "2026-12-29",
+    "titulo": "Vidrio en capas y mapa en 3D a pantalla completa",
+    "usuario": [
+      "Los botones y la leyenda del mapa son ahora de vidrio en capas: se ve más el mapa a través de ellos y el canto lleva brillo.",
+      "El mapa en 3D ocupa toda la pantalla, con los vuelos y la leyenda flotando encima."
+    ],
+    "tecnico": [
+      "Tokens --vidrio-*: tinte, luces y un desenfoque de 10 px (antes, 24 px) en los mandos del mapa.",
+      "En el 3D el desenfoque se quita mientras el mapa se mueve (.moviendo) y la cámara deja libre el hueco del pie (apartarDelPie3d)."
+    ]
+  },
+  {
     "version": "2.60.0",
     "fecha": "2026-12-29",
     "titulo": "Calles, parques y árboles en el mapa en 3D",
@@ -121,19 +134,6 @@
       "js/ficha.js: pintarFotosDe (flechas, cuenta, deslizar; quita la que no llega). js/pueblos.js: fotosDePueblo junta foto, fotos, las de las paradas de ruta y las de las tradiciones solo suyas.",
       "Las fotos de más van en galeria/: no entran en la lista de sw.js (se guardan al verlas).",
       "comprobar-datos: pie, archivo sin repetir y nada suelto en galeria/. Prueba de página nueva."
-    ]
-  },
-  {
-    "version": "2.53.0",
-    "fecha": "2026-12-25",
-    "titulo": "Fichas bordadas",
-    "usuario": [
-      "Al sacar la ficha de un barrio o de un pueblo asoma una cenefa de lino que se borda sola, al estilo del bordado de la Sierra de Francia: palomas, leones, pájaras, águilas de dos cabezas y tulipanes.",
-      "Cada barrio y cada pueblo tiene su propio bordado."
-    ],
-    "tecnico": [
-      "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
-      "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
     ]
   }
 ]

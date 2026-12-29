@@ -580,6 +580,27 @@ prueba(
     await p.click('#z3d');
     await p.waitForFunction(() => window.estilo3d);
     igual(await texto(p, '#t3d'), 'Salamanca en 3D', 'con su título');
+    // El mapa llena la pantalla y el pie de vidrio flota encima, sin tapar lo enfocado ni desenfocar al mover
+    const [lienzo, pie] = await p.$$eval('.m3d-mapa, .m3d-pie', a =>
+      a.map(e => e.getBoundingClientRect().toJSON())
+    );
+    igual(
+      [lienzo.width, lienzo.height],
+      await p.evaluate(() => [innerWidth, innerHeight]),
+      'el mapa, entero'
+    );
+    cierto(pie.bottom <= lienzo.height && pie.right <= lienzo.width, 'el pie cabe en la pantalla');
+    cierto(
+      await p.evaluate(() => window.margen3d.bottom + window.margen3d.left > 0),
+      'la cámara se aparta del pie'
+    );
+    const filtroPie = () => p.$eval('.m3d-pie', e => getComputedStyle(e).backdropFilter);
+    const avisar3d = e => p.evaluate(e => window.avisos3d[e].forEach(f => f({})), e);
+    cierto((await filtroPie()).includes('blur'), 'quieto, el vidrio desenfoca');
+    await avisar3d('movestart');
+    igual(await filtroPie(), 'none', 'en movimiento, no');
+    await avisar3d('moveend');
+    await hastaQue(async () => (await filtroPie()).includes('blur'), 'al parar, el desenfoque vuelve');
     const camara = await p.evaluate(() => window.camara3d);
     cierto(
       Math.abs(camara.center[0] + 5.6664) < 0.01 && Math.abs(camara.center[1] - 40.9606) < 0.01,
