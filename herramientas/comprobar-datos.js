@@ -29,6 +29,7 @@ const datos = [
   'carreteras',
   'provincia',
   'ciudad-3d',
+  'arboles-3d',
   'carreteras-provincia',
   'habitantes',
   'censos',
@@ -52,7 +53,7 @@ const datos = [
 const codigo =
   sinExport(datos.map(d => leer('js/datos/' + d + '.js')).join('\n;\n')) +
   '\n;({ NOMBRES_GRUPOS, ZONAS_GRANDES, ZONAS, OTROS_NOMBRES, SEMILLAS_REPARTO, MONUMENTOS, VISITAS, FUENTE_VISITAS, RUTAS, TRAMOS_RUTAS, PERFIL_RUTAS, PUEBLOS, FIESTAS_LOCALES, CURIOSIDADES, LEYENDAS, FOTOS, DONDE_COMER,' +
-  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS, CIUDAD_3D, DEHESA, CONSTELACIONES_CIELO })';
+  ' POSICION_EXACTA, LIMITES_BARRIOS, ZONAS_NO_OFICIALES, CARRETERAS, ESCUDOS, AVENIDAS, INFO_VIAS, INFO_AVENIDAS, PROVINCIA, ALFOZ, LIMITES_ALFOZ, LIMITES_VECINOS, CONFIG_FIREBASE, ETAPAS, CLAVES_ETAPA, HITOS_TIEMPO, EPOCA_ZONA, MURALLA, RELACIONES_ETAPA, RANGOS_ETAPA, PALABRAS_CHARRAS, FUENTES_PALABRAS, DIAS_ESPECIALES, ESTACIONES, RUTAS_PROVINCIA, SALIDA_PROVINCIA, TRAMOS_PROVINCIA, CARRETERAS_PROVINCIA, HABITANTES, CENSOS, PARQUES, CULTURA, CATEGORIAS_CULTURA, TIPOS_TEXTO_CULTURA, DETALLES, FACHADAS, ORIENTACION_FACHADAS, DESAPARECIDOS, LEYENDAS_NOCHE, RELIEVE, VUELOS_3D, EDIFICIOS_MONUMENTOS, CIUDAD_3D, ARBOLES_3D, DEHESA, CONSTELACIONES_CIELO })';
 const D = vm.runInNewContext(codigo, {});
 
 const WEB_PUBLICA = 'https://alvarorzhz.github.io/mapa-charro/';
@@ -519,6 +520,25 @@ D.CARRETERAS_PROVINCIA.forEach(c => {
   comprobar(
     edificios > 50000 && muros >= edificios * 0.95,
     `Ciudad en 3D: solo ${muros} cuerpos de edificio`
+  );
+  // Los árboles (herramientas/arboles.js): cada uno, dos piezas, la copa y su remate
+  const contenidoArboles = createHash('sha256');
+  let copas = 0;
+  D.ARBOLES_3D.teselas.forEach(t => {
+    const f = `datos-3d/arboles/${zoom}/${t}.pbf`;
+    if (!comprobar(existe(f), `Falta ${f} (herramientas/arboles.js)`)) return;
+    const b = fs.readFileSync(path.join(RAIZ, f)),
+      { nombre, piezas } = leerTesela(b);
+    contenidoArboles.update(b);
+    copas += piezas.filter(x => x.p.a).length;
+    comprobar(
+      nombre == 'arboles' && piezas.every(({ p, r }) => p.h > p.b && p.h <= 35 && r[0].length > 2),
+      `${f}: árboles raros`
+    );
+  });
+  comprobar(
+    contenidoArboles.digest('hex').slice(0, 10) == D.ARBOLES_3D.huella && copas == D.ARBOLES_3D.arboles,
+    'Los árboles del 3D no son los de su huella'
   );
   // Puentes y edificios de las paradas de la provincia (herramientas/edificios-3d.js), que el 3D
   // pide al abrirse

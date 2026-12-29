@@ -28,6 +28,7 @@ import * as carreteras from './datos/carreteras.js';
 import * as parques from './datos/parques.js';
 import * as carreterasProvincia from './datos/carreteras-provincia.js';
 import * as ciudad3d from './datos/ciudad-3d.js';
+import * as arboles3d from './datos/arboles-3d.js';
 import * as provincia from './datos/provincia.js';
 import * as datosFirebase from './datos/firebase.js';
 import * as fiestas from './datos/fiestas.js';
@@ -67,6 +68,7 @@ Object.assign(
   parques,
   carreterasProvincia,
   ciudad3d,
+  arboles3d,
   provincia,
   datosFirebase,
   palabras,

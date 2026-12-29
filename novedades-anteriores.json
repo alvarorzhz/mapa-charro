@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.53.0",
+    "fecha": "2026-12-25",
+    "titulo": "Fichas bordadas",
+    "usuario": [
+      "Al sacar la ficha de un barrio o de un pueblo asoma una cenefa de lino que se borda sola, al estilo del bordado de la Sierra de Francia: palomas, leones, pájaras, águilas de dos cabezas y tulipanes.",
+      "Cada barrio y cada pueblo tiene su propio bordado."
+    ],
+    "tecnico": [
+      "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
+      "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
+    ]
+  },
+  {
     "version": "2.52.3",
     "fecha": "2026-12-24",
     "titulo": "La provincia, más ligera",

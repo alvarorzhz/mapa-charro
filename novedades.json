@@ -1,6 +1,6 @@
 [
   {
-    "version": "2.60.0",
+    "version": "2.61.0",
     "fecha": "2026-12-29",
     "titulo": "Vidrio en capas y mapa en 3D a pantalla completa",
     "usuario": [
@@ -10,6 +10,20 @@
     "tecnico": [
       "Tokens --vidrio-*: tinte, luces y un desenfoque de 10 px (antes, 24 px) en los mandos del mapa.",
       "En el 3D el desenfoque se quita mientras el mapa se mueve (.moviendo) y la cámara deja libre el hueco del pie (apartarDelPie3d)."
+    ]
+  },
+  {
+    "version": "2.60.0",
+    "fecha": "2026-12-29",
+    "titulo": "Calles, parques y árboles en el mapa en 3D",
+    "usuario": [
+      "El suelo del mapa en 3D ya no está vacío: salen las calles con su nombre, las plazas, los parques, las pistas deportivas, las vías del tren y el cementerio con sus paseos, en todos los barrios.",
+      "También los árboles, más de 100.000, cada uno en su sitio y con la altura que mide el IGN desde el aire.",
+      "Y 160 naves, cubiertas y casas que faltaban, encontradas al repasar la ciudad barrio a barrio."
+    ],
+    "tecnico": [
+      "herramientas/arboles.js: teselas de árboles del LiDAR de vegetación del IGN (7 MB en total, 1,8 comprimidas; solo se piden las que se ven, desde el zoom 15).",
+      "Capas nuevas de suelo con las teselas de OpenFreeMap que ya se pedían; herramientas/plantas-lidar.json con los contornos que no están ni en el Catastro ni en OpenStreetMap."
     ]
   },
   {
@@ -120,19 +134,6 @@
       "js/ficha.js: pintarFotosDe (flechas, cuenta, deslizar; quita la que no llega). js/pueblos.js: fotosDePueblo junta foto, fotos, las de las paradas de ruta y las de las tradiciones solo suyas.",
       "Las fotos de más van en galeria/: no entran en la lista de sw.js (se guardan al verlas).",
       "comprobar-datos: pie, archivo sin repetir y nada suelto en galeria/. Prueba de página nueva."
-    ]
-  },
-  {
-    "version": "2.53.0",
-    "fecha": "2026-12-25",
-    "titulo": "Fichas bordadas",
-    "usuario": [
-      "Al sacar la ficha de un barrio o de un pueblo asoma una cenefa de lino que se borda sola, al estilo del bordado de la Sierra de Francia: palomas, leones, pájaras, águilas de dos cabezas y tulipanes.",
-      "Cada barrio y cada pueblo tiene su propio bordado."
-    ],
-    "tecnico": [
-      "js/cenefa.js: sacarCenefa(nombre) desde abrirFicha y abrirPueblo; puntadasCenefa calcula las puntadas (simétricas, el cordoncillo antes que el relleno) y un lienzo las cose, solo las nuevas en cada fotograma.",
-      "No recibe toques, no sale con menos movimiento ni con la ficha grande. Prueba de lógica y de página."
     ]
   }
 ]
