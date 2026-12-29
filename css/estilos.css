@@ -1389,7 +1389,8 @@ main {
 }
 .info .dato {
   flex: 1 1 118px;
-  min-width: 0;
+  max-width: 100%;
+  min-width: min-content; /* como poco, su palabra más larga: no se parte «Anunciación» */
   background: var(--arena);
   border-radius: var(--radio-control);
   padding: 6px 9px;

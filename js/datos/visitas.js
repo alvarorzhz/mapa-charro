@@ -268,5 +268,18 @@ export const VISITAS = {
     ],
     gratis: 'Entrada libre hasta completar el aforo',
     nota: 'Visitas guiadas: viernes a las 18:00, sábados a las 12:00 y 18:00 y domingos a las 12:00.'
+  },
+  episcopal: {
+    horario: [['Todos los días', '10:00–18:00 (última entrada 17:15)']],
+    nota: 'Se visita con la entrada de las catedrales.',
+    web: 'https://www.catedralsalamanca.org'
+  },
+  'escuelas-menores': {
+    horario: [
+      ['Cielo de Salamanca, lunes a sábado', '10:00–19:00'],
+      ['Domingos', '10:00–14:00']
+    ],
+    nota: 'El Cielo de Salamanca se ve con la entrada de la Universidad.',
+    web: 'https://museo.usal.es'
   }
 };

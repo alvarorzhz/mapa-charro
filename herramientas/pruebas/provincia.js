@@ -652,19 +652,15 @@ prueba(
       }, estilo.sources['edificios-monumentos'].data),
       'los principales, con tejado y ventanas'
     );
-    // Los edificios emblemáticos que no son monumentos de la app llevan su nombre en un punto, sin ficha
-    igual(capa('monumentos-edificios').filter, ['has', 'h'], 'los nombres no se levantan como piezas');
-    igual(capa('emblematicos-nombres').type, 'symbol', 'y se leen en su propia capa');
+    // Los edificios emblemáticos (2.58.0) tienen ficha: su modelo lleva el id del monumento
     cierto(
       await p.evaluate(async a => {
-        const f = (await (await fetch(a)).json()).features,
-          puntos = f.filter(x => x.geometry.type == 'Point');
-        return (
-          puntos.some(x => x.properties.n == 'Convento de las Úrsulas') &&
-          puntos.every(x => f.some(y => y.properties.id == x.properties.id && y.properties.h > 5))
+        const f = (await (await fetch(a)).json()).features;
+        return ['ursulas', 'torre-anaya', 'liceo'].every(
+          id => buscarMonumento(id) && f.some(x => x.properties.id == id && x.properties.h > 5)
         );
       }, estilo.sources['edificios-monumentos'].data),
-      'cada nombre, con su edificio'
+      'los emblemáticos, con su edificio y su ficha'
     );
     const color = capa('monumentos-edificios').paint['fill-extrusion-color'];
     igual(JSON.stringify(color.slice(0, 2)), JSON.stringify(['match', ['get', 'c']]), 'color por material');
